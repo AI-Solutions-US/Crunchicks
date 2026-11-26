@@ -1,0 +1,117 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - button "Open navigation menu" [ref=e5]
+        - navigation "Main navigation" [ref=e9]:
+          - link "Menu" [ref=e10] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=e11] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=e12] [cursor=pointer]:
+            - /url: /offers
+      - link "Popeyes Home" [ref=e13] [cursor=pointer]:
+        - /url: /
+        - generic "Popeyes Louisiana Kitchen" [ref=e14]:
+          - generic [ref=e15]: Popeyes
+          - generic [ref=e16]: Louisiana Kitchen
+      - generic [ref=e17]:
+        - link "Rewards" [ref=e18] [cursor=pointer]:
+          - /url: /rewards
+        - link "Sign Up" [ref=e19] [cursor=pointer]:
+          - /url: /signup
+        - link "View shopping bag" [ref=e20] [cursor=pointer]:
+          - /url: /cart
+          - text: Bag
+  - main [ref=e24]:
+    - dialog "Create an account" [ref=e25]:
+      - generic [ref=e26]:
+        - paragraph [ref=e27]: Sign Up
+        - button "Close sign up dialog" [ref=e28]
+      - generic [ref=e31]:
+        - heading "Create an account" [level=2] [ref=e32]
+        - paragraph [ref=e33]: This is a simulated sign-up for interface verification. No credentials are collected and no account is created.
+        - generic [ref=e34]:
+          - listitem [ref=e35]: Continue with Apple
+          - listitem [ref=e38]: Continue with Google
+          - generic [ref=e41]: OR
+          - listitem [ref=e42]: Sign up with email
+        - generic [ref=e45]:
+          - button "Cancel" [ref=e46]
+          - button "Continue as guest" [ref=e47]
+  - contentinfo [ref=e48]:
+    - generic [ref=e49]:
+      - generic [ref=e50]:
+        - generic [ref=e51]:
+          - link "Popeyes Home" [ref=e52] [cursor=pointer]:
+            - /url: /
+            - generic "Popeyes Louisiana Kitchen" [ref=e53]:
+              - generic [ref=e54]: Popeyes
+              - generic [ref=e55]: Louisiana Kitchen
+          - paragraph [ref=e56]: Love that chicken from Popeyes. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=e57]:
+            - img "Facebook" [ref=e58]: f
+            - img "Instagram" [ref=e59]: ◎
+            - img "YouTube" [ref=e60]: ▶
+            - img "X" [ref=e61]: 𝕏
+        - navigation "Footer navigation" [ref=e62]:
+          - generic [ref=e63]:
+            - heading "Order" [level=2] [ref=e64]
+            - generic [ref=e65]:
+              - link "Menu" [ref=e66] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=e67] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=e68] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=e69] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=e70] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=e71]:
+            - heading "Company" [level=2] [ref=e72]
+            - generic [ref=e73]:
+              - link "Our Story" [ref=e74] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=e75] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=e76] [cursor=pointer]:
+                - /url: /foundation
+              - link "Franchise" [ref=e77] [cursor=pointer]:
+                - /url: /franchise
+          - generic [ref=e78]:
+            - heading "Support" [level=2] [ref=e79]
+            - generic [ref=e80]:
+              - link "FAQs" [ref=e81] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=e82] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=e83] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Accessibility" [ref=e84] [cursor=pointer]:
+                - /url: /accessibility-statement
+          - generic [ref=e85]:
+            - heading "Legal" [level=2] [ref=e86]
+            - generic [ref=e87]:
+              - link "Terms of Service" [ref=e88] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=e89] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Delivery Terms" [ref=e90] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Sitemap" [ref=e91] [cursor=pointer]:
+                - /url: /sitemap
+      - generic [ref=e92]:
+        - generic [ref=e93]:
+          - generic [ref=e94]:
+            - link "Terms of Service" [ref=e95] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=e96] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Accessibility" [ref=e97] [cursor=pointer]:
+              - /url: /accessibility-statement
+            - link "Sitemap" [ref=e98] [cursor=pointer]:
+              - /url: /sitemap
+          - paragraph [ref=e99]: © 2026 Popeyes Restaurant Platform Reconstruction
+        - paragraph [ref=e100]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - button "Open Next.js Dev Tools" [ref=e106] [cursor=pointer]

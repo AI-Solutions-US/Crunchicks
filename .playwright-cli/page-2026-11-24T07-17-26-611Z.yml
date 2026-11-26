@@ -1,0 +1,182 @@
+- generic [active] [ref=f14e1]:
+  - banner [ref=f14e2]:
+    - generic [ref=f14e3]:
+      - button "Open navigation menu" [ref=f14e5]
+      - link "Popeyes Home" [ref=f14e9] [cursor=pointer]:
+        - /url: /
+        - generic "Popeyes Louisiana Kitchen" [ref=f14e10]: Popeyes
+      - link "Sign Up" [ref=f14e13] [cursor=pointer]:
+        - /url: /signup
+  - main [ref=f14e14]:
+    - generic [ref=f14e15]:
+      - link "Choose a Location For availability and prices See Restaurants" [ref=f14e16] [cursor=pointer]:
+        - /url: /store-locator
+        - generic [ref=f14e17]:
+          - generic [ref=f14e22]:
+            - paragraph [ref=f14e23]: Choose a Location
+            - paragraph [ref=f14e24]: For availability and prices
+          - generic [ref=f14e25]: See Restaurants
+      - generic [ref=f14e26]:
+        - generic [ref=f14e27]:
+          - generic [ref=f14e28]:
+            - paragraph [ref=f14e29]:
+              - text: Want tasty deals?
+              - link "Sign up!" [ref=f14e30] [cursor=pointer]:
+                - /url: /signup
+            - link "Learn More" [ref=f14e31] [cursor=pointer]:
+              - /url: /rewards
+          - generic [ref=f14e32]:
+            - generic [ref=f14e66]:
+              - paragraph [ref=f14e67]: Your choice, it’s on us
+              - paragraph [ref=f14e68]: Enjoy a regular side, small drink, or Apple Pie with a $5 min. purchase
+            - link "Sign Up" [ref=f14e69] [cursor=pointer]:
+              - /url: /signup
+        - generic [ref=f14e70]:
+          - generic [ref=f14e71]:
+            - heading "Offers" [level=1] [ref=f14e72]
+            - paragraph [ref=f14e73]: Prices and availability vary by location.
+          - button "Have a Promo Code?" [ref=f14e74]
+        - generic [ref=f14e75]:
+          - article [ref=f14e76]:
+            - generic [ref=f14e77]: Welcome Deal
+            - generic [ref=f14e110]:
+              - heading "Free 2Pc Signature Chicken, 3Pc Tenders, 6Pc Wings, or Chicken Sandwich" [level=2] [ref=f14e111]
+              - paragraph [ref=f14e112]: Choice of 2 Piece Chicken, 3 Piece Tenders, 6 Piece Wings, or Chicken Sandwich when a $5 minimum purchase is made.
+              - link "Pick Up" [ref=f14e114] [cursor=pointer]:
+                - /url: /store-locator?callbackUrl=%2Foffers
+          - article [ref=f14e115]:
+            - generic [ref=f14e135]:
+              - heading "25% Off 3Pc Tenders Combo" [level=2] [ref=f14e136]
+              - paragraph [ref=f14e137]: 3 Piece Tenders, 1 Regular Side, 1 Biscuit, 1 Regular Drink.
+              - link "Pick Up" [ref=f14e139] [cursor=pointer]:
+                - /url: /store-locator?callbackUrl=%2Foffers
+          - article [ref=f14e140]:
+            - generic [ref=f14e159]:
+              - heading "Free 6Pc Wings with a $10min. Purchase" [level=2] [ref=f14e160]
+              - paragraph [ref=f14e161]: Get a FREE 6 Piece Wings with any purchase of $10 or more.
+              - link "Pick Up" [ref=f14e163] [cursor=pointer]:
+                - /url: /store-locator?callbackUrl=%2Foffers
+          - article [ref=f14e164]:
+            - generic [ref=f14e165]: Welcome Deal
+            - generic [ref=f14e188]:
+              - heading "Free Apple Pie on Any Purchase $5+" [level=2] [ref=f14e189]
+              - paragraph [ref=f14e190]: FREE Apple Pie on any First Time Order of $5 or more.
+              - link "Pick Up" [ref=f14e192] [cursor=pointer]:
+                - /url: /store-locator?callbackUrl=%2Foffers
+          - article [ref=f14e193]:
+            - generic [ref=f14e216]:
+              - heading "5Pc Signature Chicken 2 Can Dine" [level=2] [ref=f14e217]
+              - paragraph [ref=f14e218]: 5 Piece Chicken, 2 Regular Sides, 2 Biscuits.
+              - generic [ref=f14e219]:
+                - generic [ref=f14e220]: from $13.99
+                - link "Pick Up" [ref=f14e221] [cursor=pointer]:
+                  - /url: /store-locator?callbackUrl=%2Foffers
+          - article [ref=f14e222]:
+            - generic [ref=f14e242]:
+              - heading "6Pc Tenders 2 Can Dine" [level=2] [ref=f14e243]
+              - paragraph [ref=f14e244]: 6 Piece Tenders, 2 Regular Sides, 2 Biscuits.
+              - generic [ref=f14e245]:
+                - generic [ref=f14e246]: from $13.99
+                - link "Pick Up" [ref=f14e247] [cursor=pointer]:
+                  - /url: /store-locator?callbackUrl=%2Foffers
+          - article [ref=f14e248]:
+            - generic [ref=f14e267]:
+              - heading "6Pc Wings + 3Pc Tenders 2 Can Dine" [level=2] [ref=f14e268]
+              - paragraph [ref=f14e269]: 6 Piece Wings, 3 Piece Tenders, 2 Regular Sides, 2 Biscuits.
+              - generic [ref=f14e270]:
+                - generic [ref=f14e271]: from $13.99
+                - link "Pick Up" [ref=f14e272] [cursor=pointer]:
+                  - /url: /store-locator?callbackUrl=%2Foffers
+          - article [ref=f14e273]:
+            - generic [ref=f14e306]:
+              - heading "10Pc Family Meal" [level=2] [ref=f14e307]
+              - paragraph [ref=f14e308]: 10 Piece Chicken, 2 Large Sides, 5 Biscuits.
+              - generic [ref=f14e309]:
+                - generic [ref=f14e310]: from $26.99
+                - link "Pick Up" [ref=f14e311] [cursor=pointer]:
+                  - /url: /store-locator?callbackUrl=%2Foffers
+  - contentinfo [ref=f14e312]:
+    - generic [ref=f14e313]:
+      - generic [ref=f14e314]:
+        - generic [ref=f14e315]:
+          - link "Popeyes Home" [ref=f14e316] [cursor=pointer]:
+            - /url: /
+            - generic "Popeyes Louisiana Kitchen" [ref=f14e317]: Popeyes
+          - paragraph [ref=f14e319]: Love that chicken from Popeyes. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f14e320]:
+            - img "Facebook" [ref=f14e321]: f
+            - img "Instagram" [ref=f14e322]: ◎
+            - img "YouTube" [ref=f14e323]: ▶
+            - img "X" [ref=f14e324]: 𝕏
+        - navigation "Footer navigation" [ref=f14e325]:
+          - generic [ref=f14e326]:
+            - heading "Order" [level=2] [ref=f14e327]
+            - generic [ref=f14e328]:
+              - link "Menu" [ref=f14e329] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f14e330] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f14e331] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f14e332] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f14e333] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f14e334]:
+            - heading "Company" [level=2] [ref=f14e335]
+            - generic [ref=f14e336]:
+              - link "Our Story" [ref=f14e337] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f14e338] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f14e339] [cursor=pointer]:
+                - /url: /foundation
+              - link "Franchise" [ref=f14e340] [cursor=pointer]:
+                - /url: /franchise
+          - generic [ref=f14e341]:
+            - heading "Support" [level=2] [ref=f14e342]
+            - generic [ref=f14e343]:
+              - link "FAQs" [ref=f14e344] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f14e345] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f14e346] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Accessibility" [ref=f14e347] [cursor=pointer]:
+                - /url: /accessibility-statement
+          - generic [ref=f14e348]:
+            - heading "Legal" [level=2] [ref=f14e349]
+            - generic [ref=f14e350]:
+              - link "Terms of Service" [ref=f14e351] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f14e352] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Delivery Terms" [ref=f14e353] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Sitemap" [ref=f14e354] [cursor=pointer]:
+                - /url: /sitemap
+      - generic [ref=f14e355]:
+        - generic [ref=f14e356]:
+          - generic [ref=f14e357]:
+            - link "Terms of Service" [ref=f14e358] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f14e359] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Accessibility" [ref=f14e360] [cursor=pointer]:
+              - /url: /accessibility-statement
+            - link "Sitemap" [ref=f14e361] [cursor=pointer]:
+              - /url: /sitemap
+          - paragraph [ref=f14e362]: © 2026 Popeyes Restaurant Platform Reconstruction
+        - paragraph [ref=f14e363]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - navigation "Mobile navigation" [ref=f14e364]:
+    - link "Home" [ref=f14e365] [cursor=pointer]:
+      - /url: /
+    - link "Offers" [ref=f14e371] [cursor=pointer]:
+      - /url: /offers
+    - link "Menu" [ref=f14e376] [cursor=pointer]:
+      - /url: /menu
+    - link "Rewards" [ref=f14e382] [cursor=pointer]:
+      - /url: /rewards
+    - link "Bag" [ref=f14e388] [cursor=pointer]:
+      - /url: /cart
+  - button "Open Next.js Dev Tools" [ref=f14e398] [cursor=pointer]

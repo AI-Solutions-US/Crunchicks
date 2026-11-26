@@ -1,0 +1,123 @@
+- generic [active] [ref=f9e1]:
+  - banner [ref=f9e3]:
+    - link "Freebies" [ref=f9e4] [cursor=pointer]:
+      - /url: "#freebies"
+    - link "Rewards" [ref=f9e5] [cursor=pointer]:
+      - /url: "#rewards"
+    - link "How it Works" [ref=f9e6] [cursor=pointer]:
+      - /url: "#how-it-works"
+    - link "FAQ" [ref=f9e7] [cursor=pointer]:
+      - /url: "#faq"
+  - generic [ref=f9e11]:
+    - heading "Get more of the food you love for FREE" [level=3] [ref=f9e12]
+    - heading "Earn 10 points for every $1 you spend" [level=3] [ref=f9e13]
+    - link "Sign Up" [ref=f9e15] [cursor=pointer]:
+      - /url: https://www.popeyes.com/signup
+  - figure [ref=f9e16]:
+    - generic [ref=f9e17]:
+      - heading "Feeling the love? Us too! FREE treat on us now" [level=1] [ref=f9e18]
+      - heading "with $5 minimum purchase" [level=1] [ref=f9e19]
+      - generic [ref=f9e20]:
+        - generic [ref=f9e21]:
+          - img "Delicious cinnamon apple pie" [ref=f9e22]
+          - generic [ref=f9e23]:
+            - heading "Cinnamon Apple Pie" [level=1] [ref=f9e24]
+            - figure [ref=f9e25]:
+              - heading "FREE" [level=1] [ref=f9e27]
+        - generic [ref=f9e28]:
+          - img "Delicious small drink" [ref=f9e29]
+          - generic [ref=f9e30]:
+            - heading "Small Drink" [level=1] [ref=f9e31]
+            - figure [ref=f9e32]:
+              - heading "FREE" [level=1] [ref=f9e34]
+        - generic [ref=f9e36]:
+          - heading "Regular Side" [level=1] [ref=f9e37]
+          - figure [ref=f9e38]:
+            - heading "FREE" [level=1] [ref=f9e40]
+      - text:  
+      - link "Free Reward!" [ref=f9e42] [cursor=pointer]:
+        - /url: https://www.popeyes.com/signup
+  - generic [ref=f9e45]:
+    - generic [ref=f9e46]:
+      - generic [ref=f9e47]:
+        - heading "$1 =" [level=1] [ref=f9e48]
+        - heading "10 Points" [level=1] [ref=f9e49]
+      - heading "Dig in and let the rewards roll in!" [level=1] [ref=f9e50]
+    - generic [ref=f9e51]:
+      - generic [ref=f9e52]:
+        - img "Two delicious biscuits" [ref=f9e53]
+        - generic [ref=f9e54]:
+          - figure [ref=f9e55]:
+            - heading "300" [level=1] [ref=f9e57]
+          - generic [ref=f9e58]: 2 Biscuits
+      - generic [ref=f9e59]:
+        - img "Delicious cajun fries" [ref=f9e60]
+        - generic [ref=f9e61]:
+          - figure [ref=f9e62]:
+            - heading "300" [level=1] [ref=f9e64]
+          - generic [ref=f9e65]: Regular Fries
+      - generic [ref=f9e66]:
+        - img "Delicious chicken sandwich" [ref=f9e67]
+        - generic [ref=f9e68]:
+          - figure [ref=f9e69]:
+            - heading "600" [level=1] [ref=f9e71]
+          - generic [ref=f9e72]: Chicken Sandwich
+      - generic [ref=f9e73]:
+        - img "Delicious 2Pc signature dinner" [ref=f9e74]
+        - generic [ref=f9e75]:
+          - figure [ref=f9e76]:
+            - heading "900" [level=1] [ref=f9e78]
+          - generic [ref=f9e79]: 2Pc Signature Combo
+      - generic [ref=f9e81]:
+        - figure [ref=f9e82]:
+          - heading "1200" [level=1] [ref=f9e84]
+        - generic [ref=f9e85]: 3Pc Signature Chicken Combo
+  - generic [ref=f9e87]:
+    - heading "Getting started is as easy as pie!" [level=1] [ref=f9e88]
+    - generic [ref=f9e89]:
+      - generic [ref=f9e90]:
+        - heading "1" [level=1] [ref=f9e92]
+        - heading "Join Rewards" [level=1] [ref=f9e93]
+        - paragraph [ref=f9e94]: Download the app. Click or tap on that “Join Now” button and let the flavor reward you.
+      - generic [ref=f9e95]:
+        - heading "2" [level=1] [ref=f9e97]
+        - heading "Earn Points" [level=1] [ref=f9e98]
+        - paragraph [ref=f9e99]: "Here's the spicy deal: for every dollar you spend, we're slingin' you 10 reward points."
+      - generic [ref=f9e100]:
+        - heading "3" [level=1] [ref=f9e102]
+        - heading "Redeem FREE Food" [level=1] [ref=f9e103]
+        - paragraph [ref=f9e104]: Snag your first rewards just by signing up and continue earning for more.
+  - generic [ref=f9e107]:
+    - heading "FAQs" [level=1] [ref=f9e108]
+    - generic [ref=f9e109]:
+      - tablist [ref=f9e110]:
+        - tab "General" [selected] [ref=f9e111] [cursor=pointer]
+        - tab "Earning" [ref=f9e113] [cursor=pointer]
+        - tab "Point Balances" [ref=f9e115] [cursor=pointer]
+        - tab "Redemptions" [ref=f9e117] [cursor=pointer]
+      - tabpanel "General" [ref=f9e150]:
+        - generic [ref=f9e151]:
+          - heading "How can I join Popeyes Rewards?" [level=4] [ref=f9e153] [cursor=pointer]
+          - paragraph [ref=f9e154]: Guests can join Popeyes Rewards by downloading and registering on the Popeyes® App or by going to Popeyes.com and clicking “Sign Up”. Account registration is required. For full details, please visit Popeyes.com/terms-conditions-rewards.
+        - generic [ref=f9e155]:
+          - heading "What if there is an issue with my Popeyes Rewards account?" [level=4] [ref=f9e157] [cursor=pointer]
+          - paragraph [ref=f9e158]: Members can contact our support team at popeyes.com/support if they are having any issues with their Popeyes Rewards account, transactions, or points.
+        - generic [ref=f9e159]:
+          - heading "What are the benefits of joining Popeyes Rewards?" [level=4] [ref=f9e161] [cursor=pointer]
+          - paragraph [ref=f9e162]: Guests will earn 10 points for every dollar spent on the Popeyes® app or on Popeyes.com. Guests can then redeem their points for available menu items. Additionally, features and benefits like Happy Hour Tuesday / Thursday, or bonus points on combos and family meals, are available. Guests can also earn points and redeem rewards in-restaurant at select stores.
+        - generic [ref=f9e163]:
+          - heading "Where can I find the program Terms and Conditions?" [level=4] [ref=f9e165] [cursor=pointer]
+          - paragraph [ref=f9e166]: Participation in the Popeyes Rewards program is subject to Popeyes Rewards Terms and Conditions. Full terms can be found at Popeyes.com/terms-conditions-rewards
+    - link "Start Earnin’" [ref=f9e142] [cursor=pointer]:
+      - /url: https://www.popeyes.com/menu
+    - paragraph [ref=f9e143]:
+      - text: "Disclaimer: The Popeyes® Rewards program is available in select U.S. cities on digital (App or online) orders and linked card orders only and is subject to"
+      - link [ref=f9e144] [cursor=pointer]:
+        - /url: https://www.popeyes.com/terms-conditions-rewards
+        - strong [ref=f9e146]: Terms and Conditions
+      - text: . Offers and requirements subject to change. For any questions, please
+      - link [ref=f9e147] [cursor=pointer]:
+        - /url: https://www.popeyes.com/support
+        - strong [ref=f9e149]: contact
+      - text: our digital support team.
+  - generic: ×

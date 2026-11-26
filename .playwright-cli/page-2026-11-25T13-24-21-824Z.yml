@@ -1,0 +1,270 @@
+- generic:
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic [aria-hidden]:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - button [ref=f100e324] [cursor=pointer]:
+                            - generic [aria-hidden] [ref=f100e325]: 
+                          - heading [level=5] [ref=f100e326]: Pick Up Order
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic: Already have an account?
+                                      - generic: Earn points towards your next meal.
+                                    - button:
+                                      - generic: Sign In
+                                  - heading [level=2]: Pick Up Details
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic: 
+                                        - generic:
+                                          - heading [level=1]: Have you chosen the right location?
+                                          - generic: You appear to be in a different time zone than this restaurant.
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - generic:
+                                            - heading [level=2]: 358 7th Ave
+                                          - link:
+                                            - generic: 
+                                        - generic: New York, NY 10001
+                                      - generic:
+                                        - generic:
+                                          - generic:
+                                            - generic:
+                                              - generic: Currently Closed
+                                              - generic [aria-hidden]: •
+                                              - generic: Order Ahead
+                                            - generic: 10:30 AM - 11:00 PM EST
+                                        - button:
+                                          - generic: Change Restaurant
+                                      - link:
+                                        - /url: https://a816-health.nyc.gov/ABCEatsRestaurants/#!/Search
+                                        - generic: NYC Restaurant Health Ratings
+                                  - generic:
+                                    - heading [level=2]: Pick Up Time
+                                  - generic: This restaurant opens today at 08:30 AM EST. Order ahead and choose your pickup day and time.
+                                  - radio:
+                                    - generic:
+                                      - generic:
+                                        - generic: Later
+                                        - generic: Choose day and time.
+                                      - generic: Choose
+                                    - radiogroup:
+                                      - radio:
+                                        - generic: 08:45 AM EST
+                                      - radio:
+                                        - generic: 09:00 AM EST
+                                      - radio:
+                                        - generic: 09:15 AM EST
+                                      - radio:
+                                        - generic: 09:30 AM EST
+                                      - radio:
+                                        - generic: 09:45 AM EST
+                                      - button:
+                                        - generic: Later
+                                  - heading [level=2]: Your Bag
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - generic:
+                                            - generic:
+                                              - generic:
+                                                - generic:
+                                                  - generic:
+                                                    - generic:
+                                                      - generic:
+                                                        - heading [level=3]: Honey Chicken Biscuit with Bacon and Cheese Combo
+                                                        - generic:
+                                                          - generic: Honey Chicken Biscuit With Bacon And Cheese
+                                                          - generic: No Honey
+                                                          - generic: Regular Cajun Fries
+                                                          - generic: Regular Coca-cola
+                                                      - generic: $44.76
+                                                    - generic:
+                                                      - generic:
+                                                        - button:
+                                                          - generic: Edit
+                                                      - generic:
+                                                        - generic:
+                                                          - generic:
+                                                            - button:
+                                                              - generic: 
+                                                            - generic: "4"
+                                                            - button:
+                                                              - generic: 
+                                    - generic:
+                                      - generic:
+                                        - generic: 
+                                        - generic:
+                                          - heading [level=1]: Something Went Wrong
+                                          - generic: Unable to retrieve taxes and totals from this restaurant at this time.
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - checkbox
+                                      - generic:
+                                        - generic:
+                                          - generic: 
+                                          - generic:
+                                            - generic: Include Utensils?
+                                            - generic: Straws, Napkin, Fork
+                                  - generic:
+                                    - button:
+                                      - generic: Add Condiments
+                                    - button:
+                                      - generic: Return to Menu
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - heading [level=2]: Recommended for You
+                                        - generic:
+                                          - generic:
+                                            - generic:
+                                              - generic:
+                                                - generic:
+                                                  - generic:
+                                                    - generic: Small Dr Pepper®
+                                                    - generic:
+                                                      - generic: 190 Cal
+                                                      - generic:
+                                                        - generic: +$2.49
+                                                        - generic:
+                                                          - button:
+                                                            - generic: 
+                                            - generic:
+                                              - generic:
+                                                - generic:
+                                                  - generic:
+                                                    - generic: 2 Cinnamon Apple Pies
+                                                    - generic:
+                                                      - generic: 652 Cal
+                                                      - generic:
+                                                        - generic: +$2.58
+                                                        - generic:
+                                                          - button:
+                                                            - generic: 
+                                            - generic:
+                                              - generic:
+                                                - generic:
+                                                  - generic:
+                                                    - generic: Strawberry Cream Cheese Pie
+                                                    - generic:
+                                                      - generic: 300 Cal
+                                                      - generic:
+                                                        - generic: +$2.49
+                                                        - generic:
+                                                          - button:
+                                                            - generic: 
+                                            - generic:
+                                              - generic:
+                                                - generic:
+                                                  - generic:
+                                                    - generic: Small Fanta® Strawberry
+                                                    - generic:
+                                                      - generic: 220 Cal
+                                                      - generic:
+                                                        - generic: +$2.49
+                                                        - generic:
+                                                          - button:
+                                                            - generic: 
+                                            - generic:
+                                              - generic:
+                                                - generic:
+                                                  - generic:
+                                                    - generic: Chilled Premium Lemonade
+                                                    - generic:
+                                                      - generic: 300 Cal
+                                                      - generic:
+                                                        - generic: +$4.69
+                                                        - generic:
+                                                          - button:
+                                                            - generic: 
+                                            - generic:
+                                              - generic:
+                                                - generic:
+                                                  - generic:
+                                                    - generic: Regular Unsweet Tea
+                                                    - generic:
+                                                      - generic: 0 Cal
+                                                      - generic:
+                                                        - generic: +$3.09
+                                                        - generic:
+                                                          - button:
+                                                            - generic: 
+                                  - generic:
+                                    - text: By placing an order, you agree to the
+                                    - link:
+                                      - /url: /privacy-policy
+                                      - text: Privacy Policy
+                                    - text: ","
+                                    - link:
+                                      - /url: /mobile-order-and-payment-terms
+                                      - text: Mobile Order and Payment Terms
+                                    - text: ", and"
+                                    - link:
+                                      - /url: /terms-of-service
+                                      - text: Terms of Service
+                                    - text: . By entering an email and placing an order, you also agree to create an account and to the
+                                    - link:
+                                      - /url: /rewards-terms
+                                      - text: Rewards Terms
+                                    - text: . No changes to the order can be made after placing your order.
+                                  - heading [level=2]: Select Payment Method
+                                  - generic: Unable to retrieve taxes and totals from this restaurant at this time.
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - button [disabled]:
+                                          - generic [ref=f100e303]: Order with
+                                    - generic:
+                                      - generic:
+                                        - button [disabled]
+                                    - generic:
+                                      - generic:
+                                        - button [disabled]:
+                                          - generic [ref=f100e315]:
+                                            - generic [ref=f100e316]: 
+                                            - generic [ref=f100e317]: Credit Card
+                                    - generic:
+                                      - generic:
+                                        - button [disabled]:
+                                          - generic [ref=f100e321]: Gift Card
+  - generic: ×
+  - dialog [active]:
+    - generic [ref=f100e328]:
+      - generic [ref=f100e329]:
+        - heading "Sign Up / Log In" [level=1] [ref=f100e330]
+        - button "Close Window" [ref=f100e331] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f100e333]: 
+      - dialog "Sign up" [ref=f100e335]:
+        - generic [ref=f100e340]:
+          - button "Continue with Apple" [ref=f100e341] [cursor=pointer]
+          - button "Continue with Google" [ref=f100e350] [cursor=pointer]
+          - generic [ref=f100e359]:
+            - separator [ref=f100e360]
+            - generic [ref=f100e361]: OR
+            - separator [ref=f100e363]
+          - generic [ref=f100e364]:
+            - generic [ref=f100e365]:
+              - generic [ref=f100e366]:
+                - generic [ref=f100e367]: Email Address
+                - generic [aria-hidden] [ref=f100e368]: "*"
+              - textbox [ref=f100e369]: ahmedabrarzayad@gmail.com
+            - button "Sign Up / Log In" [ref=f100e370] [cursor=pointer]

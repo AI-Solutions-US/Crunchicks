@@ -1,0 +1,25 @@
+import { LocationBanner } from "@/src/components/shared/LocationBanner";
+import { MenuSectionBrowser } from "../components/MenuSectionBrowser";
+import type { MenuSection } from "../types/menu.types";
+
+export function MenuSectionPresenter({
+  sections,
+  initialSectionId,
+}: {
+  sections: MenuSection[];
+  initialSectionId: string | null;
+}) {
+  return (
+    <div className="min-h-[calc(100vh-4rem)] bg-surface pb-14 md:min-h-[calc(100vh-6rem)]">
+      <LocationBanner
+        callbackPath={
+          initialSectionId ? `/menu/section/${initialSectionId}` : "/menu"
+        }
+      />
+      <MenuSectionBrowser
+        sections={sections}
+        initialSectionId={initialSectionId}
+      />
+    </div>
+  );
+}

@@ -1,0 +1,184 @@
+- generic [active] [ref=f7e1]:
+  - banner [ref=f7e2]:
+    - generic [ref=f7e3]:
+      - generic [ref=f7e4]:
+        - button "Open navigation menu" [ref=f7e5]
+        - navigation "Main navigation" [ref=f7e9]:
+          - link "Menu" [ref=f7e10] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=f7e11] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=f7e12] [cursor=pointer]:
+            - /url: /offers
+      - link "Crunchicks Home" [ref=f7e14] [cursor=pointer]:
+        - /url: /
+        - generic "Crunchicks" [ref=f7e15]
+      - generic [ref=f7e17]:
+        - link "Rewards" [ref=f7e18] [cursor=pointer]:
+          - /url: /rewards
+        - button "Sign Up" [ref=f7e19]
+        - link "View shopping bag" [ref=f7e20] [cursor=pointer]:
+          - /url: /cart
+          - text: Bag
+  - main [ref=f7e23]:
+    - generic [ref=f7e24]:
+      - link "Choose a Location For availability and prices See Restaurants" [ref=f7e25] [cursor=pointer]:
+        - /url: /store-locator
+        - generic [ref=f7e26]:
+          - generic [ref=f7e30]:
+            - paragraph [ref=f7e31]: Choose a Location
+            - paragraph [ref=f7e32]: For availability and prices
+          - generic [ref=f7e33]: See Restaurants
+      - generic [ref=f7e34]:
+        - generic [ref=f7e35]:
+          - generic [ref=f7e36]:
+            - paragraph [ref=f7e37]:
+              - text: Want tasty deals?
+              - link "Sign up!" [ref=f7e38] [cursor=pointer]:
+                - /url: /signup
+            - link "Learn More" [ref=f7e39] [cursor=pointer]:
+              - /url: /rewards
+          - generic [ref=f7e40]:
+            - generic [ref=f7e74]:
+              - paragraph [ref=f7e75]: Your choice, it’s on us
+              - paragraph [ref=f7e76]: Enjoy a regular side, small drink, or Apple Pie with a $5 min. purchase
+            - link "Sign Up" [ref=f7e77] [cursor=pointer]:
+              - /url: /signup
+        - generic [ref=f7e78]:
+          - generic [ref=f7e79]:
+            - heading "Offers" [level=1] [ref=f7e80]
+            - paragraph [ref=f7e81]: Prices and availability vary by location.
+          - button "Have a Promo Code?" [ref=f7e82]
+        - generic [ref=f7e83]:
+          - article [ref=f7e84]:
+            - generic [ref=f7e85]: Welcome Deal
+            - generic [ref=f7e120]:
+              - heading "Free 2Pc Signature Chicken, 3Pc Tenders, 6Pc Wings, or Chicken Sandwich" [level=2] [ref=f7e121]
+              - paragraph [ref=f7e122]: Choice of 2 Piece Chicken, 3 Piece Tenders, 6 Piece Wings, or Chicken Sandwich when a $5 minimum purchase is made.
+              - link "Pick Up" [ref=f7e124] [cursor=pointer]:
+                - /url: /store-locator?callbackUrl=%2Foffers
+          - article [ref=f7e125]:
+            - generic [ref=f7e146]:
+              - heading "25% Off 3Pc Tenders Combo" [level=2] [ref=f7e147]
+              - paragraph [ref=f7e148]: 3 Piece Tenders, 1 Regular Side, 1 Biscuit, 1 Regular Drink.
+              - link "Pick Up" [ref=f7e150] [cursor=pointer]:
+                - /url: /store-locator?callbackUrl=%2Foffers
+          - article [ref=f7e151]:
+            - generic [ref=f7e171]:
+              - heading "Free 6Pc Wings with a $10min. Purchase" [level=2] [ref=f7e172]
+              - paragraph [ref=f7e173]: Get a FREE 6 Piece Wings with any purchase of $10 or more.
+              - link "Pick Up" [ref=f7e175] [cursor=pointer]:
+                - /url: /store-locator?callbackUrl=%2Foffers
+          - article [ref=f7e176]:
+            - generic [ref=f7e177]: Welcome Deal
+            - generic [ref=f7e202]:
+              - heading "Free Apple Pie on Any Purchase $5+" [level=2] [ref=f7e203]
+              - paragraph [ref=f7e204]: FREE Apple Pie on any First Time Order of $5 or more.
+              - link "Pick Up" [ref=f7e206] [cursor=pointer]:
+                - /url: /store-locator?callbackUrl=%2Foffers
+          - article [ref=f7e207]:
+            - generic [ref=f7e231]:
+              - heading "5Pc Signature Chicken 2 Can Dine" [level=2] [ref=f7e232]
+              - paragraph [ref=f7e233]: 5 Piece Chicken, 2 Regular Sides, 2 Biscuits.
+              - generic [ref=f7e234]:
+                - generic [ref=f7e235]: from $13.99
+                - link "Pick Up" [ref=f7e236] [cursor=pointer]:
+                  - /url: /store-locator?callbackUrl=%2Foffers
+          - article [ref=f7e237]:
+            - generic [ref=f7e258]:
+              - heading "6Pc Tenders 2 Can Dine" [level=2] [ref=f7e259]
+              - paragraph [ref=f7e260]: 6 Piece Tenders, 2 Regular Sides, 2 Biscuits.
+              - generic [ref=f7e261]:
+                - generic [ref=f7e262]: from $13.99
+                - link "Pick Up" [ref=f7e263] [cursor=pointer]:
+                  - /url: /store-locator?callbackUrl=%2Foffers
+          - article [ref=f7e264]:
+            - generic [ref=f7e284]:
+              - heading "6Pc Wings + 3Pc Tenders 2 Can Dine" [level=2] [ref=f7e285]
+              - paragraph [ref=f7e286]: 6 Piece Wings, 3 Piece Tenders, 2 Regular Sides, 2 Biscuits.
+              - generic [ref=f7e287]:
+                - generic [ref=f7e288]: from $13.99
+                - link "Pick Up" [ref=f7e289] [cursor=pointer]:
+                  - /url: /store-locator?callbackUrl=%2Foffers
+          - article [ref=f7e290]:
+            - generic [ref=f7e324]:
+              - heading "10Pc Family Meal" [level=2] [ref=f7e325]
+              - paragraph [ref=f7e326]: 10 Piece Chicken, 2 Large Sides, 5 Biscuits.
+              - generic [ref=f7e327]:
+                - generic [ref=f7e328]: from $26.99
+                - link "Pick Up" [ref=f7e329] [cursor=pointer]:
+                  - /url: /store-locator?callbackUrl=%2Foffers
+  - contentinfo [ref=f7e330]:
+    - generic [ref=f7e331]:
+      - generic [ref=f7e332]:
+        - generic [ref=f7e333]:
+          - link "Crunchicks Home" [ref=f7e334] [cursor=pointer]:
+            - /url: /
+            - generic "Crunchicks" [ref=f7e335]
+          - paragraph [ref=f7e337]: Love that chicken from Crunchicks. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f7e338]:
+            - img "Facebook" [ref=f7e339]: f
+            - img "Instagram" [ref=f7e340]: â—Ž
+            - img "YouTube" [ref=f7e341]: â–¶
+            - img "X" [ref=f7e342]: "ð\x9d•\x8f"
+        - navigation "Footer navigation" [ref=f7e343]:
+          - generic [ref=f7e344]:
+            - heading "Order" [level=2] [ref=f7e345]
+            - generic [ref=f7e346]:
+              - link "Menu" [ref=f7e347] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f7e348] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f7e349] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f7e350] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f7e351] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f7e352]:
+            - heading "Company" [level=2] [ref=f7e353]
+            - generic [ref=f7e354]:
+              - link "Our Story" [ref=f7e355] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f7e356] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f7e357] [cursor=pointer]:
+                - /url: /foundation
+              - link "Franchise" [ref=f7e358] [cursor=pointer]:
+                - /url: /franchise
+          - generic [ref=f7e359]:
+            - heading "Support" [level=2] [ref=f7e360]
+            - generic [ref=f7e361]:
+              - link "FAQs" [ref=f7e362] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f7e363] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f7e364] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Accessibility" [ref=f7e365] [cursor=pointer]:
+                - /url: /accessibility-statement
+          - generic [ref=f7e366]:
+            - heading "Legal" [level=2] [ref=f7e367]
+            - generic [ref=f7e368]:
+              - link "Terms of Service" [ref=f7e369] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f7e370] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Delivery Terms" [ref=f7e371] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Sitemap" [ref=f7e372] [cursor=pointer]:
+                - /url: /sitemap
+      - generic [ref=f7e373]:
+        - generic [ref=f7e374]:
+          - generic [ref=f7e375]:
+            - link "Terms of Service" [ref=f7e376] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f7e377] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Accessibility" [ref=f7e378] [cursor=pointer]:
+              - /url: /accessibility-statement
+            - link "Sitemap" [ref=f7e379] [cursor=pointer]:
+              - /url: /sitemap
+          - paragraph [ref=f7e380]: Â© 2026 Crunchicks Restaurant Platform Reconstruction
+        - paragraph [ref=f7e381]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - button "Open Next.js Dev Tools" [ref=f7e387] [cursor=pointer]

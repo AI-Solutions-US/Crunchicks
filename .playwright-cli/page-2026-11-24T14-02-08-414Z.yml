@@ -1,0 +1,184 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - button "Open navigation menu" [ref=e5]
+        - navigation "Main navigation" [ref=e9]:
+          - link "Menu" [ref=e10] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=e11] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=e12] [cursor=pointer]:
+            - /url: /offers
+      - link "Popeyes Home" [ref=e13] [cursor=pointer]:
+        - /url: /
+        - generic "Popeyes Louisiana Kitchen" [ref=e14]:
+          - generic [ref=e15]: Popeyes
+          - generic [ref=e16]: Louisiana Kitchen
+      - generic [ref=e17]:
+        - link "Rewards" [ref=e18] [cursor=pointer]:
+          - /url: /rewards
+        - button "Sign Up" [ref=e19]
+        - link "View shopping bag" [ref=e20] [cursor=pointer]:
+          - /url: /cart
+          - text: Bag
+  - main [ref=e24]:
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+        - region "Featured promotions" [ref=e27]:
+          - generic [ref=e28]:
+            - 'button "Previous slide: Honey Chicken Biscuit" [ref=e29]'
+            - generic [ref=e48]:
+              - generic [ref=e49]:
+                - paragraph [ref=e50]: Popeyes
+                - heading "Spice City Sandwich" [level=1] [ref=e51]
+                - paragraph [ref=e52]: Two crispy chicken fillets on a buttery toasted brioche.
+                - link "Order Now" [ref=e53] [cursor=pointer]:
+                  - /url: /menu/picker/spicy-sandwich
+                - paragraph [ref=e54]: Avail. 11/19 - 11/22 only. At part. U.S. rest. Price may vary. Tax extra. Terms apply.
+              - generic [ref=e95]: For $6
+            - 'button "Next slide: Feast for the whole table" [ref=e96]'
+            - button "Previous slide" [ref=e130]
+            - button "Next slide" [ref=e133]
+          - generic [ref=e136]:
+            - button "Pause automatic slideshow" [ref=e137]: II
+            - generic [ref=e138]:
+              - button "Go to slide 1 of 3" [ref=e139]
+              - button "Go to slide 2 of 3" [ref=e140]
+              - button "Go to slide 3 of 3" [ref=e141]
+        - generic [ref=e142]:
+          - link "Order Pickup" [ref=e143] [cursor=pointer]:
+            - /url: /store-locator?mode=pickup
+          - link "Order Delivery" [ref=e147] [cursor=pointer]:
+            - /url: /store-locator?mode=delivery
+      - generic [ref=e153]:
+        - heading "Try out our crowd favorites" [level=2] [ref=e154]
+        - generic [ref=e155]:
+          - link [ref=e156] [cursor=pointer]:
+            - /url: /menu/picker/signature-3
+            - heading "3Pc Signature Chicken" [level=3] [ref=e180]
+          - link [ref=e181] [cursor=pointer]:
+            - /url: /menu/picker/tenders-3
+            - heading "3Pc Tenders" [level=3] [ref=e202]
+          - link [ref=e203] [cursor=pointer]:
+            - /url: /menu/picker/wrap
+            - heading "Chicken Wrap" [level=3] [ref=e236]
+          - link [ref=e237] [cursor=pointer]:
+            - /url: /menu/picker/classic-sandwich
+            - heading "Classic Chicken Sandwich" [level=3] [ref=e278]
+      - generic [ref=e280]:
+        - article [ref=e281]:
+          - generic [ref=e314]:
+            - paragraph [ref=e315]: Limited time
+            - heading "All Flavor, No Hassle" [level=2] [ref=e316]
+            - paragraph [ref=e317]: Seasonal favorites are available for a limited time.
+            - link "Learn More" [ref=e318] [cursor=pointer]:
+              - /url: /menu/section/limited
+        - article [ref=e319]:
+          - generic [ref=e337]:
+            - paragraph [ref=e338]: New
+            - heading "Honey, We Brought Chicken" [level=2] [ref=e339]
+            - paragraph [ref=e340]: Discover the newest biscuit-inspired menu item.
+            - link "Try It Now" [ref=e341] [cursor=pointer]:
+              - /url: /menu/picker/honey-biscuit
+        - article [ref=e342]:
+          - generic [ref=e349]:
+            - paragraph [ref=e350]: Community
+            - heading "Serving with Love" [level=2] [ref=e351]
+            - paragraph [ref=e352]: Learn how the brand-supported community initiative works.
+            - link "Learn More" [ref=e353] [cursor=pointer]:
+              - /url: /foundation
+      - dialog "Privacy notice" [ref=e354]:
+        - generic [ref=e355]:
+          - button "Close privacy notice" [ref=e356]
+          - paragraph [ref=e359]:
+            - text: We use cookies and similar technologies to facilitate administration and navigation of our App and website, to better understand and improve our services, to determine and improve the advertising shown to you on our App and website or elsewhere, and to provide you with a customized online experience, including by providing you with personalized content and ads that are more relevant to you. Learn more about this in our
+            - link "Privacy Policy" [ref=e360] [cursor=pointer]:
+              - /url: /privacy-policy
+            - text: . Click “Accept All” or exit the banner to consent to the use of all cookies and similar technologies for these purposes, or select “Cookies Settings” to customize your choices.
+          - paragraph [ref=e361]:
+            - text: By accessing or continuing to use our site, you agree to our
+            - link "Terms of Service" [ref=e362] [cursor=pointer]:
+              - /url: /terms-of-service
+            - text: and our
+            - link "Privacy Policy" [ref=e363] [cursor=pointer]:
+              - /url: /privacy-policy
+            - text: ", which may impact certain important rights."
+          - generic [ref=e364]:
+            - button "Cookies Settings" [ref=e365]
+            - button "Accept All" [ref=e366]
+  - contentinfo [ref=e367]:
+    - generic [ref=e368]:
+      - generic [ref=e369]:
+        - generic [ref=e370]:
+          - link "Popeyes Home" [ref=e371] [cursor=pointer]:
+            - /url: /
+            - generic "Popeyes Louisiana Kitchen" [ref=e372]:
+              - generic [ref=e373]: Popeyes
+              - generic [ref=e374]: Louisiana Kitchen
+          - paragraph [ref=e375]: Love that chicken from Popeyes. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=e376]:
+            - img "Facebook" [ref=e377]: f
+            - img "Instagram" [ref=e378]: ◎
+            - img "YouTube" [ref=e379]: ▶
+            - img "X" [ref=e380]: 𝕏
+        - navigation "Footer navigation" [ref=e381]:
+          - generic [ref=e382]:
+            - heading "Order" [level=2] [ref=e383]
+            - generic [ref=e384]:
+              - link "Menu" [ref=e385] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=e386] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=e387] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=e388] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=e389] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=e390]:
+            - heading "Company" [level=2] [ref=e391]
+            - generic [ref=e392]:
+              - link "Our Story" [ref=e393] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=e394] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=e395] [cursor=pointer]:
+                - /url: /foundation
+              - link "Franchise" [ref=e396] [cursor=pointer]:
+                - /url: /franchise
+          - generic [ref=e397]:
+            - heading "Support" [level=2] [ref=e398]
+            - generic [ref=e399]:
+              - link "FAQs" [ref=e400] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=e401] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=e402] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Accessibility" [ref=e403] [cursor=pointer]:
+                - /url: /accessibility-statement
+          - generic [ref=e404]:
+            - heading "Legal" [level=2] [ref=e405]
+            - generic [ref=e406]:
+              - link "Terms of Service" [ref=e407] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=e408] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Delivery Terms" [ref=e409] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Sitemap" [ref=e410] [cursor=pointer]:
+                - /url: /sitemap
+      - generic [ref=e411]:
+        - generic [ref=e412]:
+          - generic [ref=e413]:
+            - link "Terms of Service" [ref=e414] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=e415] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Accessibility" [ref=e416] [cursor=pointer]:
+              - /url: /accessibility-statement
+            - link "Sitemap" [ref=e417] [cursor=pointer]:
+              - /url: /sitemap
+          - paragraph [ref=e418]: © 2026 Popeyes Restaurant Platform Reconstruction
+        - paragraph [ref=e419]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.

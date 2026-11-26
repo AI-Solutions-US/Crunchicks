@@ -1,0 +1,34 @@
+﻿import type { Metadata } from "next";
+import "./globals.css";
+import { AppShell } from "@/src/components/shared/AppShell";
+import { ToastProvider } from "@/src/components/shared/ToastProvider";
+import { CartProvider } from "@/src/features/cart";
+import { initialCartItems } from "@/src/features/cart/data/mockCart";
+import { SelectedLocationProvider } from "@/src/features/restaurants/hooks/useSelectedLocation";
+import { SignupModalProvider } from "@/src/features/signup/hooks/useSignupModal";
+
+
+export const metadata: Metadata = {
+  title: "Crunchicks Restaurant",
+  description: "Restaurant menu, ordering, rewards, and location discovery.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className="h-full">
+      <body className="min-h-full">
+        <SelectedLocationProvider>
+          <ToastProvider>
+            <SignupModalProvider>
+              <CartProvider initialItems={initialCartItems}>
+                <AppShell>{children}</AppShell>
+              </CartProvider>
+            </SignupModalProvider>
+          </ToastProvider>
+        </SelectedLocationProvider>
+      </body>
+
+    </html>
+  );
+}
+

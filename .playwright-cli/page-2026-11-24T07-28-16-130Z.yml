@@ -1,0 +1,139 @@
+- generic [active] [ref=f46e1]:
+  - banner [ref=f46e2]:
+    - generic [ref=f46e3]:
+      - button "Open navigation menu" [ref=f46e5]
+      - link "Popeyes Home" [ref=f46e9] [cursor=pointer]:
+        - /url: /
+        - generic "Popeyes Louisiana Kitchen" [ref=f46e10]: Popeyes
+      - link "Sign Up" [ref=f46e13] [cursor=pointer]:
+        - /url: /signup
+  - main [ref=f46e14]:
+    - generic [ref=f46e15]:
+      - link "Choose a Location For availability and prices See Restaurants" [ref=f46e16] [cursor=pointer]:
+        - /url: /store-locator
+        - generic [ref=f46e17]:
+          - generic [ref=f46e22]:
+            - paragraph [ref=f46e23]: Choose a Location
+            - paragraph [ref=f46e24]: For availability and prices
+          - generic [ref=f46e25]: See Restaurants
+      - generic [ref=f46e27]:
+        - link "Full Menu" [ref=f46e28] [cursor=pointer]:
+          - /url: /menu
+        - heading "Sandwiches" [level=1] [ref=f46e31]
+        - generic [ref=f46e32]:
+          - link [ref=f46e33] [cursor=pointer]:
+            - /url: /menu/picker/classic-sandwich
+            - generic [ref=f46e34]:
+              - heading "Classic Chicken Sandwich" [level=2] [ref=f46e35]
+              - paragraph [ref=f46e36]: Classic crispy chicken fillet on brioche, with pickles & mayo.
+              - paragraph [ref=f46e37]: $5.99
+          - link [ref=f46e77] [cursor=pointer]:
+            - /url: /menu/picker/spicy-classic
+            - generic [ref=f46e78]:
+              - heading "Spicy Chicken Sandwich" [level=2] [ref=f46e79]
+              - paragraph [ref=f46e80]: Classic crispy chicken fillet on brioche, with pickles & spicy mayo.
+              - paragraph [ref=f46e81]: $5.99
+          - link [ref=f46e122] [cursor=pointer]:
+            - /url: /menu/picker/bacon-sandwich
+            - generic [ref=f46e123]:
+              - heading "Bacon & Cheese Chicken Sandwich" [level=2] [ref=f46e124]
+              - paragraph [ref=f46e125]: Classic crispy chicken fillet on brioche with bacon & cheese.
+              - paragraph [ref=f46e126]: $7.49
+          - link [ref=f46e166] [cursor=pointer]:
+            - /url: /menu/picker/honey-biscuit
+            - generic [ref=f46e167]:
+              - heading "Honey Chicken Biscuit" [level=2] [ref=f46e168]
+              - paragraph [ref=f46e169]: Classic crispy chicken fillet on a buttermilk biscuit with honey.
+              - paragraph [ref=f46e170]: $4.99
+        - generic [ref=f46e188]:
+          - heading "Build Your Own Bundle" [level=2] [ref=f46e189]
+          - link [ref=f46e190] [cursor=pointer]:
+            - /url: /menu/bundle/bundle-1
+            - generic [ref=f46e223]:
+              - heading "Build Your Own Bundle" [level=3] [ref=f46e224]
+              - paragraph [ref=f46e225]: Pick your favorites and make the meal your own.
+  - contentinfo [ref=f46e226]:
+    - generic [ref=f46e227]:
+      - generic [ref=f46e228]:
+        - generic [ref=f46e229]:
+          - link "Popeyes Home" [ref=f46e230] [cursor=pointer]:
+            - /url: /
+            - generic "Popeyes Louisiana Kitchen" [ref=f46e231]: Popeyes
+          - paragraph [ref=f46e233]: Love that chicken from Popeyes. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f46e234]:
+            - img "Facebook" [ref=f46e235]: f
+            - img "Instagram" [ref=f46e236]: ◎
+            - img "YouTube" [ref=f46e237]: ▶
+            - img "X" [ref=f46e238]: 𝕏
+        - navigation "Footer navigation" [ref=f46e239]:
+          - generic [ref=f46e240]:
+            - heading "Order" [level=2] [ref=f46e241]
+            - generic [ref=f46e242]:
+              - link "Menu" [ref=f46e243] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f46e244] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f46e245] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f46e246] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f46e247] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f46e248]:
+            - heading "Company" [level=2] [ref=f46e249]
+            - generic [ref=f46e250]:
+              - link "Our Story" [ref=f46e251] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f46e252] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f46e253] [cursor=pointer]:
+                - /url: /foundation
+              - link "Franchise" [ref=f46e254] [cursor=pointer]:
+                - /url: /franchise
+          - generic [ref=f46e255]:
+            - heading "Support" [level=2] [ref=f46e256]
+            - generic [ref=f46e257]:
+              - link "FAQs" [ref=f46e258] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f46e259] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f46e260] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Accessibility" [ref=f46e261] [cursor=pointer]:
+                - /url: /accessibility-statement
+          - generic [ref=f46e262]:
+            - heading "Legal" [level=2] [ref=f46e263]
+            - generic [ref=f46e264]:
+              - link "Terms of Service" [ref=f46e265] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f46e266] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Delivery Terms" [ref=f46e267] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Sitemap" [ref=f46e268] [cursor=pointer]:
+                - /url: /sitemap
+      - generic [ref=f46e269]:
+        - generic [ref=f46e270]:
+          - generic [ref=f46e271]:
+            - link "Terms of Service" [ref=f46e272] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f46e273] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Accessibility" [ref=f46e274] [cursor=pointer]:
+              - /url: /accessibility-statement
+            - link "Sitemap" [ref=f46e275] [cursor=pointer]:
+              - /url: /sitemap
+          - paragraph [ref=f46e276]: © 2026 Popeyes Restaurant Platform Reconstruction
+        - paragraph [ref=f46e277]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - navigation "Mobile navigation" [ref=f46e278]:
+    - link "Home" [ref=f46e279] [cursor=pointer]:
+      - /url: /
+    - link "Offers" [ref=f46e285] [cursor=pointer]:
+      - /url: /offers
+    - link "Menu" [ref=f46e290] [cursor=pointer]:
+      - /url: /menu
+    - link "Rewards" [ref=f46e296] [cursor=pointer]:
+      - /url: /rewards
+    - link "Bag" [ref=f46e302] [cursor=pointer]:
+      - /url: /cart
+  - button "Open Next.js Dev Tools" [ref=f46e312] [cursor=pointer]

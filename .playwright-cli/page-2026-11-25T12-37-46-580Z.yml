@@ -1,0 +1,161 @@
+- generic [active] [ref=f118e1]:
+  - banner [ref=f118e86]:
+    - generic [ref=f118e87]:
+      - generic [ref=f118e88]:
+        - button "Open navigation menu" [ref=f118e89]
+        - navigation "Main navigation" [ref=f118e93]:
+          - link "Menu" [ref=f118e94] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=f118e95] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=f118e97] [cursor=pointer]:
+            - /url: /offers
+      - link "Crunchicks Home" [ref=f118e98] [cursor=pointer]:
+        - /url: /
+        - generic "Crunchicks" [ref=f118e99]
+      - generic [ref=f118e101]:
+        - link "Rewards" [ref=f118e102] [cursor=pointer]:
+          - /url: /rewards
+        - button "Sign Up" [ref=f118e103]
+        - link "View shopping bag" [ref=f118e104] [cursor=pointer]:
+          - /url: /bag
+          - text: Bag
+  - main [ref=f118e107]:
+    - generic [ref=f118e367]:
+      - link "Pick Up Pick Up Later 358 7th Ave, New York, NY 10001 Change" [ref=f118e368] [cursor=pointer]:
+        - /url: /store-locator?callbackUrl=%2Fmenu
+        - generic [ref=f118e369]:
+          - generic [ref=f118e373]:
+            - paragraph [ref=f118e374]: Pick Up
+            - paragraph [ref=f118e375]: Pick Up Later358 7th Ave, New York, NY 10001
+          - generic [ref=f118e376]: Change
+      - region "Menu promotions" [ref=f118e377]:
+        - generic [ref=f118e378]:
+          - generic [ref=f118e379]:
+            - link [ref=f118e380] [cursor=pointer]:
+              - /url: /menu/section/limited
+              - generic [ref=f118e381]:
+                - heading "Sweeten the season" [level=3] [ref=f118e382]
+                - paragraph [ref=f118e383]: Try our NEW Apple Crisp cup
+            - link [ref=f118e406] [cursor=pointer]:
+              - /url: /menu/picker/honey-biscuit
+              - generic [ref=f118e407]:
+                - heading "NEW Honey Chicken Biscuit" [level=3] [ref=f118e408]
+                - paragraph [ref=f118e409]: Get one. Then understand why you need another.
+            - link [ref=f118e427] [cursor=pointer]:
+              - /url: /menu/section/sides
+              - generic [ref=f118e428]:
+                - heading "Free Apple Pie" [level=3] [ref=f118e429]
+                - paragraph [ref=f118e430]: Add a FREE Apple Pie with a $10 minimum purchase.
+            - link [ref=f118e453] [cursor=pointer]:
+              - /url: /menu/section/family
+              - generic [ref=f118e454]:
+                - heading "Family Meal Deal" [level=3] [ref=f118e455]
+                - paragraph [ref=f118e456]: 10 pieces, 2 large sides and 5 biscuits.
+          - button "Previous menu promotion" [ref=f118e489]
+          - button "Next menu promotion" [ref=f118e492]
+      - region "Menu categories" [ref=f118e495]:
+        - generic [ref=f118e496]:
+          - link "Limited Time Items" [ref=f118e497] [cursor=pointer]:
+            - /url: /menu/section/limited
+          - link "Sandwiches" [ref=f118e521] [cursor=pointer]:
+            - /url: /menu/section/sandwiches
+          - link "Build Your Own Bundle" [ref=f118e562] [cursor=pointer]:
+            - /url: /menu/bundle/bundle-1
+          - link "Signature Chicken" [ref=f118e596] [cursor=pointer]:
+            - /url: /menu/section/chicken
+          - link "Tenders" [ref=f118e620] [cursor=pointer]:
+            - /url: /menu/section/tenders
+          - link "Chicken Wraps" [ref=f118e641] [cursor=pointer]:
+            - /url: /menu/section/wraps
+          - link "Wings" [ref=f118e674] [cursor=pointer]:
+            - /url: /menu/section/wings
+          - link "Seafood" [ref=f118e694] [cursor=pointer]:
+            - /url: /menu/section/seafood
+          - link "Family Style Meals" [ref=f118e718] [cursor=pointer]:
+            - /url: /menu/section/family
+          - link "Sides & Sweets" [ref=f118e752] [cursor=pointer]:
+            - /url: /menu/section/sides
+          - link "Crunchicks Faves" [ref=f118e785] [cursor=pointer]:
+            - /url: /menu/section/faves
+          - link "Drinks" [ref=f118e826] [cursor=pointer]:
+            - /url: /menu/section/drinks
+          - link "Kids Meals" [ref=f118e839] [cursor=pointer]:
+            - /url: /menu/section/kids
+          - link "Sauces" [ref=f118e873] [cursor=pointer]:
+            - /url: /menu/section/sauces
+  - contentinfo [ref=f118e313]:
+    - generic [ref=f118e314]:
+      - generic [ref=f118e315]:
+        - generic [ref=f118e316]:
+          - link "Crunchicks Home" [ref=f118e317] [cursor=pointer]:
+            - /url: /
+            - generic "Crunchicks" [ref=f118e318]
+          - paragraph [ref=f118e320]: Love that chicken from Crunchicks. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f118e321]:
+            - img "Facebook" [ref=f118e322]: f
+            - img "Instagram" [ref=f118e323]: â—Ž
+            - img "YouTube" [ref=f118e324]: â–¶
+            - img "X" [ref=f118e325]: "ð\x9d•\x8f"
+        - navigation "Footer navigation" [ref=f118e326]:
+          - generic [ref=f118e327]:
+            - heading "Order" [level=2] [ref=f118e328]
+            - generic [ref=f118e329]:
+              - link "Menu" [ref=f118e330] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f118e331] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f118e332] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f118e333] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f118e334] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f118e335]:
+            - heading "Company" [level=2] [ref=f118e336]
+            - generic [ref=f118e337]:
+              - link "Our Story" [ref=f118e338] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f118e339] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f118e340] [cursor=pointer]:
+                - /url: /foundation
+              - link "Franchise" [ref=f118e341] [cursor=pointer]:
+                - /url: /franchise
+          - generic [ref=f118e342]:
+            - heading "Support" [level=2] [ref=f118e343]
+            - generic [ref=f118e344]:
+              - link "FAQs" [ref=f118e345] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f118e346] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f118e347] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Accessibility" [ref=f118e348] [cursor=pointer]:
+                - /url: /accessibility-statement
+          - generic [ref=f118e349]:
+            - heading "Legal" [level=2] [ref=f118e350]
+            - generic [ref=f118e351]:
+              - link "Terms of Service" [ref=f118e352] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f118e353] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Delivery Terms" [ref=f118e354] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Sitemap" [ref=f118e355] [cursor=pointer]:
+                - /url: /sitemap
+      - generic [ref=f118e356]:
+        - generic [ref=f118e357]:
+          - generic [ref=f118e358]:
+            - link "Terms of Service" [ref=f118e359] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f118e360] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Accessibility" [ref=f118e361] [cursor=pointer]:
+              - /url: /accessibility-statement
+            - link "Sitemap" [ref=f118e362] [cursor=pointer]:
+              - /url: /sitemap
+          - paragraph [ref=f118e363]: Â© 2026 Crunchicks Restaurant Platform Reconstruction
+        - paragraph [ref=f118e364]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - button "Open Next.js Dev Tools" [ref=f118e82] [cursor=pointer]
+  - alert [ref=f118e365]: Find a Location

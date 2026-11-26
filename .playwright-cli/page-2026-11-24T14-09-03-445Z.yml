@@ -1,0 +1,198 @@
+- generic [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - generic [ref=f1e4]:
+        - button "Open navigation menu" [ref=f1e5]
+        - navigation "Main navigation" [ref=f1e417]:
+          - link "Menu" [ref=f1e418] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=f1e419] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=f1e420] [cursor=pointer]:
+            - /url: /offers
+      - link "Popeyes Home" [ref=f1e10] [cursor=pointer]:
+        - /url: /
+        - generic "Popeyes Louisiana Kitchen" [ref=f1e11]:
+          - generic [ref=f1e12]: Popeyes
+          - generic [ref=f1e13]: Louisiana Kitchen
+      - generic [ref=f1e14]:
+        - link "Rewards" [ref=f1e15] [cursor=pointer]:
+          - /url: /rewards
+        - button "Sign Up" [active] [ref=f1e16]
+        - link "View shopping bag" [ref=f1e17] [cursor=pointer]:
+          - /url: /cart
+          - text: Bag
+  - main [ref=f1e21]:
+    - generic [ref=f1e22]:
+      - generic [ref=f1e23]:
+        - region "Featured promotions" [ref=f1e24]:
+          - generic [ref=f1e25]:
+            - 'button "Previous slide: Feast for the whole table" [ref=f1e421]'
+            - generic [ref=f1e45]:
+              - generic [ref=f1e46]:
+                - paragraph [ref=f1e47]: New menu item
+                - heading "Honey Chicken Biscuit" [level=1] [ref=f1e453]
+                - paragraph [ref=f1e49]: Classic crispy chicken fillet on a buttermilk biscuit with honey.
+                - link "Order Now" [ref=f1e50] [cursor=pointer]:
+                  - /url: /menu/picker/honey-biscuit
+              - generic [ref=f1e92]: New
+            - 'button "Next slide: Spice City Sandwich" [ref=f1e470]'
+            - button "Previous slide" [ref=f1e127]
+            - button "Next slide" [ref=f1e130]
+          - generic [ref=f1e133]:
+            - button "Pause automatic slideshow" [ref=f1e134]: II
+            - generic [ref=f1e135]:
+              - button "Go to slide 1 of 3" [ref=f1e136]
+              - button "Go to slide 2 of 3" [ref=f1e137]
+              - button "Go to slide 3 of 3" [ref=f1e138]
+        - generic [ref=f1e139]:
+          - link "Order Pickup" [ref=f1e140] [cursor=pointer]:
+            - /url: /store-locator?mode=pickup
+          - link "Order Delivery" [ref=f1e144] [cursor=pointer]:
+            - /url: /store-locator?mode=delivery
+      - generic [ref=f1e150]:
+        - heading "Try out our crowd favorites" [level=2] [ref=f1e151]
+        - generic [ref=f1e152]:
+          - link [ref=f1e153] [cursor=pointer]:
+            - /url: /menu/picker/signature-3
+            - heading "3Pc Signature Chicken" [level=3] [ref=f1e177]
+          - link [ref=f1e178] [cursor=pointer]:
+            - /url: /menu/picker/tenders-3
+            - heading "3Pc Tenders" [level=3] [ref=f1e199]
+          - link [ref=f1e200] [cursor=pointer]:
+            - /url: /menu/picker/wrap
+            - heading "Chicken Wrap" [level=3] [ref=f1e233]
+          - link [ref=f1e234] [cursor=pointer]:
+            - /url: /menu/picker/classic-sandwich
+            - heading "Classic Chicken Sandwich" [level=3] [ref=f1e275]
+      - generic [ref=f1e277]:
+        - article [ref=f1e278]:
+          - generic [ref=f1e311]:
+            - paragraph [ref=f1e312]: Limited time
+            - heading "All Flavor, No Hassle" [level=2] [ref=f1e313]
+            - paragraph [ref=f1e314]: Seasonal favorites are available for a limited time.
+            - link "Learn More" [ref=f1e315] [cursor=pointer]:
+              - /url: /menu/section/limited
+        - article [ref=f1e316]:
+          - generic [ref=f1e334]:
+            - paragraph [ref=f1e335]: New
+            - heading "Honey, We Brought Chicken" [level=2] [ref=f1e336]
+            - paragraph [ref=f1e337]: Discover the newest biscuit-inspired menu item.
+            - link "Try It Now" [ref=f1e338] [cursor=pointer]:
+              - /url: /menu/picker/honey-biscuit
+        - article [ref=f1e339]:
+          - generic [ref=f1e346]:
+            - paragraph [ref=f1e347]: Community
+            - heading "Serving with Love" [level=2] [ref=f1e348]
+            - paragraph [ref=f1e349]: Learn how the brand-supported community initiative works.
+            - link "Learn More" [ref=f1e350] [cursor=pointer]:
+              - /url: /foundation
+      - dialog "Privacy notice" [ref=f1e351]:
+        - generic [ref=f1e352]:
+          - button "Close privacy notice" [ref=f1e353]
+          - paragraph [ref=f1e356]:
+            - text: We use cookies and similar technologies to facilitate administration and navigation of our App and website, to better understand and improve our services, to determine and improve the advertising shown to you on our App and website or elsewhere, and to provide you with a customized online experience, including by providing you with personalized content and ads that are more relevant to you. Learn more about this in our
+            - link "Privacy Policy" [ref=f1e357] [cursor=pointer]:
+              - /url: /privacy-policy
+            - text: . Click “Accept All” or exit the banner to consent to the use of all cookies and similar technologies for these purposes, or select “Cookies Settings” to customize your choices.
+          - paragraph [ref=f1e358]:
+            - text: By accessing or continuing to use our site, you agree to our
+            - link "Terms of Service" [ref=f1e359] [cursor=pointer]:
+              - /url: /terms-of-service
+            - text: and our
+            - link "Privacy Policy" [ref=f1e360] [cursor=pointer]:
+              - /url: /privacy-policy
+            - text: ", which may impact certain important rights."
+          - generic [ref=f1e361]:
+            - button "Cookies Settings" [ref=f1e362]
+            - button "Accept All" [ref=f1e363]
+  - contentinfo [ref=f1e364]:
+    - generic [ref=f1e365]:
+      - generic [ref=f1e366]:
+        - generic [ref=f1e367]:
+          - link "Popeyes Home" [ref=f1e368] [cursor=pointer]:
+            - /url: /
+            - generic "Popeyes Louisiana Kitchen" [ref=f1e369]:
+              - generic [ref=f1e370]: Popeyes
+              - generic [ref=f1e371]: Louisiana Kitchen
+          - paragraph [ref=f1e372]: Love that chicken from Popeyes. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f1e373]:
+            - img "Facebook" [ref=f1e374]: f
+            - img "Instagram" [ref=f1e375]: ◎
+            - img "YouTube" [ref=f1e376]: ▶
+            - img "X" [ref=f1e377]: 𝕏
+        - navigation "Footer navigation" [ref=f1e378]:
+          - generic [ref=f1e379]:
+            - heading "Order" [level=2] [ref=f1e380]
+            - generic [ref=f1e381]:
+              - link "Menu" [ref=f1e382] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f1e383] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f1e384] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f1e385] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f1e386] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f1e387]:
+            - heading "Company" [level=2] [ref=f1e388]
+            - generic [ref=f1e389]:
+              - link "Our Story" [ref=f1e390] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f1e391] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f1e392] [cursor=pointer]:
+                - /url: /foundation
+              - link "Franchise" [ref=f1e393] [cursor=pointer]:
+                - /url: /franchise
+          - generic [ref=f1e394]:
+            - heading "Support" [level=2] [ref=f1e395]
+            - generic [ref=f1e396]:
+              - link "FAQs" [ref=f1e397] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f1e398] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f1e399] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Accessibility" [ref=f1e400] [cursor=pointer]:
+                - /url: /accessibility-statement
+          - generic [ref=f1e401]:
+            - heading "Legal" [level=2] [ref=f1e402]
+            - generic [ref=f1e403]:
+              - link "Terms of Service" [ref=f1e404] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f1e405] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Delivery Terms" [ref=f1e406] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Sitemap" [ref=f1e407] [cursor=pointer]:
+                - /url: /sitemap
+      - generic [ref=f1e408]:
+        - generic [ref=f1e409]:
+          - generic [ref=f1e410]:
+            - link "Terms of Service" [ref=f1e411] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f1e412] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Accessibility" [ref=f1e413] [cursor=pointer]:
+              - /url: /accessibility-statement
+            - link "Sitemap" [ref=f1e414] [cursor=pointer]:
+              - /url: /sitemap
+          - paragraph [ref=f1e415]: © 2026 Popeyes Restaurant Platform Reconstruction
+        - paragraph [ref=f1e416]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - button "Open Next.js Dev Tools" [ref=f1e515] [cursor=pointer]
+  - alert [ref=f1e519]
+  - dialog "Sign Up / Log In" [ref=f1e520]:
+    - generic [ref=f1e521]:
+      - paragraph [ref=f1e522]: Sign Up / Log In
+      - button "Close sign up dialog" [ref=f1e523]:
+        - generic [aria-hidden] [ref=f1e524]: ×
+    - generic [ref=f1e525]:
+      - heading "Sign Up / Log In" [level=2] [ref=f1e526]
+      - generic [ref=f1e527]:
+        - button "Continue with Apple" [ref=f1e528]
+        - button "Continue with Google" [ref=f1e529]
+        - generic [ref=f1e530]: OR
+        - button "Sign up with email" [ref=f1e534]
+      - button "Continue as guest" [ref=f1e538]

@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #212121;
+  --brand: #f47b20;
+  --brand-dark: #d9600c;
+  --brand-deep: #e8501f;
+  --teal: #007a76;
+  --teal-dark: #005f5c;
+  --offer-teal: #01847e;
+  --cream: #fff4e3;
+  --cream-deep: #ffe8c8;
+  --surface: #f5f3f0;
+  --surface-soft: #fff8ef;
+  --text-primary: #212121;
+  --text-secondary: #625d58;
+  --border: #e6e1da;
+  --success: #277a3e;
+  --error: #b42318;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-deep: var(--brand-deep);
+  --color-teal: var(--teal);
+  --color-teal-dark: var(--teal-dark);
+  --color-offer-teal: var(--offer-teal);
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --font-sans: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-script: "Segoe Script", "Brush Script MT", "Segoe Print", cursive;
+}
+
+html {
+  scroll-padding-top: 120px;
+  scroll-padding-bottom: 100px;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.015em;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--brand) 60%, white);
+  outline-offset: 3px;
+}
+
+@keyframes marquee-peek {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-8px);
+  }
+}
+
+@keyframes rewards-rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rewards-support-rise {
+  from {
+    opacity: 0;
+    transform: translateY(42px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes rewards-cta-rise {
+  from {
+    opacity: 0;
+    transform: translateY(57px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rewards-coin-settle {
+  from {
+    opacity: 0;
+    transform: translateY(var(--coin-start)) rotate(-14deg);
+  }
+  to {
+    opacity: var(--coin-end-opacity);
+    transform: translateY(var(--coin-end-y)) rotate(var(--coin-rotation));
+  }
+}
+
+.rewards-animate-heading {
+  animation: rewards-rise 720ms ease-out both;
+}
+
+.rewards-animate-support {
+  animation: rewards-support-rise 760ms ease-out both;
+}
+
+.rewards-animate-cta {
+  animation: rewards-cta-rise 800ms ease-out both;
+}
+
+.rewards-animate-coin {
+  animation: rewards-coin-settle 900ms ease-out both;
+}
+
+.rewards-stack-item {
+  min-height: 82vh;
+}
+
+.rewards-stack-card {
+  position: sticky;
+  top: var(--stack-top-mobile);
+  transform-origin: top center;
+  transition:
+    transform 280ms ease-out,
+    filter 280ms ease-out;
+}
+
+@media (min-width: 768px) {
+  .rewards-stack-item {
+    min-height: 72vh;
+  }
+
+  .rewards-stack-card {
+    top: var(--stack-top-desktop);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rewards-animate-heading,
+  .rewards-animate-support,
+  .rewards-animate-cta,
+  .rewards-animate-coin {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .rewards-stack-item {
+    min-height: 0;
+    padding-bottom: 1rem;
+  }
+
+  .rewards-stack-card {
+    position: relative !important;
+    top: auto !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}

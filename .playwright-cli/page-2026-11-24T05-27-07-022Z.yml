@@ -1,0 +1,77 @@
+- generic [active] [ref=f2e1]:
+  - banner [ref=f2e2]:
+    - generic [ref=f2e3]:
+      - button "Open navigation menu" [ref=f2e5]
+      - link "Popeyes Home" [ref=f2e9] [cursor=pointer]:
+        - /url: /
+        - text: Popeyes
+      - link "View shopping bag" [ref=f2e11] [cursor=pointer]:
+        - /url: /cart
+        - text: Bag
+  - main [ref=f2e12]:
+    - generic [ref=f2e13]:
+      - region "Featured promotions" [ref=f2e14]:
+        - generic [ref=f2e16]:
+          - paragraph [ref=f2e17]: Limited offer
+          - heading "Free Wings with $10+" [level=1] [ref=f2e18]
+          - paragraph [ref=f2e19]: Enjoy a flavorful promotion with qualifying purchases.
+          - link "View offer" [ref=f2e20] [cursor=pointer]:
+            - /url: /offers
+        - button "Pause automatic slideshow" [ref=f2e24]: Pause
+        - generic [ref=f2e25]:
+          - button "Go to slide 1 of 3" [ref=f2e26]
+          - button "Go to slide 2 of 3" [ref=f2e27]
+          - button "Go to slide 3 of 3" [ref=f2e28]
+      - generic [ref=f2e29]:
+        - link "Order Pickup" [ref=f2e30] [cursor=pointer]:
+          - /url: /store-locator
+        - link "Order Delivery" [ref=f2e31] [cursor=pointer]:
+          - /url: /store-locator
+    - generic [ref=f2e32]:
+      - heading "Try out our crowd favorites" [level=2] [ref=f2e33]
+      - generic [ref=f2e34]:
+        - link [ref=f2e35] [cursor=pointer]:
+          - /url: /menu
+          - heading "3Pc Signature Chicken" [level=3] [ref=f2e38]
+        - link [ref=f2e39] [cursor=pointer]:
+          - /url: /menu
+          - heading "3Pc Tenders" [level=3] [ref=f2e42]
+        - link [ref=f2e43] [cursor=pointer]:
+          - /url: /menu
+          - heading "Chicken Wrap" [level=3] [ref=f2e46]
+        - link [ref=f2e47] [cursor=pointer]:
+          - /url: /menu
+          - heading "Classic Chicken Sandwich" [level=3] [ref=f2e50]
+    - generic [ref=f2e52]:
+      - generic [ref=f2e53]:
+        - heading "All Flavor, No Hassle" [level=2] [ref=f2e55]
+        - paragraph [ref=f2e56]: Seasonal favorites are available for a limited time.
+        - link "Learn More" [ref=f2e57] [cursor=pointer]:
+          - /url: /menu
+      - generic [ref=f2e58]:
+        - heading "Honey, We Brought Chicken" [level=2] [ref=f2e60]
+        - paragraph [ref=f2e61]: Discover the newest biscuit-inspired menu item.
+        - link "Try It Now" [ref=f2e62] [cursor=pointer]:
+          - /url: /menu
+      - generic [ref=f2e63]:
+        - heading "Serving with Love" [level=2] [ref=f2e65]
+        - paragraph [ref=f2e66]: Learn how the brand-supported community initiative works.
+        - link "Learn More" [ref=f2e67] [cursor=pointer]:
+          - /url: /foundation
+    - dialog "Privacy notice" [ref=f2e68]:
+      - paragraph [ref=f2e69]: We use cookies and similar technologies to improve navigation and personalize the experience. You can accept or dismiss this notice.
+      - generic [ref=f2e70]:
+        - button "Close" [ref=f2e71]
+        - button "Accept All" [ref=f2e72]
+  - navigation "Mobile navigation" [ref=f2e73]:
+    - link "Home" [ref=f2e74] [cursor=pointer]:
+      - /url: /
+    - link "Offers" [ref=f2e75] [cursor=pointer]:
+      - /url: /offers
+    - link "Menu" [ref=f2e76] [cursor=pointer]:
+      - /url: /menu
+    - link "Rewards" [ref=f2e77] [cursor=pointer]:
+      - /url: /rewards
+    - link "Bag" [ref=f2e78] [cursor=pointer]:
+      - /url: /cart
+  - button "Open Next.js Dev Tools" [ref=f2e84] [cursor=pointer]

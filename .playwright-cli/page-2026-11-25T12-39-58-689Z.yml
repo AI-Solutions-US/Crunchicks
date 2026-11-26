@@ -1,0 +1,120 @@
+- generic [ref=f121e1]:
+  - banner [ref=f121e597]:
+    - generic [ref=f121e598]:
+      - generic [ref=f121e599]:
+        - button "Open navigation menu" [ref=f121e600]
+        - navigation "Main navigation" [ref=f121e604]:
+          - link "Menu" [ref=f121e605] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=f121e606] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=f121e608] [cursor=pointer]:
+            - /url: /offers
+      - link "Crunchicks Home" [ref=f121e609] [cursor=pointer]:
+        - /url: /
+        - generic "Crunchicks" [ref=f121e610]
+      - generic [ref=f121e612]:
+        - link "Rewards" [ref=f121e613] [cursor=pointer]:
+          - /url: /rewards
+        - button "Sign Up" [ref=f121e614]
+        - link "View shopping bag" [ref=f121e615] [cursor=pointer]:
+          - /url: /bag
+          - text: Bag
+  - main [ref=f121e618]:
+    - dialog "Find a Location" [ref=f121e620]:
+      - generic [ref=f121e621]:
+        - heading "Find a Location" [level=1] [ref=f121e622]
+        - paragraph [ref=f121e623]: Restaurant changes may affect prices or availability.
+        - button "Close location finder" [active] [ref=f121e624]
+        - group "Fulfillment mode" [ref=f121e627]:
+          - button "Pick Up" [pressed] [ref=f121e628]
+          - button "Delivery" [ref=f121e629]
+      - generic [ref=f121e630]:
+        - generic [ref=f121e631]:
+          - generic "Mock map of nearby restaurants" [ref=f121e632]
+          - generic [ref=f121e640]:
+            - textbox "Search for a location" [ref=f121e641]
+            - button "Search location" [ref=f121e642]
+          - button "Near me" [ref=f121e645]
+        - generic [ref=f121e648]:
+          - generic [ref=f121e649]:
+            - heading "Nearby locations" [level=2] [ref=f121e650]
+            - generic [ref=f121e651]: 0 found
+          - generic [ref=f121e652]:
+            - heading "No Nearby Locations" [level=3] [ref=f121e655]
+            - paragraph [ref=f121e656]: No nearby locations were found. Try entering a new address or city by tapping the magnifying glass.
+  - contentinfo [ref=f121e657]:
+    - generic [ref=f121e658]:
+      - generic [ref=f121e659]:
+        - generic [ref=f121e660]:
+          - link "Crunchicks Home" [ref=f121e661] [cursor=pointer]:
+            - /url: /
+            - generic "Crunchicks" [ref=f121e662]
+          - paragraph [ref=f121e664]: Love that chicken from Crunchicks. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f121e665]:
+            - img "Facebook" [ref=f121e666]: f
+            - img "Instagram" [ref=f121e667]: â—Ž
+            - img "YouTube" [ref=f121e668]: â–¶
+            - img "X" [ref=f121e669]: "ð\x9d•\x8f"
+        - navigation "Footer navigation" [ref=f121e670]:
+          - generic [ref=f121e671]:
+            - heading "Order" [level=2] [ref=f121e672]
+            - generic [ref=f121e673]:
+              - link "Menu" [ref=f121e674] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f121e675] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f121e676] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f121e677] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f121e678] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f121e679]:
+            - heading "Company" [level=2] [ref=f121e680]
+            - generic [ref=f121e681]:
+              - link "Our Story" [ref=f121e682] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f121e683] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f121e684] [cursor=pointer]:
+                - /url: /foundation
+              - link "Franchise" [ref=f121e685] [cursor=pointer]:
+                - /url: /franchise
+          - generic [ref=f121e686]:
+            - heading "Support" [level=2] [ref=f121e687]
+            - generic [ref=f121e688]:
+              - link "FAQs" [ref=f121e689] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f121e690] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f121e691] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Accessibility" [ref=f121e692] [cursor=pointer]:
+                - /url: /accessibility-statement
+          - generic [ref=f121e693]:
+            - heading "Legal" [level=2] [ref=f121e694]
+            - generic [ref=f121e695]:
+              - link "Terms of Service" [ref=f121e696] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f121e697] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Delivery Terms" [ref=f121e698] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Sitemap" [ref=f121e699] [cursor=pointer]:
+                - /url: /sitemap
+      - generic [ref=f121e700]:
+        - generic [ref=f121e701]:
+          - generic [ref=f121e702]:
+            - link "Terms of Service" [ref=f121e703] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f121e704] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Accessibility" [ref=f121e705] [cursor=pointer]:
+              - /url: /accessibility-statement
+            - link "Sitemap" [ref=f121e706] [cursor=pointer]:
+              - /url: /sitemap
+          - paragraph [ref=f121e707]: Â© 2026 Crunchicks Restaurant Platform Reconstruction
+        - paragraph [ref=f121e708]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - button "Open Next.js Dev Tools" [ref=f121e592] [cursor=pointer]
+  - alert [ref=f121e596]

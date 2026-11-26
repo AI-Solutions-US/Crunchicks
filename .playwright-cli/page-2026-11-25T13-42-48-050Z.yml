@@ -1,0 +1,153 @@
+- generic [active] [ref=f139e1]:
+  - main [ref=f139e2]:
+    - generic [ref=f139e3]:
+      - generic [ref=f139e4]:
+        - button "Close bag" [ref=f139e5]
+        - heading "Pick Up Order" [level=1] [ref=f139e8]
+      - main [ref=f139e9]:
+        - generic [ref=f139e10]:
+          - generic [ref=f139e11]:
+            - paragraph [ref=f139e12]: Already have an account?
+            - paragraph [ref=f139e13]: Earn points towards your next meal.
+          - button "Sign In" [ref=f139e14]
+        - generic [ref=f139e15]:
+          - heading "Pick Up Details" [level=2] [ref=f139e16]
+          - generic [ref=f139e20]:
+            - paragraph [ref=f139e21]: Have you chosen the right location?
+            - paragraph [ref=f139e22]: You appear to be in a different time zone than this restaurant.
+          - generic "Mock map of nearby restaurants" [ref=f139e24]
+          - generic [ref=f139e31]:
+            - generic [ref=f139e32]:
+              - paragraph [ref=f139e33]: Choose a restaurant
+              - paragraph [ref=f139e34]: Select a location to see availability and prices.
+              - paragraph
+            - link "Change Restaurant" [ref=f139e35] [cursor=pointer]:
+              - /url: /store-locator?callbackUrl=%2Fbag
+          - link "NYC Restaurant Health Ratings" [ref=f139e36] [cursor=pointer]:
+            - /url: /support
+        - generic [ref=f139e37]:
+          - heading "Pick Up Time" [level=2] [ref=f139e38]
+          - paragraph [ref=f139e39]: This restaurant opens today at 08:15 AM EST.
+          - paragraph [ref=f139e40]: Order ahead and choose your pickup day and time.
+          - generic [ref=f139e41]:
+            - button "Later" [ref=f139e42]
+            - generic [ref=f139e43]: Choose day and time.
+            - button "Choose" [ref=f139e44]
+          - group "Pickup times" [ref=f139e45]:
+            - button "08:30 AM EST" [pressed] [ref=f139e46]
+            - button "08:45 AM EST" [ref=f139e47]
+            - button "09:00 AM EST" [ref=f139e48]
+            - button "09:15 AM EST" [ref=f139e49]
+            - button "09:30 AM EST" [ref=f139e50]
+        - generic [ref=f139e51]:
+          - heading "Your Bag" [level=2] [ref=f139e52]
+          - generic [ref=f139e53]:
+            - article [ref=f139e54]:
+              - generic [ref=f139e94]:
+                - generic [ref=f139e95]:
+                  - heading "Classic Chicken Sandwich" [level=3] [ref=f139e96]
+                  - paragraph [ref=f139e97]: $5.99
+                - paragraph [ref=f139e98]: Crispy chicken with classic toppings.
+                - generic [ref=f139e99]:
+                  - link "Edit" [ref=f139e100] [cursor=pointer]:
+                    - /url: /menu/picker/classic-sandwich?isEdit=true&isFromCart=true&cartLineId=cart-classic-sandwich&callbackUrl=%2Fbag
+                  - group "Quantity for Classic Chicken Sandwich" [ref=f139e101]:
+                    - button "Decrement Quantity for Classic Chicken Sandwich" [disabled] [ref=f139e102]
+                    - generic [ref=f139e105]: "1"
+                    - button "Increment Quantity for Classic Chicken Sandwich" [ref=f139e106]
+            - article [ref=f139e109]:
+              - generic [ref=f139e141]:
+                - generic [ref=f139e142]:
+                  - heading "Cajun Fries" [level=3] [ref=f139e143]
+                  - paragraph [ref=f139e144]: $3.49
+                - paragraph [ref=f139e145]: Seasoned Cajun fries.
+                - generic [ref=f139e146]:
+                  - link "Edit" [ref=f139e147] [cursor=pointer]:
+                    - /url: /menu/picker/fries?isEdit=true&isFromCart=true&cartLineId=cart-fries&callbackUrl=%2Fbag
+                  - group "Quantity for Cajun Fries" [ref=f139e148]:
+                    - button "Decrement Quantity for Cajun Fries" [disabled] [ref=f139e149]
+                    - generic [ref=f139e152]: "1"
+                    - button "Increment Quantity for Cajun Fries" [ref=f139e153]
+          - generic [ref=f139e156]:
+            - paragraph [ref=f139e157]: Something Went Wrong
+            - paragraph [ref=f139e158]: Unable to retrieve taxes and totals from this restaurant at this time.
+          - generic [ref=f139e159]:
+            - checkbox "Include Utensils? Straws, Napkin, Fork" [ref=f139e160]
+            - generic [ref=f139e161]:
+              - generic [ref=f139e162]: Include Utensils?
+              - generic [ref=f139e163]: Straws, Napkin, Fork
+          - generic [ref=f139e164]:
+            - button "Add Condiments" [ref=f139e165]
+            - link "Return to Menu" [ref=f139e166] [cursor=pointer]:
+              - /url: /menu
+        - generic [ref=f139e167]:
+          - heading "Recommended for You" [level=2] [ref=f139e168]
+          - generic [ref=f139e169]:
+            - generic [ref=f139e170]:
+              - paragraph [ref=f139e182]: Small Dr Pepper®
+              - paragraph [ref=f139e183]:
+                - text: 190 Cal ∙
+                - generic [ref=f139e184]: +$2.49
+              - button "Add one Small Dr Pepper® to your bag?" [ref=f139e185]
+            - generic [ref=f139e188]:
+              - paragraph [ref=f139e211]: 2 Cinnamon Apple Pies
+              - paragraph [ref=f139e212]:
+                - text: 652 Cal ∙
+                - generic [ref=f139e213]: +$2.58
+              - button "Add one 2 Cinnamon Apple Pies to your bag?" [ref=f139e214]
+            - generic [ref=f139e217]:
+              - paragraph [ref=f139e240]: Strawberry Cream Cheese Pie
+              - paragraph [ref=f139e241]:
+                - text: 300 Cal ∙
+                - generic [ref=f139e242]: +$2.49
+              - button "Add one Strawberry Cream Cheese Pie to your bag?" [ref=f139e243]
+            - generic [ref=f139e246]:
+              - paragraph [ref=f139e258]: Small Fanta® Strawberry
+              - paragraph [ref=f139e259]:
+                - text: 220 Cal ∙
+                - generic [ref=f139e260]: +$2.49
+              - button "Add one Small Fanta® Strawberry to your bag?" [ref=f139e261]
+            - generic [ref=f139e264]:
+              - paragraph [ref=f139e276]: Chilled Premium Lemonade
+              - paragraph [ref=f139e277]:
+                - text: 300 Cal ∙
+                - generic [ref=f139e278]: +$4.69
+              - button "Add one Chilled Premium Lemonade to your bag?" [ref=f139e279]
+            - generic [ref=f139e282]:
+              - paragraph [ref=f139e294]: Regular Unsweet Tea
+              - paragraph [ref=f139e295]:
+                - text: 0 Cal ∙
+                - generic [ref=f139e296]: +$3.09
+              - button "Add one Regular Unsweet Tea to your bag?" [ref=f139e297]
+        - generic [ref=f139e300]:
+          - heading "Optional Signup" [level=2] [ref=f139e301]
+          - list [ref=f139e302]:
+            - listitem [ref=f139e303]:
+              - generic [ref=f139e304]: "1."
+              - generic [ref=f139e305]: Get a treat with your next order.
+            - listitem [ref=f139e306]:
+              - generic [ref=f139e307]: "2."
+              - generic [ref=f139e308]: Earn more of your favs free.
+            - listitem [ref=f139e309]:
+              - generic [ref=f139e310]: "3."
+              - generic [ref=f139e311]: Check out faster.
+            - listitem [ref=f139e312]:
+              - generic [ref=f139e313]: "4."
+              - generic [ref=f139e314]: Order Ahead.
+          - textbox "Email address for rewards signup" [ref=f139e316]:
+            - /placeholder: Email address
+          - paragraph [ref=f139e317]: By entering an email and placing an order, you also agree to create an account and to the Rewards Terms.
+        - generic [ref=f139e318]:
+          - heading "Select Payment Method" [level=2] [ref=f139e319]
+          - generic [ref=f139e320]:
+            - button "Order with" [disabled] [ref=f139e321]
+            - button "PayPal" [disabled] [ref=f139e322]:
+              - generic [aria-hidden] [ref=f139e323]: P
+            - button "Credit Card" [disabled] [ref=f139e324]
+            - button "Gift Card" [disabled] [ref=f139e325]
+          - generic [ref=f139e326]:
+            - paragraph [ref=f139e327]: Something Went Wrong
+            - paragraph [ref=f139e328]: Unable to retrieve taxes and totals from this restaurant at this time.
+          - paragraph [ref=f139e329]: By placing an order, you agree to the Privacy Policy, Mobile Order and Payment Terms, and Terms of Service. No changes to the order can be made after placing your order.
+  - button "Open Next.js Dev Tools" [ref=f139e335] [cursor=pointer]
+  - alert [ref=f139e339]

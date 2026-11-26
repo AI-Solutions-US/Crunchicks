@@ -1,0 +1,93 @@
+Found 15 matches for /feeling|love|points|10 points|earn/i:
+
+- generic [active] [ref=f124e1]:
+  - generic [ref=f124e16]:
+    - generic [ref=f124e28]:
+      - generic [ref=f124e65]:
+        - main [ref=f124e67]:
+          - iframe [ref=f124e73]:
+            - generic [ref=f127e1]:
+              - banner [ref=f127e3]:
+                ...
+                - link "FAQ" [ref=f127e7] [cursor=pointer]:
+                  - /url: "#faq"
+              - generic [ref=f127e11]:
+                - heading "Get more of the food you love for FREE" [level=3] [ref=f127e12]
+                - heading "Earn 10 points for every $1 you spend" [level=3] [ref=f127e13]
+                - link "Sign Up" [ref=f127e15] [cursor=pointer]:
+                  - /url: https://www.popeyes.com/signup
+              - figure [ref=f127e16]:
+                - generic [ref=f127e17]:
+                  - heading "Feeling the love? Us too! FREE treat on us now" [level=1] [ref=f127e18]
+                  - heading "with $5 minimum purchase" [level=1] [ref=f127e19]
+                  - generic [ref=f127e20]:
+                    - generic [ref=f127e21]:
+
+----
+
+- generic [active] [ref=f124e1]:
+  - generic [ref=f124e16]:
+    - generic [ref=f124e28]:
+      - generic [ref=f124e65]:
+        - main [ref=f124e67]:
+          - iframe [ref=f124e73]:
+            - generic [ref=f127e1]:
+              - generic [ref=f127e43]:
+                - generic [ref=f127e44]:
+                  - generic [ref=f127e45]:
+                    - heading "$1 =" [level=1] [ref=f127e46]
+                    - heading "10 Points" [level=1] [ref=f127e47]
+                  - heading "Dig in and let the rewards roll in!" [level=1] [ref=f127e48]
+                - generic [ref=f127e49]:
+                  - generic [ref=f127e50]:
+
+----
+
+- generic [active] [ref=f124e1]:
+  - generic [ref=f124e16]:
+    - generic [ref=f124e28]:
+      - generic [ref=f124e65]:
+        - main [ref=f124e67]:
+          - iframe [ref=f124e73]:
+            - generic [ref=f127e1]:
+              - generic [ref=f127e81]:
+                - generic [ref=f127e83]:
+                  - generic [ref=f127e84]:
+                    ...
+                    - paragraph [ref=f127e88]: Download the app. Click or tap on that “Join Now” button and let the flavor reward you.
+                  - generic [ref=f127e89]:
+                    - heading "2" [level=1] [ref=f127e91]
+                    - heading "Earn Points" [level=1] [ref=f127e92]
+                    - paragraph [ref=f127e93]: "Here's the spicy deal: for every dollar you spend, we're slingin' you 10 reward points."
+                  - generic [ref=f127e94]:
+                    - heading "3" [level=1] [ref=f127e96]
+                    - heading "Redeem FREE Food" [level=1] [ref=f127e97]
+                    - paragraph [ref=f127e98]: Snag your first rewards just by signing up and continue earning for more.
+              - generic [ref=f127e101]:
+                - heading "FAQs" [level=1] [ref=f127e102]
+                - generic [ref=f127e103]:
+                  - tablist [ref=f127e104]:
+                    - tab "General" [ref=f127e105] [cursor=pointer]
+                    - tab "Earning" [ref=f127e107] [cursor=pointer]
+                    - tab "Point Balances" [ref=f127e109] [cursor=pointer]
+                    - tab "Redemptions" [selected] [ref=f127e111] [cursor=pointer]
+                  - tabpanel "Redemptions" [ref=f127e114]:
+                    - generic [ref=f127e115]:
+                      - heading "How can I redeem rewards?" [level=4] [ref=f127e117] [cursor=pointer]
+                      - paragraph [ref=f127e118]: Members can redeem points by selecting an eligible menu item in the Rewards menu of the Popeyes® App or Popeyes.com, and in restaurants at select locations.
+                    - generic [ref=f127e119]:
+                      - heading "Is there a maximum number of reward redemptions per order?" [level=4] [ref=f127e121] [cursor=pointer]
+                      - paragraph [ref=f127e122]: There is no maximum number of loyalty redemptions; you can redeem multiple items in the same order.
+                    - generic [ref=f127e123]:
+                      - heading "What can be redeemed for points?" [level=4] [ref=f127e125] [cursor=pointer]
+                      - paragraph [ref=f127e126]: Eligible menu items on the Popeyes Rewards page. Members can redeem points at participating US Popeyes® restaurants by ordering on the Popeyes® App or Popeyes.com.
+                    - generic [ref=f127e127]:
+                      - heading "Can redemptions be combined with other discounts?" [level=4] [ref=f127e129] [cursor=pointer]
+                      - paragraph [ref=f127e130]: Reward redemptions are made based on a stated points ‘price’ per item. Coupon offers cannot be redeemed with points. However, a digital coupon can be used in the same transaction as a loyalty redemption.
+                    - generic [ref=f127e131]:
+                      - heading "Can I redeem my points in another country?" [level=4] [ref=f127e133] [cursor=pointer]
+                      - paragraph [ref=f127e134]: If a guest creates an account on the US Popeyes Rewards app or website, points will only be redeemable in the United States.
+                - link "Start Earnin’" [ref=f127e136] [cursor=pointer]:
+                  - /url: https://www.popeyes.com/menu
+                - paragraph [ref=f127e137]:
+                  - text: "Disclaimer: The Popeyes® Rewards program is available in select U.S. cities on digital (App or online) orders and linked card orders only and is subject to"

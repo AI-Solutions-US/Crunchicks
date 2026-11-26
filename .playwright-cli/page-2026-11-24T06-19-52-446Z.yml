@@ -1,0 +1,236 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e16]:
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+        - link "Choose a Location, For availability and prices. See Restaurants" [ref=e28] [cursor=pointer]:
+          - generic [ref=e29]:
+            - generic [ref=e30]:
+              - generic [ref=e31]:
+                - generic [aria-hidden] [ref=e32]: 
+                - generic [ref=e33]: Choose a Location
+              - generic [ref=e34]: See Restaurants
+            - generic [ref=e36]: For availability and prices
+        - generic:
+          - generic:
+            - navigation "Main navigation" [ref=e39]:
+              - button "Menu" [ref=e40] [cursor=pointer]:
+                - generic [aria-hidden] [ref=e41]: 
+              - link "Menu" [ref=e42] [cursor=pointer]:
+                - /url: /menu
+              - link "Restaurants" [ref=e45] [cursor=pointer]:
+                - /url: /store-locator
+              - link "Offers" [ref=e48] [cursor=pointer]:
+                - /url: /offers
+              - link "Catering" [ref=e51] [cursor=pointer]:
+                - /url: /catering
+            - link "Popeyes Home" [ref=e54] [cursor=pointer]:
+              - /url: /
+            - generic [ref=e58]:
+              - link [ref=e59] [cursor=pointer]:
+                - /url: /rewards
+              - button "Sign Up" [ref=e62] [cursor=pointer]
+              - button "View shopping bag" [ref=e67] [cursor=pointer]:
+                - generic [ref=e68]:
+                  - generic [aria-hidden] [ref=e69]: 
+                  - generic [ref=e70]: Bag
+      - generic [ref=e77]:
+        - main [ref=e79]:
+          - generic [ref=e84]:
+            - generic [ref=e86]:
+              - generic [ref=e88]:
+                - generic [ref=e89]:
+                  - generic [ref=e90]: Want tasty deals? Sign up!
+                  - link "Learn More" [ref=e91] [cursor=pointer]:
+                    - /url: /rewards
+                - generic [ref=e93]:
+                  - img "Your choice, it's on us" [ref=e96]
+                  - generic [ref=e97]:
+                    - generic [ref=e98]: Your choice, it's on us
+                    - generic [ref=e99]: Enjoy a regular side, small drink, or Apple Pie with a $5 min. purchase
+                  - button "Sign Up" [ref=e101] [cursor=pointer]
+              - generic [ref=e105]:
+                - generic [ref=e106]:
+                  - heading "Offers" [level=2] [ref=e107]
+                  - link "Have a Promo Code?" [ref=e108] [cursor=pointer]:
+                    - /url: /offers/apply
+                - generic [ref=e110]: Prices and availability vary by location.
+            - generic [ref=e112]:
+              - link "Free 2 Piece Signature Chicken, 3 Piece Tenders, 6 Piece Wings, Chicken Sandwich or Fried Pickles" [ref=e114] [cursor=pointer]:
+                - /url: /store-locator?callbackUrl=%2Foffers
+                - generic "Welcome Deal" [ref=e116]: WELCOME DEAL
+                - generic [ref=e117]:
+                  - img "Free 2 Piece Signature Chicken, 3 Piece Tenders, 6 Piece Wings, Chicken Sandwich or Fried Pickles" [ref=e119]
+                  - heading "Free 2Pc Signature Chicken, 3Pc Tenders, 6Pc Wings, or Chicken Sandwich." [level=3] [ref=e120]
+                  - generic [ref=e121]: Choice of 2 Piece Chicken, 3 Piece Tenders, 6 Piece Wings, or Chicken Sandwich when you place your first order and spend $10+
+              - link "25% Off 3 Piece Tenders Combo" [ref=e124] [cursor=pointer]:
+                - /url: /store-locator?callbackUrl=%2Foffers
+                - generic [ref=e125]:
+                  - img "25% Off 3 Piece Tenders Combo" [ref=e127]
+                  - heading "25% Off 3Pc Tenders Combo" [level=3] [ref=e128]
+                  - generic [ref=e129]: 3 Piece Tenders, 1 Regular Side, 1 Biscuit, 1 Regular Drink
+              - link "Free 6 Piece Wings with Any Purchase $5+" [ref=e132] [cursor=pointer]:
+                - /url: /store-locator?callbackUrl=%2Foffers
+                - generic [ref=e133]:
+                  - img "Free 6 Piece Wings with Any Purchase $5+" [ref=e135]
+                  - heading "Free 6Pc Wings with a $10min. Purchase" [level=3] [ref=e136]
+                  - generic [ref=e137]: Get a FREE 6 Piece Wings with any purchase of $10 or more.
+                  - generic [ref=e139]: Pick Up
+              - link "Free Apple Pie on Any Purchase $5+" [ref=e143] [cursor=pointer]:
+                - /url: /store-locator?callbackUrl=%2Foffers
+                - generic "Welcome Deal" [ref=e145]: WELCOME DEAL
+                - generic [ref=e146]:
+                  - img "Free Apple Pie on Any Purchase $5+" [ref=e148]
+                  - heading "Free Apple Pie on Any Purchase $5+" [level=3] [ref=e149]
+                  - generic [ref=e150]: FREE Apple Pie on any First Time Order of $5 or more
+                  - generic [ref=e152]: Pick Up
+            - generic [ref=e156]:
+              - link "5 Piece Signature Chicken 2 Can Dine" [ref=e158] [cursor=pointer]:
+                - /url: /store-locator?callbackUrl=%2Foffers
+                - generic [ref=e159]:
+                  - img "5 Piece Signature Chicken 2 Can Dine" [ref=e161]
+                  - heading "5Pc Signature Chicken 2 Can Dine" [level=3] [ref=e162]
+                  - generic [ref=e163]: 5 Piece Chicken, 2 Regular Sides, 2 Biscuits
+                  - generic [ref=e165]:
+                    - generic [ref=e166]: from $13.99
+                    - generic [ref=e167]: Pick Up
+              - link "6 Piece Tenders 2 Can Dine" [ref=e170] [cursor=pointer]:
+                - /url: /store-locator?callbackUrl=%2Foffers
+                - generic [ref=e171]:
+                  - img "6 Piece Tenders 2 Can Dine" [ref=e173]
+                  - heading "6Pc Tenders 2 Can Dine" [level=3] [ref=e174]
+                  - generic [ref=e175]: 6 Piece Tenders, 2 Regular Sides, 2 Biscuits
+                  - generic [ref=e177]:
+                    - generic [ref=e178]: from $13.99
+                    - generic [ref=e179]: Pick Up
+              - link "6 Piece Wings + 3 Piece Tenders 2 Can Dine" [ref=e182] [cursor=pointer]:
+                - /url: /store-locator?callbackUrl=%2Foffers
+                - generic [ref=e183]:
+                  - img "6 Piece Wings + 3 Piece Tenders 2 Can Dine" [ref=e185]
+                  - heading "6Pc Wings + 3Pc Tenders 2 Can Dine" [level=3] [ref=e186]
+                  - generic [ref=e187]: 6 Piece Wings, 3 Piece Tenders, 2 Regular sides, 2 Biscuits
+                  - generic [ref=e189]:
+                    - generic [ref=e190]: from $13.99
+                    - generic [ref=e191]: Pick Up
+              - link "10 Piece Family Meal" [ref=e194] [cursor=pointer]:
+                - /url: /store-locator?callbackUrl=%2Foffers
+                - generic [ref=e195]:
+                  - img "10 Piece Family Meal" [ref=e197]
+                  - heading "10Pc Family Meal" [level=3] [ref=e198]
+                  - generic [ref=e199]: 10 Piece Chicken, 2 Large Sides, 5 Biscuits
+                  - generic [ref=e201]:
+                    - generic [ref=e202]: from $26.99
+                    - generic [ref=e203]: Pick Up
+            - generic [ref=e206]:
+              - link "Wings and Tenders Family Bundle" [ref=e208] [cursor=pointer]:
+                - /url: /store-locator?callbackUrl=%2Foffers
+                - generic [ref=e209]:
+                  - img "Wings and Tenders Family Bundle" [ref=e211]
+                  - heading "12Pc Wings + 6Pc Tenders Family Bundle" [level=3] [ref=e212]
+                  - generic [ref=e213]: 12Pc Wings, 6Pc Tenders, 2 Large Sides
+                  - generic [ref=e215]:
+                    - generic [ref=e216]: from $26.99
+                    - generic [ref=e217]: Pick Up
+              - link "5 Piece Signature Chicken 2 Can Dine" [ref=e220] [cursor=pointer]:
+                - /url: /store-locator?callbackUrl=%2Foffers
+                - generic [ref=e221]:
+                  - img "5 Piece Signature Chicken 2 Can Dine" [ref=e223]
+                  - heading "5Pc Signature Chicken 2 Can Dine" [level=3] [ref=e224]
+                  - generic [ref=e225]: 5 Piece Chicken, 2 Regular Sides, 2 Biscuits
+                  - generic [ref=e227]:
+                    - generic [ref=e228]: from $14.99
+                    - generic [ref=e229]: Delivery
+              - link "6 Piece Tenders 2 Can Dine" [ref=e232] [cursor=pointer]:
+                - /url: /store-locator?callbackUrl=%2Foffers
+                - generic [ref=e233]:
+                  - img "6 Piece Tenders 2 Can Dine" [ref=e235]
+                  - heading "6Pc Tenders 2 Can Dine" [level=3] [ref=e236]
+                  - generic [ref=e237]: 6 Piece Tenders, 2 Regular Sides, 2 Biscuits
+                  - generic [ref=e239]:
+                    - generic [ref=e240]: from $14.99
+                    - generic [ref=e241]: Delivery
+              - link "6 Piece Wings + 3 Piece Tenders 2 Can Dine" [ref=e244] [cursor=pointer]:
+                - /url: /store-locator?callbackUrl=%2Foffers
+                - generic [ref=e245]:
+                  - img "6 Piece Wings + 3 Piece Tenders 2 Can Dine" [ref=e247]
+                  - heading "6Pc Wings + 3Pc Tenders 2 Can Dine" [level=3] [ref=e248]
+                  - generic [ref=e249]: 6 Piece Wings, 3 Piece Tenders, 2 Regular sides, 2 Biscuits
+                  - generic [ref=e251]:
+                    - generic [ref=e252]: from $14.99
+                    - generic [ref=e253]: Delivery
+            - link "10 Piece Family Meal" [ref=e258] [cursor=pointer]:
+              - /url: /store-locator?callbackUrl=%2Foffers
+              - generic [ref=e259]:
+                - img "10 Piece Family Meal" [ref=e261]
+                - heading "10Pc Family Meal" [level=3] [ref=e262]
+                - generic [ref=e263]: 10 Piece Chicken, 2 Large Sides, 5 Biscuits
+                - generic [ref=e265]:
+                  - generic [ref=e266]: from $27.99
+                  - generic [ref=e267]: Delivery
+        - contentinfo [ref=e269]:
+          - generic [ref=e270]:
+            - generic [ref=e273]:
+              - link "Menu" [ref=e275] [cursor=pointer]:
+                - /url: /explore-menu
+              - link "FAQs" [ref=e279] [cursor=pointer]:
+                - /url: /frequently-asked-questions
+              - link "Support" [ref=e283] [cursor=pointer]:
+                - /url: /support
+              - link "Company" [ref=e287] [cursor=pointer]:
+                - /url: /company
+              - link "Our Story" [ref=e291] [cursor=pointer]:
+                - /url: /our-story
+              - link "Gift Cards" [ref=e295] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Foundation" [ref=e299] [cursor=pointer]:
+                - /url: /foundation
+              - link "Careers" [ref=e303] [cursor=pointer]:
+                - /url: https://careers.popeyes.com/
+              - link "Open a Popeyes" [ref=e307] [cursor=pointer]:
+                - /url: /franchise
+              - link "Investor Relations" [ref=e311] [cursor=pointer]:
+                - /url: https://www.rbi.com/Investor-Home
+              - link "Nutrition & Allergen" [ref=e315] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Terms of Service" [ref=e319] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Trademarks" [ref=e323] [cursor=pointer]:
+                - /url: /legal-page
+              - link "Privacy Policy" [ref=e327] [cursor=pointer]:
+                - /url: /privacy-policy
+              - button "Do Not Sell or Share My Information" [ref=e331] [cursor=pointer]
+              - link "Accessibility Statement" [ref=e335] [cursor=pointer]:
+                - /url: /accessibility-statement
+              - link "Offer Terms" [ref=e339] [cursor=pointer]:
+                - /url: /offer-terms
+              - link "Rewards Terms" [ref=e343] [cursor=pointer]:
+                - /url: /terms-conditions-rewards
+              - link "Mobile Order and Payment Terms" [ref=e347] [cursor=pointer]:
+                - /url: https://www.popeyes.com/mobile-order-and-payment-terms
+              - link "Delivery Terms" [ref=e351] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Unsolicited Idea Policy" [ref=e355] [cursor=pointer]:
+                - /url: https://www.popeyes.com/unsolicited-idea-policy
+              - link "Sitemap" [ref=e359] [cursor=pointer]:
+                - /url: /sitemap
+              - link "All Locations" [ref=e362] [cursor=pointer]:
+                - /url: /restaurants
+            - generic [ref=e365]:
+              - generic [ref=e366]: 2,000 calories a day is used for general nutrition advice, but calorie needs vary
+              - generic [ref=e367]: All pictures are shown for illustrative purposes only. Actual product may vary.
+              - generic [ref=e368]: TM & © 2025 Popeyes Louisiana Kitchen, Inc.
+              - generic [ref=e369]: Prices may vary
+            - generic [ref=e377]:
+              - link [ref=e378] [cursor=pointer]:
+                - /url: https://www.instagram.com/popeyes/
+                - generic [aria-hidden] [ref=e379]: 󰋾
+              - link [ref=e380] [cursor=pointer]:
+                - /url: https://m.facebook.com/Popeyes/
+                - generic [aria-hidden] [ref=e381]: 󰈌
+              - link [ref=e382] [cursor=pointer]:
+                - /url: https://www.youtube.com/user/popeyes
+                - generic [aria-hidden] [ref=e383]: 󰗃
+              - link [ref=e384] [cursor=pointer]:
+                - /url: https://twitter.com/Popeyes
+    - generic [aria-hidden]:
+      - button
+  - generic: × ×

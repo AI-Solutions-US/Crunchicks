@@ -1,0 +1,37 @@
+Found 10 matches for /Cinnamon Apple Pie|Small Drink|Regular Side|carousel|slide/i:
+
+- generic [active] [ref=f6e1]:
+  - figure [ref=f6e16]:
+    - generic [ref=f6e17]:
+      - heading "Feeling the love? Us too! FREE treat on us now" [level=1] [ref=f6e18]
+      - heading "with $5 minimum purchase" [level=1] [ref=f6e19]
+      - region "carousel" [ref=f6e20]:
+        - generic [ref=f6e21]:
+          - group "1 of 3" [ref=f6e22]:
+            - generic [ref=f6e23]:
+              - img "Delicious cinnamon apple pie" [ref=f6e24]
+              - generic [ref=f6e25]:
+                - heading "Cinnamon Apple Pie" [level=1] [ref=f6e26]
+                - figure [ref=f6e27]:
+                  - heading "FREE" [level=1] [ref=f6e29]
+          - group [aria-hidden] [ref=f6e30]:
+            - generic [aria-hidden] [ref=f6e33]:
+              - heading [level=1] [aria-hidden] [ref=f6e34]: Small Drink
+              - figure [aria-hidden] [ref=f6e35]:
+                - heading [level=1] [aria-hidden] [ref=f6e38]: FREE
+          - group [aria-hidden] [ref=f6e39]:
+            - generic [aria-hidden] [ref=f6e42]:
+              - heading [level=1] [aria-hidden] [ref=f6e43]: Regular Side
+              - figure [aria-hidden] [ref=f6e44]:
+                - heading [level=1] [aria-hidden] [ref=f6e47]: FREE
+        - button "previous slide" [ref=f6e49] [cursor=pointer]:
+          - generic [ref=f6e50]: 
+        - button "next slide" [ref=f6e51] [cursor=pointer]:
+          - generic [ref=f6e52]: 
+        - generic [ref=f6e53]:
+          - button "Show slide 1 of 3" [pressed] [ref=f6e54] [cursor=pointer]
+          - button "Show slide 2 of 3" [ref=f6e55] [cursor=pointer]
+          - button "Show slide 3 of 3" [ref=f6e56] [cursor=pointer]
+      - link "Free Reward!" [ref=f6e58] [cursor=pointer]:
+        - /url: https://www.popeyes.com/signup
+  - generic [ref=f6e61]:

@@ -1,0 +1,167 @@
+- generic [active] [ref=f5e1]:
+  - banner [ref=f5e2]:
+    - generic [ref=f5e3]:
+      - generic [ref=f5e4]:
+        - button "Open navigation menu" [ref=f5e5]
+        - navigation "Main navigation" [ref=f5e9]:
+          - link "Menu" [ref=f5e10] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=f5e12] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=f5e13] [cursor=pointer]:
+            - /url: /offers
+      - link "Crunchicks Home" [ref=f5e14] [cursor=pointer]:
+        - /url: /
+        - generic "Crunchicks" [ref=f5e15]
+      - generic [ref=f5e17]:
+        - link "Rewards" [ref=f5e18] [cursor=pointer]:
+          - /url: /rewards
+        - button "Sign Up" [ref=f5e19]
+        - link "View shopping bag" [ref=f5e20] [cursor=pointer]:
+          - /url: /cart
+          - text: Bag
+  - main [ref=f5e23]:
+    - generic [ref=f5e149]:
+      - link "Choose a Location For availability and prices See Restaurants" [ref=f5e150] [cursor=pointer]:
+        - /url: /store-locator
+        - generic [ref=f5e151]:
+          - generic [ref=f5e155]:
+            - paragraph [ref=f5e156]: Choose a Location
+            - paragraph [ref=f5e157]: For availability and prices
+          - generic [ref=f5e158]: See Restaurants
+      - region "Menu promotions" [ref=f5e159]:
+        - generic [ref=f5e160]:
+          - generic [ref=f5e161]:
+            - link [ref=f5e162] [cursor=pointer]:
+              - /url: /menu/section/limited
+              - generic [ref=f5e163]:
+                - heading "Sweeten the season" [level=3] [ref=f5e164]
+                - paragraph [ref=f5e165]: Try our NEW Apple Crisp cup
+            - link [ref=f5e188] [cursor=pointer]:
+              - /url: /menu/picker/honey-biscuit
+              - generic [ref=f5e189]:
+                - heading "NEW Honey Chicken Biscuit" [level=3] [ref=f5e190]
+                - paragraph [ref=f5e191]: Get one. Then understand why you need another.
+            - link [ref=f5e209] [cursor=pointer]:
+              - /url: /menu/section/sides
+              - generic [ref=f5e210]:
+                - heading "Free Apple Pie" [level=3] [ref=f5e211]
+                - paragraph [ref=f5e212]: Add a FREE Apple Pie with a $10 minimum purchase.
+            - link [ref=f5e235] [cursor=pointer]:
+              - /url: /menu/section/family
+              - generic [ref=f5e236]:
+                - heading "Family Meal Deal" [level=3] [ref=f5e237]
+                - paragraph [ref=f5e238]: 10 pieces, 2 large sides and 5 biscuits.
+          - button "Previous menu promotion" [ref=f5e271]
+          - button "Next menu promotion" [ref=f5e274]
+      - region "Menu categories" [ref=f5e277]:
+        - generic [ref=f5e278]:
+          - link "Limited Time Items" [ref=f5e279] [cursor=pointer]:
+            - /url: /menu/section/limited
+          - link "Sandwiches" [ref=f5e303] [cursor=pointer]:
+            - /url: /menu/section/sandwiches
+          - link "Build Your Own Bundle" [ref=f5e344] [cursor=pointer]:
+            - /url: /menu/bundle/bundle-1
+          - link "Signature Chicken" [ref=f5e378] [cursor=pointer]:
+            - /url: /menu/section/chicken
+          - link "Tenders" [ref=f5e402] [cursor=pointer]:
+            - /url: /menu/section/tenders
+          - link "Chicken Wraps" [ref=f5e423] [cursor=pointer]:
+            - /url: /menu/section/wraps
+          - link "Wings" [ref=f5e456] [cursor=pointer]:
+            - /url: /menu/section/wings
+          - link "Seafood" [ref=f5e476] [cursor=pointer]:
+            - /url: /menu/section/seafood
+          - link "Family Style Meals" [ref=f5e500] [cursor=pointer]:
+            - /url: /menu/section/family
+          - link "Sides & Sweets" [ref=f5e534] [cursor=pointer]:
+            - /url: /menu/section/sides
+          - link "Crunchicks Faves" [ref=f5e567] [cursor=pointer]:
+            - /url: /menu/section/faves
+          - link "Drinks" [ref=f5e608] [cursor=pointer]:
+            - /url: /menu/section/drinks
+          - link "Kids Meals" [ref=f5e621] [cursor=pointer]:
+            - /url: /menu/section/kids
+          - link "Sauces" [ref=f5e655] [cursor=pointer]:
+            - /url: /menu/section/sauces
+  - contentinfo [ref=f5e88]:
+    - generic [ref=f5e89]:
+      - generic [ref=f5e90]:
+        - generic [ref=f5e91]:
+          - link "Crunchicks Home" [ref=f5e92] [cursor=pointer]:
+            - /url: /
+            - generic "Crunchicks" [ref=f5e93]
+          - paragraph [ref=f5e95]: Love that chicken from Crunchicks. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f5e96]:
+            - img "Facebook" [ref=f5e97]: f
+            - img "Instagram" [ref=f5e98]: â—Ž
+            - img "YouTube" [ref=f5e99]: â–¶
+            - img "X" [ref=f5e100]: "ð\x9d•\x8f"
+        - navigation "Footer navigation" [ref=f5e101]:
+          - generic [ref=f5e102]:
+            - heading "Order" [level=2] [ref=f5e103]
+            - generic [ref=f5e104]:
+              - link "Menu" [ref=f5e105] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f5e106] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f5e107] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f5e108] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f5e109] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f5e110]:
+            - heading "Company" [level=2] [ref=f5e111]
+            - generic [ref=f5e112]:
+              - link "Our Story" [ref=f5e113] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f5e114] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f5e115] [cursor=pointer]:
+                - /url: /foundation
+              - link "Franchise" [ref=f5e116] [cursor=pointer]:
+                - /url: /franchise
+          - generic [ref=f5e117]:
+            - heading "Support" [level=2] [ref=f5e118]
+            - generic [ref=f5e119]:
+              - link "FAQs" [ref=f5e120] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f5e121] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f5e122] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Accessibility" [ref=f5e123] [cursor=pointer]:
+                - /url: /accessibility-statement
+          - generic [ref=f5e124]:
+            - heading "Legal" [level=2] [ref=f5e125]
+            - generic [ref=f5e126]:
+              - link "Terms of Service" [ref=f5e127] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f5e128] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Delivery Terms" [ref=f5e129] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Sitemap" [ref=f5e130] [cursor=pointer]:
+                - /url: /sitemap
+      - generic [ref=f5e131]:
+        - generic [ref=f5e132]:
+          - generic [ref=f5e133]:
+            - link "Terms of Service" [ref=f5e134] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f5e135] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Accessibility" [ref=f5e136] [cursor=pointer]:
+              - /url: /accessibility-statement
+            - link "Sitemap" [ref=f5e137] [cursor=pointer]:
+              - /url: /sitemap
+          - paragraph [ref=f5e138]: Â© 2026 Crunchicks Restaurant Platform Reconstruction
+        - paragraph [ref=f5e139]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - button "Open Next.js Dev Tools" [ref=f5e664] [cursor=pointer]:
+    - generic [ref=f5e667]:
+      - text: Rendering
+      - generic [ref=f5e668]:
+        - generic [ref=f5e669]: .
+        - generic [ref=f5e670]: .
+        - generic [ref=f5e671]: .
+  - alert [ref=f5e672]: Spice City Sandwich

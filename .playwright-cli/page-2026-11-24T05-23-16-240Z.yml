@@ -1,0 +1,196 @@
+- generic [active] [ref=f30e1]:
+  - generic [ref=f30e16]:
+    - generic [ref=f30e28]:
+      - generic [ref=f30e29]:
+        - link "Choose a Location, For availability and prices. See Restaurants" [ref=f30e31] [cursor=pointer]:
+          - generic [ref=f30e32]:
+            - generic [ref=f30e33]:
+              - generic [ref=f30e34]:
+                - generic [aria-hidden] [ref=f30e35]: 
+                - generic [ref=f30e36]: Choose a Location
+              - generic [ref=f30e37]: See Restaurants
+            - generic [ref=f30e39]: For availability and prices
+        - generic:
+          - generic:
+            - navigation "Main navigation" [ref=f30e44]:
+              - button "Menu" [ref=f30e45] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f30e46]: 
+              - link "Menu" [ref=f30e47] [cursor=pointer]:
+                - /url: /menu
+              - link "Restaurants" [ref=f30e50] [cursor=pointer]:
+                - /url: /store-locator
+              - link "Offers" [ref=f30e53] [cursor=pointer]:
+                - /url: /offers
+              - link "Catering" [ref=f30e56] [cursor=pointer]:
+                - /url: /catering
+            - link "Popeyes Home" [ref=f30e59] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f30e63]:
+              - link [ref=f30e64] [cursor=pointer]:
+                - /url: /rewards
+              - button "Sign Up" [ref=f30e67] [cursor=pointer]
+              - button "View shopping bag" [ref=f30e72] [cursor=pointer]:
+                - generic [ref=f30e73]:
+                  - generic [aria-hidden] [ref=f30e74]: 
+                  - generic [ref=f30e75]: Bag
+      - generic [ref=f30e78]:
+        - main [ref=f30e80]:
+          - generic [ref=f30e85]:
+            - generic [ref=f30e332]:
+              - generic [ref=f30e333]:
+                - button [disabled] [aria-hidden]
+              - button [ref=f30e339]:
+                - generic [ref=f30e340]:
+                  - link "Sweeten the season" [ref=f30e342] [cursor=pointer]:
+                    - /url: /menu/section-9ffe8588-17fe-471f-88f2-eceba2e6b5a7
+                    - generic [ref=f30e343]:
+                      - heading "Sweeten the season" [level=3] [ref=f30e344]
+                      - generic [ref=f30e346]: Try our NEW Apple Crisp cup
+                    - img "Sweeten the season" [ref=f30e348]
+                  - link "NEW Honey Chicken Biscuit" [ref=f30e350] [cursor=pointer]:
+                    - /url: /menu/picker-465530f4-3cef-4789-a16f-1522f716e832
+                    - generic [ref=f30e351]:
+                      - heading "NEW Honey Chicken Biscuit" [level=3] [ref=f30e352]
+                      - generic [ref=f30e354]: Get one. Then understand why you need another.
+                    - img "NEW Honey Chicken Biscuit" [ref=f30e356]
+              - generic [ref=f30e357]:
+                - button [disabled] [aria-hidden]
+            - generic [ref=f30e139]:
+              - link "Limited Time Items" [ref=f30e362] [cursor=pointer]:
+                - /url: /menu/section/c17aefeb-aabe-4c21-ae57-137eb724f565
+                - generic [ref=f30e363]:
+                  - img "Limited Time Items" [ref=f30e366]
+                  - generic "Limited Time Items" [ref=f30e368]
+              - link "Sandwiches" [ref=f30e369] [cursor=pointer]:
+                - /url: /menu/section/b6d2ad62-af9c-4dfb-8d6d-5f8b642d8f0e
+                - generic [ref=f30e370]:
+                  - img "Sandwiches" [ref=f30e373]
+                  - generic "Sandwiches" [ref=f30e375]
+              - link "$20.00 Bundle" [ref=f30e376] [cursor=pointer]:
+                - /url: /menu/bundle/642b26dd-da15-4563-9329-d50367b729e4
+                - generic [ref=f30e377]:
+                  - img "$20.00 Bundle" [ref=f30e380]
+                  - generic "$20.00 Bundle" [ref=f30e382]: Build Your Own Bundle
+              - link "Signature Chicken" [ref=f30e383] [cursor=pointer]:
+                - /url: /menu/section/HXxyrXcCJqTr9Q2ghmtsRp
+                - generic [ref=f30e384]:
+                  - img "Signature Chicken" [ref=f30e387]
+                  - generic "Signature Chicken" [ref=f30e389]
+              - link "Tenders" [ref=f30e390] [cursor=pointer]:
+                - /url: /menu/section/4763b543-2d04-40a6-8b95-d55750ec554a
+                - generic [ref=f30e391]:
+                  - img "Tenders" [ref=f30e394]
+                  - generic "Tenders" [ref=f30e396]
+              - link "Wraps" [ref=f30e397] [cursor=pointer]:
+                - /url: /menu/section/a27ca082-26a8-4b83-8f4b-ce49692d9d14
+                - generic [ref=f30e398]:
+                  - img "Wraps" [ref=f30e401]
+                  - generic "Wraps" [ref=f30e403]: Chicken Wraps
+              - link "Classic Bone-In Wings" [ref=f30e404] [cursor=pointer]:
+                - /url: /menu/section/a6651b60-bcb0-4ffc-b758-cde420351464
+                - generic [ref=f30e405]:
+                  - img "Classic Bone-In Wings" [ref=f30e408]
+                  - generic "Classic Bone-In Wings" [ref=f30e410]: Wings
+              - link "Seafood" [ref=f30e411] [cursor=pointer]:
+                - /url: /menu/section/808b9206-9555-4b0c-94fc-7eb9cb1fe645
+                - generic [ref=f30e412]:
+                  - img "Seafood" [ref=f30e415]
+                  - generic "Seafood" [ref=f30e417]
+              - link "Family Meals" [ref=f30e418] [cursor=pointer]:
+                - /url: /menu/section/de1f2fe4-5e1c-47b4-a296-cad722c16a60
+                - generic [ref=f30e419]:
+                  - img "Family Meals" [ref=f30e422]
+                  - generic "Family Meals" [ref=f30e424]: Family Style Meals
+              - link "Sides & Desserts" [ref=f30e425] [cursor=pointer]:
+                - /url: /menu/section/9ffe8588-17fe-471f-88f2-eceba2e6b5a7
+                - generic [ref=f30e426]:
+                  - img "Sides & Desserts" [ref=f30e429]
+                  - generic "Sides & Desserts" [ref=f30e431]: Sides & Sweets
+              - link "Popeyes Faves Menu" [ref=f30e432] [cursor=pointer]:
+                - /url: /menu/section/faf70f9a-b075-40fe-9bef-5328a21a3dcd
+                - generic [ref=f30e433]:
+                  - img "Popeyes Faves Menu" [ref=f30e436]
+                  - generic "Popeyes Faves Menu" [ref=f30e438]: $5 Faves
+              - link "Beverages" [ref=f30e439] [cursor=pointer]:
+                - /url: /menu/section/c694272a-6591-45a0-aa4f-6ea00f24ec48
+                - generic [ref=f30e440]:
+                  - img "Beverages" [ref=f30e443]
+                  - generic "Beverages" [ref=f30e445]: Drinks
+              - link "Kids Meals" [ref=f30e446] [cursor=pointer]:
+                - /url: /menu/section/3ad02f2c-0b16-4feb-b396-46cf58ba852b
+                - generic [ref=f30e447]:
+                  - img "Kids Meals" [ref=f30e450]
+                  - generic "Kids Meals" [ref=f30e452]
+              - link "Dipping Sauces" [ref=f30e453] [cursor=pointer]:
+                - /url: /menu/section/cdaef942-d014-4f8f-9e36-5e4c47e7122a
+                - generic [ref=f30e454]:
+                  - img "Dipping Sauces" [ref=f30e457]
+                  - generic "Dipping Sauces" [ref=f30e459]: Sauces
+        - contentinfo [ref=f30e196]:
+          - generic [ref=f30e197]:
+            - generic [ref=f30e200]:
+              - link "Menu" [ref=f30e202] [cursor=pointer]:
+                - /url: /explore-menu
+              - link "FAQs" [ref=f30e206] [cursor=pointer]:
+                - /url: /frequently-asked-questions
+              - link "Support" [ref=f30e210] [cursor=pointer]:
+                - /url: /support
+              - link "Company" [ref=f30e214] [cursor=pointer]:
+                - /url: /company
+              - link "Our Story" [ref=f30e218] [cursor=pointer]:
+                - /url: /our-story
+              - link "Gift Cards" [ref=f30e222] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Foundation" [ref=f30e226] [cursor=pointer]:
+                - /url: /foundation
+              - link "Careers" [ref=f30e230] [cursor=pointer]:
+                - /url: https://careers.popeyes.com/
+              - link "Open a Popeyes" [ref=f30e234] [cursor=pointer]:
+                - /url: /franchise
+              - link "Investor Relations" [ref=f30e238] [cursor=pointer]:
+                - /url: https://www.rbi.com/Investor-Home
+              - link "Nutrition & Allergen" [ref=f30e242] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Terms of Service" [ref=f30e246] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Trademarks" [ref=f30e250] [cursor=pointer]:
+                - /url: /legal-page
+              - link "Privacy Policy" [ref=f30e254] [cursor=pointer]:
+                - /url: /privacy-policy
+              - button "Do Not Sell or Share My Information" [ref=f30e258] [cursor=pointer]
+              - link "Accessibility Statement" [ref=f30e262] [cursor=pointer]:
+                - /url: /accessibility-statement
+              - link "Offer Terms" [ref=f30e266] [cursor=pointer]:
+                - /url: /offer-terms
+              - link "Rewards Terms" [ref=f30e270] [cursor=pointer]:
+                - /url: /terms-conditions-rewards
+              - link "Mobile Order and Payment Terms" [ref=f30e274] [cursor=pointer]:
+                - /url: https://www.popeyes.com/mobile-order-and-payment-terms
+              - link "Delivery Terms" [ref=f30e278] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Unsolicited Idea Policy" [ref=f30e282] [cursor=pointer]:
+                - /url: https://www.popeyes.com/unsolicited-idea-policy
+              - link "Sitemap" [ref=f30e286] [cursor=pointer]:
+                - /url: /sitemap
+              - link "All Locations" [ref=f30e289] [cursor=pointer]:
+                - /url: /restaurants
+            - generic [ref=f30e292]:
+              - generic [ref=f30e293]: 2,000 calories a day is used for general nutrition advice, but calorie needs vary
+              - generic [ref=f30e294]: All pictures are shown for illustrative purposes only. Actual product may vary.
+              - generic [ref=f30e295]: TM & © 2025 Popeyes Louisiana Kitchen, Inc.
+              - generic [ref=f30e296]: Prices may vary
+            - generic [ref=f30e304]:
+              - link [ref=f30e305] [cursor=pointer]:
+                - /url: https://www.instagram.com/popeyes/
+                - generic [aria-hidden] [ref=f30e306]: 󰋾
+              - link [ref=f30e307] [cursor=pointer]:
+                - /url: https://m.facebook.com/Popeyes/
+                - generic [aria-hidden] [ref=f30e308]: 󰈌
+              - link [ref=f30e309] [cursor=pointer]:
+                - /url: https://www.youtube.com/user/popeyes
+                - generic [aria-hidden] [ref=f30e310]: 󰗃
+              - link [ref=f30e311] [cursor=pointer]:
+                - /url: https://twitter.com/Popeyes
+    - generic [aria-hidden]:
+      - button
+  - generic: × ×

@@ -1,0 +1,98 @@
+- generic [active] [ref=f118e1]:
+  - banner [ref=f118e2]:
+    - generic [ref=f118e3]:
+      - generic [ref=f118e4]:
+        - button "Open navigation menu" [ref=f118e5]
+        - navigation "Main navigation" [ref=f118e9]:
+          - link "Menu" [ref=f118e10] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=f118e11] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=f118e13] [cursor=pointer]:
+            - /url: /offers
+      - link "Crunchicks Home" [ref=f118e14] [cursor=pointer]:
+        - /url: /
+        - generic "Crunchicks" [ref=f118e15]
+      - generic [ref=f118e17]:
+        - link "Rewards" [ref=f118e18] [cursor=pointer]:
+          - /url: /rewards
+        - button "Sign Up" [ref=f118e19]
+        - link "View shopping bag" [ref=f118e20] [cursor=pointer]:
+          - /url: /bag
+          - text: Bag
+  - main [ref=f118e23]:
+    - generic [ref=f118e24]: Loading locations...
+  - contentinfo [ref=f118e25]:
+    - generic [ref=f118e26]:
+      - generic [ref=f118e27]:
+        - generic [ref=f118e28]:
+          - link "Crunchicks Home" [ref=f118e29] [cursor=pointer]:
+            - /url: /
+            - generic "Crunchicks" [ref=f118e30]
+          - paragraph [ref=f118e32]: Love that chicken from Crunchicks. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f118e33]:
+            - img "Facebook" [ref=f118e34]: f
+            - img "Instagram" [ref=f118e35]: â—Ž
+            - img "YouTube" [ref=f118e36]: â–¶
+            - img "X" [ref=f118e37]: "ð\x9d•\x8f"
+        - navigation "Footer navigation" [ref=f118e38]:
+          - generic [ref=f118e39]:
+            - heading "Order" [level=2] [ref=f118e40]
+            - generic [ref=f118e41]:
+              - link "Menu" [ref=f118e42] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f118e43] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f118e44] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f118e45] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f118e46] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f118e47]:
+            - heading "Company" [level=2] [ref=f118e48]
+            - generic [ref=f118e49]:
+              - link "Our Story" [ref=f118e50] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f118e51] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f118e52] [cursor=pointer]:
+                - /url: /foundation
+              - link "Franchise" [ref=f118e53] [cursor=pointer]:
+                - /url: /franchise
+          - generic [ref=f118e54]:
+            - heading "Support" [level=2] [ref=f118e55]
+            - generic [ref=f118e56]:
+              - link "FAQs" [ref=f118e57] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f118e58] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f118e59] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Accessibility" [ref=f118e60] [cursor=pointer]:
+                - /url: /accessibility-statement
+          - generic [ref=f118e61]:
+            - heading "Legal" [level=2] [ref=f118e62]
+            - generic [ref=f118e63]:
+              - link "Terms of Service" [ref=f118e64] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f118e65] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Delivery Terms" [ref=f118e66] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Sitemap" [ref=f118e67] [cursor=pointer]:
+                - /url: /sitemap
+      - generic [ref=f118e68]:
+        - generic [ref=f118e69]:
+          - generic [ref=f118e70]:
+            - link "Terms of Service" [ref=f118e71] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f118e72] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Accessibility" [ref=f118e73] [cursor=pointer]:
+              - /url: /accessibility-statement
+            - link "Sitemap" [ref=f118e74] [cursor=pointer]:
+              - /url: /sitemap
+          - paragraph [ref=f118e75]: Â© 2026 Crunchicks Restaurant Platform Reconstruction
+        - paragraph [ref=f118e76]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - button "Open Next.js Dev Tools" [ref=f118e82] [cursor=pointer]

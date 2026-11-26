@@ -1,0 +1,21 @@
+- generic [ref=f40e16]:
+  - generic [ref=f40e25]:
+    - generic [ref=f40e26]:
+      - generic:
+        - generic:
+          - navigation "Main navigation" [ref=f40e27]:
+            - button "Menu" [ref=f40e28] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f40e29]: 
+          - link "Popeyes Home" [ref=f40e30] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f40e34]:
+            - link [ref=f40e35] [cursor=pointer]:
+              - /url: /rewards
+            - button "Sign Up" [ref=f40e38] [cursor=pointer]
+            - button "View shopping bag" [ref=f40e43] [cursor=pointer]:
+              - generic [ref=f40e44]:
+                - generic [aria-hidden] [ref=f40e45]: 
+                - generic [ref=f40e46]: Bag
+    - main [ref=f40e50]
+  - generic [aria-hidden]:
+    - button

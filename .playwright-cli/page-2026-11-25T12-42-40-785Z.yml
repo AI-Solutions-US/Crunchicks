@@ -1,0 +1,164 @@
+- generic [active] [ref=f121e1]:
+  - button "Open Next.js Dev Tools" [ref=f121e592] [cursor=pointer]
+  - alert [ref=f121e596]: Pick Up Order
+  - main [ref=f121e3159]:
+    - generic [ref=f121e3160]:
+      - generic [ref=f121e3161]:
+        - button "Close bag" [ref=f121e3162]
+        - heading "Pick Up Order" [level=1] [ref=f121e3165]
+      - main [ref=f121e3166]:
+        - generic [ref=f121e3167]:
+          - generic [ref=f121e3168]:
+            - paragraph [ref=f121e3169]: Already have an account?
+            - paragraph [ref=f121e3170]: Earn points towards your next meal.
+          - button "Sign In" [ref=f121e3171]
+        - generic [ref=f121e3172]:
+          - heading "Pick Up Details" [level=2] [ref=f121e3173]
+          - generic [ref=f121e3177]:
+            - paragraph [ref=f121e3178]: Have you chosen the right location?
+            - paragraph [ref=f121e3179]: You appear to be in a different time zone than this restaurant.
+          - generic "Mock map of nearby restaurants" [ref=f121e3181]:
+            - button "Select Crunchicks 7th Ave on map" [pressed] [ref=f121e3188]:
+              - generic [ref=f121e3189]: 358 7th Ave
+          - generic [ref=f121e3192]:
+            - generic [ref=f121e3193]:
+              - paragraph [ref=f121e3194]: Crunchicks 7th Ave
+              - paragraph [ref=f121e3195]: 358 7th Ave, New York, NY 10001
+              - paragraph [ref=f121e3196]: Closed ∙ Order ahead 10:30 AM - 11:00 PM EST
+            - link "Change Restaurant" [ref=f121e3197] [cursor=pointer]:
+              - /url: /store-locator?callbackUrl=%2Fbag
+          - link "NYC Restaurant Health Ratings" [ref=f121e3198] [cursor=pointer]:
+            - /url: /support
+        - generic [ref=f121e3199]:
+          - heading "Pick Up Time" [level=2] [ref=f121e3200]
+          - paragraph [ref=f121e3201]: This restaurant opens today at 07:00 AM EST.
+          - paragraph [ref=f121e3202]: Order ahead and choose your pickup day and time.
+          - generic [ref=f121e3203]:
+            - button "Later" [ref=f121e3204]
+            - generic [ref=f121e3205]: Choose day and time.
+            - button "Choose" [ref=f121e3206]
+          - group "Pickup times" [ref=f121e3207]:
+            - button "07:15 AM EST" [pressed] [ref=f121e3208]
+            - button "07:30 AM EST" [ref=f121e3209]
+            - button "07:45 AM EST" [ref=f121e3210]
+            - button "08:00 AM EST" [ref=f121e3211]
+            - button "08:15 AM EST" [ref=f121e3212]
+        - generic [ref=f121e3213]:
+          - heading "Your Bag" [level=2] [ref=f121e3214]
+          - generic [ref=f121e3215]:
+            - article [ref=f121e3216]:
+              - generic [ref=f121e3256]:
+                - generic [ref=f121e3257]:
+                  - heading "Classic Chicken Sandwich" [level=3] [ref=f121e3258]
+                  - paragraph [ref=f121e3259]: $5.99
+                - paragraph [ref=f121e3260]: Crispy chicken with classic toppings.
+                - generic [ref=f121e3261]:
+                  - link "Edit" [ref=f121e3262] [cursor=pointer]:
+                    - /url: /menu/picker/classic-sandwich?isEdit=true&isFromCart=true&cartLineId=cart-classic-sandwich&callbackUrl=%2Fbag
+                  - group "Quantity for Classic Chicken Sandwich" [ref=f121e3263]:
+                    - button "Decrement Quantity for Classic Chicken Sandwich" [disabled] [ref=f121e3264]
+                    - generic [ref=f121e3267]: "1"
+                    - button "Increment Quantity for Classic Chicken Sandwich" [ref=f121e3268]
+            - article [ref=f121e3271]:
+              - generic [ref=f121e3303]:
+                - generic [ref=f121e3304]:
+                  - heading "Cajun Fries" [level=3] [ref=f121e3305]
+                  - paragraph [ref=f121e3306]: $3.49
+                - paragraph [ref=f121e3307]: Seasoned Cajun fries.
+                - generic [ref=f121e3308]:
+                  - link "Edit" [ref=f121e3309] [cursor=pointer]:
+                    - /url: /menu/picker/fries?isEdit=true&isFromCart=true&cartLineId=cart-fries&callbackUrl=%2Fbag
+                  - group "Quantity for Cajun Fries" [ref=f121e3310]:
+                    - button "Decrement Quantity for Cajun Fries" [disabled] [ref=f121e3311]
+                    - generic [ref=f121e3314]: "1"
+                    - button "Increment Quantity for Cajun Fries" [ref=f121e3315]
+            - article [ref=f121e3318]:
+              - generic [ref=f121e3336]:
+                - generic [ref=f121e3337]:
+                  - heading "Honey Chicken Biscuit with Bacon and Cheese Combo" [level=3] [ref=f121e3338]
+                  - paragraph [ref=f121e3339]: $22.38
+                - list [ref=f121e3340]:
+                  - listitem [ref=f121e3341]: Regular Combo
+                  - listitem [ref=f121e3342]: "No"
+                  - listitem [ref=f121e3343]: Cajun Fries Side
+                  - listitem [ref=f121e3344]: Coca-Cola
+                - generic [ref=f121e3345]:
+                  - link "Edit" [ref=f121e3346] [cursor=pointer]:
+                    - /url: /menu/picker/honey-biscuit?isEdit=true&isFromCart=true&cartLineId=cart-honey-biscuit-ryc73r&callbackUrl=%2Fbag
+                  - group "Quantity for Honey Chicken Biscuit with Bacon and Cheese Combo" [ref=f121e3347]:
+                    - button "Decrement Quantity for Honey Chicken Biscuit with Bacon and Cheese Combo" [ref=f121e3348]
+                    - generic [ref=f121e3351]: "2"
+                    - button "Increment Quantity for Honey Chicken Biscuit with Bacon and Cheese Combo" [ref=f121e3352]
+          - generic [ref=f121e3355]:
+            - paragraph [ref=f121e3356]: Something Went Wrong
+            - paragraph [ref=f121e3357]: Unable to retrieve taxes and totals from this restaurant at this time.
+          - generic [ref=f121e3358]:
+            - checkbox "Include Utensils? Straws, Napkin, Fork" [ref=f121e3359]
+            - generic [ref=f121e3360]:
+              - generic [ref=f121e3361]: Include Utensils?
+              - generic [ref=f121e3362]: Straws, Napkin, Fork
+          - generic [ref=f121e3363]:
+            - button "Add Condiments" [ref=f121e3364]
+            - link "Return to Menu" [ref=f121e3365] [cursor=pointer]:
+              - /url: /menu
+        - generic [ref=f121e3366]:
+          - heading "Recommended for You" [level=2] [ref=f121e3367]
+          - generic [ref=f121e3368]:
+            - generic [ref=f121e3369]:
+              - paragraph [ref=f121e3381]: Small Dr Pepper®
+              - paragraph [ref=f121e3382]:
+                - text: 190 Cal ∙
+                - generic [ref=f121e3383]: +$2.49
+              - button "Add one Small Dr Pepper® to your bag?" [ref=f121e3384]
+            - generic [ref=f121e3387]:
+              - paragraph [ref=f121e3410]: 2 Cinnamon Apple Pies
+              - paragraph [ref=f121e3411]:
+                - text: 652 Cal ∙
+                - generic [ref=f121e3412]: +$2.58
+              - button "Add one 2 Cinnamon Apple Pies to your bag?" [ref=f121e3413]
+            - generic [ref=f121e3416]:
+              - paragraph [ref=f121e3439]: Strawberry Cream Cheese Pie
+              - paragraph [ref=f121e3440]:
+                - text: 300 Cal ∙
+                - generic [ref=f121e3441]: +$2.49
+              - button "Add one Strawberry Cream Cheese Pie to your bag?" [ref=f121e3442]
+            - generic [ref=f121e3445]:
+              - paragraph [ref=f121e3457]: Small Fanta® Strawberry
+              - paragraph [ref=f121e3458]:
+                - text: 220 Cal ∙
+                - generic [ref=f121e3459]: +$2.49
+              - button "Add one Small Fanta® Strawberry to your bag?" [ref=f121e3460]
+            - generic [ref=f121e3463]:
+              - paragraph [ref=f121e3475]: Chilled Premium Lemonade
+              - paragraph [ref=f121e3476]:
+                - text: 300 Cal ∙
+                - generic [ref=f121e3477]: +$4.69
+              - button "Add one Chilled Premium Lemonade to your bag?" [ref=f121e3478]
+            - generic [ref=f121e3481]:
+              - paragraph [ref=f121e3493]: Regular Unsweet Tea
+              - paragraph [ref=f121e3494]:
+                - text: 0 Cal ∙
+                - generic [ref=f121e3495]: +$3.09
+              - button "Add one Regular Unsweet Tea to your bag?" [ref=f121e3496]
+        - generic [ref=f121e3499]:
+          - heading "Optional Signup" [level=2] [ref=f121e3500]
+          - list [ref=f121e3501]:
+            - listitem [ref=f121e3502]: Earn points on every order
+            - listitem [ref=f121e3505]: Get freebies and exclusive offers
+            - listitem [ref=f121e3508]: Save your favorite orders
+            - listitem [ref=f121e3511]: Track rewards from any device
+          - textbox "Email address for rewards signup" [ref=f121e3515]:
+            - /placeholder: Email address
+          - paragraph [ref=f121e3516]: By entering an email and placing an order, you also agree to create an account and to the Rewards Terms.
+        - generic [ref=f121e3517]:
+          - heading "Select Payment Method" [level=2] [ref=f121e3518]
+          - paragraph [ref=f121e3519]: Order with
+          - generic [ref=f121e3520]:
+            - button "PayPal" [disabled] [ref=f121e3521]
+            - button "Credit Card" [disabled] [ref=f121e3522]
+            - button "Gift Card" [disabled] [ref=f121e3523]
+          - generic [ref=f121e3524]:
+            - paragraph [ref=f121e3525]: Something Went Wrong
+            - paragraph [ref=f121e3526]: Unable to retrieve taxes and totals from this restaurant at this time.
+          - paragraph [ref=f121e3527]: By placing an order, you agree to the Privacy Policy, Mobile Order and Payment Terms, and Terms of Service. No changes to the order can be made after placing your order.
+  - status [ref=f121e3528]: Bag updated.

@@ -1,0 +1,241 @@
+- generic [active] [ref=f134e1]:
+  - banner [ref=f134e2]:
+    - generic [ref=f134e3]:
+      - generic [ref=f134e4]:
+        - button "Open navigation menu" [ref=f134e5]
+        - navigation "Main navigation" [ref=f134e9]:
+          - link "Menu" [ref=f134e10] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=f134e12] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=f134e13] [cursor=pointer]:
+            - /url: /offers
+      - link "Crunchicks Home" [ref=f134e14] [cursor=pointer]:
+        - /url: /
+        - generic "Crunchicks" [ref=f134e15]
+      - generic [ref=f134e17]:
+        - link "Rewards" [ref=f134e18] [cursor=pointer]:
+          - /url: /rewards
+        - button "Sign Up" [ref=f134e19]
+        - link "View shopping bag" [ref=f134e20] [cursor=pointer]:
+          - /url: /bag
+          - text: Bag
+  - main [ref=f134e23]:
+    - dialog "Classic Chicken Sandwich Combo" [ref=f134e26]:
+      - button "Close Window" [ref=f134e27]
+      - generic [ref=f134e70]:
+        - heading "Classic Chicken Sandwich Combo" [level=1] [ref=f134e71]
+        - paragraph [ref=f134e72]: $9.99 ∙ 602 - 2,326 Cal
+        - paragraph [ref=f134e73]: A juicy chicken breast fillet marinated in Popeyes seasonings, hand battered and breaded in our buttermilk system, fried until golden brown. Sandwiched between two buttery toasted brioche buns, topped with our barrel cured pickle slices, classic mayo, and your choice of one of our signature spreads.
+        - generic [ref=f134e74]:
+          - heading "Choose Your Meal" [level=2] [ref=f134e75]
+          - generic [ref=f134e76]:
+            - button "A La Carte" [ref=f134e77]:
+              - generic [ref=f134e118]: Sandwich Only
+            - button "Regular Combo" [ref=f134e119]:
+              - generic [ref=f134e153]: 1 Regular Side & 1 Regular Drink
+            - button "Large Combo" [ref=f134e154]:
+              - generic [ref=f134e188]: 2 Regular Sides & 1 Large Drink
+        - generic [ref=f134e189]:
+          - heading "Pickle" [level=2] [ref=f134e190]
+          - paragraph [ref=f134e191]: 1 Cal
+          - radiogroup "1 Cal" [ref=f134e192]:
+            - radio "No" [ref=f134e193]
+            - radio "Light" [ref=f134e194]
+            - radio "Regular" [ref=f134e195]
+            - radio "Extra" [ref=f134e196]
+        - generic [ref=f134e197]:
+          - heading "Mayo" [level=2] [ref=f134e198]
+          - paragraph [ref=f134e199]: 206 Cal
+          - radiogroup "206 Cal" [ref=f134e200]:
+            - radio "No" [ref=f134e201]
+            - radio "Light" [ref=f134e202]
+            - radio "Regular" [ref=f134e203]
+            - radio "Extra" [ref=f134e204]
+        - generic [ref=f134e205]:
+          - heading "Bacon" [level=2] [ref=f134e206]
+          - paragraph [ref=f134e207]: 0 Cal
+          - radiogroup "0 Cal" [ref=f134e208]:
+            - radio "No" [ref=f134e209]
+            - radio "Yes" [ref=f134e210]
+        - generic [ref=f134e211]:
+          - heading "Cheese" [level=2] [ref=f134e212]
+          - paragraph [ref=f134e213]: 0 Cal
+          - radiogroup "0 Cal" [ref=f134e214]:
+            - radio "No" [ref=f134e215]
+            - radio "Yes" [ref=f134e216]
+        - generic [ref=f134e217]:
+          - heading "Choose Your Side" [level=2] [ref=f134e218]
+          - paragraph [ref=f134e219]: Make it a family side for $3.00
+          - generic [ref=f134e220]:
+            - button "Cajun Fries, 270 calories" [ref=f134e221]:
+              - generic [ref=f134e253]: Cajun Fries
+              - generic [ref=f134e254]: 270 Cal
+            - button "Red Beans & Rice, 260 calories" [ref=f134e255]:
+              - generic [ref=f134e287]: Red Beans & Rice
+              - generic [ref=f134e288]: 260 Cal
+            - button "Mashed Potatoes with Cajun Gravy, 110 calories" [ref=f134e289]:
+              - generic [ref=f134e321]: Mashed Potatoes with Cajun Gravy
+              - generic [ref=f134e322]: 110 Cal
+            - button "Coleslaw, 160 calories" [ref=f134e323]:
+              - generic [ref=f134e355]: Coleslaw
+              - generic [ref=f134e356]: 160 Cal
+            - button "Homestyle Mac & Cheese, 280 calories, +$0.50" [ref=f134e357]:
+              - generic [ref=f134e389]: Homestyle Mac & Cheese
+              - generic [ref=f134e390]: 280 Cal ∙ +$0.50
+        - generic [ref=f134e391]:
+          - heading "Choose Your Drink" [level=2] [ref=f134e392]
+          - paragraph [ref=f134e393]: Make it large for $1.50
+          - generic [ref=f134e394]:
+            - button "Chilled Pineapple Premium Lemonade, 420 calories, +$1.70" [ref=f134e395]:
+              - generic [ref=f134e407]: Chilled Pineapple Premium Lemonade
+              - generic [ref=f134e408]: 420 Cal ∙ +$1.70
+            - button "Frozen Pineapple Premium Lemonade, 550 calories, +$1.70" [ref=f134e409]:
+              - generic [ref=f134e421]: Frozen Pineapple Premium Lemonade
+              - generic [ref=f134e422]: 550 Cal ∙ +$1.70
+            - button "Pineapple Sweet Tea, 220 calories" [ref=f134e423]:
+              - generic [ref=f134e435]: Pineapple Sweet Tea
+              - generic [ref=f134e436]: 220 Cal
+            - button "Pineapple Unsweet Tea, 80 calories" [ref=f134e437]:
+              - generic [ref=f134e449]: Pineapple Unsweet Tea
+              - generic [ref=f134e450]: 80 Cal
+            - button "Coca-Cola, 270 calories" [ref=f134e451]:
+              - generic [ref=f134e463]: Coca-Cola
+              - generic [ref=f134e464]: 270 Cal
+            - button "Sprite, 260 calories" [ref=f134e465]:
+              - generic [ref=f134e477]: Sprite
+              - generic [ref=f134e478]: 260 Cal
+            - button "Cane Sweeeet Iced Tea, 180 calories" [ref=f134e479]:
+              - generic [ref=f134e491]: Cane Sweeeet Iced Tea
+              - generic [ref=f134e492]: 180 Cal
+            - button "Dr Pepper, 260 calories" [ref=f134e493]:
+              - generic [ref=f134e505]: Dr Pepper
+              - generic [ref=f134e506]: 260 Cal
+            - button "Fanta Strawberry, 300 calories" [ref=f134e507]:
+              - generic [ref=f134e519]: Fanta Strawberry
+              - generic [ref=f134e520]: 300 Cal
+            - button "Minute Maid Lemonade, 270 calories" [ref=f134e521]:
+              - generic [ref=f134e533]: Minute Maid Lemonade
+              - generic [ref=f134e534]: 270 Cal
+            - button "Diet Coke" [ref=f134e535]
+            - button "Hi-C Flashin’ Fruit Punch, 330 calories" [ref=f134e548]:
+              - generic [ref=f134e560]: Hi-C Flashin’ Fruit Punch
+              - generic [ref=f134e561]: 330 Cal
+        - generic [ref=f134e562]:
+          - heading "Recommended for You" [level=2] [ref=f134e563]
+          - generic [ref=f134e564]:
+            - generic [ref=f134e565]:
+              - paragraph [ref=f134e597]: Family Homestyle Mac & Cheese
+              - paragraph [ref=f134e598]: 850 Cal ∙ +$7.99
+              - button "Add one Family Homestyle Mac & Cheese to your bag?" [ref=f134e599]
+            - generic [ref=f134e602]:
+              - paragraph [ref=f134e614]: Large Diet Coke
+              - paragraph [ref=f134e615]: 0 Cal ∙ +$5.29
+              - button "Add one Large Diet Coke to your bag?" [ref=f134e616]
+            - generic [ref=f134e619]:
+              - paragraph [ref=f134e631]: Small Coca-Cola
+              - paragraph [ref=f134e632]: 200 Cal ∙ +$2.49
+              - button "Add one Small Coca-Cola to your bag?" [ref=f134e633]
+            - generic [ref=f134e636]:
+              - paragraph [ref=f134e644]: 3 Jalapeño Peppers
+              - paragraph [ref=f134e645]: 5 Cal ∙ +$1.19
+              - button "Add one 3 Jalapeño Peppers to your bag?" [ref=f134e646]
+            - generic [ref=f134e649]:
+              - paragraph [ref=f134e681]: Family Cajun Fries
+              - paragraph [ref=f134e682]: 740 Cal ∙ +$6.99
+              - button "Add one Family Cajun Fries to your bag?" [ref=f134e683]
+            - generic [ref=f134e686]:
+              - paragraph [ref=f134e709]: Cinnamon Apple Pie
+              - paragraph [ref=f134e710]: 280 Cal ∙ +$1.99
+              - button "Add one Cinnamon Apple Pie to your bag?" [ref=f134e711]
+        - group [ref=f134e714]:
+          - generic "Nutrition and Allergen Information" [ref=f134e715] [cursor=pointer]
+        - generic [ref=f134e718]:
+          - heading "Additional Information" [level=2] [ref=f134e719]
+          - paragraph [ref=f134e720]: Product availability, prices, offers and discounts may vary from restaurant to restaurant. This is a frontend preview, so no order is placed and no payment is processed.
+          - paragraph [ref=f134e721]:
+            - text: For additional nutrition or allergen information,
+            - link "click here" [ref=f134e722] [cursor=pointer]:
+              - /url: /nutritional-information
+            - text: .
+      - generic [ref=f134e723]:
+        - group "Product quantity" [ref=f134e724]:
+          - button "Decrement Product quantity" [disabled] [ref=f134e725]
+          - generic [ref=f134e728]: "1"
+          - button "Increment Product quantity" [ref=f134e729]
+        - button "Add to Bag - $9.99" [ref=f134e732]
+  - contentinfo [ref=f134e733]:
+    - generic [ref=f134e734]:
+      - generic [ref=f134e735]:
+        - generic [ref=f134e736]:
+          - link "Crunchicks Home" [ref=f134e737] [cursor=pointer]:
+            - /url: /
+            - generic "Crunchicks" [ref=f134e738]
+          - paragraph [ref=f134e740]: Love that chicken from Crunchicks. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f134e741]:
+            - img "Facebook" [ref=f134e742]: f
+            - img "Instagram" [ref=f134e743]: â—Ž
+            - img "YouTube" [ref=f134e744]: â–¶
+            - img "X" [ref=f134e745]: "ð\x9d•\x8f"
+        - navigation "Footer navigation" [ref=f134e746]:
+          - generic [ref=f134e747]:
+            - heading "Order" [level=2] [ref=f134e748]
+            - generic [ref=f134e749]:
+              - link "Menu" [ref=f134e750] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f134e751] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f134e752] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f134e753] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f134e754] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f134e755]:
+            - heading "Company" [level=2] [ref=f134e756]
+            - generic [ref=f134e757]:
+              - link "Our Story" [ref=f134e758] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f134e759] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f134e760] [cursor=pointer]:
+                - /url: /foundation
+              - link "Franchise" [ref=f134e761] [cursor=pointer]:
+                - /url: /franchise
+          - generic [ref=f134e762]:
+            - heading "Support" [level=2] [ref=f134e763]
+            - generic [ref=f134e764]:
+              - link "FAQs" [ref=f134e765] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f134e766] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f134e767] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Accessibility" [ref=f134e768] [cursor=pointer]:
+                - /url: /accessibility-statement
+          - generic [ref=f134e769]:
+            - heading "Legal" [level=2] [ref=f134e770]
+            - generic [ref=f134e771]:
+              - link "Terms of Service" [ref=f134e772] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f134e773] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Delivery Terms" [ref=f134e774] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Sitemap" [ref=f134e775] [cursor=pointer]:
+                - /url: /sitemap
+      - generic [ref=f134e776]:
+        - generic [ref=f134e777]:
+          - generic [ref=f134e778]:
+            - link "Terms of Service" [ref=f134e779] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f134e780] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Accessibility" [ref=f134e781] [cursor=pointer]:
+              - /url: /accessibility-statement
+            - link "Sitemap" [ref=f134e782] [cursor=pointer]:
+              - /url: /sitemap
+          - paragraph [ref=f134e783]: Â© 2026 Crunchicks Restaurant Platform Reconstruction
+        - paragraph [ref=f134e784]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - button "Open Next.js Dev Tools" [ref=f134e790] [cursor=pointer]
+  - alert [ref=f134e794]

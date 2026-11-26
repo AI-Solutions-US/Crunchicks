@@ -1,0 +1,192 @@
+- generic [active] [ref=f41e1]:
+  - banner [ref=f41e2]:
+    - generic [ref=f41e3]:
+      - generic [ref=f41e4]:
+        - button "Open navigation menu" [ref=f41e5]
+        - navigation "Main navigation" [ref=f41e9]:
+          - link "Menu" [ref=f41e10] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=f41e11] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=f41e12] [cursor=pointer]:
+            - /url: /offers
+      - link "Popeyes Home" [ref=f41e13] [cursor=pointer]:
+        - /url: /
+        - generic "Popeyes Louisiana Kitchen" [ref=f41e14]:
+          - generic [ref=f41e15]: Popeyes
+          - generic [ref=f41e16]: Louisiana Kitchen
+      - generic [ref=f41e17]:
+        - link "Rewards" [ref=f41e18] [cursor=pointer]:
+          - /url: /rewards
+        - link "Sign Up" [ref=f41e19] [cursor=pointer]:
+          - /url: /signup
+        - link "View shopping bag" [ref=f41e20] [cursor=pointer]:
+          - /url: /cart
+          - text: Bag
+  - main [ref=f41e24]:
+    - generic [ref=f41e25]:
+      - navigation "Rewards sections" [ref=f41e26]:
+        - generic [ref=f41e27]:
+          - link "Freebies" [ref=f41e28] [cursor=pointer]:
+            - /url: "#freebies"
+          - link "Rewards" [ref=f41e29] [cursor=pointer]:
+            - /url: "#rewards"
+          - link "How it Works" [ref=f41e30] [cursor=pointer]:
+            - /url: "#how-it-works"
+          - link "FAQ" [ref=f41e31] [cursor=pointer]:
+            - /url: "#faq"
+      - generic [ref=f41e34]:
+        - paragraph [ref=f41e35]: Rewards
+        - heading "Dig in to delicious rewards" [level=1] [ref=f41e36]
+        - paragraph [ref=f41e37]: Earn points on every order and turn them into free Popeyes favorites.
+        - generic [ref=f41e38]:
+          - button "Join Popeyes Rewards" [ref=f41e39]
+          - button "Already have an account? Sign in" [ref=f41e40]
+      - generic [ref=f41e76]:
+        - paragraph [ref=f41e77]: Freebies
+        - heading "Feeling the love? Us too!" [level=2] [ref=f41e78]
+        - paragraph [ref=f41e79]: FREE treat on us now with a $5 minimum purchase.
+        - generic [ref=f41e80]:
+          - generic [ref=f41e81]:
+            - paragraph [ref=f41e104]: Cinnamon Apple Pie
+            - generic [ref=f41e105]: Free
+          - generic [ref=f41e106]:
+            - paragraph [ref=f41e118]: Small Drink
+            - generic [ref=f41e119]: Free
+          - generic [ref=f41e120]:
+            - paragraph [ref=f41e152]: Regular Fries
+            - generic [ref=f41e153]: Free
+        - link "Order Now" [ref=f41e154] [cursor=pointer]:
+          - /url: /menu
+      - generic [ref=f41e155]:
+        - generic [ref=f41e156]:
+          - generic [ref=f41e157]:
+            - paragraph [ref=f41e158]: How it works
+            - heading "$1 = 10 Points" [level=2] [ref=f41e159]
+            - paragraph [ref=f41e160]: Dig in and let the rewards roll in!
+            - paragraph [ref=f41e161]: Earn points on eligible purchases, then redeem them for free sides, sandwiches, chicken and more.
+            - link "Sign Up" [ref=f41e162] [cursor=pointer]:
+              - /url: /signup
+          - generic [ref=f41e163]:
+            - generic [ref=f41e164]:
+              - paragraph [ref=f41e182]: Biscuit
+              - paragraph [ref=f41e183]: + 100 pts
+            - generic [ref=f41e184]:
+              - paragraph [ref=f41e216]: Regular Side
+              - paragraph [ref=f41e217]: + 150 pts
+        - list [ref=f41e218]:
+          - listitem [ref=f41e219]:
+            - paragraph [ref=f41e220]: "01"
+            - heading "Join" [level=3] [ref=f41e221]
+            - paragraph [ref=f41e222]: Create a rewards account to start earning.
+          - listitem [ref=f41e223]:
+            - paragraph [ref=f41e224]: "02"
+            - heading "Earn" [level=3] [ref=f41e225]
+            - paragraph [ref=f41e226]: Collect 10 points for every $1 you spend.
+          - listitem [ref=f41e227]:
+            - paragraph [ref=f41e228]: "03"
+            - heading "Redeem" [level=3] [ref=f41e229]
+            - paragraph [ref=f41e230]: Trade points for free menu favorites.
+      - generic [ref=f41e232]:
+        - heading "Ways to redeem" [level=2] [ref=f41e233]
+        - paragraph [ref=f41e234]: Save up points and pick your favorite reward.
+        - generic [ref=f41e235]:
+          - article [ref=f41e236]:
+            - paragraph [ref=f41e268]: 150 points
+            - heading "Free side" [level=3] [ref=f41e269]
+            - paragraph [ref=f41e270]: Redeem points for a regular side on a future order.
+          - article [ref=f41e271]:
+            - paragraph [ref=f41e311]: 300 points
+            - heading "Free sandwich" [level=3] [ref=f41e312]
+            - paragraph [ref=f41e313]: Save up for a classic chicken sandwich reward.
+          - article [ref=f41e314]:
+            - paragraph [ref=f41e337]: 450 points
+            - heading "Free 2Pc chicken" [level=3] [ref=f41e338]
+            - paragraph [ref=f41e339]: Trade your points for two pieces of signature chicken.
+      - generic [ref=f41e341]:
+        - heading "Frequently asked questions" [level=2] [ref=f41e342]
+        - generic [ref=f41e343]:
+          - group [ref=f41e344]:
+            - generic "How do I earn points?" [ref=f41e345] [cursor=pointer]
+          - group [ref=f41e348]:
+            - generic "When can I redeem my points?" [ref=f41e349] [cursor=pointer]
+          - group [ref=f41e352]:
+            - generic "Is my rewards account real?" [ref=f41e353] [cursor=pointer]
+          - group [ref=f41e356]:
+            - generic "Do rewards expire?" [ref=f41e357] [cursor=pointer]
+  - contentinfo [ref=f41e360]:
+    - generic [ref=f41e361]:
+      - generic [ref=f41e362]:
+        - generic [ref=f41e363]:
+          - link "Popeyes Home" [ref=f41e364] [cursor=pointer]:
+            - /url: /
+            - generic "Popeyes Louisiana Kitchen" [ref=f41e365]:
+              - generic [ref=f41e366]: Popeyes
+              - generic [ref=f41e367]: Louisiana Kitchen
+          - paragraph [ref=f41e368]: Love that chicken from Popeyes. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f41e369]:
+            - img "Facebook" [ref=f41e370]: f
+            - img "Instagram" [ref=f41e371]: ◎
+            - img "YouTube" [ref=f41e372]: ▶
+            - img "X" [ref=f41e373]: 𝕏
+        - navigation "Footer navigation" [ref=f41e374]:
+          - generic [ref=f41e375]:
+            - heading "Order" [level=2] [ref=f41e376]
+            - generic [ref=f41e377]:
+              - link "Menu" [ref=f41e378] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f41e379] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f41e380] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f41e381] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f41e382] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f41e383]:
+            - heading "Company" [level=2] [ref=f41e384]
+            - generic [ref=f41e385]:
+              - link "Our Story" [ref=f41e386] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f41e387] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f41e388] [cursor=pointer]:
+                - /url: /foundation
+              - link "Franchise" [ref=f41e389] [cursor=pointer]:
+                - /url: /franchise
+          - generic [ref=f41e390]:
+            - heading "Support" [level=2] [ref=f41e391]
+            - generic [ref=f41e392]:
+              - link "FAQs" [ref=f41e393] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f41e394] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f41e395] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Accessibility" [ref=f41e396] [cursor=pointer]:
+                - /url: /accessibility-statement
+          - generic [ref=f41e397]:
+            - heading "Legal" [level=2] [ref=f41e398]
+            - generic [ref=f41e399]:
+              - link "Terms of Service" [ref=f41e400] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f41e401] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Delivery Terms" [ref=f41e402] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Sitemap" [ref=f41e403] [cursor=pointer]:
+                - /url: /sitemap
+      - generic [ref=f41e404]:
+        - generic [ref=f41e405]:
+          - generic [ref=f41e406]:
+            - link "Terms of Service" [ref=f41e407] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f41e408] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Accessibility" [ref=f41e409] [cursor=pointer]:
+              - /url: /accessibility-statement
+            - link "Sitemap" [ref=f41e410] [cursor=pointer]:
+              - /url: /sitemap
+          - paragraph [ref=f41e411]: © 2026 Popeyes Restaurant Platform Reconstruction
+        - paragraph [ref=f41e412]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - button "Open Next.js Dev Tools" [ref=f41e418] [cursor=pointer]
