@@ -1,7 +1,12 @@
+import type { ReactNode } from "react";
+
 type FoodIllustrationProps = {
   variant?: string;
   className?: string;
+  exploded?: boolean;
 };
+
+export const explodableVariants = ["sandwich"];
 
 const shadow = (cx = 320, cy = 356, rx = 190, ry = 28) => (
   <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#2c1a0e" opacity=".09" />
@@ -77,23 +82,61 @@ function CrispyMarks({ x = 0, y = 0 }: { x?: number; y?: number }) {
   );
 }
 
-function Sandwich({ double = false }: { double?: boolean }) {
+function ExplodeLayer({
+  exploded,
+  offset,
+  label,
+  labelY,
+  children,
+}: {
+  exploded: boolean;
+  offset: number;
+  label?: string;
+  labelY?: number;
+  children: ReactNode;
+}) {
+  return (
+    <g
+      className="explode-layer"
+      style={{ transform: exploded ? `translateY(${offset}px)` : undefined }}
+    >
+      {children}
+      {label && labelY !== undefined ? (
+        <g className="explode-label" style={{ opacity: exploded ? 1 : 0 }}>
+          <path d={`M446 ${labelY} H466`} stroke="#8a4b16" strokeWidth="2" strokeDasharray="4 4" />
+          <circle cx="446" cy={labelY} r="4" fill="#8a4b16" />
+          <text x="472" y={labelY + 8} fontSize="24" fontWeight="700" fill="#3d2414">
+            {label}
+          </text>
+        </g>
+      ) : null}
+    </g>
+  );
+}
+
+function Sandwich({ double = false, exploded = false }: { double?: boolean; exploded?: boolean }) {
   return (
     <>
       {shadow()}
-      <Paper />
-      <path
-        d="M200 322 Q320 360 440 322 L424 346 Q320 382 216 346 Z"
-        fill="url(#bun-bottom)"
-      />
-      <path
-        d="M203 272 Q220 232 260 240 Q280 222 316 238 Q344 222 372 240 Q404 230 424 260 Q442 278 430 294 Q386 316 320 316 Q252 316 207 296 Z"
-        fill="url(#gold)"
-        stroke="#c46b13"
-        strokeWidth="2"
-      />
-      <CrispyMarks x={224} y={252} />
-      <CrispyMarks x={314} y={266} />
+      <g className="explode-label" style={{ opacity: exploded ? 0 : 1 }}>
+        <Paper />
+      </g>
+      <ExplodeLayer exploded={exploded} offset={50} label="Bottom bun" labelY={344}>
+        <path
+          d="M200 322 Q320 360 440 322 L424 346 Q320 382 216 346 Z"
+          fill="url(#bun-bottom)"
+        />
+      </ExplodeLayer>
+      <ExplodeLayer exploded={exploded} offset={0} label="Fillet" labelY={284}>
+        <path
+          d="M203 272 Q220 232 260 240 Q280 222 316 238 Q344 222 372 240 Q404 230 424 260 Q442 278 430 294 Q386 316 320 316 Q252 316 207 296 Z"
+          fill="url(#gold)"
+          stroke="#c46b13"
+          strokeWidth="2"
+        />
+        <CrispyMarks x={224} y={252} />
+        <CrispyMarks x={314} y={266} />
+      </ExplodeLayer>
       {double && (
         <path
           d="M196 250 Q214 210 254 220 Q276 200 312 218 Q344 200 374 220 Q408 210 430 244 Q444 264 430 280 Q386 302 320 302 Q250 302 202 280 Z"
@@ -102,22 +145,26 @@ function Sandwich({ double = false }: { double?: boolean }) {
           strokeWidth="2"
         />
       )}
-      <g fill="#57802e">
-        <ellipse cx="266" cy="300" rx="26" ry="9" transform="rotate(-4 266 300)" />
-        <ellipse cx="330" cy="304" rx="28" ry="9" transform="rotate(3 330 304)" />
-        <ellipse cx="392" cy="298" rx="24" ry="8" transform="rotate(-3 392 298)" />
-      </g>
-      <path
-        d="M196 258 Q212 198 320 190 Q428 198 444 258 Q384 282 320 282 Q256 282 196 258 Z"
-        fill="url(#bun-top)"
-        stroke="#a85e27"
-        strokeWidth="2"
-      />
-      <g fill="#fff2d2" opacity=".45">
-        <ellipse cx="262" cy="226" rx="42" ry="12" />
-        <ellipse cx="370" cy="220" rx="36" ry="10" />
-      </g>
-      <SesameSeeds />
+      <ExplodeLayer exploded={exploded} offset={-100} label="Pickles" labelY={300}>
+        <g fill="#57802e">
+          <ellipse cx="266" cy="300" rx="26" ry="9" transform="rotate(-4 266 300)" />
+          <ellipse cx="330" cy="304" rx="28" ry="9" transform="rotate(3 330 304)" />
+          <ellipse cx="392" cy="298" rx="24" ry="8" transform="rotate(-3 392 298)" />
+        </g>
+      </ExplodeLayer>
+      <ExplodeLayer exploded={exploded} offset={-150} label="Top bun" labelY={236}>
+        <path
+          d="M196 258 Q212 198 320 190 Q428 198 444 258 Q384 282 320 282 Q256 282 196 258 Z"
+          fill="url(#bun-top)"
+          stroke="#a85e27"
+          strokeWidth="2"
+        />
+        <g fill="#fff2d2" opacity=".45">
+          <ellipse cx="262" cy="226" rx="42" ry="12" />
+          <ellipse cx="370" cy="220" rx="36" ry="10" />
+        </g>
+        <SesameSeeds />
+      </ExplodeLayer>
     </>
   );
 }
@@ -446,12 +493,12 @@ function HeroSpread() {
   );
 }
 
-function VariantArt({ variant }: { variant: string }) {
+function VariantArt({ variant, exploded }: { variant: string; exploded: boolean }) {
   switch (variant) {
     case "spicy-sandwich":
       return <Sandwich double />;
     case "sandwich":
-      return <Sandwich />;
+      return <Sandwich exploded={exploded} />;
     case "biscuit":
     case "pie":
       return variant === "pie" ? <Pie /> : <Biscuit />;
@@ -484,7 +531,11 @@ function VariantArt({ variant }: { variant: string }) {
   }
 }
 
-export function FoodIllustration({ variant = "chicken", className = "" }: FoodIllustrationProps) {
+export function FoodIllustration({
+  variant = "chicken",
+  className = "",
+  exploded = false,
+}: FoodIllustrationProps) {
   return (
     <div className={`overflow-hidden ${className}`} aria-hidden="true">
       <svg viewBox="0 0 640 460" className="h-full w-full" preserveAspectRatio="xMidYMid meet" role="presentation">
@@ -512,7 +563,7 @@ export function FoodIllustration({ variant = "chicken", className = "" }: FoodIl
             <stop offset="100%" stopColor="#e8e2d9" />
           </linearGradient>
         </defs>
-        <VariantArt variant={variant} />
+        <VariantArt variant={variant} exploded={exploded} />
       </svg>
     </div>
   );

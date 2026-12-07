@@ -1,6 +1,9 @@
 import Link from "next/link";
-import { useEffect, useRef } from "react";
-import { FoodIllustration } from "@/src/components/shared/FoodIllustration";
+import { useEffect, useRef, useState } from "react";
+import {
+  FoodIllustration,
+  explodableVariants,
+} from "@/src/components/shared/FoodIllustration";
 import { Icon } from "@/src/components/shared/Icon";
 import { QuantityStepper } from "@/src/components/ui/QuantityStepper";
 import type {
@@ -162,6 +165,8 @@ export function ProductCustomizationPresenter({
   onDismissValidation,
 }: ProductCustomizationPresenterProps) {
   const okayRef = useRef<HTMLButtonElement>(null);
+  const [exploded, setExploded] = useState(false);
+  const canExplode = explodableVariants.includes(customization.product.art);
 
   useEffect(() => {
     if (missingGroups.length > 0) okayRef.current?.focus();
@@ -176,7 +181,18 @@ export function ProductCustomizationPresenter({
         <FoodIllustration
           variant={customization.product.art}
           className="h-full w-full bg-white [&_svg]:scale-110"
+          exploded={canExplode && exploded}
         />
+        {canExplode ? (
+          <button
+            type="button"
+            onClick={() => setExploded((value) => !value)}
+            aria-pressed={exploded}
+            className="absolute bottom-3 left-3 min-h-9 rounded-full border border-brand bg-white px-4 text-xs font-bold text-brand shadow-sm transition-colors hover:bg-brand hover:text-white aria-pressed:bg-brand aria-pressed:text-white"
+          >
+            {exploded ? "Assembled view" : "Exploded view"}
+          </button>
+        ) : null}
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-8 pt-4 md:px-8">
