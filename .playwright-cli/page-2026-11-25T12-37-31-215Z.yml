@@ -1,0 +1,303 @@
+- generic [ref=f118e1]:
+  - banner [ref=f118e86]:
+    - generic [ref=f118e87]:
+      - generic [ref=f118e88]:
+        - button "Open navigation menu" [ref=f118e89]
+        - navigation "Main navigation" [ref=f118e93]:
+          - link "Menu" [ref=f118e94] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=f118e95] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=f118e97] [cursor=pointer]:
+            - /url: /offers
+      - link "Crunchicks Home" [ref=f118e98] [cursor=pointer]:
+        - /url: /
+        - generic "Crunchicks" [ref=f118e99]
+      - generic [ref=f118e101]:
+        - link "Rewards" [ref=f118e102] [cursor=pointer]:
+          - /url: /rewards
+        - button "Sign Up" [ref=f118e103]
+        - link "View shopping bag" [ref=f118e104] [cursor=pointer]:
+          - /url: /bag
+          - text: Bag
+  - main [ref=f118e107]:
+    - dialog "Find a Location" [ref=f118e109]:
+      - generic [ref=f118e110]:
+        - heading "Find a Location" [level=1] [ref=f118e111]
+        - paragraph [ref=f118e112]: Restaurant changes may affect prices or availability.
+        - button "Close location finder" [ref=f118e113]
+        - group "Fulfillment mode" [ref=f118e116]:
+          - button "Pick Up" [pressed] [ref=f118e117]
+          - button "Delivery" [ref=f118e118]
+      - generic [ref=f118e119]:
+        - generic [ref=f118e120]:
+          - generic "Mock map of nearby restaurants" [ref=f118e121]:
+            - button "Select Crunchicks 7th Ave on map" [ref=f118e128]:
+              - generic [ref=f118e129]: 358 7th Ave
+            - button "Select Crunchicks 6th Ave on map" [ref=f118e130]:
+              - generic [ref=f118e131]: 1150 6th Ave
+            - button "Select Crunchicks W 40th St on map" [ref=f118e132]:
+              - generic [ref=f118e133]: 240 W 40th St
+            - button "Select Crunchicks E 23rd St on map" [ref=f118e134]:
+              - generic [ref=f118e135]: 14 E 23rd St
+            - button "Select Crunchicks Broadway on map" [ref=f118e136]:
+              - generic [ref=f118e137]: 1530 Broadway
+            - button "Select Crunchicks 8th Avenue on map" [ref=f118e138]:
+              - generic [ref=f118e139]: 252 8th Avenue
+            - button "Select Crunchicks 3rd Ave on map" [ref=f118e140]:
+              - generic [ref=f118e141]: 800 3rd Ave
+            - button "Select Crunchicks E 14th St on map" [ref=f118e142]:
+              - generic [ref=f118e143]: 34 E 14th St
+            - button "Select Crunchicks 8th Avenue South on map" [ref=f118e144]:
+              - generic [ref=f118e145]: 934 8th Ave
+            - button "Select Crunchicks E 14th East on map" [ref=f118e146]:
+              - generic [ref=f118e147]: 444 E 14th St
+            - button "Select Crunchicks E 10th St on map" [ref=f118e148]:
+              - generic [ref=f118e149]: 240 E 10th St
+            - button "Select Crunchicks Lexington Ave on map" [ref=f118e150]:
+              - generic [ref=f118e151]: 75 Lexington Ave
+            - button "Select Crunchicks Broadway Astoria on map" [ref=f118e152]:
+              - generic [ref=f118e153]: 29-13 Broadway
+            - button "Select Crunchicks W 125th St on map" [ref=f118e154]:
+              - generic [ref=f118e155]: 165 W 125th St
+            - button "Select Crunchicks 235th St on map" [ref=f118e156]:
+              - generic [ref=f118e157]: 40-24 235th St
+          - generic [ref=f118e158]:
+            - generic [ref=f118e159]:
+              - textbox "Search for a location" [ref=f118e160]: Nearby locations
+              - button "Search location" [ref=f118e161]
+            - list [ref=f118e164]:
+              - listitem [ref=f118e165]:
+                - button "Nearby locations, NY, USA" [ref=f118e166]
+          - button "Near me" [active] [ref=f118e169]
+          - status [ref=f118e172]: Using a mock location nearby. No device location is requested.
+        - generic [ref=f118e173]:
+          - generic [ref=f118e174]:
+            - heading "Nearby locations" [level=2] [ref=f118e175]
+            - generic [ref=f118e176]: 15 found
+          - list [ref=f118e177]:
+            - listitem [ref=f118e178]:
+              - generic [ref=f118e179]:
+                - generic [ref=f118e180]:
+                  - heading "Crunchicks 7th Ave" [level=3] [ref=f118e181]
+                  - paragraph [ref=f118e182]: 358 7th AveNew York, NY 10001
+                  - paragraph [ref=f118e183]: Currently Closed • Order Ahead 10:30 AM - 11:00 PM EST
+                  - paragraph [ref=f118e184]: 0.3 miles away
+                  - link "Health ratings" [ref=f118e185] [cursor=pointer]:
+                    - /url: /support
+                - button "Pick Up Here" [ref=f118e186]
+            - listitem [ref=f118e187]:
+              - generic [ref=f118e188]:
+                - generic [ref=f118e189]:
+                  - heading "Crunchicks 6th Ave" [level=3] [ref=f118e190]
+                  - paragraph [ref=f118e191]: 1150 6th AveNew York, NY 10036
+                  - paragraph [ref=f118e192]: Currently Closed • Order Ahead 10:00 AM - 3:00 AM EST
+                  - paragraph [ref=f118e193]: 0.4 miles away
+                  - link "Health ratings" [ref=f118e194] [cursor=pointer]:
+                    - /url: /support
+                - button "Pick Up Here" [ref=f118e195]
+            - listitem [ref=f118e196]:
+              - generic [ref=f118e197]:
+                - generic [ref=f118e198]:
+                  - heading "Crunchicks W 40th St" [level=3] [ref=f118e199]
+                  - paragraph [ref=f118e200]: 240 W 40th StNew York, NY 10018
+                  - paragraph [ref=f118e201]: Currently Closed • Order Ahead 10:30 AM - 4:00 AM EST
+                  - paragraph [ref=f118e202]: 0.5 miles away
+                  - link "Health ratings" [ref=f118e203] [cursor=pointer]:
+                    - /url: /support
+                - button "Pick Up Here" [ref=f118e204]
+            - listitem [ref=f118e205]:
+              - generic [ref=f118e206]:
+                - generic [ref=f118e207]:
+                  - heading "Crunchicks E 23rd St" [level=3] [ref=f118e208]
+                  - paragraph [ref=f118e209]: 14 E 23rd StNew York, NY 10010
+                  - paragraph [ref=f118e210]: Currently Closed • Order Ahead 10:00 AM - 1:00 AM EST
+                  - paragraph [ref=f118e211]: 0.5 miles away
+                  - link "Health ratings" [ref=f118e212] [cursor=pointer]:
+                    - /url: /support
+                - button "Pick Up Here" [ref=f118e213]
+            - listitem [ref=f118e214]:
+              - generic [ref=f118e215]:
+                - generic [ref=f118e216]:
+                  - heading "Crunchicks Broadway" [level=3] [ref=f118e217]
+                  - paragraph [ref=f118e218]: 1530 BroadwayNew York, NY 10036
+                  - paragraph [ref=f118e219]: Currently Closed • Order Ahead 10:00 AM - 6:00 AM EST
+                  - paragraph [ref=f118e220]: 0.6 miles away
+                  - link "Health ratings" [ref=f118e221] [cursor=pointer]:
+                    - /url: /support
+                - button "Pick Up Here" [ref=f118e222]
+            - listitem [ref=f118e223]:
+              - generic [ref=f118e224]:
+                - generic [ref=f118e225]:
+                  - heading "Crunchicks 8th Avenue" [level=3] [ref=f118e226]
+                  - paragraph [ref=f118e227]: 252 8th AvenueNew York, NY 10011
+                  - paragraph [ref=f118e228]: Currently Closed • Order Ahead 10:30 AM - 12:00 AM EST
+                  - paragraph [ref=f118e229]: 0.8 miles away
+                  - link "Health ratings" [ref=f118e230] [cursor=pointer]:
+                    - /url: /support
+                - button "Pick Up Here" [ref=f118e231]
+            - listitem [ref=f118e232]:
+              - generic [ref=f118e233]:
+                - generic [ref=f118e234]:
+                  - heading "Crunchicks 3rd Ave" [level=3] [ref=f118e235]
+                  - paragraph [ref=f118e236]: 800 3rd AveNew York, NY 10022
+                  - paragraph [ref=f118e237]: Currently Closed • Order Ahead 10:30 AM - 1:00 AM EST
+                  - paragraph [ref=f118e238]: 0.8 miles away
+                  - link "Health ratings" [ref=f118e239] [cursor=pointer]:
+                    - /url: /support
+                - button "Pick Up Here" [ref=f118e240]
+            - listitem [ref=f118e241]:
+              - generic [ref=f118e242]:
+                - generic [ref=f118e243]:
+                  - heading "Crunchicks E 14th St" [level=3] [ref=f118e244]
+                  - paragraph [ref=f118e245]: 34 E 14th StNew York, NY 10003
+                  - paragraph [ref=f118e246]: Currently Closed • Order Ahead 10:30 AM - 12:00 AM EST
+                  - paragraph [ref=f118e247]: 1.0 miles away
+                  - link "Health ratings" [ref=f118e248] [cursor=pointer]:
+                    - /url: /support
+                - button "Pick Up Here" [ref=f118e249]
+            - listitem [ref=f118e250]:
+              - generic [ref=f118e251]:
+                - generic [ref=f118e252]:
+                  - heading "Crunchicks 8th Avenue South" [level=3] [ref=f118e253]
+                  - paragraph [ref=f118e254]: 934 8th AveNew York, NY 10019
+                  - paragraph [ref=f118e255]: Currently Closed • Order Ahead 10:00 AM - 2:00 AM EST
+                  - paragraph [ref=f118e256]: 1.1 miles away
+                  - link "Health ratings" [ref=f118e257] [cursor=pointer]:
+                    - /url: /support
+                - button "Pick Up Here" [ref=f118e258]
+            - listitem [ref=f118e259]:
+              - generic [ref=f118e260]:
+                - generic [ref=f118e261]:
+                  - heading "Crunchicks E 14th East" [level=3] [ref=f118e262]
+                  - paragraph [ref=f118e263]: 444 E 14th StNew York, NY 10009
+                  - paragraph [ref=f118e264]: Currently Closed • Order Ahead 10:30 AM - 11:00 PM EST
+                  - paragraph [ref=f118e265]: 1.3 miles away
+                  - link "Health ratings" [ref=f118e266] [cursor=pointer]:
+                    - /url: /support
+                - button "Pick Up Here" [ref=f118e267]
+            - listitem [ref=f118e268]:
+              - generic [ref=f118e269]:
+                - generic [ref=f118e270]:
+                  - heading "Crunchicks E 10th St" [level=3] [ref=f118e271]
+                  - paragraph [ref=f118e272]: 240 E 10th StNew York, NY 10003
+                  - paragraph [ref=f118e273]: Currently Closed • Order Ahead 10:30 AM - 2:00 AM EST
+                  - paragraph [ref=f118e274]: 1.3 miles away
+                  - link "Health ratings" [ref=f118e275] [cursor=pointer]:
+                    - /url: /support
+                - button "Pick Up Here" [ref=f118e276]
+            - listitem [ref=f118e277]:
+              - generic [ref=f118e278]:
+                - generic [ref=f118e279]:
+                  - heading "Crunchicks Lexington Ave" [level=3] [ref=f118e280]
+                  - paragraph [ref=f118e281]: 75 Lexington AveNew York, NY 10013
+                  - paragraph [ref=f118e282]: Currently Closed • Order Ahead 10:30 AM - 11:00 PM EST
+                  - paragraph [ref=f118e283]: 1.9 miles away
+                  - link "Health ratings" [ref=f118e284] [cursor=pointer]:
+                    - /url: /support
+                - button "Pick Up Here" [ref=f118e285]
+            - listitem [ref=f118e286]:
+              - generic [ref=f118e287]:
+                - generic [ref=f118e288]:
+                  - heading "Crunchicks Broadway Astoria" [level=3] [ref=f118e289]
+                  - paragraph [ref=f118e290]: 29-13 BroadwayAstoria, NY 11102
+                  - paragraph [ref=f118e291]: Currently Closed • Order Ahead 10:30 AM - 11:00 PM EST
+                  - paragraph [ref=f118e292]: 3.1 miles away
+                  - link "Health ratings" [ref=f118e293] [cursor=pointer]:
+                    - /url: /support
+                - button "Pick Up Here" [ref=f118e294]
+            - listitem [ref=f118e295]:
+              - generic [ref=f118e296]:
+                - generic [ref=f118e297]:
+                  - heading "Crunchicks W 125th St" [level=3] [ref=f118e298]
+                  - paragraph [ref=f118e299]: 165 W 125th StNew York, NY 10027
+                  - paragraph [ref=f118e300]: Currently Closed • Order Ahead 10:00 AM - 11:00 PM EST
+                  - paragraph [ref=f118e301]: 4.6 miles away
+                  - link "Health ratings" [ref=f118e302] [cursor=pointer]:
+                    - /url: /support
+                - button "Pick Up Here" [ref=f118e303]
+            - listitem [ref=f118e304]:
+              - generic [ref=f118e305]:
+                - generic [ref=f118e306]:
+                  - heading "Crunchicks 235th St" [level=3] [ref=f118e307]
+                  - paragraph [ref=f118e308]: 40-24 235th StDouglaston, NY 11363
+                  - paragraph [ref=f118e309]: Currently Closed • Order Ahead 10:30 AM - 10:00 PM EST
+                  - paragraph [ref=f118e310]: 10.3 miles away
+                  - link "Health ratings" [ref=f118e311] [cursor=pointer]:
+                    - /url: /support
+                - button "Pick Up Here" [ref=f118e312]
+  - contentinfo [ref=f118e313]:
+    - generic [ref=f118e314]:
+      - generic [ref=f118e315]:
+        - generic [ref=f118e316]:
+          - link "Crunchicks Home" [ref=f118e317] [cursor=pointer]:
+            - /url: /
+            - generic "Crunchicks" [ref=f118e318]
+          - paragraph [ref=f118e320]: Love that chicken from Crunchicks. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f118e321]:
+            - img "Facebook" [ref=f118e322]: f
+            - img "Instagram" [ref=f118e323]: â—Ž
+            - img "YouTube" [ref=f118e324]: â–¶
+            - img "X" [ref=f118e325]: "ð\x9d•\x8f"
+        - navigation "Footer navigation" [ref=f118e326]:
+          - generic [ref=f118e327]:
+            - heading "Order" [level=2] [ref=f118e328]
+            - generic [ref=f118e329]:
+              - link "Menu" [ref=f118e330] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f118e331] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f118e332] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f118e333] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f118e334] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f118e335]:
+            - heading "Company" [level=2] [ref=f118e336]
+            - generic [ref=f118e337]:
+              - link "Our Story" [ref=f118e338] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f118e339] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f118e340] [cursor=pointer]:
+                - /url: /foundation
+              - link "Franchise" [ref=f118e341] [cursor=pointer]:
+                - /url: /franchise
+          - generic [ref=f118e342]:
+            - heading "Support" [level=2] [ref=f118e343]
+            - generic [ref=f118e344]:
+              - link "FAQs" [ref=f118e345] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f118e346] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f118e347] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Accessibility" [ref=f118e348] [cursor=pointer]:
+                - /url: /accessibility-statement
+          - generic [ref=f118e349]:
+            - heading "Legal" [level=2] [ref=f118e350]
+            - generic [ref=f118e351]:
+              - link "Terms of Service" [ref=f118e352] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f118e353] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Delivery Terms" [ref=f118e354] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Sitemap" [ref=f118e355] [cursor=pointer]:
+                - /url: /sitemap
+      - generic [ref=f118e356]:
+        - generic [ref=f118e357]:
+          - generic [ref=f118e358]:
+            - link "Terms of Service" [ref=f118e359] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f118e360] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Accessibility" [ref=f118e361] [cursor=pointer]:
+              - /url: /accessibility-statement
+            - link "Sitemap" [ref=f118e362] [cursor=pointer]:
+              - /url: /sitemap
+          - paragraph [ref=f118e363]: Â© 2026 Crunchicks Restaurant Platform Reconstruction
+        - paragraph [ref=f118e364]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - button "Open Next.js Dev Tools" [ref=f118e82] [cursor=pointer]
+  - alert [ref=f118e365]

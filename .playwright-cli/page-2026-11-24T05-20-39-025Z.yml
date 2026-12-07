@@ -1,0 +1,282 @@
+- generic [ref=e1]:
+  - generic [ref=e14]:
+    - menu "Main navigation menu" [ref=e297]:
+      - menu [active] [ref=e299]:
+        - generic [ref=e300]:
+          - generic [ref=e304]: More chicken, less spending. Start earning rewards today!
+          - button "Log In" [ref=e305] [cursor=pointer]
+          - button "Sign Up" [ref=e309] [cursor=pointer]
+        - generic [ref=e313]:
+          - generic [ref=e314]:
+            - img "Find a Restaurant" [ref=e315]
+            - img "Find a Restaurant" [ref=e316]
+          - link "Find a Restaurant" [ref=e317] [cursor=pointer]:
+            - /url: /store-locator
+        - generic [ref=e319]:
+          - generic [ref=e320]:
+            - img "Support" [ref=e321]
+            - img "Support" [ref=e322]
+          - link "Support" [ref=e323] [cursor=pointer]:
+            - /url: guest-support?deviceId=d2b6a6d0-d592-4bcc-9eb2-d644da28bdf9
+        - generic [ref=e325]:
+          - generic [ref=e326]:
+            - generic [ref=e327]:
+              - img "Catering" [ref=e328]
+              - img "Catering" [ref=e329]
+            - link "Catering" [ref=e330] [cursor=pointer]:
+              - /url: https://www.ezcater.com/brand/pvt/popeyes-louisiana-kitchen-3
+          - generic [ref=e332]:
+            - generic [ref=e333]:
+              - img "Gift Cards" [ref=e334]
+              - img "Gift Cards" [ref=e335]
+            - link "Gift Cards" [ref=e336] [cursor=pointer]:
+              - /url: https://popeyes.wgiftcard.com/responsive/landing_responsive/landing/popeyes
+          - generic [ref=e338]:
+            - generic [ref=e339]:
+              - img "Foundation" [ref=e340]
+              - img "Foundation" [ref=e341]
+            - link "Foundation" [ref=e342] [cursor=pointer]:
+              - /url: /foundation
+          - generic [ref=e344]:
+            - generic [ref=e345]:
+              - img "Cajun Turkey" [ref=e346]
+              - img "Cajun Turkey" [ref=e347]
+            - link "Cajun Turkey" [ref=e348] [cursor=pointer]:
+              - /url: /turkeys-faqs
+        - generic [ref=e350]:
+          - generic [ref=e351]:
+            - button "Legal Terms & Policies" [ref=e352] [cursor=pointer]
+            - generic [aria-hidden] [ref=e354]: "|"
+          - generic [ref=e355]:
+            - link "We’re Hiring" [ref=e356] [cursor=pointer]:
+              - /url: https://careers.popeyes.com/
+            - generic [aria-hidden] [ref=e358]: "|"
+          - generic [ref=e359]:
+            - button "Nutrition & Allergen" [ref=e360] [cursor=pointer]
+            - generic [aria-hidden] [ref=e362]: "|"
+          - generic [ref=e363]:
+            - link "Foundation" [ref=e364] [cursor=pointer]:
+              - /url: https://www.popeyesfoundation.org
+            - generic [aria-hidden] [ref=e366]: "|"
+          - generic [ref=e367]:
+            - link "Open A Popeyes" [ref=e368] [cursor=pointer]:
+              - /url: https://franchising.popeyes.com/
+            - generic [aria-hidden] [ref=e370]: "|"
+          - link "All Locations" [ref=e372] [cursor=pointer]:
+            - /url: /restaurants
+          - generic [aria-hidden] [ref=e374]: "|"
+          - link "App Diagnostics" [ref=e375] [cursor=pointer]:
+            - /url: /diagnostics
+        - generic [ref=e377]:
+          - generic [ref=e379]:
+            - generic [ref=e380]: Product availability, prices, offers and discounts may vary from in-restaurant. Popeyes printed coupons not valid on online orders.
+            - generic [ref=e381]:
+              - text: 2,000 calories a day is used for general nutrition advice, but calorie needs vary.
+              - link "For additional nutrition or allergen information, click here." [ref=e382] [cursor=pointer]:
+                - /url: https://www.popeyes.com/nutritional-information
+          - generic [ref=e384]: TM & © 2026 Popeyes Louisiana Kitchen, Inc.
+          - generic [ref=e385]: Prices may vary.
+          - generic [ref=e386]: All pictures are shown for illustrative purposes only. Actual product may vary due to product enhancement.
+    - generic [ref=e16]:
+      - generic [ref=e25]:
+        - generic [ref=e26]:
+          - generic:
+            - generic:
+              - navigation [ref=e391]:
+                - button [expanded] [ref=e392] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=e29]: 
+                - link [ref=e393] [cursor=pointer]:
+                  - /url: /menu
+                  - generic [ref=e31]: Menu
+                - link [ref=e394] [cursor=pointer]:
+                  - /url: /store-locator
+                  - generic [ref=e34]: Restaurants
+                - link [ref=e395] [cursor=pointer]:
+                  - /url: /offers
+                  - generic [ref=e37]: Offers
+                - link [ref=e396] [cursor=pointer]:
+                  - /url: /catering
+                  - generic [ref=e40]: Catering
+              - link [ref=e397] [cursor=pointer]:
+                - /url: /
+              - generic [ref=e46]:
+                - link [ref=e47] [cursor=pointer]:
+                  - /url: /rewards
+                - button [ref=e398] [cursor=pointer]:
+                  - generic [ref=e51]: Sign Up
+                - button [ref=e399] [cursor=pointer]:
+                  - generic [ref=e56]:
+                    - generic [aria-hidden] [ref=e57]: 
+                    - generic [ref=e58]: Bag
+        - generic [ref=e60]:
+          - main [ref=e62]:
+            - generic [ref=e65]:
+              - generic [ref=e67]:
+                - generic [ref=e70]:
+                  - generic [ref=e73]:
+                    - link [ref=e400] [cursor=pointer]:
+                      - /url: /menu/picker-e1fe71ac-e141-4bc4-8370-83efb443019b
+                    - link [ref=e401] [cursor=pointer]:
+                      - /url: /menu/section-HXxyrXcCJqTr9Q2ghmtsRp
+                    - link [ref=e402] [cursor=pointer]:
+                      - /url: /menu/section-HXxyrXcCJqTr9Q2ghmtsRp
+                  - generic [ref=e77]: Showing slide 1 of 3
+                  - generic [ref=e78]:
+                    - button [ref=e404] [cursor=pointer]:
+                      - generic [ref=e80]: 
+                    - tablist [ref=e405]:
+                      - button [ref=e406] [cursor=pointer]
+                      - button [ref=e407] [cursor=pointer]
+                      - button [ref=e408] [cursor=pointer]
+                  - button [ref=e409] [cursor=pointer]
+                  - button [ref=e411] [cursor=pointer]
+                  - generic [ref=e96]:
+                    - button [ref=e413] [cursor=pointer]:
+                      - generic [ref=e99]: Order Pickup
+                    - button [ref=e415] [cursor=pointer]:
+                      - generic [ref=e111]: Order Delivery
+                - generic [ref=e124]:
+                  - heading [level=4] [ref=e417]: Try out our crowd favorites
+                  - generic [ref=e128]:
+                    - link [ref=e418] [cursor=pointer]:
+                      - generic [ref=e130]: 3Pc Signature Chicken
+                    - link [ref=e421] [cursor=pointer]:
+                      - generic [ref=e138]: 3Pc Tenders
+                    - link [ref=e424] [cursor=pointer]:
+                      - generic [ref=e146]: Chicken Wrap
+                    - link [ref=e427] [cursor=pointer]:
+                      - generic [ref=e154]: Classic Chicken Sandwich
+              - generic [ref=e432]:
+                - generic [ref=e433]:
+                  - button [ref=e434] [cursor=pointer]
+                  - generic [ref=e437]:
+                    - heading [level=2] [ref=e438]: All Flavor, No Hassle
+                    - generic [ref=e439]: Thanksgiving's main character is almost gone! Online ordering has ended, but you can still order your Cajun-Style Turkey in-store through 11/23.
+                    - button [ref=e441] [cursor=pointer]:
+                      - generic [ref=e442]: Learn More
+                - generic [ref=e445]:
+                  - button [ref=e446] [cursor=pointer]
+                  - generic [ref=e449]:
+                    - heading [level=2] [ref=e450]: Honey, We Brought Chicken
+                    - generic [ref=e451]: And put it on a biscuit. The NEW Honey Chicken Biscuit is officially here. Better get to Popeyes.
+                    - button [ref=e453] [cursor=pointer]:
+                      - generic [ref=e454]: Try It Now
+                - generic [ref=e457]:
+                  - button [ref=e458] [cursor=pointer]
+                  - generic [ref=e461]:
+                    - heading [level=2] [ref=e462]: Our Catering is Delicious
+                    - generic [ref=e463]: And convenient! Order ahead by 9 PM the day before your event with our partner, ezCater (minimum $100), and enjoy.
+                    - button [ref=e465] [cursor=pointer]:
+                      - generic [ref=e466]: Order Ahead
+                - generic [ref=e469]:
+                  - button [ref=e470] [cursor=pointer]
+                  - generic [ref=e473]:
+                    - heading [level=2] [ref=e474]: Popeyes Foundation ℠
+                    - generic [ref=e475]: Through our Serving with Love initiative, we are strengthening communities with food and support during times of need.
+                    - button [ref=e477] [cursor=pointer]:
+                      - generic [ref=e478]: Learn More
+          - contentinfo [ref=e161]:
+            - generic [ref=e162]:
+              - generic [ref=e165]:
+                - link [ref=e481] [cursor=pointer]:
+                  - /url: /explore-menu
+                  - generic [ref=e168]: Menu
+                - link [ref=e482] [cursor=pointer]:
+                  - /url: /frequently-asked-questions
+                  - generic [ref=e172]: FAQs
+                - link [ref=e483] [cursor=pointer]:
+                  - /url: /support
+                  - generic [ref=e176]: Support
+                - link [ref=e484] [cursor=pointer]:
+                  - /url: /company
+                  - generic [ref=e180]: Company
+                - link [ref=e485] [cursor=pointer]:
+                  - /url: /our-story
+                  - generic [ref=e184]: Our Story
+                - link [ref=e486] [cursor=pointer]:
+                  - /url: /gift-cards
+                  - generic [ref=e188]: Gift Cards
+                - link [ref=e487] [cursor=pointer]:
+                  - /url: /foundation
+                  - generic [ref=e192]: Foundation
+                - link [ref=e488] [cursor=pointer]:
+                  - /url: https://careers.popeyes.com/
+                  - generic [ref=e196]: Careers
+                - link [ref=e489] [cursor=pointer]:
+                  - /url: /franchise
+                  - generic [ref=e200]: Open a Popeyes
+                - link [ref=e490] [cursor=pointer]:
+                  - /url: https://www.rbi.com/Investor-Home
+                  - generic [ref=e204]: Investor Relations
+                - link [ref=e491] [cursor=pointer]:
+                  - /url: /nutritional-information
+                  - generic [ref=e208]: Nutrition & Allergen
+                - link [ref=e492] [cursor=pointer]:
+                  - /url: /terms-of-service
+                  - generic [ref=e212]: Terms of Service
+                - link [ref=e493] [cursor=pointer]:
+                  - /url: /legal-page
+                  - generic [ref=e216]: Trademarks
+                - link [ref=e494] [cursor=pointer]:
+                  - /url: /privacy-policy
+                  - generic [ref=e220]: Privacy Policy
+                - button [ref=e495] [cursor=pointer]:
+                  - generic [ref=e224]: Do Not Sell or Share My Information
+                - link [ref=e496] [cursor=pointer]:
+                  - /url: /accessibility-statement
+                  - generic [ref=e228]: Accessibility Statement
+                - link [ref=e497] [cursor=pointer]:
+                  - /url: /offer-terms
+                  - generic [ref=e232]: Offer Terms
+                - link [ref=e498] [cursor=pointer]:
+                  - /url: /terms-conditions-rewards
+                  - generic [ref=e236]: Rewards Terms
+                - link [ref=e499] [cursor=pointer]:
+                  - /url: https://www.popeyes.com/mobile-order-and-payment-terms
+                  - generic [ref=e240]: Mobile Order and Payment Terms
+                - link [ref=e500] [cursor=pointer]:
+                  - /url: /delivery-terms
+                  - generic [ref=e244]: Delivery Terms
+                - link [ref=e501] [cursor=pointer]:
+                  - /url: https://www.popeyes.com/unsolicited-idea-policy
+                  - generic [ref=e248]: Unsolicited Idea Policy
+                - link [ref=e502] [cursor=pointer]:
+                  - /url: /sitemap
+                  - generic [ref=e252]: Sitemap
+                - link [ref=e503] [cursor=pointer]:
+                  - /url: /restaurants
+                  - generic [ref=e255]: All Locations
+              - generic [ref=e257]:
+                - generic [ref=e258]: 2,000 calories a day is used for general nutrition advice, but calorie needs vary
+                - generic [ref=e259]: All pictures are shown for illustrative purposes only. Actual product may vary.
+                - generic [ref=e260]: TM & © 2025 Popeyes Louisiana Kitchen, Inc.
+                - generic [ref=e261]: Prices may vary
+              - generic [ref=e269]:
+                - link [ref=e270] [cursor=pointer]:
+                  - /url: https://www.instagram.com/popeyes/
+                  - generic [aria-hidden] [ref=e271]: 󰋾
+                - link [ref=e272] [cursor=pointer]:
+                  - /url: https://m.facebook.com/Popeyes/
+                  - generic [aria-hidden] [ref=e273]: 󰈌
+                - link [ref=e274] [cursor=pointer]:
+                  - /url: https://www.youtube.com/user/popeyes
+                  - generic [aria-hidden] [ref=e275]: 󰗃
+                - link [ref=e276] [cursor=pointer]:
+                  - /url: https://twitter.com/Popeyes
+      - button "Close drawer" [ref=e505] [cursor=pointer]
+  - generic:
+    - dialog "Privacy" [ref=e282]:
+      - generic [ref=e283]:
+        - generic [ref=e286]:
+          - text: We use cookies and similar technologies to facilitate administration and navigation of our App and website, to better understand and improve our services, to determine and improve the advertising shown to you on our App and website or elsewhere, and to provide you with a customized online experience, including by providing you with personalized content and ads that are more relevant to you. Learn more about this in our Privacy Policy. Click “Accept All” or exit the banner to consent to the use of all cookies and similar technologies for these purposes, or select “Cookies Settings” to customize your choices.” By accessing or continuing to use our site, you agree to our
+          - link "Terms of Service" [ref=e287] [cursor=pointer]:
+            - /url: https://www.popeyeschicken.ca/terms-of-service
+          - text: and our
+          - link "Privacy Policy" [ref=e288] [cursor=pointer]:
+            - /url: https://www.popeyeschicken.ca/privacy-policy
+          - text: ", which may impact certain important rights."
+        - generic [ref=e290]:
+          - button "Cookies Settings, Opens the preference center dialog" [ref=e291] [cursor=pointer]: Cookies Settings
+          - button "Accept All" [ref=e293] [cursor=pointer]
+        - button "Close" [ref=e295] [cursor=pointer]: ×
+    - text: ×

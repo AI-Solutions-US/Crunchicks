@@ -1,0 +1,679 @@
+- generic:
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic [ref=f84e28]:
+                                - generic [ref=f84e29]:
+                                  - link [ref=f84e1077] [cursor=pointer]:
+                                    - generic [ref=f84e32]:
+                                      - generic [ref=f84e33]:
+                                        - generic [ref=f84e34]:
+                                          - generic [aria-hidden] [ref=f84e35]: 
+                                          - generic [ref=f84e36]: Choose a Location
+                                        - generic [ref=f84e37]: See Restaurants
+                                      - generic [ref=f84e39]: For availability and prices
+                                  - generic:
+                                    - generic:
+                                      - navigation [ref=f84e1078]:
+                                        - button [ref=f84e1079] [cursor=pointer]:
+                                          - generic [aria-hidden] [ref=f84e1080]: 
+                                        - link [ref=f84e1081] [cursor=pointer]:
+                                          - /url: /menu
+                                          - generic [ref=f84e46]: Menu
+                                        - link [ref=f84e1082] [cursor=pointer]:
+                                          - /url: /store-locator
+                                          - generic [ref=f84e49]: Restaurants
+                                        - link [ref=f84e1083] [cursor=pointer]:
+                                          - /url: /offers
+                                          - generic [ref=f84e52]: Offers
+                                        - link [ref=f84e1084] [cursor=pointer]:
+                                          - /url: /catering
+                                          - generic [ref=f84e55]: Catering
+                                      - link [ref=f84e1085] [cursor=pointer]:
+                                        - /url: /
+                                      - generic [ref=f84e61]:
+                                        - link [ref=f84e62] [cursor=pointer]:
+                                          - /url: /rewards
+                                        - button [ref=f84e1086] [cursor=pointer]:
+                                          - generic [ref=f84e66]: Sign Up
+                                        - button [ref=f84e1087] [cursor=pointer]:
+                                          - generic [ref=f84e71]:
+                                            - generic [aria-hidden] [ref=f84e72]: 
+                                            - generic [ref=f84e73]: Bag
+                                - generic [ref=f84e76]:
+                                  - main [ref=f84e78]:
+                                    - generic [ref=f84e81]:
+                                      - generic [ref=f84e82]:
+                                        - generic [ref=f84e83] [cursor=pointer]: Full Menu
+                                        - generic [ref=f84e88]:
+                                          - button [ref=f84e1088] [cursor=pointer]:
+                                            - generic: Limited Time Items
+                                          - button [ref=f84e1090] [cursor=pointer]:
+                                            - generic: Sandwiches
+                                          - button [ref=f84e1092] [cursor=pointer]:
+                                            - generic: Build Your Own Bundle
+                                          - button [ref=f84e1094] [cursor=pointer]:
+                                            - generic: Signature Chicken
+                                          - button [ref=f84e1096] [cursor=pointer]:
+                                            - generic: Tenders
+                                          - button [ref=f84e1098] [cursor=pointer]:
+                                            - generic: Chicken Wraps
+                                          - button [ref=f84e1100] [cursor=pointer]:
+                                            - generic: Wings
+                                          - button [ref=f84e1102] [cursor=pointer]:
+                                            - generic: Seafood
+                                          - button [ref=f84e1104] [cursor=pointer]:
+                                            - generic: Family Style Meals
+                                          - button [ref=f84e1106] [cursor=pointer]:
+                                            - generic: Sides & Sweets
+                                          - button [ref=f84e1108] [cursor=pointer]:
+                                            - generic: $5 Faves
+                                          - button [ref=f84e1110] [cursor=pointer]:
+                                            - generic: Drinks
+                                          - button [ref=f84e1112] [cursor=pointer]:
+                                            - generic: Kids Meals
+                                          - button [ref=f84e1114] [cursor=pointer]:
+                                            - generic: Sauces
+                                      - generic [ref=f84e132]:
+                                        - heading [level=2] [ref=f84e1116]: Limited Time Items
+                                        - generic [ref=f84e137]:
+                                          - link [ref=f84e1117] [cursor=pointer]:
+                                            - /url: /menu/picker/d31339a7-9f3f-4660-bee0-d05381280e13?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e139]:
+                                              - generic [ref=f84e140]: Apple Crisp Cup
+                                              - generic [ref=f84e141]: Baked cinnamon apple filling topped with a sweet and crispy oat topping
+                                          - link [ref=f84e1119] [cursor=pointer]:
+                                            - /url: /menu/picker/95417b7e-5937-441d-a66f-8cf8d7699bfc?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e147]:
+                                              - generic [ref=f84e148]: $20 Family Style Meal Deal
+                                              - generic [ref=f84e149]: 5Pc signature chicken, 5Pc tenders, 1 large side & 4 biscuits.
+                                        - generic [ref=f84e155]:
+                                          - link [ref=f84e1121] [cursor=pointer]:
+                                            - /url: /menu/item/item_105425?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e157]:
+                                              - generic [ref=f84e158]: Cajun Onion Rings
+                                              - generic [ref=f84e159]: Crispy Cajun-spiced onion rings with buttermilk ranch.
+                                          - link [ref=f84e1123] [cursor=pointer]:
+                                            - /url: /menu/picker/465530f4-3cef-4789-a16f-1522f716e832?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e165]:
+                                              - generic [ref=f84e166]: Honey Chicken Biscuit
+                                              - generic [ref=f84e167]: Classic crispy chicken fillet on a buttermilk biscuit with honey.
+                                        - generic [ref=f84e173]:
+                                          - link [ref=f84e1125] [cursor=pointer]:
+                                            - /url: /menu/picker/512692f7-7a44-41dc-b511-68a2e3c73f47?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e175]:
+                                              - generic [ref=f84e176]: Blueberry Lemon Cheesecake Cup
+                                              - generic [ref=f84e177]: Creamy Cheesecake with Blueberry Lemon & Graham Crust
+                                          - link [ref=f84e1127] [cursor=pointer]:
+                                            - /url: /menu/picker/0980c43a-57da-4fc7-a31b-302c23e4bb44?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e183]:
+                                              - generic [ref=f84e184]: Chicken Wrap
+                                              - generic [ref=f84e185]: Available with a crispy or blackened tender. Your choice of classic or spicy spread.
+                                        - heading [level=2] [ref=f84e1129]: Sandwiches
+                                        - generic [ref=f84e196]:
+                                          - link [ref=f84e1130] [cursor=pointer]:
+                                            - /url: /menu/picker/e1fe71ac-e141-4bc4-8370-83efb443019b?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e198]:
+                                              - generic [ref=f84e199]: Spice City Sandwich
+                                              - generic [ref=f84e200]: Two crispy chicken fillets, on a buttery toasted brioche. Valid from 11/19-11/22 Only.
+                                          - link [ref=f84e1132] [cursor=pointer]:
+                                            - /url: /menu/picker/465530f4-3cef-4789-a16f-1522f716e832?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e206]:
+                                              - generic [ref=f84e207]: Honey Chicken Biscuit
+                                              - generic [ref=f84e208]: Classic crispy chicken fillet on a buttermilk biscuit with honey.
+                                        - generic [ref=f84e214]:
+                                          - link [active] [ref=f84e1134] [cursor=pointer]:
+                                            - /url: /menu/picker/a99dfd5a-01ce-478c-a265-0105a0afece2?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e216]:
+                                              - generic [ref=f84e217]: Classic Chicken Sandwich
+                                              - generic [ref=f84e218]: Classic crispy chicken fillet on brioche, with pickles & mayo.
+                                          - link [ref=f84e1136] [cursor=pointer]:
+                                            - /url: /menu/picker/29f9170b-dfab-43b9-8a4e-75cc013cafdd?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e224]:
+                                              - generic [ref=f84e225]: Spicy Chicken Sandwich
+                                              - generic [ref=f84e226]: Classic crispy chicken fillet on brioche, with pickles & spicy mayo.
+                                        - generic [ref=f84e232]:
+                                          - link [ref=f84e1138] [cursor=pointer]:
+                                            - /url: /menu/picker/b8de8219-d6e5-4ca6-9e1b-64e09d457cb3?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e234]:
+                                              - generic [ref=f84e235]: Honey BBQ Chicken Sandwich
+                                              - generic [ref=f84e236]: Classic crispy chicken fillet with sweet honey BBQ & pickles.
+                                          - link [ref=f84e1140] [cursor=pointer]:
+                                            - /url: /menu/picker/07331596-b193-4153-bd92-55c2575d1cf1?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e242]:
+                                              - generic [ref=f84e243]: Bacon & Cheese Chicken Sandwich
+                                              - generic [ref=f84e244]: Classic crispy chicken fillet on brioche with bacon & cheese. Available with classic, spicy, or honey bbq spread.
+                                        - heading [level=2] [ref=f84e1142]: Build Your Own Bundle
+                                        - link [ref=f84e1143] [cursor=pointer]:
+                                          - /url: /menu/bundle/642b26dd-da15-4563-9329-d50367b729e4?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                          - generic [ref=f84e257]:
+                                            - generic [ref=f84e258]: Build Your Own Bundle
+                                            - generic [ref=f84e259]: Pick 3 proteins and 2 regular sides for a special price.
+                                        - heading [level=2] [ref=f84e1145]: Signature Chicken
+                                        - generic [ref=f84e271]:
+                                          - link [ref=f84e1146] [cursor=pointer]:
+                                            - /url: /menu/picker/wj2w0FoXE9hSLDHRjfZqaA?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e273]:
+                                              - generic [ref=f84e274]: 2Pc Signature Chicken
+                                              - generic [ref=f84e275]: 2Pc crispy chicken with Louisiana seasoning and a warm buttermilk biscuit.
+                                          - link [ref=f84e1148] [cursor=pointer]:
+                                            - /url: /menu/picker/e8bcd296-007a-4d64-8aab-6057d61f0c4d?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e281]:
+                                              - generic [ref=f84e282]: 3Pc Signature Chicken
+                                              - generic [ref=f84e283]: 3Pc crispy chicken with Louisiana seasoning and a warm buttermilk biscuit.
+                                        - generic [ref=f84e289]:
+                                          - link [ref=f84e1150] [cursor=pointer]:
+                                            - /url: /menu/picker/77a80bfa-3436-42a7-bb35-5865d6d9072d?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e291]:
+                                              - generic [ref=f84e292]: 4Pc Signature Chicken
+                                              - generic [ref=f84e293]: 4Pc crispy chicken with Louisiana seasoning and a warm buttermilk biscuit.
+                                          - link [ref=f84e1152] [cursor=pointer]:
+                                            - /url: /menu/picker/3c501106-bcdf-476e-98af-36603725d273?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e299]:
+                                              - generic [ref=f84e300]: 8Pc Signature Chicken
+                                              - generic [ref=f84e301]:
+                                                - generic [ref=f84e302]: 8Pc crispy chicken. Available as a Box or any Bundle Size.
+                                                - generic [ref=f84e303]: Feeds 3-4 people
+                                        - generic [ref=f84e308]:
+                                          - link [ref=f84e1154] [cursor=pointer]:
+                                            - /url: /menu/picker/1d0d8b9b-1891-47fb-92af-80f6ef658045?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e310]:
+                                              - generic [ref=f84e311]: 12Pc Signature Chicken
+                                              - generic [ref=f84e312]:
+                                                - generic [ref=f84e313]: 12Pc crispy chicken. Available as a Box or any Bundle Size.
+                                                - generic [ref=f84e314]: Feeds 4-6 people
+                                          - link [ref=f84e1156] [cursor=pointer]:
+                                            - /url: /menu/picker/61ea89d5-f9ad-4337-9091-ed696dea110a?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e319]:
+                                              - generic [ref=f84e320]: 16Pc Signature Chicken
+                                              - generic [ref=f84e321]:
+                                                - generic [ref=f84e322]: 16Pc crispy chicken. Available as a Box or any Bundle Size.
+                                                - generic [ref=f84e323]: Feeds 6-8 people
+                                        - heading [level=2] [ref=f84e1158]: Tenders
+                                        - generic [ref=f84e333]:
+                                          - link [ref=f84e1159] [cursor=pointer]:
+                                            - /url: /menu/picker/xdgrygmaqSf78Pjdh6UrTF?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e335]:
+                                              - generic [ref=f84e336]: 3Pc Tenders
+                                              - generic [ref=f84e337]: 3Pc Louisiana-style tenders and 1 dipping sauce.
+                                          - link [ref=f84e1161] [cursor=pointer]:
+                                            - /url: /menu/picker/UQZcjlaeN0Wz5PmvhbZcvj?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e343]:
+                                              - generic [ref=f84e344]: 5Pc Tenders
+                                              - generic [ref=f84e345]: 5Pc Louisiana-style tenders and 2 dipping sauces.
+                                        - link [ref=f84e1163] [cursor=pointer]:
+                                          - /url: /menu/picker/9b49639c-9777-4ee7-8a62-4bdf504c8cdc?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                          - generic [ref=f84e353]:
+                                            - generic [ref=f84e354]: 8Pc Tenders
+                                            - generic [ref=f84e355]:
+                                              - generic [ref=f84e356]: 8Pc Louisiana style tenders and 4 dipping sauces. Available as a Box or any Bundle Size.
+                                              - generic [ref=f84e357]: Feeds 3-4 people
+                                        - heading [level=2] [ref=f84e1165]: Chicken Wraps
+                                        - generic [ref=f84e368]:
+                                          - link [ref=f84e1166] [cursor=pointer]:
+                                            - /url: /menu/picker/0980c43a-57da-4fc7-a31b-302c23e4bb44?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e370]:
+                                              - generic [ref=f84e371]: Chicken Wrap
+                                              - generic [ref=f84e372]: Available with a crispy or blackened tender. Your choice of classic or spicy spread.
+                                          - link [ref=f84e1168] [cursor=pointer]:
+                                            - /url: /menu/combo/3036ed06-469c-4b82-85bb-20d44f06eb98?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e378]:
+                                              - generic [ref=f84e379]: Wraps Bundle
+                                              - generic [ref=f84e380]: Comes with 2 chicken wraps & lemonade. Your choice of tender and spread.
+                                        - heading [level=2] [ref=f84e1170]: Wings
+                                        - generic [ref=f84e391]:
+                                          - link [ref=f84e1171] [cursor=pointer]:
+                                            - /url: /menu/picker/1d860da2-1a01-4dba-aa15-e07a3380aa13?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e393]:
+                                              - generic [ref=f84e394]: 6Pc Wings
+                                              - generic [ref=f84e395]: Wings in 1 flavor of your choice with a dipping sauce. Available as wings only or a combo.
+                                          - link [ref=f84e1173] [cursor=pointer]:
+                                            - /url: /menu/picker/a394b345-be8c-46ef-b4ed-783e6104f9bd?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e401]:
+                                              - generic [ref=f84e402]: 12Pc Wings
+                                              - generic [ref=f84e403]: Bone-in wings in 2 flavors of your choice with 2 dipping sauces. Available as wings only or a combo.
+                                        - link [ref=f84e1175] [cursor=pointer]:
+                                          - /url: /menu/picker/94ccc5a9-29b1-43c3-adc7-3b21515ab0d5?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                          - generic [ref=f84e411]:
+                                            - generic [ref=f84e412]: 24Pc Wings
+                                            - generic [ref=f84e413]: Wings in 4 flavor of your choice with 4 dipping sauces. Wings only.
+                                        - heading [level=2] [ref=f84e1177]: Seafood
+                                        - generic [ref=f84e425]:
+                                          - link [ref=f84e1178] [cursor=pointer]:
+                                            - /url: /menu/picker/0625d327-777c-4a2f-a1bf-1f1ed1cd219a?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e427]:
+                                              - generic [ref=f84e428]: 8Pc Butterfly Shrimp Meal
+                                              - generic [ref=f84e429]: Our classic crispy butterfly shrimp with a dipping sauce. Available as a Combo meal.
+                                          - link [ref=f84e1180] [cursor=pointer]:
+                                            - /url: /menu/picker/e6a0ed02-e134-424a-bca5-a103f8835ce3?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e435]:
+                                              - generic [ref=f84e436]: 4Pc Butterfly Shrimp & 2Pc Tenders
+                                              - generic [ref=f84e437]: Surf & turf meal with butterfly shrimp, tenders and a dipping sauce. Available as a Combo meal.
+                                        - heading [level=2] [ref=f84e1182]: Family Style Meals
+                                        - generic [ref=f84e448]:
+                                          - link [ref=f84e1183] [cursor=pointer]:
+                                            - /url: /menu/picker/c53a902b-3529-45b5-944e-9593e2388d64?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e450]:
+                                              - generic [ref=f84e451]: 8Pc Family Meal
+                                              - generic [ref=f84e452]:
+                                                - generic [ref=f84e453]: 8Pc signature chicken or tenders. Your choice of sides and biscuits.
+                                                - generic [ref=f84e454]: Feeds 3-4 people
+                                          - link [ref=f84e1185] [cursor=pointer]:
+                                            - /url: /menu/picker/541590c5-0134-4ab2-920a-34a39b6a688d?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e459]:
+                                              - generic [ref=f84e460]: 12Pc Family Meal
+                                              - generic [ref=f84e461]:
+                                                - generic [ref=f84e462]: 12Pc signature chicken or tenders. Your choice of sides and biscuits.
+                                                - generic [ref=f84e463]: Feeds 4-6 people
+                                        - generic [ref=f84e468]:
+                                          - link [ref=f84e1187] [cursor=pointer]:
+                                            - /url: /menu/picker/aa3abe45-5a65-4cf8-bf71-1882727f78e4?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e470]:
+                                              - generic [ref=f84e471]: 16Pc Family Meal
+                                              - generic [ref=f84e472]:
+                                                - generic [ref=f84e473]: 16Pc signature chicken or tenders. Your choice of sides and biscuits.
+                                                - generic [ref=f84e474]: Feeds 6-8 people
+                                          - link [ref=f84e1189] [cursor=pointer]:
+                                            - /url: /menu/picker/95417b7e-5937-441d-a66f-8cf8d7699bfc?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e479]:
+                                              - generic [ref=f84e480]: $20 Family Style Meal Deal
+                                              - generic [ref=f84e481]: 5Pc signature chicken, 5Pc tenders, 1 large side & 4 biscuits.
+                                        - heading [level=2] [ref=f84e1191]: Sides & Sweets
+                                        - generic [ref=f84e492]:
+                                          - link [ref=f84e1192] [cursor=pointer]:
+                                            - /url: /menu/picker/d31339a7-9f3f-4660-bee0-d05381280e13?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e494]:
+                                              - generic [ref=f84e495]: Apple Crisp Cup
+                                              - generic [ref=f84e496]: Baked cinnamon apple filling topped with a sweet and crispy oat topping
+                                          - link [ref=f84e1194] [cursor=pointer]:
+                                            - /url: /menu/item/item_105425?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e502]:
+                                              - generic [ref=f84e503]: Cajun Onion Rings
+                                              - generic [ref=f84e504]: Crispy Cajun-spiced onion rings with buttermilk ranch.
+                                        - generic [ref=f84e510]:
+                                          - link [ref=f84e1196] [cursor=pointer]:
+                                            - /url: /menu/picker/35e412ae-7ef3-43c4-83aa-d9b8c5c0cf41?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e512]:
+                                              - generic [ref=f84e513]: Buttermilk Biscuit
+                                              - generic [ref=f84e514]: No Popeyes meal is complete without our hearty and flaky buttermilk biscuits.
+                                          - link [ref=f84e1198] [cursor=pointer]:
+                                            - /url: /menu/picker/8777fcc3-061e-4ed7-8b4a-b477766e7391?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e520]:
+                                              - generic [ref=f84e521]: Cajun Rice
+                                              - generic [ref=f84e522]: Seasoned Cajun-style rice.
+                                        - generic [ref=f84e528]:
+                                          - link [ref=f84e1200] [cursor=pointer]:
+                                            - /url: /menu/picker/eb9293e0-ca1d-4a04-a7d6-d0a36d6080ca?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e530]:
+                                              - generic [ref=f84e531]: Homestyle Mac & Cheese
+                                              - generic [ref=f84e532]: Creamy mac & cheese with baked topping.
+                                          - link [ref=f84e1202] [cursor=pointer]:
+                                            - /url: /menu/picker/aeda19fb-992d-4fa8-96cd-b2c42bd8c9d0?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e538]:
+                                              - generic [ref=f84e539]: Cajun Fries
+                                              - generic [ref=f84e540]: Crispy seasoned Cajun fries.
+                                        - generic [ref=f84e546]:
+                                          - link [ref=f84e1204] [cursor=pointer]:
+                                            - /url: /menu/picker/18c6727b-ad92-46b8-a09b-f5c798cb4e8b?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e548]:
+                                              - generic [ref=f84e549]: Mashed Potatoes with Cajun Gravy
+                                              - generic [ref=f84e550]: Creamy potatoes topped with Cajun gravy.
+                                          - link [ref=f84e1206] [cursor=pointer]:
+                                            - /url: /menu/item/item_90748?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e556]:
+                                              - generic [ref=f84e557]: Cajun Gravy Side
+                                              - generic [ref=f84e558]: Cajun Gravy
+                                        - generic [ref=f84e564]:
+                                          - link [ref=f84e1208] [cursor=pointer]:
+                                            - /url: /menu/picker/e854ee55-19ad-4498-b604-e824a0661d50?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e566]:
+                                              - generic [ref=f84e567]: Red Beans & Rice
+                                              - generic [ref=f84e568]: Seasoned rice & smooth red beans.
+                                          - link [ref=f84e1210] [cursor=pointer]:
+                                            - /url: /menu/picker/feef6535-60e0-4443-8570-1c6e22b2da4c?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e574]:
+                                              - generic [ref=f84e575]: Coleslaw
+                                              - generic [ref=f84e576]: A crisp and tangy cabbage and carrot coleslaw.
+                                        - generic [ref=f84e582]:
+                                          - link [ref=f84e1212] [cursor=pointer]:
+                                            - /url: /menu/picker/c5b900f4-19e3-4b43-8f5f-fea0b32053ae?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e584]:
+                                              - generic [ref=f84e585]: Jalapeño Pepper
+                                              - generic [ref=f84e586]: Whole jalapeño for extra heat.
+                                          - link [ref=f84e1214] [cursor=pointer]:
+                                            - /url: /menu/picker/ffd2d2c3-d1f1-4ac3-acab-680171caed1c?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e592]:
+                                              - generic [ref=f84e593]: Cinnamon Apple Pie
+                                              - generic [ref=f84e594]: Cinnamon & apple filled pie.
+                                        - generic [ref=f84e600]:
+                                          - link [ref=f84e1216] [cursor=pointer]:
+                                            - /url: /menu/picker/68a57a15-b30d-4f18-8e92-325636625aa8?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e602]:
+                                              - generic [ref=f84e603]: Strawberry Cream Cheese Pie
+                                              - generic [ref=f84e604]: Strawberry & cream cheese filled pie.
+                                          - link [ref=f84e1218] [cursor=pointer]:
+                                            - /url: /menu/item/item_79636?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e610]:
+                                              - generic [ref=f84e611]: Caramel Apple Cheesecake Cup
+                                              - generic [ref=f84e612]: Rich cheesecake swirled with a sweet and tangy caramel apple filling over a buttery graham cracker crust.
+                                        - generic [ref=f84e618]:
+                                          - link [ref=f84e1220] [cursor=pointer]:
+                                            - /url: /menu/item/item_101156?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e620]:
+                                              - generic [ref=f84e621]: Strawberry Cupcake Cup
+                                              - generic [ref=f84e622]: Sweet strawberry cake topped with rosettes of pink strawberry flavored icing and white sprinkles.
+                                          - link [ref=f84e1222] [cursor=pointer]:
+                                            - /url: /menu/item/item_57986?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e628]:
+                                              - generic [ref=f84e629]: Strawberry Cheesecake Cup
+                                              - generic [ref=f84e630]: This cupped dessert features a classic, creamy cheesecake mixed with strawberries on top of a graham cracker crust
+                                        - heading [level=2] [ref=f84e1224]: $5 Faves
+                                        - generic [ref=f84e641]:
+                                          - link [ref=f84e1225] [cursor=pointer]:
+                                            - /url: /menu/item/item_103953?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e643]:
+                                              - generic [ref=f84e644]: Honey Chicken Biscuit
+                                              - generic [ref=f84e645]: Crispy chicken breast on a buttermilk biscuit with honey.
+                                          - link [ref=f84e1227] [cursor=pointer]:
+                                            - /url: /menu/picker/71024368-792e-4a12-bd4b-48654e78d3c1?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e651]:
+                                              - generic [ref=f84e652]: 3Pc Tenders
+                                              - generic [ref=f84e653]: 3Pc Louisiana-style tenders and 1 dipping sauce.
+                                        - generic [ref=f84e659]:
+                                          - link [ref=f84e1229] [cursor=pointer]:
+                                            - /url: /menu/picker/d4df6d96-100e-4ab8-8ae3-c4ee606b0079?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e661]:
+                                              - generic [ref=f84e662]: 2Pc Signature Chicken & Biscuit
+                                              - generic [ref=f84e663]: 2Pc crispy chicken & a biscuit
+                                          - link [ref=f84e1231] [cursor=pointer]:
+                                            - /url: /menu/combo/44ca1ae5-acb0-4783-80d1-be148537aaaf?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e669]:
+                                              - generic [ref=f84e670]: 2 Regular Sides
+                                              - generic [ref=f84e671]: Pick 2 of your favorite sides.
+                                        - heading [level=2] [ref=f84e1233]: Drinks
+                                        - generic [ref=f84e682]:
+                                          - link [ref=f84e1234] [cursor=pointer]:
+                                            - /url: /menu/picker/a5b92a35-50b9-4adc-9aa2-3ba056653232?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e684]:
+                                              - generic [ref=f84e685]: Pineapple Cane Sweeeet Lemonade
+                                              - generic [ref=f84e686]: Premium lemonade with tropical pineapple and cane sugar.
+                                          - link [ref=f84e1236] [cursor=pointer]:
+                                            - /url: /menu/picker/97c5468d-a410-4333-876d-563e5e215f33?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e692]:
+                                              - generic [ref=f84e693]: Pineapple Cane Sweeeet Tea
+                                              - generic [ref=f84e694]: Iced tea with pineapple flavor and cane sugar.
+                                        - generic [ref=f84e700]:
+                                          - link [ref=f84e1238] [cursor=pointer]:
+                                            - /url: /menu/picker/wRSrCK1onXPa6RlaoSksrg?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e702]:
+                                              - generic [ref=f84e703]: Cane Sweeeet Tea
+                                              - generic [ref=f84e704]: Fresh-brewed iced tea sweetened with Cane Sugar.
+                                          - link [ref=f84e1240] [cursor=pointer]:
+                                            - /url: /menu/picker/wRSrCK1onXPa6RlaoSlPra?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e710]:
+                                              - generic [ref=f84e711]: Unsweeeet Tea
+                                              - generic [ref=f84e712]: Fresh-brewed unsweetened iced tea.
+                                        - generic [ref=f84e718]:
+                                          - link [ref=f84e1242] [cursor=pointer]:
+                                            - /url: /menu/picker/32a0cbd9-c08c-453b-b3b4-227a350cde93?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e720]:
+                                              - generic [ref=f84e721]: Cane Sweeeet Lemonade
+                                              - generic [ref=f84e722]: Classic premium lemonade made with cane sugar.
+                                          - link [ref=f84e1244] [cursor=pointer]:
+                                            - /url: /menu/picker/1e892bae-55e4-4b85-8dab-8cd1dc7593c5?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e728]:
+                                              - generic [ref=f84e729]: Mango Cane Sweeeet Lemonade
+                                              - generic [ref=f84e730]: Premium lemonade with real mango flavor and cane sugar.
+                                        - generic [ref=f84e736]:
+                                          - link [ref=f84e1246] [cursor=pointer]:
+                                            - /url: /menu/picker/91de17ce-76e7-4604-ac37-ae296392276d?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e738]:
+                                              - generic [ref=f84e739]: Strawberry Cane Sweeeet Lemonade
+                                              - generic [ref=f84e740]: Premium Lemonade blended with strawberry flavor and cane sugar.
+                                          - link [ref=f84e1248] [cursor=pointer]:
+                                            - /url: /menu/picker/39b5b915-31aa-4185-8080-8d586607aded?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e746]:
+                                              - generic [ref=f84e747]: Small Fountain Drink
+                                              - generic [ref=f84e748]: 16oz fountain drink.
+                                        - generic [ref=f84e754]:
+                                          - link [ref=f84e1250] [cursor=pointer]:
+                                            - /url: /menu/picker/296fb26f-0fa5-44bf-8023-0b22fce214e0?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e756]:
+                                              - generic [ref=f84e757]: Regular Fountain Drink
+                                              - generic [ref=f84e758]: 20oz fountain drink.
+                                          - link [ref=f84e1252] [cursor=pointer]:
+                                            - /url: /menu/picker/78925aea-6db9-4bd9-8a87-4c7d67e57b17?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e764]:
+                                              - generic [ref=f84e765]: Large Fountain Drink
+                                              - generic [ref=f84e766]: 32oz fountain drink.
+                                        - generic [ref=f84e772]:
+                                          - link [ref=f84e1254] [cursor=pointer]:
+                                            - /url: /menu/item/item_44118?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e774]: 18.5oz Bottle Gold Peak® Sweet Tea
+                                          - link [ref=f84e1256] [cursor=pointer]:
+                                            - /url: /menu/picker/ccfb7dab-63d7-4424-9b63-d6265f345f60?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e780]:
+                                              - generic [ref=f84e781]: Seltzer Water
+                                              - generic [ref=f84e782]: Refreshing sparkling water.
+                                        - generic [ref=f84e788]:
+                                          - link [ref=f84e1258] [cursor=pointer]:
+                                            - /url: /menu/item/item_40842?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e790]: Bottled Water
+                                          - link [ref=f84e1260] [cursor=pointer]:
+                                            - /url: /menu/item/item_44116?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e796]: 20oz Bottle Diet Coke®
+                                        - link [ref=f84e1262] [cursor=pointer]:
+                                          - /url: /menu/item/item_44117?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                          - generic [ref=f84e804]: 20oz Bottle Sprite®
+                                        - heading [level=2] [ref=f84e1264]: Kids Meals
+                                        - generic [ref=f84e816]:
+                                          - link [ref=f84e1265] [cursor=pointer]:
+                                            - /url: /menu/combo/d3f44427-0a84-4af5-8f51-2a446d286898?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e818]:
+                                              - generic [ref=f84e819]: Mac & Cheese Kids Meal
+                                              - generic [ref=f84e820]: Comes with a drink, sweet GoGo squeeZ® apple sauce, and a fun kids activity.
+                                          - link [ref=f84e1267] [cursor=pointer]:
+                                            - /url: /menu/combo/75a0b491-47fa-421b-8748-3e62852bcb23?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e826]:
+                                              - generic [ref=f84e827]: 1Pc Leg Kid's Meal
+                                              - generic [ref=f84e828]: Comes with a drink, sweet GoGo squeeZ® apple sauce, and a fun kids activity.
+                                        - link [ref=f84e1269] [cursor=pointer]:
+                                          - /url: /menu/combo/52c09896-1894-4fd5-8771-f200d07400e1?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                          - generic [ref=f84e836]:
+                                            - generic [ref=f84e837]: 1Pc Tender Kid's Meal
+                                            - generic [ref=f84e838]: Comes with a drink, sweet GoGo squeeZ® apple sauce, and a fun kids activity.
+                                        - heading [level=2] [ref=f84e1271]: Sauces
+                                        - generic [ref=f84e850]:
+                                          - link [ref=f84e1272] [cursor=pointer]:
+                                            - /url: /menu/item/item_41001?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e852]:
+                                              - generic [ref=f84e853]: BoldBQ Sauce
+                                              - generic [ref=f84e854]: Smoky-sweet barbecue sauce.
+                                          - link [ref=f84e1274] [cursor=pointer]:
+                                            - /url: /menu/item/item_41003?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e860]:
+                                              - generic [ref=f84e861]: Buttermilk Ranch Sauce
+                                              - generic [ref=f84e862]: Classic creamy ranch.
+                                        - generic [ref=f84e868]:
+                                          - link [ref=f84e1276] [cursor=pointer]:
+                                            - /url: /menu/item/item_41000?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e870]:
+                                              - generic [ref=f84e871]: Blackened Ranch Sauce
+                                              - generic [ref=f84e872]: Ranch with bold blackened spice.
+                                          - link [ref=f84e1278] [cursor=pointer]:
+                                            - /url: /menu/item/item_41015?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e878]:
+                                              - generic [ref=f84e879]: Sweet Heat® Sauce
+                                              - generic [ref=f84e880]: Sweet sauce with mild heat.
+                                        - generic [ref=f84e886]:
+                                          - link [ref=f84e1280] [cursor=pointer]:
+                                            - /url: /menu/item/item_41011?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e888]:
+                                              - generic [ref=f84e889]: Mardi Gras Mustard
+                                              - generic [ref=f84e890]: Sweetened traditional creole mustard dipping sauce
+                                          - link [ref=f84e1282] [cursor=pointer]:
+                                            - /url: /menu/item/item_40440?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e896]:
+                                              - generic [ref=f84e897]: Wild Honey Mustard
+                                              - generic [ref=f84e898]: Sweet honey mustard sauce.
+                                        - generic [ref=f84e904]:
+                                          - link [ref=f84e1284] [cursor=pointer]:
+                                            - /url: /menu/item/item_40999?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e906]:
+                                              - generic [ref=f84e907]: Bayou Buffalo Sauce
+                                              - generic [ref=f84e908]: Buffalo sauce with Cajun heat.
+                                          - link [ref=f84e1286] [cursor=pointer]:
+                                            - /url: /menu/item/item_41016?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e914]:
+                                              - generic [ref=f84e915]: Tartar Sauce
+                                              - generic [ref=f84e916]: Creamy tartar sauce.
+                                        - generic [ref=f84e922]:
+                                          - link [ref=f84e1288] [cursor=pointer]:
+                                            - /url: /menu/item/item_41005?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e924]:
+                                              - generic [ref=f84e925]: Cocktail Sauce
+                                              - generic [ref=f84e926]: Zesty cocktail dipping sauce.
+                                          - link [ref=f84e1290] [cursor=pointer]:
+                                            - /url: /menu/item/item_90748?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e932]:
+                                              - generic [ref=f84e933]: Cajun Gravy Side
+                                              - generic [ref=f84e934]: Cajun Gravy
+                                        - generic [ref=f84e940]:
+                                          - link [ref=f84e1292] [cursor=pointer]:
+                                            - /url: /menu/item/item_70370?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e942]:
+                                              - generic [ref=f84e943]: Honey BBQ Wing Sauce
+                                              - generic [ref=f84e944]: Sweet & smoky BBQ wing sauce.
+                                          - link [ref=f84e1294] [cursor=pointer]:
+                                            - /url: /menu/item/item_71510?callbackUrl=%2Fmenu%2Fpicker%2Fa99dfd5a-01ce-478c-a265-0105a0afece2%3Fid%3Dsandwiches%26sectionId%3D642b26dd-da15-4563-9329-d50367b729e4
+                                            - generic [ref=f84e950]:
+                                              - generic [ref=f84e951]: Sweet 'N Spicy Wing Sauce
+                                              - generic [ref=f84e952]: A sweet and spicy blend of chili, garlic, and ginger. Served in soufflé cup.
+                                  - contentinfo [ref=f84e957]:
+                                    - generic [ref=f84e958]:
+                                      - generic [ref=f84e961]:
+                                        - link [ref=f84e1296] [cursor=pointer]:
+                                          - /url: /explore-menu
+                                          - generic [ref=f84e964]: Menu
+                                        - link [ref=f84e1297] [cursor=pointer]:
+                                          - /url: /frequently-asked-questions
+                                          - generic [ref=f84e968]: FAQs
+                                        - link [ref=f84e1298] [cursor=pointer]:
+                                          - /url: /support
+                                          - generic [ref=f84e972]: Support
+                                        - link [ref=f84e1299] [cursor=pointer]:
+                                          - /url: /company
+                                          - generic [ref=f84e976]: Company
+                                        - link [ref=f84e1300] [cursor=pointer]:
+                                          - /url: /our-story
+                                          - generic [ref=f84e980]: Our Story
+                                        - link [ref=f84e1301] [cursor=pointer]:
+                                          - /url: /gift-cards
+                                          - generic [ref=f84e984]: Gift Cards
+                                        - link [ref=f84e1302] [cursor=pointer]:
+                                          - /url: /foundation
+                                          - generic [ref=f84e988]: Foundation
+                                        - link [ref=f84e1303] [cursor=pointer]:
+                                          - /url: https://careers.popeyes.com/
+                                          - generic [ref=f84e992]: Careers
+                                        - link [ref=f84e1304] [cursor=pointer]:
+                                          - /url: /franchise
+                                          - generic [ref=f84e996]: Open a Popeyes
+                                        - link [ref=f84e1305] [cursor=pointer]:
+                                          - /url: https://www.rbi.com/Investor-Home
+                                          - generic [ref=f84e1000]: Investor Relations
+                                        - link [ref=f84e1306] [cursor=pointer]:
+                                          - /url: /nutritional-information
+                                          - generic [ref=f84e1004]: Nutrition & Allergen
+                                        - link [ref=f84e1307] [cursor=pointer]:
+                                          - /url: /terms-of-service
+                                          - generic [ref=f84e1008]: Terms of Service
+                                        - link [ref=f84e1308] [cursor=pointer]:
+                                          - /url: /legal-page
+                                          - generic [ref=f84e1012]: Trademarks
+                                        - link [ref=f84e1309] [cursor=pointer]:
+                                          - /url: /privacy-policy
+                                          - generic [ref=f84e1016]: Privacy Policy
+                                        - button [ref=f84e1310] [cursor=pointer]:
+                                          - generic [ref=f84e1020]: Do Not Sell or Share My Information
+                                        - link [ref=f84e1311] [cursor=pointer]:
+                                          - /url: /accessibility-statement
+                                          - generic [ref=f84e1024]: Accessibility Statement
+                                        - link [ref=f84e1312] [cursor=pointer]:
+                                          - /url: /offer-terms
+                                          - generic [ref=f84e1028]: Offer Terms
+                                        - link [ref=f84e1313] [cursor=pointer]:
+                                          - /url: /terms-conditions-rewards
+                                          - generic [ref=f84e1032]: Rewards Terms
+                                        - link [ref=f84e1314] [cursor=pointer]:
+                                          - /url: https://www.popeyes.com/mobile-order-and-payment-terms
+                                          - generic [ref=f84e1036]: Mobile Order and Payment Terms
+                                        - link [ref=f84e1315] [cursor=pointer]:
+                                          - /url: /delivery-terms
+                                          - generic [ref=f84e1040]: Delivery Terms
+                                        - link [ref=f84e1316] [cursor=pointer]:
+                                          - /url: https://www.popeyes.com/unsolicited-idea-policy
+                                          - generic [ref=f84e1044]: Unsolicited Idea Policy
+                                        - link [ref=f84e1317] [cursor=pointer]:
+                                          - /url: /sitemap
+                                          - generic [ref=f84e1048]: Sitemap
+                                        - link [ref=f84e1318] [cursor=pointer]:
+                                          - /url: /restaurants
+                                          - generic [ref=f84e1051]: All Locations
+                                      - generic [ref=f84e1053]:
+                                        - generic [ref=f84e1054]: 2,000 calories a day is used for general nutrition advice, but calorie needs vary
+                                        - generic [ref=f84e1055]: All pictures are shown for illustrative purposes only. Actual product may vary.
+                                        - generic [ref=f84e1056]: TM & © 2025 Popeyes Louisiana Kitchen, Inc.
+                                        - generic [ref=f84e1057]: Prices may vary
+                                      - generic [ref=f84e1065]:
+                                        - link [ref=f84e1066] [cursor=pointer]:
+                                          - /url: https://www.instagram.com/popeyes/
+                                          - generic [aria-hidden] [ref=f84e1067]: 󰋾
+                                        - link [ref=f84e1068] [cursor=pointer]:
+                                          - /url: https://m.facebook.com/Popeyes/
+                                          - generic [aria-hidden] [ref=f84e1069]: 󰈌
+                                        - link [ref=f84e1070] [cursor=pointer]:
+                                          - /url: https://www.youtube.com/user/popeyes
+                                          - generic [aria-hidden] [ref=f84e1071]: 󰗃
+                                        - link [ref=f84e1072] [cursor=pointer]:
+                                          - /url: https://twitter.com/Popeyes
+                              - generic [aria-hidden]:
+                                - button
+  - generic: ×
+  - dialog:
+    - generic [ref=f84e1320]:
+      - button "Close Window" [ref=f84e1321] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f84e1323]: 
+      - generic [ref=f84e1324]:
+        - generic [ref=f84e1326]:
+          - generic [ref=f84e1327]:
+            - img "Classic Chicken Sandwich Large Combo (Updated)" [ref=f84e1331]
+            - heading "Classic Chicken Sandwich Large Combo (Updated)" [level=1] [ref=f84e1333]: Classic Chicken Sandwich Combo
+          - generic [ref=f84e1335]:
+            - generic [ref=f84e1336]:
+              - heading "Classic Chicken Sandwich" [level=4] [ref=f84e1337]
+              - generic [ref=f84e1338]: A juicy chicken breast fillet marinated in Popeyes seasonings, hand battered and breaded in our buttermilk system, fried until golden brown. Sandwiched between two buttery toasted brioche buns, topped with our barrel cured pickle slices, & classic mayo. Now add Bacon & Cheese to any sandwich.
+              - separator [ref=f84e1340]
+            - generic [ref=f84e1341]:
+              - heading "Additional Information" [level=4] [ref=f84e1342]
+              - generic [ref=f84e1347]:
+                - generic [ref=f84e1348]: Product availability, prices, offers and discounts may vary from in-restaurant. Popeyes printed coupons not valid on online orders.
+                - generic [ref=f84e1349]:
+                  - text: 2,000 calories a day is used for general nutrition advice, but calorie needs vary.
+                  - link "For additional nutrition or allergen information, click here." [ref=f84e1350] [cursor=pointer]:
+                    - /url: https://www.popeyes.com/nutritional-information
+        - generic [ref=f84e1354]:
+          - button "Start Order" [ref=f84e1355] [cursor=pointer]
+          - button "Check Price & Availability" [ref=f84e1359] [cursor=pointer]
+  - textbox [aria-hidden]

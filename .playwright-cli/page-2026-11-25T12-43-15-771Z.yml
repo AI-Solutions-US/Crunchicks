@@ -1,0 +1,144 @@
+- generic [ref=f121e1]:
+  - button "Open Next.js Dev Tools" [ref=f121e592] [cursor=pointer]
+  - alert [ref=f121e596]: Classic Chicken Sandwich
+  - banner [ref=f121e3529]:
+    - generic [ref=f121e3530]:
+      - button "Open navigation menu" [ref=f121e3532]
+      - link "Crunchicks Home" [ref=f121e3536] [cursor=pointer]:
+        - /url: /
+        - generic "Crunchicks" [ref=f121e3537]
+      - button "Sign Up" [ref=f121e3540]
+  - main [ref=f121e3541]:
+    - dialog "Classic Chicken Sandwich" [ref=f121e3544]:
+      - button "Close Window" [active] [ref=f121e3545]
+      - generic [ref=f121e3588]:
+        - heading "Classic Chicken Sandwich" [level=1] [ref=f121e3589]
+        - paragraph [ref=f121e3590]: $5.99 ∙ See nutrition information
+        - paragraph [ref=f121e3591]: Classic crispy chicken fillet on brioche, with pickles & mayo.
+        - generic [ref=f121e3592]:
+          - heading "Recommended for You" [level=2] [ref=f121e3593]
+          - generic [ref=f121e3594]:
+            - generic [ref=f121e3595]:
+              - paragraph [ref=f121e3627]: Family Homestyle Mac & Cheese
+              - paragraph [ref=f121e3628]: 850 Cal ∙ +$7.99
+              - button "Add one Family Homestyle Mac & Cheese to your bag?" [ref=f121e3629]
+            - generic [ref=f121e3632]:
+              - paragraph [ref=f121e3644]: Large Diet Coke
+              - paragraph [ref=f121e3645]: 0 Cal ∙ +$5.29
+              - button "Add one Large Diet Coke to your bag?" [ref=f121e3646]
+            - generic [ref=f121e3649]:
+              - paragraph [ref=f121e3661]: Small Coca-Cola
+              - paragraph [ref=f121e3662]: 200 Cal ∙ +$2.49
+              - button "Add one Small Coca-Cola to your bag?" [ref=f121e3663]
+            - generic [ref=f121e3666]:
+              - paragraph [ref=f121e3674]: 3 Jalapeño Peppers
+              - paragraph [ref=f121e3675]: 5 Cal ∙ +$1.19
+              - button "Add one 3 Jalapeño Peppers to your bag?" [ref=f121e3676]
+            - generic [ref=f121e3679]:
+              - paragraph [ref=f121e3711]: Family Cajun Fries
+              - paragraph [ref=f121e3712]: 740 Cal ∙ +$6.99
+              - button "Add one Family Cajun Fries to your bag?" [ref=f121e3713]
+            - generic [ref=f121e3716]:
+              - paragraph [ref=f121e3739]: Cinnamon Apple Pie
+              - paragraph [ref=f121e3740]: 280 Cal ∙ +$1.99
+              - button "Add one Cinnamon Apple Pie to your bag?" [ref=f121e3741]
+        - group [ref=f121e3744]:
+          - generic "Nutrition and Allergen Information" [ref=f121e3745] [cursor=pointer]
+        - generic [ref=f121e3748]:
+          - heading "Additional Information" [level=2] [ref=f121e3749]
+          - paragraph [ref=f121e3750]: Product availability, prices, offers and discounts may vary from restaurant to restaurant. This is a frontend preview, so no order is placed and no payment is processed.
+          - paragraph [ref=f121e3751]:
+            - text: For additional nutrition or allergen information,
+            - link "click here" [ref=f121e3752] [cursor=pointer]:
+              - /url: /nutritional-information
+            - text: .
+      - generic [ref=f121e3753]:
+        - group "Product quantity" [ref=f121e3754]:
+          - button "Decrement Product quantity" [disabled] [ref=f121e3755]
+          - generic [ref=f121e3758]: "1"
+          - button "Increment Product quantity" [ref=f121e3759]
+        - button "Update - $5.99" [ref=f121e3762]
+  - contentinfo [ref=f121e3763]:
+    - generic [ref=f121e3764]:
+      - generic [ref=f121e3765]:
+        - generic [ref=f121e3766]:
+          - link "Crunchicks Home" [ref=f121e3767] [cursor=pointer]:
+            - /url: /
+            - generic "Crunchicks" [ref=f121e3768]
+          - paragraph [ref=f121e3770]: Love that chicken from Crunchicks. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f121e3771]:
+            - img "Facebook" [ref=f121e3772]: f
+            - img "Instagram" [ref=f121e3773]: â—Ž
+            - img "YouTube" [ref=f121e3774]: â–¶
+            - img "X" [ref=f121e3775]: "ð\x9d•\x8f"
+        - navigation "Footer navigation" [ref=f121e3776]:
+          - generic [ref=f121e3777]:
+            - heading "Order" [level=2] [ref=f121e3778]
+            - generic [ref=f121e3779]:
+              - link "Menu" [ref=f121e3780] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f121e3781] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f121e3782] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f121e3783] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f121e3784] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f121e3785]:
+            - heading "Company" [level=2] [ref=f121e3786]
+            - generic [ref=f121e3787]:
+              - link "Our Story" [ref=f121e3788] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f121e3789] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f121e3790] [cursor=pointer]:
+                - /url: /foundation
+              - link "Franchise" [ref=f121e3791] [cursor=pointer]:
+                - /url: /franchise
+          - generic [ref=f121e3792]:
+            - heading "Support" [level=2] [ref=f121e3793]
+            - generic [ref=f121e3794]:
+              - link "FAQs" [ref=f121e3795] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f121e3796] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f121e3797] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Accessibility" [ref=f121e3798] [cursor=pointer]:
+                - /url: /accessibility-statement
+          - generic [ref=f121e3799]:
+            - heading "Legal" [level=2] [ref=f121e3800]
+            - generic [ref=f121e3801]:
+              - link "Terms of Service" [ref=f121e3802] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f121e3803] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Delivery Terms" [ref=f121e3804] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Sitemap" [ref=f121e3805] [cursor=pointer]:
+                - /url: /sitemap
+      - generic [ref=f121e3806]:
+        - generic [ref=f121e3807]:
+          - generic [ref=f121e3808]:
+            - link "Terms of Service" [ref=f121e3809] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f121e3810] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Accessibility" [ref=f121e3811] [cursor=pointer]:
+              - /url: /accessibility-statement
+            - link "Sitemap" [ref=f121e3812] [cursor=pointer]:
+              - /url: /sitemap
+          - paragraph [ref=f121e3813]: Â© 2026 Crunchicks Restaurant Platform Reconstruction
+        - paragraph [ref=f121e3814]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - navigation "Mobile navigation" [ref=f121e3815]:
+    - link "Home" [ref=f121e3816] [cursor=pointer]:
+      - /url: /
+    - link "Offers" [ref=f121e3820] [cursor=pointer]:
+      - /url: /offers
+    - link "Menu" [ref=f121e3824] [cursor=pointer]:
+      - /url: /menu
+    - link "Rewards" [ref=f121e3828] [cursor=pointer]:
+      - /url: /rewards
+    - link "Bag" [ref=f121e3832] [cursor=pointer]:
+      - /url: /bag

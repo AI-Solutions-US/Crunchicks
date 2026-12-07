@@ -1,0 +1,88 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - generic [ref=f1e4]:
+        - button "Open navigation menu" [ref=f1e5]
+        - navigation "Main navigation" [ref=f1e9]:
+          - link "Menu" [ref=f1e10] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=f1e11] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=f1e12] [cursor=pointer]:
+            - /url: /offers
+          - link "Rewards" [ref=f1e13] [cursor=pointer]:
+            - /url: /rewards
+      - link "Popeyes Home" [ref=f1e14] [cursor=pointer]:
+        - /url: /
+        - text: Popeyes
+      - generic [ref=f1e15]:
+        - link "Sign Up" [ref=f1e16] [cursor=pointer]:
+          - /url: /signup
+        - link "View shopping bag" [ref=f1e17] [cursor=pointer]:
+          - /url: /cart
+          - text: Bag
+  - main [ref=f1e18]:
+    - generic [ref=f1e19]:
+      - link "Choose a Location For availability and prices See Restaurants" [ref=f1e20] [cursor=pointer]:
+        - /url: /store-locator
+        - generic [ref=f1e21]:
+          - paragraph [ref=f1e22]: Choose a Location
+          - paragraph [ref=f1e23]: For availability and prices
+        - generic [ref=f1e24]: See Restaurants
+      - generic [ref=f1e25]:
+        - heading "Menu" [level=1] [ref=f1e26]
+        - generic [ref=f1e28]:
+          - link "Limited Time Items" [ref=f1e29] [cursor=pointer]:
+            - /url: /menu/section/limited
+          - link "Sandwiches" [ref=f1e32] [cursor=pointer]:
+            - /url: /menu/section/sandwiches
+          - link "Build Your Own Bundle" [ref=f1e35] [cursor=pointer]:
+            - /url: /menu/bundle/bundle-1
+          - link "Signature Chicken" [ref=f1e38] [cursor=pointer]:
+            - /url: /menu/section/chicken
+          - link "Tenders" [ref=f1e41] [cursor=pointer]:
+            - /url: /menu/section/tenders
+          - link "Chicken Wraps" [ref=f1e44] [cursor=pointer]:
+            - /url: /menu/section/wraps
+          - link "Wings" [ref=f1e47] [cursor=pointer]:
+            - /url: /menu/section/wings
+          - link "Seafood" [ref=f1e50] [cursor=pointer]:
+            - /url: /menu/section/seafood
+          - link "Family Style Meals" [ref=f1e53] [cursor=pointer]:
+            - /url: /menu/section/family
+          - link "Sides & Sweets" [ref=f1e56] [cursor=pointer]:
+            - /url: /menu/section/sides
+          - link "Popeyes Faves" [ref=f1e59] [cursor=pointer]:
+            - /url: /menu/section/faves
+          - link "Drinks" [ref=f1e62] [cursor=pointer]:
+            - /url: /menu/section/drinks
+          - link "Kids Meals" [ref=f1e65] [cursor=pointer]:
+            - /url: /menu/section/kids
+          - link "Sauces" [ref=f1e68] [cursor=pointer]:
+            - /url: /menu/section/sauces
+  - contentinfo [ref=f1e71]:
+    - generic [ref=f1e72]:
+      - navigation "Footer navigation" [ref=f1e73]:
+        - link "Menu" [ref=f1e74] [cursor=pointer]:
+          - /url: /menu
+        - link "FAQs" [ref=f1e75] [cursor=pointer]:
+          - /url: /faq
+        - link "Support" [ref=f1e76] [cursor=pointer]:
+          - /url: /support
+        - link "Company" [ref=f1e77] [cursor=pointer]:
+          - /url: /company
+        - link "Our Story" [ref=f1e78] [cursor=pointer]:
+          - /url: /our-story
+        - link "Gift Cards" [ref=f1e79] [cursor=pointer]:
+          - /url: /gift-cards
+        - link "Foundation" [ref=f1e80] [cursor=pointer]:
+          - /url: /foundation
+        - link "Nutrition & Allergen" [ref=f1e81] [cursor=pointer]:
+          - /url: /nutritional-information
+        - link "Terms of Service" [ref=f1e82] [cursor=pointer]:
+          - /url: /terms-of-service
+        - link "Privacy Policy" [ref=f1e83] [cursor=pointer]:
+          - /url: /privacy-policy
+      - paragraph [ref=f1e84]: Restaurant platform reconstruction.
+  - button "Open Next.js Dev Tools" [ref=f1e90] [cursor=pointer]
+  - alert [ref=f1e94]

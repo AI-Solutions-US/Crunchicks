@@ -1,0 +1,164 @@
+- generic [active] [ref=f39e1]:
+  - banner [ref=f39e2]:
+    - generic [ref=f39e3]:
+      - generic [ref=f39e4]:
+        - button "Open navigation menu" [ref=f39e5]
+        - navigation "Main navigation" [ref=f39e9]:
+          - link "Menu" [ref=f39e10] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=f39e12] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=f39e13] [cursor=pointer]:
+            - /url: /offers
+      - link "Popeyes Home" [ref=f39e14] [cursor=pointer]:
+        - /url: /
+        - generic "Popeyes Louisiana Kitchen" [ref=f39e15]:
+          - generic [ref=f39e16]: Popeyes
+          - generic [ref=f39e17]: Louisiana Kitchen
+      - generic [ref=f39e18]:
+        - link "Rewards" [ref=f39e19] [cursor=pointer]:
+          - /url: /rewards
+        - link "Sign Up" [ref=f39e20] [cursor=pointer]:
+          - /url: /signup
+        - link "View shopping bag" [ref=f39e21] [cursor=pointer]:
+          - /url: /cart
+          - text: Bag
+  - main [ref=f39e25]:
+    - generic [ref=f39e26]:
+      - link "Choose a Location For availability and prices See Restaurants" [ref=f39e27] [cursor=pointer]:
+        - /url: /store-locator
+        - generic [ref=f39e28]:
+          - generic [ref=f39e33]:
+            - paragraph [ref=f39e34]: Choose a Location
+            - paragraph [ref=f39e35]: For availability and prices
+          - generic [ref=f39e36]: See Restaurants
+      - region "Menu promotions" [ref=f39e37]:
+        - generic [ref=f39e38]:
+          - generic [ref=f39e39]:
+            - link [ref=f39e40] [cursor=pointer]:
+              - /url: /menu/section/limited
+              - generic [ref=f39e41]:
+                - heading "Sweeten the season" [level=3] [ref=f39e42]
+                - paragraph [ref=f39e43]: Try our NEW Apple Crisp cup
+            - link [ref=f39e66] [cursor=pointer]:
+              - /url: /menu/picker/honey-biscuit
+              - generic [ref=f39e67]:
+                - heading "NEW Honey Chicken Biscuit" [level=3] [ref=f39e68]
+                - paragraph [ref=f39e69]: Get one. Then understand why you need another.
+            - link [ref=f39e87] [cursor=pointer]:
+              - /url: /menu/section/sides
+              - generic [ref=f39e88]:
+                - heading "Free Apple Pie" [level=3] [ref=f39e89]
+                - paragraph [ref=f39e90]: Add a FREE Apple Pie with a $10 minimum purchase.
+            - link [ref=f39e113] [cursor=pointer]:
+              - /url: /menu/section/family
+              - generic [ref=f39e114]:
+                - heading "Family Meal Deal" [level=3] [ref=f39e115]
+                - paragraph [ref=f39e116]: 10 pieces, 2 large sides and 5 biscuits.
+          - button "Previous menu promotion" [ref=f39e149]
+          - button "Next menu promotion" [ref=f39e152]
+      - region "Menu categories" [ref=f39e155]:
+        - generic [ref=f39e156]:
+          - link "Limited Time Items" [ref=f39e157] [cursor=pointer]:
+            - /url: /menu/section/limited
+          - link "Sandwiches" [ref=f39e181] [cursor=pointer]:
+            - /url: /menu/section/sandwiches
+          - link "Build Your Own Bundle" [ref=f39e222] [cursor=pointer]:
+            - /url: /menu/bundle/bundle-1
+          - link "Signature Chicken" [ref=f39e256] [cursor=pointer]:
+            - /url: /menu/section/chicken
+          - link "Tenders" [ref=f39e280] [cursor=pointer]:
+            - /url: /menu/section/tenders
+          - link "Chicken Wraps" [ref=f39e301] [cursor=pointer]:
+            - /url: /menu/section/wraps
+          - link "Wings" [ref=f39e334] [cursor=pointer]:
+            - /url: /menu/section/wings
+          - link "Seafood" [ref=f39e354] [cursor=pointer]:
+            - /url: /menu/section/seafood
+          - link "Family Style Meals" [ref=f39e378] [cursor=pointer]:
+            - /url: /menu/section/family
+          - link "Sides & Sweets" [ref=f39e412] [cursor=pointer]:
+            - /url: /menu/section/sides
+          - link "Popeyes Faves" [ref=f39e445] [cursor=pointer]:
+            - /url: /menu/section/faves
+          - link "Drinks" [ref=f39e486] [cursor=pointer]:
+            - /url: /menu/section/drinks
+          - link "Kids Meals" [ref=f39e499] [cursor=pointer]:
+            - /url: /menu/section/kids
+          - link "Sauces" [ref=f39e533] [cursor=pointer]:
+            - /url: /menu/section/sauces
+  - contentinfo [ref=f39e542]:
+    - generic [ref=f39e543]:
+      - generic [ref=f39e544]:
+        - generic [ref=f39e545]:
+          - link "Popeyes Home" [ref=f39e546] [cursor=pointer]:
+            - /url: /
+            - generic "Popeyes Louisiana Kitchen" [ref=f39e547]:
+              - generic [ref=f39e548]: Popeyes
+              - generic [ref=f39e549]: Louisiana Kitchen
+          - paragraph [ref=f39e550]: Love that chicken from Popeyes. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f39e551]:
+            - img "Facebook" [ref=f39e552]: f
+            - img "Instagram" [ref=f39e553]: ◎
+            - img "YouTube" [ref=f39e554]: ▶
+            - img "X" [ref=f39e555]: 𝕏
+        - navigation "Footer navigation" [ref=f39e556]:
+          - generic [ref=f39e557]:
+            - heading "Order" [level=2] [ref=f39e558]
+            - generic [ref=f39e559]:
+              - link "Menu" [ref=f39e560] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f39e561] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f39e562] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f39e563] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f39e564] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f39e565]:
+            - heading "Company" [level=2] [ref=f39e566]
+            - generic [ref=f39e567]:
+              - link "Our Story" [ref=f39e568] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f39e569] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f39e570] [cursor=pointer]:
+                - /url: /foundation
+              - link "Franchise" [ref=f39e571] [cursor=pointer]:
+                - /url: /franchise
+          - generic [ref=f39e572]:
+            - heading "Support" [level=2] [ref=f39e573]
+            - generic [ref=f39e574]:
+              - link "FAQs" [ref=f39e575] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f39e576] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f39e577] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Accessibility" [ref=f39e578] [cursor=pointer]:
+                - /url: /accessibility-statement
+          - generic [ref=f39e579]:
+            - heading "Legal" [level=2] [ref=f39e580]
+            - generic [ref=f39e581]:
+              - link "Terms of Service" [ref=f39e582] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f39e583] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Delivery Terms" [ref=f39e584] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Sitemap" [ref=f39e585] [cursor=pointer]:
+                - /url: /sitemap
+      - generic [ref=f39e586]:
+        - generic [ref=f39e587]:
+          - generic [ref=f39e588]:
+            - link "Terms of Service" [ref=f39e589] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f39e590] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Accessibility" [ref=f39e591] [cursor=pointer]:
+              - /url: /accessibility-statement
+            - link "Sitemap" [ref=f39e592] [cursor=pointer]:
+              - /url: /sitemap
+          - paragraph [ref=f39e593]: © 2026 Popeyes Restaurant Platform Reconstruction
+        - paragraph [ref=f39e594]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.

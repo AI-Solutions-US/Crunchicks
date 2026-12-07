@@ -1,0 +1,136 @@
+- generic [ref=f6e1]:
+  - banner [ref=f6e3]:
+    - link "Freebies" [ref=f6e4] [cursor=pointer]:
+      - /url: "#freebies"
+    - link "Rewards" [ref=f6e5] [cursor=pointer]:
+      - /url: "#rewards"
+    - link "How" [ref=f6e6] [cursor=pointer]:
+      - /url: "#"
+    - link "FAQ" [ref=f6e7] [cursor=pointer]:
+      - /url: "#faq"
+  - generic [ref=f6e11]:
+    - heading "Get more of the food you love for FREE" [level=3] [ref=f6e12]
+    - heading "Earn 10 points for every $1 you spend" [level=3] [ref=f6e13]
+    - link "Sign Up" [ref=f6e15] [cursor=pointer]:
+      - /url: https://www.popeyes.com/signup
+  - figure [ref=f6e16]:
+    - generic [ref=f6e17]:
+      - heading "Feeling the love? Us too! FREE treat on us now" [level=1] [ref=f6e18]
+      - heading "with $5 minimum purchase" [level=1] [ref=f6e19]
+      - region "carousel" [ref=f6e20]:
+        - generic [ref=f6e21]:
+          - group [aria-hidden] [ref=f6e166]:
+            - generic [aria-hidden] [ref=f6e25]:
+              - heading [level=1] [aria-hidden] [ref=f6e168]: Cinnamon Apple Pie
+              - figure [aria-hidden] [ref=f6e27]:
+                - heading [level=1] [aria-hidden] [ref=f6e170]: FREE
+          - group "2 of 3" [ref=f6e171]:
+            - generic [ref=f6e31]:
+              - img "Delicious small drink" [ref=f6e172]
+              - generic [ref=f6e33]:
+                - heading "Small Drink" [level=1] [ref=f6e173]
+                - figure [ref=f6e35]:
+                  - heading "FREE" [level=1] [ref=f6e174]
+          - group [aria-hidden] [ref=f6e39]:
+            - generic [aria-hidden] [ref=f6e42]:
+              - heading [level=1] [aria-hidden] [ref=f6e43]: Regular Side
+              - figure [aria-hidden] [ref=f6e44]:
+                - heading [level=1] [aria-hidden] [ref=f6e47]: FREE
+          - generic [ref=f6e48]: Slide 2 of 3.
+        - button "previous slide" [ref=f6e49] [cursor=pointer]:
+          - generic [ref=f6e50]: 
+        - button "next slide" [active] [ref=f6e51] [cursor=pointer]:
+          - generic [ref=f6e52]: 
+        - generic [ref=f6e53]:
+          - button "Show slide 1 of 3" [ref=f6e54] [cursor=pointer]
+          - button "Show slide 2 of 3" [pressed] [ref=f6e55] [cursor=pointer]
+          - button "Show slide 3 of 3" [ref=f6e56] [cursor=pointer]
+      - link "Free Reward!" [ref=f6e58] [cursor=pointer]:
+        - /url: https://www.popeyes.com/signup
+  - generic [ref=f6e61]:
+    - generic [ref=f6e62]:
+      - generic [ref=f6e63]:
+        - heading "$1 =" [level=1] [ref=f6e64]
+        - heading "10 Points" [level=1] [ref=f6e65]
+      - heading "Dig in and let the rewards roll in!" [level=1] [ref=f6e66]
+    - generic [ref=f6e67]:
+      - generic [ref=f6e68]:
+        - img "Two delicious biscuits" [ref=f6e69]
+        - generic [ref=f6e70]:
+          - figure [ref=f6e71]:
+            - heading "300" [level=1] [ref=f6e73]
+          - generic [ref=f6e74]: 2 Biscuits
+      - generic [ref=f6e75]:
+        - img "Delicious cajun fries" [ref=f6e76]
+        - generic [ref=f6e77]:
+          - figure [ref=f6e78]:
+            - heading "300" [level=1] [ref=f6e80]
+          - generic [ref=f6e81]: Regular Fries
+      - generic [ref=f6e82]:
+        - img "Delicious chicken sandwich" [ref=f6e83]
+        - generic [ref=f6e84]:
+          - figure [ref=f6e85]:
+            - heading "600" [level=1] [ref=f6e87]
+          - generic [ref=f6e88]: Chicken Sandwich
+      - generic [ref=f6e89]:
+        - img "Delicious 2Pc signature dinner" [ref=f6e90]
+        - generic [ref=f6e91]:
+          - figure [ref=f6e92]:
+            - heading "900" [level=1] [ref=f6e94]
+          - generic [ref=f6e95]: 2Pc Signature Combo
+      - generic [ref=f6e97]:
+        - figure [ref=f6e98]:
+          - heading "1200" [level=1] [ref=f6e100]
+        - generic [ref=f6e101]: 3Pc Signature Chicken Combo
+  - generic [ref=f6e103]:
+    - heading "Getting started is as easy as pie!" [level=1] [ref=f6e104]
+    - generic [ref=f6e105]:
+      - generic [ref=f6e106]:
+        - heading "1" [level=1] [ref=f6e108]
+        - heading "Join Rewards" [level=1] [ref=f6e109]
+        - paragraph [ref=f6e110]: Download the app. Click or tap on that “Join Now” button and let the flavor reward you.
+      - generic [ref=f6e111]:
+        - heading "2" [level=1] [ref=f6e113]
+        - heading "Earn Points" [level=1] [ref=f6e114]
+        - paragraph [ref=f6e115]: "Here's the spicy deal: for every dollar you spend, we're slingin' you 10 reward points."
+      - generic [ref=f6e116]:
+        - heading "3" [level=1] [ref=f6e118]
+        - heading "Redeem FREE Food" [level=1] [ref=f6e119]
+        - paragraph [ref=f6e120]: Snag your first rewards just by signing up and continue earning for more.
+  - generic [ref=f6e123]:
+    - heading "FAQs" [level=1] [ref=f6e124]
+    - generic [ref=f6e125]:
+      - tablist [ref=f6e126]:
+        - tab "General" [ref=f6e127] [cursor=pointer]
+        - tab "Earning" [ref=f6e129] [cursor=pointer]
+        - tab "Point Balances" [ref=f6e131] [cursor=pointer]
+        - tab "Redemptions" [selected] [ref=f6e133] [cursor=pointer]
+      - tabpanel "Redemptions" [ref=f6e136]:
+        - generic [ref=f6e137]:
+          - heading "How can I redeem rewards?" [level=4] [ref=f6e139] [cursor=pointer]
+          - paragraph [ref=f6e140]: Members can redeem points by selecting an eligible menu item in the Rewards menu of the Popeyes® App or Popeyes.com, and in restaurants at select locations.
+        - generic [ref=f6e141]:
+          - heading "Is there a maximum number of reward redemptions per order?" [level=4] [ref=f6e143] [cursor=pointer]
+          - paragraph [ref=f6e144]: There is no maximum number of loyalty redemptions; you can redeem multiple items in the same order.
+        - generic [ref=f6e145]:
+          - heading "What can be redeemed for points?" [level=4] [ref=f6e147] [cursor=pointer]
+          - paragraph [ref=f6e148]: Eligible menu items on the Popeyes Rewards page. Members can redeem points at participating US Popeyes® restaurants by ordering on the Popeyes® App or Popeyes.com.
+        - generic [ref=f6e149]:
+          - heading "Can redemptions be combined with other discounts?" [level=4] [ref=f6e151] [cursor=pointer]
+          - paragraph [ref=f6e152]: Reward redemptions are made based on a stated points ‘price’ per item. Coupon offers cannot be redeemed with points. However, a digital coupon can be used in the same transaction as a loyalty redemption.
+        - generic [ref=f6e153]:
+          - heading "Can I redeem my points in another country?" [level=4] [ref=f6e155] [cursor=pointer]
+          - paragraph [ref=f6e156]: If a guest creates an account on the US Popeyes Rewards app or website, points will only be redeemable in the United States.
+    - link "Start Earnin’" [ref=f6e158] [cursor=pointer]:
+      - /url: https://www.popeyes.com/menu
+    - paragraph [ref=f6e159]:
+      - text: "Disclaimer: The Popeyes® Rewards program is available in select U.S. cities on digital (App or online) orders and linked card orders only and is subject to"
+      - link [ref=f6e160] [cursor=pointer]:
+        - /url: https://www.popeyes.com/terms-conditions-rewards
+        - strong [ref=f6e162]: Terms and Conditions
+      - text: . Offers and requirements subject to change. For any questions, please
+      - link [ref=f6e163] [cursor=pointer]:
+        - /url: https://www.popeyes.com/support
+        - strong [ref=f6e165]: contact
+      - text: our digital support team.
+  - generic: ×

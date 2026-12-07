@@ -1,0 +1,186 @@
+- generic [active] [ref=f43e1]:
+  - banner [ref=f43e2]:
+    - generic [ref=f43e3]:
+      - generic [ref=f43e4]:
+        - button "Open navigation menu" [ref=f43e5]
+        - navigation "Main navigation" [ref=f43e9]:
+          - link "Menu" [ref=f43e10] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=f43e11] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=f43e12] [cursor=pointer]:
+            - /url: /offers
+      - link "Popeyes Home" [ref=f43e13] [cursor=pointer]:
+        - /url: /
+        - generic "Popeyes Louisiana Kitchen" [ref=f43e14]:
+          - generic [ref=f43e15]: Popeyes
+          - generic [ref=f43e16]: Louisiana Kitchen
+      - generic [ref=f43e17]:
+        - link "Rewards" [ref=f43e18] [cursor=pointer]:
+          - /url: /rewards
+        - link "Sign Up" [ref=f43e19] [cursor=pointer]:
+          - /url: /signup
+        - link "View shopping bag" [ref=f43e20] [cursor=pointer]:
+          - /url: /cart
+          - text: Bag
+  - main [ref=f43e24]:
+    - generic [ref=f43e25]:
+      - generic [ref=f43e26]:
+        - region "Featured promotions" [ref=f43e27]:
+          - generic [ref=f43e28]:
+            - 'button "Previous slide: Honey Chicken Biscuit" [ref=f43e29]'
+            - generic [ref=f43e48]:
+              - generic [ref=f43e49]:
+                - paragraph [ref=f43e50]: Popeyes
+                - heading "Spice City Sandwich" [level=1] [ref=f43e51]
+                - paragraph [ref=f43e52]: Two crispy chicken fillets on a buttery toasted brioche.
+                - link "Order Now" [ref=f43e53] [cursor=pointer]:
+                  - /url: /menu/picker/spicy-sandwich
+                - paragraph [ref=f43e54]: Avail. 11/19 - 11/22 only. At part. U.S. rest. Price may vary. Tax extra. Terms apply.
+              - generic [ref=f43e95]: For $6
+            - 'button "Next slide: Feast for the whole table" [ref=f43e96]'
+            - button "Previous slide" [ref=f43e130]
+            - button "Next slide" [ref=f43e133]
+          - generic [ref=f43e136]:
+            - button "Pause automatic slideshow" [ref=f43e137]: II
+            - generic [ref=f43e138]:
+              - button "Go to slide 1 of 3" [ref=f43e139]
+              - button "Go to slide 2 of 3" [ref=f43e140]
+              - button "Go to slide 3 of 3" [ref=f43e141]
+        - generic [ref=f43e142]:
+          - link "Order Pickup" [ref=f43e143] [cursor=pointer]:
+            - /url: /store-locator?mode=pickup
+          - link "Order Delivery" [ref=f43e147] [cursor=pointer]:
+            - /url: /store-locator?mode=delivery
+      - generic [ref=f43e153]:
+        - heading "Try out our crowd favorites" [level=2] [ref=f43e154]
+        - generic [ref=f43e155]:
+          - link [ref=f43e156] [cursor=pointer]:
+            - /url: /menu/picker/signature-3
+            - heading "3Pc Signature Chicken" [level=3] [ref=f43e180]
+          - link [ref=f43e181] [cursor=pointer]:
+            - /url: /menu/picker/tenders-3
+            - heading "3Pc Tenders" [level=3] [ref=f43e202]
+          - link [ref=f43e203] [cursor=pointer]:
+            - /url: /menu/picker/wrap
+            - heading "Chicken Wrap" [level=3] [ref=f43e236]
+          - link [ref=f43e237] [cursor=pointer]:
+            - /url: /menu/picker/classic-sandwich
+            - heading "Classic Chicken Sandwich" [level=3] [ref=f43e278]
+      - generic [ref=f43e280]:
+        - article [ref=f43e281]:
+          - generic [ref=f43e314]:
+            - paragraph [ref=f43e315]: Limited time
+            - heading "All Flavor, No Hassle" [level=2] [ref=f43e316]
+            - paragraph [ref=f43e317]: Seasonal favorites are available for a limited time.
+            - link "Learn More" [ref=f43e318] [cursor=pointer]:
+              - /url: /menu/section/limited
+        - article [ref=f43e319]:
+          - generic [ref=f43e337]:
+            - paragraph [ref=f43e338]: New
+            - heading "Honey, We Brought Chicken" [level=2] [ref=f43e339]
+            - paragraph [ref=f43e340]: Discover the newest biscuit-inspired menu item.
+            - link "Try It Now" [ref=f43e341] [cursor=pointer]:
+              - /url: /menu/picker/honey-biscuit
+        - article [ref=f43e342]:
+          - generic [ref=f43e349]:
+            - paragraph [ref=f43e350]: Community
+            - heading "Serving with Love" [level=2] [ref=f43e351]
+            - paragraph [ref=f43e352]: Learn how the brand-supported community initiative works.
+            - link "Learn More" [ref=f43e353] [cursor=pointer]:
+              - /url: /foundation
+      - dialog "Privacy notice" [ref=f43e354]:
+        - generic [ref=f43e355]:
+          - button "Close privacy notice" [ref=f43e356]
+          - paragraph [ref=f43e359]:
+            - text: We use cookies and similar technologies to facilitate administration and navigation of our App and website, to better understand and improve our services, to determine and improve the advertising shown to you on our App and website or elsewhere, and to provide you with a customized online experience, including by providing you with personalized content and ads that are more relevant to you. Learn more about this in our
+            - link "Privacy Policy" [ref=f43e360] [cursor=pointer]:
+              - /url: /privacy-policy
+            - text: . Click “Accept All” or exit the banner to consent to the use of all cookies and similar technologies for these purposes, or select “Cookies Settings” to customize your choices.
+          - paragraph [ref=f43e361]:
+            - text: By accessing or continuing to use our site, you agree to our
+            - link "Terms of Service" [ref=f43e362] [cursor=pointer]:
+              - /url: /terms-of-service
+            - text: and our
+            - link "Privacy Policy" [ref=f43e363] [cursor=pointer]:
+              - /url: /privacy-policy
+            - text: ", which may impact certain important rights."
+          - generic [ref=f43e364]:
+            - button "Cookies Settings" [ref=f43e365]
+            - button "Accept All" [ref=f43e366]
+  - contentinfo [ref=f43e367]:
+    - generic [ref=f43e368]:
+      - generic [ref=f43e369]:
+        - generic [ref=f43e370]:
+          - link "Popeyes Home" [ref=f43e371] [cursor=pointer]:
+            - /url: /
+            - generic "Popeyes Louisiana Kitchen" [ref=f43e372]:
+              - generic [ref=f43e373]: Popeyes
+              - generic [ref=f43e374]: Louisiana Kitchen
+          - paragraph [ref=f43e375]: Love that chicken from Popeyes. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f43e376]:
+            - img "Facebook" [ref=f43e377]: f
+            - img "Instagram" [ref=f43e378]: ◎
+            - img "YouTube" [ref=f43e379]: ▶
+            - img "X" [ref=f43e380]: 𝕏
+        - navigation "Footer navigation" [ref=f43e381]:
+          - generic [ref=f43e382]:
+            - heading "Order" [level=2] [ref=f43e383]
+            - generic [ref=f43e384]:
+              - link "Menu" [ref=f43e385] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f43e386] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f43e387] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f43e388] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f43e389] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f43e390]:
+            - heading "Company" [level=2] [ref=f43e391]
+            - generic [ref=f43e392]:
+              - link "Our Story" [ref=f43e393] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f43e394] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f43e395] [cursor=pointer]:
+                - /url: /foundation
+              - link "Franchise" [ref=f43e396] [cursor=pointer]:
+                - /url: /franchise
+          - generic [ref=f43e397]:
+            - heading "Support" [level=2] [ref=f43e398]
+            - generic [ref=f43e399]:
+              - link "FAQs" [ref=f43e400] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f43e401] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f43e402] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Accessibility" [ref=f43e403] [cursor=pointer]:
+                - /url: /accessibility-statement
+          - generic [ref=f43e404]:
+            - heading "Legal" [level=2] [ref=f43e405]
+            - generic [ref=f43e406]:
+              - link "Terms of Service" [ref=f43e407] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f43e408] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Delivery Terms" [ref=f43e409] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Sitemap" [ref=f43e410] [cursor=pointer]:
+                - /url: /sitemap
+      - generic [ref=f43e411]:
+        - generic [ref=f43e412]:
+          - generic [ref=f43e413]:
+            - link "Terms of Service" [ref=f43e414] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f43e415] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Accessibility" [ref=f43e416] [cursor=pointer]:
+              - /url: /accessibility-statement
+            - link "Sitemap" [ref=f43e417] [cursor=pointer]:
+              - /url: /sitemap
+          - paragraph [ref=f43e418]: © 2026 Popeyes Restaurant Platform Reconstruction
+        - paragraph [ref=f43e419]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - button "Open Next.js Dev Tools" [ref=f43e425] [cursor=pointer]

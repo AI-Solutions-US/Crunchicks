@@ -1,0 +1,156 @@
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - button "Open navigation menu" [ref=e5]
+        - navigation "Main navigation" [ref=e9]:
+          - link "Menu" [ref=e10] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=e11] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=e12] [cursor=pointer]:
+            - /url: /offers
+      - link "Popeyes Home" [ref=e13] [cursor=pointer]:
+        - /url: /
+        - generic "Popeyes Louisiana Kitchen" [ref=e14]:
+          - generic [ref=e15]: Popeyes
+          - generic [ref=e16]: Louisiana Kitchen
+      - generic [ref=e17]:
+        - link "Rewards" [ref=e18] [cursor=pointer]:
+          - /url: /rewards
+        - button "Sign Up" [ref=e19]
+        - link "View shopping bag" [active] [ref=e20] [cursor=pointer]:
+          - /url: /cart
+          - text: Bag
+  - main [ref=e24]:
+    - generic [ref=e520]:
+      - generic [ref=e521]:
+        - generic [ref=e522]:
+          - paragraph [ref=e523]: Already have an account?
+          - paragraph [ref=e524]: Earn points towards your next meal.
+        - link "Sign In" [ref=e525] [cursor=pointer]:
+          - /url: /signup
+      - heading "Your Bag" [level=1] [ref=e526]
+      - generic [ref=e527]:
+        - generic [ref=e528]:
+          - generic [ref=e529]:
+            - generic [ref=e530]:
+              - heading "Fulfillment" [level=2] [ref=e531]
+              - link "Choose a location" [ref=e532] [cursor=pointer]:
+                - /url: /store-locator?callbackUrl=/cart
+            - group "Fulfillment mode" [ref=e536]:
+              - button "pickup" [pressed] [ref=e537]
+              - button "delivery" [ref=e538]
+          - paragraph [ref=e539]: Choose a restaurant at checkout for pickup.
+          - list [ref=e540]:
+            - listitem [ref=e541]:
+              - generic [ref=e581]:
+                - heading "Classic Chicken Sandwich" [level=2] [ref=e582]
+                - paragraph [ref=e583]: Crispy chicken with classic toppings.
+                - generic [ref=e584]:
+                  - generic "Quantity for Classic Chicken Sandwich" [ref=e585]:
+                    - button "Remove one Classic Chicken Sandwich" [ref=e586]
+                    - generic [ref=e588]: "1"
+                    - button "Add one Classic Chicken Sandwich" [ref=e589]
+                  - generic [ref=e592]: $5.99
+            - listitem [ref=e593]:
+              - generic [ref=e625]:
+                - heading "Cajun Fries" [level=2] [ref=e626]
+                - paragraph [ref=e627]: Seasoned Cajun fries.
+                - generic [ref=e628]:
+                  - generic "Quantity for Cajun Fries" [ref=e629]:
+                    - button "Remove one Cajun Fries" [ref=e630]
+                    - generic [ref=e632]: "1"
+                    - button "Add one Cajun Fries" [ref=e633]
+                  - generic [ref=e636]: $3.49
+        - complementary [ref=e637]:
+          - heading "Order summary" [level=2] [ref=e638]
+          - generic [ref=e639]:
+            - generic [ref=e640]:
+              - term [ref=e641]: Subtotal
+              - definition [ref=e642]: $9.48
+            - generic [ref=e643]:
+              - term [ref=e644]: Estimated tax
+              - definition [ref=e645]: $0.76
+            - generic [ref=e646]:
+              - term [ref=e647]: Total
+              - definition [ref=e648]: $10.24
+          - button "Continue to checkout" [ref=e649]
+          - paragraph [ref=e650]: Checkout is a frontend preview. No payment will be processed.
+  - contentinfo [ref=e367]:
+    - generic [ref=e368]:
+      - generic [ref=e369]:
+        - generic [ref=e370]:
+          - link "Popeyes Home" [ref=e371] [cursor=pointer]:
+            - /url: /
+            - generic "Popeyes Louisiana Kitchen" [ref=e372]:
+              - generic [ref=e373]: Popeyes
+              - generic [ref=e374]: Louisiana Kitchen
+          - paragraph [ref=e375]: Love that chicken from Popeyes. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=e376]:
+            - img "Facebook" [ref=e377]: f
+            - img "Instagram" [ref=e378]: ◎
+            - img "YouTube" [ref=e379]: ▶
+            - img "X" [ref=e380]: 𝕏
+        - navigation "Footer navigation" [ref=e381]:
+          - generic [ref=e382]:
+            - heading "Order" [level=2] [ref=e383]
+            - generic [ref=e384]:
+              - link "Menu" [ref=e385] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=e386] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=e387] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=e388] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=e389] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=e390]:
+            - heading "Company" [level=2] [ref=e391]
+            - generic [ref=e392]:
+              - link "Our Story" [ref=e393] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=e394] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=e395] [cursor=pointer]:
+                - /url: /foundation
+              - link "Franchise" [ref=e396] [cursor=pointer]:
+                - /url: /franchise
+          - generic [ref=e397]:
+            - heading "Support" [level=2] [ref=e398]
+            - generic [ref=e399]:
+              - link "FAQs" [ref=e400] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=e401] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=e402] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Accessibility" [ref=e403] [cursor=pointer]:
+                - /url: /accessibility-statement
+          - generic [ref=e404]:
+            - heading "Legal" [level=2] [ref=e405]
+            - generic [ref=e406]:
+              - link "Terms of Service" [ref=e407] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=e408] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Delivery Terms" [ref=e409] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Sitemap" [ref=e410] [cursor=pointer]:
+                - /url: /sitemap
+      - generic [ref=e411]:
+        - generic [ref=e412]:
+          - generic [ref=e413]:
+            - link "Terms of Service" [ref=e414] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=e415] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Accessibility" [ref=e416] [cursor=pointer]:
+              - /url: /accessibility-statement
+            - link "Sitemap" [ref=e417] [cursor=pointer]:
+              - /url: /sitemap
+          - paragraph [ref=e418]: © 2026 Popeyes Restaurant Platform Reconstruction
+        - paragraph [ref=e419]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - button "Open Next.js Dev Tools" [ref=e514] [cursor=pointer]
+  - alert [ref=e518]: Your Bag

@@ -1,0 +1,138 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - button "Open navigation menu" [ref=e5]
+        - navigation "Main navigation" [ref=e9]:
+          - link "Menu" [ref=e10] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=e11] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=e12] [cursor=pointer]:
+            - /url: /offers
+          - link "Rewards" [ref=e13] [cursor=pointer]:
+            - /url: /rewards
+      - link "Popeyes Home" [ref=e14] [cursor=pointer]:
+        - /url: /
+        - text: Popeyes
+      - generic [ref=e15]:
+        - link "Sign Up" [ref=e16] [cursor=pointer]:
+          - /url: /signup
+        - link "View shopping bag" [ref=e17] [cursor=pointer]:
+          - /url: /cart
+          - text: Bag
+  - main [ref=e19]:
+    - generic [ref=e20]:
+      - region "Featured promotions" [ref=e21]:
+        - generic [ref=e23]:
+          - paragraph [ref=e24]: Limited offer
+          - heading "Free Wings with $10+" [level=1] [ref=e25]
+          - paragraph [ref=e26]: Enjoy a flavorful promotion with qualifying purchases.
+          - link "View offer" [ref=e27] [cursor=pointer]:
+            - /url: /offers
+        - button "Pause automatic slideshow" [ref=e46]: Pause
+        - generic [ref=e47]:
+          - button "Go to slide 1 of 3" [ref=e48]
+          - button "Go to slide 2 of 3" [ref=e49]
+          - button "Go to slide 3 of 3" [ref=e50]
+        - button "Previous slide" [ref=e51]: ‹
+        - button "Next slide" [ref=e52]: ›
+      - generic [ref=e53]:
+        - link "Order Pickup" [ref=e54] [cursor=pointer]:
+          - /url: /store-locator
+        - link "Order Delivery" [ref=e55] [cursor=pointer]:
+          - /url: /store-locator
+    - generic [ref=e56]:
+      - heading "Try out our crowd favorites" [level=2] [ref=e57]
+      - generic [ref=e58]:
+        - link [ref=e59] [cursor=pointer]:
+          - /url: /menu
+          - heading "3Pc Signature Chicken" [level=3] [ref=e79]
+        - link [ref=e80] [cursor=pointer]:
+          - /url: /menu
+          - heading "3Pc Tenders" [level=3] [ref=e100]
+        - link [ref=e101] [cursor=pointer]:
+          - /url: /menu
+          - heading "Chicken Wrap" [level=3] [ref=e121]
+        - link [ref=e122] [cursor=pointer]:
+          - /url: /menu
+          - heading "Classic Chicken Sandwich" [level=3] [ref=e142]
+    - generic [ref=e144]:
+      - generic [ref=e163]:
+        - heading "All Flavor, No Hassle" [level=2] [ref=e164]
+        - paragraph [ref=e165]: Seasonal favorites are available for a limited time.
+        - link "Learn More" [ref=e166] [cursor=pointer]:
+          - /url: /menu
+      - generic [ref=e185]:
+        - heading "Honey, We Brought Chicken" [level=2] [ref=e186]
+        - paragraph [ref=e187]: Discover the newest biscuit-inspired menu item.
+        - link "Try It Now" [ref=e188] [cursor=pointer]:
+          - /url: /menu
+      - generic [ref=e207]:
+        - heading "Serving with Love" [level=2] [ref=e208]
+        - paragraph [ref=e209]: Learn how the brand-supported community initiative works.
+        - link "Learn More" [ref=e210] [cursor=pointer]:
+          - /url: /foundation
+    - dialog "Privacy notice" [ref=e211]:
+      - paragraph [ref=e212]: We use cookies and similar technologies to improve navigation and personalize the experience. You can accept or dismiss this notice.
+      - generic [ref=e213]:
+        - button "Close" [ref=e214]
+        - button "Accept All" [ref=e215]
+  - contentinfo [ref=e216]:
+    - generic [ref=e217]:
+      - generic [ref=e218]:
+        - generic [ref=e219]:
+          - paragraph [ref=e220]: Popeyes
+          - paragraph [ref=e221]: Love that chicken from Popeyes.
+        - generic "Social links" [ref=e222]:
+          - generic [ref=e223]: f
+          - generic [ref=e224]: ◎
+          - generic [ref=e225]: ▶
+      - navigation "Footer navigation" [ref=e226]:
+        - generic [ref=e227]:
+          - heading "Explore" [level=2] [ref=e228]
+          - generic [ref=e229]:
+            - link "Menu" [ref=e230] [cursor=pointer]:
+              - /url: /menu
+            - link "Offers" [ref=e231] [cursor=pointer]:
+              - /url: /offers
+            - link "Locations" [ref=e232] [cursor=pointer]:
+              - /url: /store-locator
+            - link "Gift Cards" [ref=e233] [cursor=pointer]:
+              - /url: /gift-cards
+        - generic [ref=e234]:
+          - heading "About Popeyes" [level=2] [ref=e235]
+          - generic [ref=e236]:
+            - link "Company" [ref=e237] [cursor=pointer]:
+              - /url: /company
+            - link "Our Story" [ref=e238] [cursor=pointer]:
+              - /url: /our-story
+            - link "Foundation" [ref=e239] [cursor=pointer]:
+              - /url: /foundation
+            - link "Franchise" [ref=e240] [cursor=pointer]:
+              - /url: /franchise
+        - generic [ref=e241]:
+          - heading "Help & policies" [level=2] [ref=e242]
+          - generic [ref=e243]:
+            - link "FAQs" [ref=e244] [cursor=pointer]:
+              - /url: /faq
+            - link "Support" [ref=e245] [cursor=pointer]:
+              - /url: /support
+            - link "Nutrition & Allergen" [ref=e246] [cursor=pointer]:
+              - /url: /nutritional-information
+            - link "Accessibility" [ref=e247] [cursor=pointer]:
+              - /url: /accessibility-statement
+        - generic [ref=e248]:
+          - heading "Legal" [level=2] [ref=e249]
+          - generic [ref=e250]:
+            - link "Terms of Service" [ref=e251] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=e252] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Delivery Terms" [ref=e253] [cursor=pointer]:
+              - /url: /delivery-terms
+            - link "Sitemap" [ref=e254] [cursor=pointer]:
+              - /url: /sitemap
+      - paragraph [ref=e255]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms.
+      - paragraph [ref=e256]: © 2026 Popeyes Restaurant Platform Reconstruction.
+  - button "Open Next.js Dev Tools" [ref=e262] [cursor=pointer]

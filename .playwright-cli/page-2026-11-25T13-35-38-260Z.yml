@@ -1,0 +1,197 @@
+- generic [ref=f130e1]:
+  - banner [ref=f130e2]:
+    - generic [ref=f130e3]:
+      - generic [ref=f130e4]:
+        - button "Open navigation menu" [ref=f130e5]
+        - navigation "Main navigation" [ref=f130e9]:
+          - link "Menu" [ref=f130e10] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=f130e11] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=f130e12] [cursor=pointer]:
+            - /url: /offers
+      - link "Crunchicks Home" [ref=f130e13] [cursor=pointer]:
+        - /url: /
+        - generic "Crunchicks" [ref=f130e14]
+      - generic [ref=f130e16]:
+        - link "Rewards" [ref=f130e17] [cursor=pointer]:
+          - /url: /rewards
+        - button "Sign Up" [ref=f130e18]
+        - link "View shopping bag" [ref=f130e19] [cursor=pointer]:
+          - /url: /bag
+          - text: Bag
+  - main [ref=f130e22]:
+    - generic [ref=f130e23]:
+      - navigation "Rewards sections" [ref=f130e24]:
+        - generic [ref=f130e25]:
+          - link "Freebies" [ref=f130e26] [cursor=pointer]:
+            - /url: "#freebies"
+          - link "Rewards" [ref=f130e27] [cursor=pointer]:
+            - /url: "#rewards"
+          - link "How it Works" [ref=f130e28] [cursor=pointer]:
+            - /url: "#how-it-works"
+          - link "FAQ" [ref=f130e29] [cursor=pointer]:
+            - /url: "#faq"
+      - generic [ref=f130e30]:
+        - generic [aria-hidden]:
+          - generic: ★
+          - generic: ★
+          - generic: ★
+          - generic: ★
+          - generic: ★
+        - generic [ref=f130e32]:
+          - paragraph [ref=f130e33]: Rewards
+          - heading "Get more of the food you love for FREE" [level=1] [ref=f130e34]
+          - paragraph [ref=f130e35]: Earn 10 points for every $1 you spend
+          - generic [ref=f130e36]:
+            - button "Sign Up" [ref=f130e37]
+            - button "Already have an account? Sign in" [ref=f130e38]
+      - generic [ref=f130e74]:
+        - paragraph [ref=f130e75]: Freebies
+        - heading "Feeling the love? Us too!" [level=2] [ref=f130e76]
+        - paragraph [ref=f130e77]: FREE treat on us now with a $5 minimum purchase.
+        - generic [ref=f130e78]:
+          - generic [ref=f130e102]:
+            - paragraph [ref=f130e103]: Cinnamon Apple Pie
+            - generic [ref=f130e104]: Free
+          - generic [ref=f130e117]:
+            - paragraph [ref=f130e118]: Small Drink
+            - generic [ref=f130e119]: Free
+          - generic [ref=f130e152]:
+            - paragraph [ref=f130e153]: Regular Fries
+            - generic [ref=f130e154]: Free
+        - link "Order Now" [ref=f130e155] [cursor=pointer]:
+          - /url: /menu
+      - generic [ref=f130e156]:
+        - generic [ref=f130e157]:
+          - generic [ref=f130e158]:
+            - paragraph [ref=f130e159]: How it works
+            - heading "$1 = 10 Points" [level=2] [ref=f130e160]
+            - paragraph [ref=f130e161]: Dig in and let the rewards roll in!
+            - paragraph [ref=f130e162]: Earn points on eligible purchases, then redeem them for free sides, sandwiches, chicken and more.
+            - button "Sign Up" [ref=f130e163]
+          - generic [ref=f130e164]:
+            - generic [ref=f130e165]:
+              - paragraph [ref=f130e183]: Biscuit
+              - paragraph [ref=f130e184]: + 100 pts
+            - generic [ref=f130e185]:
+              - paragraph [ref=f130e217]: Regular Side
+              - paragraph [ref=f130e218]: + 150 pts
+        - list [ref=f130e219]:
+          - listitem [ref=f130e220]:
+            - paragraph [ref=f130e221]: "01"
+            - heading "Join" [level=3] [ref=f130e222]
+            - paragraph [ref=f130e223]: Create a rewards account to start earning.
+          - listitem [ref=f130e224]:
+            - paragraph [ref=f130e225]: "02"
+            - heading "Earn" [level=3] [ref=f130e226]
+            - paragraph [ref=f130e227]: Collect 10 points for every $1 you spend.
+          - listitem [ref=f130e228]:
+            - paragraph [ref=f130e229]: "03"
+            - heading "Redeem" [level=3] [ref=f130e230]
+            - paragraph [ref=f130e231]: Trade points for free menu favorites.
+      - generic [ref=f130e233]:
+        - generic [ref=f130e234]:
+          - paragraph [ref=f130e235]: Rewards
+          - heading "$1 =" [level=2] [ref=f130e236]
+          - paragraph [ref=f130e237]: 10 Points
+          - paragraph [ref=f130e238]: Dig in and let the rewards roll in!
+          - paragraph [ref=f130e239]: Keep stacking points and your next favorite is on us.
+        - generic [ref=f130e240]:
+          - article [ref=f130e242]:
+            - paragraph [ref=f130e274]: 150 points
+            - heading "Free side" [level=3] [ref=f130e275]
+            - paragraph [ref=f130e276]: Redeem points for a regular side on a future order.
+          - article [ref=f130e278]:
+            - paragraph [ref=f130e318]: 300 points
+            - heading "Free sandwich" [level=3] [ref=f130e319]
+            - paragraph [ref=f130e320]: Save up for a classic chicken sandwich reward.
+          - article [ref=f130e322]:
+            - paragraph [ref=f130e345]: 450 points
+            - heading "Free 2Pc chicken" [level=3] [ref=f130e346]
+            - paragraph [ref=f130e347]: Trade your points for two pieces of signature chicken.
+      - generic [ref=f130e349]:
+        - heading "Frequently asked questions" [level=2] [ref=f130e350]
+        - tablist "Rewards FAQ categories" [ref=f130e351]:
+          - tab "General" [ref=f130e352]
+          - tab "Earning" [ref=f130e353]
+          - tab "Point Balances" [active] [selected] [ref=f130e354]
+          - tab "Redemptions" [ref=f130e355]
+        - tabpanel "Point Balances" [ref=f130e423]:
+          - group [ref=f130e424]:
+            - generic "Do rewards expire?" [ref=f130e425] [cursor=pointer]
+  - contentinfo [ref=f130e361]:
+    - generic [ref=f130e362]:
+      - generic [ref=f130e363]:
+        - generic [ref=f130e364]:
+          - link "Crunchicks Home" [ref=f130e365] [cursor=pointer]:
+            - /url: /
+            - generic "Crunchicks" [ref=f130e366]
+          - paragraph [ref=f130e368]: Love that chicken from Crunchicks. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f130e369]:
+            - img "Facebook" [ref=f130e370]: f
+            - img "Instagram" [ref=f130e371]: â—Ž
+            - img "YouTube" [ref=f130e372]: â–¶
+            - img "X" [ref=f130e373]: "ð\x9d•\x8f"
+        - navigation "Footer navigation" [ref=f130e374]:
+          - generic [ref=f130e375]:
+            - heading "Order" [level=2] [ref=f130e376]
+            - generic [ref=f130e377]:
+              - link "Menu" [ref=f130e378] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f130e379] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f130e380] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f130e381] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f130e382] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f130e383]:
+            - heading "Company" [level=2] [ref=f130e384]
+            - generic [ref=f130e385]:
+              - link "Our Story" [ref=f130e386] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f130e387] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f130e388] [cursor=pointer]:
+                - /url: /foundation
+              - link "Franchise" [ref=f130e389] [cursor=pointer]:
+                - /url: /franchise
+          - generic [ref=f130e390]:
+            - heading "Support" [level=2] [ref=f130e391]
+            - generic [ref=f130e392]:
+              - link "FAQs" [ref=f130e393] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f130e394] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f130e395] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Accessibility" [ref=f130e396] [cursor=pointer]:
+                - /url: /accessibility-statement
+          - generic [ref=f130e397]:
+            - heading "Legal" [level=2] [ref=f130e398]
+            - generic [ref=f130e399]:
+              - link "Terms of Service" [ref=f130e400] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f130e401] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Delivery Terms" [ref=f130e402] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Sitemap" [ref=f130e403] [cursor=pointer]:
+                - /url: /sitemap
+      - generic [ref=f130e404]:
+        - generic [ref=f130e405]:
+          - generic [ref=f130e406]:
+            - link "Terms of Service" [ref=f130e407] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f130e408] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Accessibility" [ref=f130e409] [cursor=pointer]:
+              - /url: /accessibility-statement
+            - link "Sitemap" [ref=f130e410] [cursor=pointer]:
+              - /url: /sitemap
+          - paragraph [ref=f130e411]: Â© 2026 Crunchicks Restaurant Platform Reconstruction
+        - paragraph [ref=f130e412]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - button "Open Next.js Dev Tools" [ref=f130e418] [cursor=pointer]
+  - alert [ref=f130e422]

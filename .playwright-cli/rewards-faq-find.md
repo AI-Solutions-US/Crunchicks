@@ -1,0 +1,33 @@
+Found 11 matches for /General|Earning|Point Balances|Redemptions|accordion|How can I redeem/i:
+
+- generic [active] [ref=f9e1]:
+  - generic [ref=f9e87]:
+    - generic [ref=f9e89]:
+      - generic [ref=f9e100]:
+        - heading "3" [level=1] [ref=f9e102]
+        - heading "Redeem FREE Food" [level=1] [ref=f9e103]
+        - paragraph [ref=f9e104]: Snag your first rewards just by signing up and continue earning for more.
+  - generic [ref=f9e107]:
+    - heading "FAQs" [level=1] [ref=f9e108]
+    - generic [ref=f9e109]:
+      - tablist [ref=f9e110]:
+        - tab "General" [ref=f9e111] [cursor=pointer]
+        - tab "Earning" [ref=f9e113] [cursor=pointer]
+        - tab "Point Balances" [ref=f9e115] [cursor=pointer]
+        - tab "Redemptions" [selected] [ref=f9e117] [cursor=pointer]
+      - tabpanel "Redemptions" [ref=f9e120]:
+        - generic [ref=f9e121]:
+          - heading "How can I redeem rewards?" [level=4] [ref=f9e123] [cursor=pointer]
+          - paragraph [ref=f9e124]: Members can redeem points by selecting an eligible menu item in the Rewards menu of the Popeyes® App or Popeyes.com, and in restaurants at select locations.
+        - generic [ref=f9e125]:
+          - heading "Is there a maximum number of reward redemptions per order?" [level=4] [ref=f9e127] [cursor=pointer]
+          - paragraph [ref=f9e128]: There is no maximum number of loyalty redemptions; you can redeem multiple items in the same order.
+        - generic [ref=f9e129]:
+          - heading "What can be redeemed for points?" [level=4] [ref=f9e131] [cursor=pointer]
+          - paragraph [ref=f9e132]: Eligible menu items on the Popeyes Rewards page. Members can redeem points at participating US Popeyes® restaurants by ordering on the Popeyes® App or Popeyes.com.
+        - generic [ref=f9e133]:
+          - heading "Can redemptions be combined with other discounts?" [level=4] [ref=f9e135] [cursor=pointer]
+          - paragraph [ref=f9e136]: Reward redemptions are made based on a stated points ‘price’ per item. Coupon offers cannot be redeemed with points. However, a digital coupon can be used in the same transaction as a loyalty redemption.
+        - generic [ref=f9e137]:
+          - heading "Can I redeem my points in another country?" [level=4] [ref=f9e139] [cursor=pointer]
+          - paragraph [ref=f9e140]: If a guest creates an account on the US Popeyes Rewards app or website, points will only be redeemable in the United States.

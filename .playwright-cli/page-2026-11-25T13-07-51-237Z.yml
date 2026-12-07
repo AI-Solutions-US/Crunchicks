@@ -1,0 +1,535 @@
+- generic:
+  - generic [aria-hidden]:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic [ref=f62e10]:
+                                - generic [ref=f62e11]:
+                                  - link [ref=f62e13] [cursor=pointer]:
+                                    - generic [ref=f62e14]:
+                                      - generic [ref=f62e15]:
+                                        - generic [ref=f62e16]:
+                                          - generic [ref=f62e24]: Pick Up
+                                          - generic [ref=f62e25]: Pick Up Later
+                                        - generic [ref=f62e26]:
+                                          - generic [ref=f62e27]: 
+                                          - generic [ref=f62e28]: Change
+                                      - generic [ref=f62e30]:
+                                        - generic [ref=f62e31]: 
+                                        - generic [ref=f62e32]: 358 7th Ave, New York, 10001
+                                  - generic:
+                                    - generic:
+                                      - navigation [ref=f62e33]:
+                                        - button [ref=f62e34] [cursor=pointer]:
+                                          - generic [aria-hidden] [ref=f62e35]: 
+                                        - link [ref=f62e36] [cursor=pointer]:
+                                          - /url: /menu
+                                          - generic [ref=f62e37]: Menu
+                                        - link [ref=f62e39] [cursor=pointer]:
+                                          - /url: /store-locator
+                                          - generic [ref=f62e40]: Restaurants
+                                        - link [ref=f62e42] [cursor=pointer]:
+                                          - /url: /offers
+                                          - generic [ref=f62e43]: Offers
+                                        - link [ref=f62e45] [cursor=pointer]:
+                                          - /url: /catering
+                                          - generic [ref=f62e46]: Catering
+                                      - link [ref=f62e48] [cursor=pointer]:
+                                        - /url: /
+                                      - generic [ref=f62e52]:
+                                        - link [ref=f62e53] [cursor=pointer]:
+                                          - /url: /rewards
+                                        - button [ref=f62e56] [cursor=pointer]:
+                                          - generic [ref=f62e57]: Sign Up
+                                        - generic [ref=f62e60]:
+                                          - button [ref=f62e61] [cursor=pointer]:
+                                            - generic [ref=f62e62]:
+                                              - generic [aria-hidden] [ref=f62e63]: 
+                                              - generic [ref=f62e64]: $44.76
+                                          - generic [ref=f62e66]: "4"
+                                - generic [ref=f62e68]:
+                                  - main [ref=f62e70]:
+                                    - generic [ref=f62e73]:
+                                      - generic [ref=f62e75]:
+                                        - generic [ref=f62e78]:
+                                          - generic [ref=f62e81]:
+                                            - link [ref=f62e82] [cursor=pointer]:
+                                              - /url: /menu/picker-465530f4-3cef-4789-a16f-1522f716e832
+                                            - link [ref=f62e83] [cursor=pointer]:
+                                              - /url: /menu/bundle/09822fbd-d612-4080-9c53-578ada895623
+                                            - link [ref=f62e84] [cursor=pointer]:
+                                              - /url: /menu/picker-95417b7e-5937-441d-a66f-8cf8d7699bfc
+                                          - generic [ref=f62e85]: Showing slide 2 of 3
+                                          - generic [ref=f62e86]:
+                                            - button [ref=f62e87] [cursor=pointer]:
+                                              - generic [ref=f62e88]: 
+                                            - tablist [ref=f62e89]:
+                                              - button [ref=f62e90] [cursor=pointer]
+                                              - button [ref=f62e91] [cursor=pointer]
+                                              - button [ref=f62e92] [cursor=pointer]
+                                          - button [ref=f62e93] [cursor=pointer]
+                                          - button [ref=f62e98] [cursor=pointer]
+                                          - generic [ref=f62e104]:
+                                            - button [ref=f62e106] [cursor=pointer]:
+                                              - generic [ref=f62e107]: Order Pickup
+                                            - button [ref=f62e118] [cursor=pointer]:
+                                              - generic [ref=f62e119]: Order Delivery
+                                        - generic [ref=f62e132]:
+                                          - heading [level=4] [ref=f62e133]: Try out our crowd favorites
+                                          - generic [ref=f62e136]:
+                                            - link [ref=f62e137] [cursor=pointer]:
+                                              - generic [ref=f62e138]: 3Pc Signature Chicken
+                                            - link [ref=f62e145] [cursor=pointer]:
+                                              - generic [ref=f62e146]: 3Pc Tenders
+                                            - link [ref=f62e153] [cursor=pointer]:
+                                              - generic [ref=f62e154]: Chicken Wrap
+                                            - link [ref=f62e161] [cursor=pointer]:
+                                              - generic [ref=f62e162]: Classic Chicken Sandwich
+                                      - generic [ref=f62e171]:
+                                        - generic [ref=f62e172]:
+                                          - button [ref=f62e173] [cursor=pointer]
+                                          - generic [ref=f62e176]:
+                                            - heading [level=2] [ref=f62e177]: All Flavor, No Hassle
+                                            - generic [ref=f62e178]: Thanksgiving's main character is almost gone! Online ordering has ended, but you can still order your Cajun-Style Turkey in-store through 11/23.
+                                            - button [ref=f62e180] [cursor=pointer]:
+                                              - generic [ref=f62e181]: Learn More
+                                        - generic [ref=f62e184]:
+                                          - button [ref=f62e185] [cursor=pointer]
+                                          - generic [ref=f62e188]:
+                                            - heading [level=2] [ref=f62e189]: Honey, We Brought Chicken
+                                            - generic [ref=f62e190]: And put it on a biscuit. The NEW Honey Chicken Biscuit is officially here. Better get to Popeyes.
+                                            - button [ref=f62e192] [cursor=pointer]:
+                                              - generic [ref=f62e193]: Try It Now
+                                        - generic [ref=f62e196]:
+                                          - button [ref=f62e197] [cursor=pointer]
+                                          - generic [ref=f62e200]:
+                                            - heading [level=2] [ref=f62e201]: Our Catering is Delicious
+                                            - generic [ref=f62e202]: And convenient! Order ahead by 9 PM the day before your event with our partner, ezCater (minimum $100), and enjoy.
+                                            - button [ref=f62e204] [cursor=pointer]:
+                                              - generic [ref=f62e205]: Order Ahead
+                                        - generic [ref=f62e208]:
+                                          - button [ref=f62e209] [cursor=pointer]
+                                          - generic [ref=f62e212]:
+                                            - heading [level=2] [ref=f62e213]: Popeyes Foundation ℠
+                                            - generic [ref=f62e214]: Through our Serving with Love initiative, we are strengthening communities with food and support during times of need.
+                                            - button [ref=f62e216] [cursor=pointer]:
+                                              - generic [ref=f62e217]: Learn More
+                                  - contentinfo [ref=f62e220]:
+                                    - generic [ref=f62e221]:
+                                      - generic [ref=f62e224]:
+                                        - link [ref=f62e226] [cursor=pointer]:
+                                          - /url: /explore-menu
+                                          - generic [ref=f62e227]: Menu
+                                        - link [ref=f62e230] [cursor=pointer]:
+                                          - /url: /frequently-asked-questions
+                                          - generic [ref=f62e231]: FAQs
+                                        - link [ref=f62e234] [cursor=pointer]:
+                                          - /url: /support
+                                          - generic [ref=f62e235]: Support
+                                        - link [ref=f62e238] [cursor=pointer]:
+                                          - /url: /company
+                                          - generic [ref=f62e239]: Company
+                                        - link [ref=f62e242] [cursor=pointer]:
+                                          - /url: /our-story
+                                          - generic [ref=f62e243]: Our Story
+                                        - link [ref=f62e246] [cursor=pointer]:
+                                          - /url: /gift-cards
+                                          - generic [ref=f62e247]: Gift Cards
+                                        - link [ref=f62e250] [cursor=pointer]:
+                                          - /url: /foundation
+                                          - generic [ref=f62e251]: Foundation
+                                        - link [ref=f62e254] [cursor=pointer]:
+                                          - /url: https://careers.popeyes.com/
+                                          - generic [ref=f62e255]: Careers
+                                        - link [ref=f62e258] [cursor=pointer]:
+                                          - /url: /franchise
+                                          - generic [ref=f62e259]: Open a Popeyes
+                                        - link [ref=f62e262] [cursor=pointer]:
+                                          - /url: https://www.rbi.com/Investor-Home
+                                          - generic [ref=f62e263]: Investor Relations
+                                        - link [ref=f62e266] [cursor=pointer]:
+                                          - /url: /nutritional-information
+                                          - generic [ref=f62e267]: Nutrition & Allergen
+                                        - link [ref=f62e270] [cursor=pointer]:
+                                          - /url: /terms-of-service
+                                          - generic [ref=f62e271]: Terms of Service
+                                        - link [ref=f62e274] [cursor=pointer]:
+                                          - /url: /legal-page
+                                          - generic [ref=f62e275]: Trademarks
+                                        - link [ref=f62e278] [cursor=pointer]:
+                                          - /url: /privacy-policy
+                                          - generic [ref=f62e279]: Privacy Policy
+                                        - button [ref=f62e282] [cursor=pointer]:
+                                          - generic [ref=f62e283]: Do Not Sell or Share My Information
+                                        - link [ref=f62e286] [cursor=pointer]:
+                                          - /url: /accessibility-statement
+                                          - generic [ref=f62e287]: Accessibility Statement
+                                        - link [ref=f62e290] [cursor=pointer]:
+                                          - /url: /offer-terms
+                                          - generic [ref=f62e291]: Offer Terms
+                                        - link [ref=f62e294] [cursor=pointer]:
+                                          - /url: /terms-conditions-rewards
+                                          - generic [ref=f62e295]: Rewards Terms
+                                        - link [ref=f62e298] [cursor=pointer]:
+                                          - /url: https://www.popeyes.com/mobile-order-and-payment-terms
+                                          - generic [ref=f62e299]: Mobile Order and Payment Terms
+                                        - link [ref=f62e302] [cursor=pointer]:
+                                          - /url: /delivery-terms
+                                          - generic [ref=f62e303]: Delivery Terms
+                                        - link [ref=f62e306] [cursor=pointer]:
+                                          - /url: https://www.popeyes.com/unsolicited-idea-policy
+                                          - generic [ref=f62e307]: Unsolicited Idea Policy
+                                        - link [ref=f62e310] [cursor=pointer]:
+                                          - /url: /sitemap
+                                          - generic [ref=f62e311]: Sitemap
+                                        - link [ref=f62e313] [cursor=pointer]:
+                                          - /url: /restaurants
+                                          - generic [ref=f62e314]: All Locations
+                                      - generic [ref=f62e316]:
+                                        - generic [ref=f62e317]: 2,000 calories a day is used for general nutrition advice, but calorie needs vary
+                                        - generic [ref=f62e318]: All pictures are shown for illustrative purposes only. Actual product may vary.
+                                        - generic [ref=f62e319]: TM & © 2025 Popeyes Louisiana Kitchen, Inc.
+                                        - generic [ref=f62e320]: Prices may vary
+                                      - generic [ref=f62e328]:
+                                        - link [ref=f62e329] [cursor=pointer]:
+                                          - /url: https://www.instagram.com/popeyes/
+                                          - generic [aria-hidden] [ref=f62e330]: 󰋾
+                                        - link [ref=f62e331] [cursor=pointer]:
+                                          - /url: https://m.facebook.com/Popeyes/
+                                          - generic [aria-hidden] [ref=f62e332]: 󰈌
+                                        - link [ref=f62e333] [cursor=pointer]:
+                                          - /url: https://www.youtube.com/user/popeyes
+                                          - generic [aria-hidden] [ref=f62e334]: 󰗃
+                                        - link [ref=f62e335] [cursor=pointer]:
+                                          - /url: https://twitter.com/Popeyes
+                              - generic [aria-hidden]:
+                                - button
+  - dialog:
+    - generic [ref=f62e341]:
+      - button "Close Window" [ref=f62e342] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f62e344]: 
+      - generic [ref=f62e345]:
+        - generic [ref=f62e347]:
+          - generic [ref=f62e348]:
+            - img "Classic Wrap Large Combo" [ref=f62e992]
+            - generic [ref=f62e353]:
+              - heading "Classic Wrap Large Combo" [level=1] [ref=f62e993]
+              - generic [ref=f62e355]:
+                - generic [ref=f62e356]: $9.99
+                - generic [aria-hidden] [ref=f62e358]: ∙
+                - generic [ref=f62e359]: 700 - 3,067 Cal
+              - generic [ref=f62e713]:
+                - img "SugarFlag" [ref=f62e714]
+                - img "SodiumFlag" [ref=f62e996]
+          - generic [ref=f62e360]:
+            - generic [ref=f62e361]:
+              - generic [ref=f62e362]:
+                - heading "Choose Your Meal" [level=1] [ref=f62e365]
+                - generic [ref=f62e367]:
+                  - generic [ref=f62e369] [cursor=pointer]:
+                    - img "Product A la Carte" [ref=f62e372]
+                    - generic [ref=f62e373]:
+                      - generic [ref=f62e374]: A la Carte
+                      - generic [ref=f62e375]: Entrée Only
+                  - generic [ref=f62e377] [cursor=pointer]:
+                    - img "Product Regular Combo" [ref=f62e380]
+                    - generic [ref=f62e381]:
+                      - generic [ref=f62e382]: Regular Combo
+                      - generic [ref=f62e383]: 1 Regular Side & 1 Small Drink
+                  - generic [ref=f62e385] [cursor=pointer]:
+                    - img "Product Large Combo" [ref=f62e388]
+                    - generic [ref=f62e389]:
+                      - generic [ref=f62e390]: Large Combo
+                      - generic [ref=f62e391]: 2 Regular Sides, 1 Large Drink
+              - generic [ref=f62e392]:
+                - separator [ref=f62e393]
+                - heading "Choose Your Tender Preparation" [level=1] [ref=f62e396]
+                - generic [ref=f62e398]:
+                  - generic [ref=f62e400] [cursor=pointer]:
+                    - img "Product Classic" [ref=f62e403]
+                    - generic [ref=f62e404]: Classic
+                  - generic [ref=f62e407] [cursor=pointer]:
+                    - img "Product Blackened" [ref=f62e410]
+                    - generic [ref=f62e411]: Blackened
+              - generic [ref=f62e413]:
+                - separator [ref=f62e414]
+                - heading "Choose Your Wrap Flavor" [level=1] [ref=f62e417]
+                - generic [ref=f62e419]:
+                  - generic [ref=f62e421] [cursor=pointer]:
+                    - img "Product Mayo" [ref=f62e424]
+                    - generic [ref=f62e425]: Mayo
+                  - generic [ref=f62e428] [cursor=pointer]:
+                    - img "Product Spicy" [ref=f62e431]
+                    - generic [ref=f62e432]: Spicy
+              - generic [ref=f62e434]:
+                - separator [ref=f62e435]
+                - heading "Customize" [level=1] [ref=f62e438]
+                - generic [ref=f62e439]:
+                  - generic [ref=f62e441] [cursor=pointer]:
+                    - generic [ref=f62e443]:
+                      - img "Product Pickle" [ref=f62e447]
+                      - generic [ref=f62e448]:
+                        - generic [ref=f62e449]: Pickle
+                        - generic [ref=f62e450]: 1 Cal
+                    - radiogroup "stepper-modifier-selections" [ref=f62e457]:
+                      - radio "No" [ref=f62e458]
+                      - radio "Regular" [ref=f62e460]
+                  - generic [ref=f62e463] [cursor=pointer]:
+                    - generic [ref=f62e465]:
+                      - img "Product Cheese" [ref=f62e469]
+                      - generic [ref=f62e470]:
+                        - generic [ref=f62e471]: Cheese
+                        - generic [ref=f62e472]: 55 Cal
+                    - radiogroup "stepper-modifier-selections" [ref=f62e479]:
+                      - radio "No" [ref=f62e480]
+                      - radio "Yes" [ref=f62e482]
+                  - generic [ref=f62e485] [cursor=pointer]:
+                    - generic [ref=f62e487]:
+                      - img "Product Shredded Lettuce" [ref=f62e491]
+                      - generic [ref=f62e492]: Shredded Lettuce
+                    - radiogroup "stepper-modifier-selections" [ref=f62e497]:
+                      - radio "No" [ref=f62e498]
+                      - radio "Regular" [ref=f62e500]
+                  - generic [ref=f62e503] [cursor=pointer]:
+                    - generic [ref=f62e505]:
+                      - img "Product Mayo" [ref=f62e509]
+                      - generic [ref=f62e510]:
+                        - generic [ref=f62e511]: Mayo
+                        - generic [ref=f62e512]: 154 Cal
+                    - radiogroup "stepper-modifier-selections" [ref=f62e519]:
+                      - radio "No" [ref=f62e520]
+                      - radio "Regular" [ref=f62e522]
+                      - radio "Light" [ref=f62e524]
+                      - radio "Extra" [ref=f62e526]
+                  - generic [ref=f62e529] [cursor=pointer]:
+                    - generic [ref=f62e531]:
+                      - img "Product Bacon" [ref=f62e535]
+                      - generic [ref=f62e536]:
+                        - generic [ref=f62e537]: Bacon
+                        - generic [ref=f62e538]: 0 Cal
+                    - radiogroup "stepper-modifier-selections" [ref=f62e542]:
+                      - radio "No" [ref=f62e543]
+                      - radio "Yes" [ref=f62e545]
+              - generic [ref=f62e1008]:
+                - separator [ref=f62e1009]
+                - generic [ref=f62e1011]:
+                  - heading "Choose Your Sides" [level=1] [ref=f62e1012]
+                  - generic "Customize" [ref=f62e1013] [cursor=pointer]
+                - generic [ref=f62e1017]:
+                  - generic [ref=f62e1019] [cursor=pointer]:
+                    - generic [ref=f62e1020]:
+                      - img "Product Regular Cajun Fries" [ref=f62e1024]
+                      - generic [ref=f62e1025]:
+                        - generic "Regular Cajun Fries" [ref=f62e1026]
+                        - generic [ref=f62e1027]: 270 Cal
+                    - generic [ref=f62e1032]:
+                      - button "Decrement Regular Cajun Fries quantity" [ref=f62e1033]:
+                        - generic [ref=f62e1034]: 
+                      - generic [ref=f62e1036]: "1"
+                      - button "Increment Regular Cajun Fries quantity" [disabled]:
+                        - generic [ref=f62e1040]: 
+                    - button "Customize" [ref=f62e1041]
+                  - generic [ref=f62e1044] [cursor=pointer]:
+                    - generic [ref=f62e1045]:
+                      - img "Product Regular Mashed Potatoes with Cajun Gravy" [ref=f62e1049]
+                      - generic [ref=f62e1050]:
+                        - generic "Regular Mashed Potatoes with Cajun Gravy" [ref=f62e1051]
+                        - generic [ref=f62e1052]: 110 Cal
+                    - generic [ref=f62e1057]:
+                      - button "Decrement Regular Mashed Potatoes with Cajun Gravy quantity" [ref=f62e1058]:
+                        - generic [ref=f62e1059]: 
+                      - generic [ref=f62e1061]: "1"
+                      - button "Increment Regular Mashed Potatoes with Cajun Gravy quantity" [disabled]:
+                        - generic [ref=f62e1065]: 
+                    - button "Customize" [ref=f62e1066]
+                  - generic [ref=f62e1070] [cursor=pointer]:
+                    - img "Product Regular Red Beans & Rice" [ref=f62e1074]
+                    - generic [ref=f62e1075]:
+                      - generic "Regular Red Beans & Rice" [ref=f62e1076]
+                      - generic [ref=f62e1077]: 260 Cal
+                  - generic [ref=f62e1083] [cursor=pointer]:
+                    - img "Product Regular Coleslaw" [ref=f62e1087]
+                    - generic [ref=f62e1088]:
+                      - generic "Regular Coleslaw" [ref=f62e1089]
+                      - generic [ref=f62e1090]: 160 Cal
+                  - generic [ref=f62e1096] [cursor=pointer]:
+                    - img "Product Regular Homestyle Mac & Cheese" [ref=f62e1100]
+                    - generic [ref=f62e1101]:
+                      - generic "Regular Homestyle Mac & Cheese" [ref=f62e1102]
+                      - generic [ref=f62e1105]:
+                        - generic [ref=f62e1106]: 280 Cal
+                        - generic [ref=f62e1107]: +$0.50
+              - generic [ref=f62e1109]:
+                - separator [ref=f62e1110]
+                - heading "Choose Your Drink" [level=1] [ref=f62e1113]
+                - generic [ref=f62e1116]:
+                  - generic [ref=f62e1119] [cursor=pointer]:
+                    - img "Product Chilled Pineapple Lemonade" [ref=f62e1123]
+                    - generic [ref=f62e1124]:
+                      - generic "Chilled Pineapple Lemonade" [ref=f62e1125]: Chilled Pineapple Premium Lemonade
+                      - generic [ref=f62e1126]: 420 Cal
+                  - generic [ref=f62e1132] [cursor=pointer]:
+                    - img "Product Frozen Pineapple Lemonade" [ref=f62e1136]
+                    - generic [ref=f62e1137]:
+                      - generic "Frozen Pineapple Lemonade" [ref=f62e1138]: Frozen Pineapple Premium Lemonade
+                      - generic [ref=f62e1139]: 550 Cal
+                  - generic [ref=f62e1145] [cursor=pointer]:
+                    - img "Product Pineapple Sweet Tea" [ref=f62e1149]
+                    - generic [ref=f62e1150]:
+                      - generic "Pineapple Sweet Tea" [ref=f62e1151]
+                      - generic [ref=f62e1152]: 220 Cal
+                  - generic [ref=f62e1158] [cursor=pointer]:
+                    - img "Product Pineapple Unsweet Tea" [ref=f62e1162]
+                    - generic [ref=f62e1163]:
+                      - generic "Pineapple Unsweet Tea" [ref=f62e1164]
+                      - generic [ref=f62e1165]: 80 Cal
+                  - generic [ref=f62e1170] [cursor=pointer]:
+                    - generic [ref=f62e1171]:
+                      - img "Product Large Coca-Cola" [ref=f62e1175]
+                      - generic [ref=f62e1176]:
+                        - generic "Large Coca-Cola" [ref=f62e1177]
+                        - generic [ref=f62e1178]: 540 Cal
+                    - button "Customize" [ref=f62e1182]
+                  - generic [ref=f62e1186] [cursor=pointer]:
+                    - img "Product Large Sweet Tea" [ref=f62e1190]
+                    - generic [ref=f62e1191]:
+                      - generic "Large Sweet Tea" [ref=f62e1192]: Large Cane Sweeeet Iced Tea
+                      - generic [ref=f62e1193]: 360 Cal
+                  - generic [ref=f62e1199] [cursor=pointer]:
+                    - img "Product Large Diet Coke" [ref=f62e1203]
+                    - generic [ref=f62e1204]:
+                      - generic "Large Diet Coke" [ref=f62e1205]
+                      - generic [ref=f62e1206]: 0 Cal
+                  - generic [ref=f62e1212] [cursor=pointer]:
+                    - img "Product Large Sprite" [ref=f62e1216]
+                    - generic [ref=f62e1217]:
+                      - generic "Large Sprite" [ref=f62e1218]
+                      - generic [ref=f62e1219]: 520 Cal
+                  - generic [ref=f62e1225] [cursor=pointer]:
+                    - img "Product Large Dr Pepper" [ref=f62e1229]
+                    - generic [ref=f62e1230]:
+                      - generic "Large Dr Pepper" [ref=f62e1231]
+                      - generic [ref=f62e1232]: 530 Cal
+                  - generic [ref=f62e1238] [cursor=pointer]:
+                    - img "Product Large Fanta Strawberry" [ref=f62e1242]
+                    - generic [ref=f62e1243]:
+                      - generic "Large Fanta Strawberry" [ref=f62e1244]
+                      - generic [ref=f62e1245]: 600 Cal
+                  - generic [ref=f62e1251] [cursor=pointer]:
+                    - img "Product Large Minute Maid Lemonade" [ref=f62e1255]
+                    - generic [ref=f62e1256]:
+                      - generic "Large Minute Maid Lemonade" [ref=f62e1257]
+                      - generic [ref=f62e1258]: 540 Cal
+                  - generic [ref=f62e1264] [cursor=pointer]:
+                    - img "Product Large Hi-C® Flashin’ Fruit Punch" [ref=f62e1268]
+                    - generic [ref=f62e1269]:
+                      - generic "Large Hi-C® Flashin’ Fruit Punch" [ref=f62e1270]
+                      - generic [ref=f62e1271]: 670 Cal
+            - generic [ref=f62e547]:
+              - heading "Recommended for You" [level=3] [ref=f62e548]
+              - generic [ref=f62e550]:
+                - generic [ref=f62e553] [cursor=pointer]:
+                  - img "Product 3 Piece Classic Tenders ALC" [ref=f62e557]
+                  - generic [ref=f62e558]:
+                    - generic "3 Piece Classic Tenders ALC" [ref=f62e559]: 3Pc Tenders
+                    - generic [ref=f62e560]:
+                      - generic [ref=f62e561]: 530 - 600 Cal
+                      - generic [ref=f62e564]:
+                        - generic [ref=f62e565]: +$8.99
+                        - button "Add one 3 Piece Classic Tenders ALC to your bag?" [ref=f62e569]:
+                          - generic [ref=f62e570]: 
+                - generic [ref=f62e573] [cursor=pointer]:
+                  - img "Product 2 Piece Classic Signature Chicken" [ref=f62e577]
+                  - generic [ref=f62e578]:
+                    - generic "2 Piece Classic Signature Chicken" [ref=f62e579]: 2Pc Classic Signature Chicken
+                    - generic [ref=f62e580]:
+                      - generic [ref=f62e581]: 670 Cal
+                      - generic [ref=f62e584]:
+                        - generic [ref=f62e585]: +$5.00
+                        - button "Add one 2 Piece Classic Signature Chicken to your bag?" [ref=f62e589]:
+                          - generic [ref=f62e590]: 
+                - generic [ref=f62e593] [cursor=pointer]:
+                  - img "Product Sweet 'N Spicy Wing Sauce" [ref=f62e597]
+                  - generic [ref=f62e598]:
+                    - generic "Sweet 'N Spicy Wing Sauce" [ref=f62e599]
+                    - generic [ref=f62e600]:
+                      - generic [ref=f62e601]: 70 Cal
+                      - generic [ref=f62e604]:
+                        - generic [ref=f62e605]: +$0.25
+                        - button "Add one Sweet 'N Spicy Wing Sauce to your bag?" [ref=f62e609]:
+                          - generic [ref=f62e610]: 
+                - generic [ref=f62e613] [cursor=pointer]:
+                  - img "Product 1 Jalapeño Pepper" [ref=f62e617]
+                  - generic [ref=f62e618]:
+                    - generic "1 Jalapeño Pepper" [ref=f62e619]
+                    - generic [ref=f62e620]:
+                      - generic [ref=f62e621]: 2 Cal
+                      - generic [ref=f62e624]:
+                        - generic [ref=f62e625]: +$0.40
+                        - button "Add one 1 Jalapeño Pepper to your bag?" [ref=f62e629]:
+                          - generic [ref=f62e630]: 
+                - generic [ref=f62e633] [cursor=pointer]:
+                  - img "Product Apple Crisp Cup" [ref=f62e637]
+                  - generic [ref=f62e638]:
+                    - generic "Apple Crisp Cup" [ref=f62e639]: 1Pc Apple Crisp Cup
+                    - generic [ref=f62e640]:
+                      - generic [ref=f62e641]: 250 Cal
+                      - generic [ref=f62e644]:
+                        - generic [ref=f62e645]: +$3.99
+                        - button "Add one Apple Crisp Cup to your bag?" [ref=f62e649]:
+                          - generic [ref=f62e650]: 
+                - generic [ref=f62e653] [cursor=pointer]:
+                  - img "Product Regular Red Beans & Rice" [ref=f62e657]
+                  - generic [ref=f62e658]:
+                    - generic "Regular Red Beans & Rice" [ref=f62e659]
+                    - generic [ref=f62e660]:
+                      - generic [ref=f62e661]: 219 Cal
+                      - generic [ref=f62e664]:
+                        - generic [ref=f62e665]: +$3.99
+                        - button "Add one Regular Red Beans & Rice to your bag?" [ref=f62e669]:
+                          - generic [ref=f62e670]: 
+            - generic [ref=f62e671]:
+              - generic [ref=f62e672]:
+                - heading "Chicken Wrap" [level=4] [ref=f62e673]
+                - generic [ref=f62e674]: Chicken Wrap, featuring our hand-breaded or blackened chicken tender, topped with crisp lettuce, shredded cheese, and barrel-cured pickles, all wrapped in a soft buttermilk tortilla. Available in Classic and Spicy.
+                - separator [ref=f62e676]
+              - button "Nutrition and Allergen Information " [ref=f62e677] [cursor=pointer]:
+                - heading "Nutrition and Allergen Information" [level=4] [ref=f62e678]
+                - generic [ref=f62e1276]: 
+              - separator [ref=f62e680]
+              - generic [ref=f62e681]:
+                - heading "Additional Information" [level=4] [ref=f62e682]
+                - generic [ref=f62e684]:
+                  - generic [ref=f62e687]:
+                    - generic [ref=f62e688]: Product availability, prices, offers and discounts may vary from in-restaurant. Popeyes printed coupons not valid on online orders.
+                    - generic [ref=f62e689]:
+                      - text: 2,000 calories a day is used for general nutrition advice, but calorie needs vary.
+                      - link "For additional nutrition or allergen information, click here." [ref=f62e690] [cursor=pointer]:
+                        - /url: https://www.popeyes.com/nutritional-information
+                  - generic [ref=f62e1277]:
+                    - text: "Warning:"
+                    - img "SodiumFlag" [ref=f62e1278]
+                    - text: indicates that sodium (salt) content of this item is higher than the total daily recommended limit (2,300mg). High Sodium intake can increase blood pressure and risk of heart disease and stroke.
+                  - generic [ref=f62e984]:
+                    - text: "Warning:"
+                    - img "SugarFlag" [ref=f62e985]
+                    - text: indicates that the added sugars content of this item is equal to or higher than the total daily recommended limit of added sugars for a 2,000 calorie diet (50 g).
+        - generic [ref=f62e693]:
+          - generic [ref=f62e695]:
+            - button "Decrement product quantity" [disabled]:
+              - generic [ref=f62e696]: 
+            - generic [ref=f62e698]: "1"
+            - button "Increment product quantity" [ref=f62e702] [cursor=pointer]:
+              - generic [ref=f62e703]: 
+          - button "Add to Bag - $9.99" [ref=f62e1290] [cursor=pointer]
+  - generic: ×

@@ -1,0 +1,23 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Generated artifacts
+.playwright/
+screenshots/
+
+# Dependencies
+node_modules/
+
+# Build outputs
+.next/
+dist/
+out/
+
+# Testing
+test-results/
+playwright-report/
+
+# Logs
+*.log

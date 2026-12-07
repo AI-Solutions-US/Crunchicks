@@ -1,0 +1,197 @@
+- generic [active] [ref=f133e1]:
+  - banner [ref=f133e2]:
+    - generic [ref=f133e3]:
+      - generic [ref=f133e4]:
+        - button "Open navigation menu" [ref=f133e5]
+        - navigation "Main navigation" [ref=f133e9]:
+          - link "Menu" [ref=f133e10] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=f133e12] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=f133e13] [cursor=pointer]:
+            - /url: /offers
+      - link "Crunchicks Home" [ref=f133e14] [cursor=pointer]:
+        - /url: /
+        - generic "Crunchicks" [ref=f133e15]
+      - generic [ref=f133e17]:
+        - link "Rewards" [ref=f133e18] [cursor=pointer]:
+          - /url: /rewards
+        - button "Sign Up" [ref=f133e19]
+        - link "View shopping bag" [ref=f133e20] [cursor=pointer]:
+          - /url: /bag
+          - text: Bag
+  - main [ref=f133e23]:
+    - dialog "Classic Wrap" [ref=f133e26]:
+      - button "Close Window" [ref=f133e27]
+      - generic [ref=f133e62]:
+        - heading "Classic Wrap" [level=1] [ref=f133e63]
+        - paragraph [ref=f133e64]: $3.99 ∙ 480 - 697 Cal
+        - paragraph [ref=f133e65]: A crisp chicken wrap with slaw, pickles and your choice of spread.
+        - generic [ref=f133e66]:
+          - heading "Choose Your Meal" [level=2] [ref=f133e67]
+          - generic [ref=f133e68]:
+            - button "A la Carte" [ref=f133e69]:
+              - generic [ref=f133e102]: Entrée Only
+            - button "Regular Combo" [ref=f133e103]:
+              - generic [ref=f133e137]: 1 Regular Side & 1 Small Drink
+            - button "Large Combo" [ref=f133e138]:
+              - generic [ref=f133e172]: 2 Regular Sides, 1 Large Drink
+        - generic [ref=f133e173]:
+          - heading "Choose Your Tender Preparation" [level=2] [ref=f133e174]
+          - radiogroup "Choose Your Tender Preparation" [ref=f133e175]:
+            - radio "Classic" [ref=f133e176]
+            - radio "Blackened" [ref=f133e177]
+        - generic [ref=f133e178]:
+          - heading "Choose Your Wrap Flavor" [level=2] [ref=f133e179]
+          - radiogroup "Choose Your Wrap Flavor" [ref=f133e180]:
+            - radio "Mayo" [ref=f133e181]
+            - radio "Spicy" [ref=f133e182]
+        - generic [ref=f133e183]:
+          - heading "Pickle" [level=2] [ref=f133e184]
+          - paragraph [ref=f133e185]: 1 Cal
+          - radiogroup "1 Cal" [ref=f133e186]:
+            - radio "No" [ref=f133e187]
+            - radio "Regular" [ref=f133e188]
+        - generic [ref=f133e189]:
+          - heading "Cheese" [level=2] [ref=f133e190]
+          - paragraph [ref=f133e191]: 55 Cal
+          - radiogroup "55 Cal" [ref=f133e192]:
+            - radio "No" [ref=f133e193]
+            - radio "Yes" [ref=f133e194]
+        - generic [ref=f133e195]:
+          - heading "Shredded Lettuce" [level=2] [ref=f133e196]
+          - radiogroup "Shredded Lettuce" [ref=f133e197]:
+            - radio "No" [ref=f133e198]
+            - radio "Regular" [ref=f133e199]
+        - generic [ref=f133e200]:
+          - heading "Mayo" [level=2] [ref=f133e201]
+          - paragraph [ref=f133e202]: 154 Cal
+          - radiogroup "154 Cal" [ref=f133e203]:
+            - radio "No" [ref=f133e204]
+            - radio "Regular" [ref=f133e205]
+            - radio "Light" [ref=f133e206]
+            - radio "Extra" [ref=f133e207]
+        - generic [ref=f133e208]:
+          - heading "Bacon" [level=2] [ref=f133e209]
+          - paragraph [ref=f133e210]: 0 Cal
+          - radiogroup "0 Cal" [ref=f133e211]:
+            - radio "No" [ref=f133e212]
+            - radio "Yes" [ref=f133e213]
+        - generic [ref=f133e214]:
+          - heading "Recommended for You" [level=2] [ref=f133e215]
+          - generic [ref=f133e216]:
+            - generic [ref=f133e217]:
+              - paragraph [ref=f133e249]: Family Homestyle Mac & Cheese
+              - paragraph [ref=f133e250]: 850 Cal ∙ +$7.99
+              - button "Add one Family Homestyle Mac & Cheese to your bag?" [ref=f133e251]
+            - generic [ref=f133e254]:
+              - paragraph [ref=f133e266]: Large Diet Coke
+              - paragraph [ref=f133e267]: 0 Cal ∙ +$5.29
+              - button "Add one Large Diet Coke to your bag?" [ref=f133e268]
+            - generic [ref=f133e271]:
+              - paragraph [ref=f133e283]: Small Coca-Cola
+              - paragraph [ref=f133e284]: 200 Cal ∙ +$2.49
+              - button "Add one Small Coca-Cola to your bag?" [ref=f133e285]
+            - generic [ref=f133e288]:
+              - paragraph [ref=f133e296]: 3 Jalapeño Peppers
+              - paragraph [ref=f133e297]: 5 Cal ∙ +$1.19
+              - button "Add one 3 Jalapeño Peppers to your bag?" [ref=f133e298]
+            - generic [ref=f133e301]:
+              - paragraph [ref=f133e333]: Family Cajun Fries
+              - paragraph [ref=f133e334]: 740 Cal ∙ +$6.99
+              - button "Add one Family Cajun Fries to your bag?" [ref=f133e335]
+            - generic [ref=f133e338]:
+              - paragraph [ref=f133e361]: Cinnamon Apple Pie
+              - paragraph [ref=f133e362]: 280 Cal ∙ +$1.99
+              - button "Add one Cinnamon Apple Pie to your bag?" [ref=f133e363]
+        - group [ref=f133e366]:
+          - generic "Nutrition and Allergen Information" [ref=f133e367] [cursor=pointer]
+        - generic [ref=f133e370]:
+          - heading "Additional Information" [level=2] [ref=f133e371]
+          - paragraph [ref=f133e372]: Product availability, prices, offers and discounts may vary from restaurant to restaurant. This is a frontend preview, so no order is placed and no payment is processed.
+          - paragraph [ref=f133e373]:
+            - text: For additional nutrition or allergen information,
+            - link "click here" [ref=f133e374] [cursor=pointer]:
+              - /url: /nutritional-information
+            - text: .
+      - generic [ref=f133e375]:
+        - group "Product quantity" [ref=f133e376]:
+          - button "Decrement Product quantity" [disabled] [ref=f133e377]
+          - generic [ref=f133e380]: "1"
+          - button "Increment Product quantity" [ref=f133e381]
+        - button "Add to Bag - $3.99" [ref=f133e384]
+  - contentinfo [ref=f133e385]:
+    - generic [ref=f133e386]:
+      - generic [ref=f133e387]:
+        - generic [ref=f133e388]:
+          - link "Crunchicks Home" [ref=f133e389] [cursor=pointer]:
+            - /url: /
+            - generic "Crunchicks" [ref=f133e390]
+          - paragraph [ref=f133e392]: Love that chicken from Crunchicks. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f133e393]:
+            - img "Facebook" [ref=f133e394]: f
+            - img "Instagram" [ref=f133e395]: â—Ž
+            - img "YouTube" [ref=f133e396]: â–¶
+            - img "X" [ref=f133e397]: "ð\x9d•\x8f"
+        - navigation "Footer navigation" [ref=f133e398]:
+          - generic [ref=f133e399]:
+            - heading "Order" [level=2] [ref=f133e400]
+            - generic [ref=f133e401]:
+              - link "Menu" [ref=f133e402] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f133e403] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f133e404] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f133e405] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f133e406] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f133e407]:
+            - heading "Company" [level=2] [ref=f133e408]
+            - generic [ref=f133e409]:
+              - link "Our Story" [ref=f133e410] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f133e411] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f133e412] [cursor=pointer]:
+                - /url: /foundation
+              - link "Franchise" [ref=f133e413] [cursor=pointer]:
+                - /url: /franchise
+          - generic [ref=f133e414]:
+            - heading "Support" [level=2] [ref=f133e415]
+            - generic [ref=f133e416]:
+              - link "FAQs" [ref=f133e417] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f133e418] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f133e419] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Accessibility" [ref=f133e420] [cursor=pointer]:
+                - /url: /accessibility-statement
+          - generic [ref=f133e421]:
+            - heading "Legal" [level=2] [ref=f133e422]
+            - generic [ref=f133e423]:
+              - link "Terms of Service" [ref=f133e424] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f133e425] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Delivery Terms" [ref=f133e426] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Sitemap" [ref=f133e427] [cursor=pointer]:
+                - /url: /sitemap
+      - generic [ref=f133e428]:
+        - generic [ref=f133e429]:
+          - generic [ref=f133e430]:
+            - link "Terms of Service" [ref=f133e431] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f133e432] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Accessibility" [ref=f133e433] [cursor=pointer]:
+              - /url: /accessibility-statement
+            - link "Sitemap" [ref=f133e434] [cursor=pointer]:
+              - /url: /sitemap
+          - paragraph [ref=f133e435]: Â© 2026 Crunchicks Restaurant Platform Reconstruction
+        - paragraph [ref=f133e436]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - button "Open Next.js Dev Tools" [ref=f133e442] [cursor=pointer]
+  - alert [ref=f133e446]

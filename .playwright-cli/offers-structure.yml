@@ -1,0 +1,31 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e16]:
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+        - link "Choose a Location, For availability and prices. See Restaurants" [ref=e28] [cursor=pointer]:
+          - generic [ref=e29]:
+            - generic [ref=e30]
+            - generic [ref=e36]: For availability and prices
+        - generic:
+          - generic:
+            - navigation "Main navigation" [ref=e39]
+            - link "Popeyes Home" [ref=e54] [cursor=pointer]:
+              - /url: /
+            - generic [ref=e58]
+      - generic [ref=e77]:
+        - main [ref=e79]:
+          - generic [ref=e84]:
+            - generic [ref=e86]
+            - generic [ref=e112]
+            - generic [ref=e156]
+            - generic [ref=e206]
+            - link "10 Piece Family Meal" [ref=e258] [cursor=pointer]:
+              - /url: /store-locator?callbackUrl=%2Foffers
+        - contentinfo [ref=e269]:
+          - generic [ref=e270]:
+            - generic [ref=e273]
+            - generic [ref=e365]
+            - generic [ref=e377]
+    - generic [aria-hidden]:
+      - button
+  - generic: × ×

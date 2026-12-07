@@ -1,0 +1,310 @@
+- generic [ref=f13e1]:
+  - banner [ref=f13e2]:
+    - generic [ref=f13e3]:
+      - button "Open navigation menu" [ref=f13e5]
+      - link "Crunchicks Home" [ref=f13e9] [cursor=pointer]:
+        - /url: /
+        - generic "Crunchicks" [ref=f13e10]
+      - button "Sign Up" [ref=f13e13]
+  - main [ref=f13e14]:
+    - generic [ref=f13e15]:
+      - link "Choose a Location For availability and prices See Restaurants" [ref=f13e16] [cursor=pointer]:
+        - /url: /store-locator
+        - generic [ref=f13e17]:
+          - generic [ref=f13e21]:
+            - paragraph [ref=f13e22]: Choose a Location
+            - paragraph [ref=f13e23]: For availability and prices
+          - generic [ref=f13e24]: See Restaurants
+      - generic [ref=f13e25]:
+        - heading "Menu" [level=1] [ref=f13e26]
+        - generic [ref=f13e27]:
+          - link "Full Menu" [ref=f13e28] [cursor=pointer]:
+            - /url: /menu
+          - navigation "Menu categories" [ref=f13e31]:
+            - button "Limited Time Items" [ref=f13e32]
+            - button "Sandwiches" [ref=f13e33]
+            - button "Build Your Own Bundle" [ref=f13e34]
+            - button "Signature Chicken" [ref=f13e35]
+            - button "Tenders" [ref=f13e36]
+            - button "Chicken Wraps" [ref=f13e37]
+            - button "Wings" [ref=f13e38]
+            - button "Seafood" [ref=f13e39]
+            - button "Family Style Meals" [ref=f13e40]
+            - button "Sides & Sweets" [ref=f13e41]
+            - button "Crunchicks Faves" [ref=f13e42]
+            - button "Drinks" [ref=f13e43]
+            - button "Kids Meals" [ref=f13e44]
+            - button "Sauces" [ref=f13e45]
+        - generic [ref=f13e46]:
+          - region "Limited Time Items" [ref=f13e47]:
+            - heading "Limited Time Items" [level=2] [ref=f13e48]
+            - generic [ref=f13e49]:
+              - link [ref=f13e50] [cursor=pointer]:
+                - /url: /menu/picker/spicy-sandwich?callbackUrl=%2Fmenu%2Fsection%2Flimited%3FsectionId%3Dlimited
+                - generic [ref=f13e51]:
+                  - heading "Spice City Sandwich" [level=3] [ref=f13e52]
+                  - paragraph [ref=f13e53]: Two crispy chicken fillets, on a buttery toasted brioche. Valid from 11/19-11/22 only.
+                  - paragraph [ref=f13e54]: $6.00
+              - link [ref=f13e95] [cursor=pointer]:
+                - /url: /menu/picker/apple-pie?callbackUrl=%2Fmenu%2Fsection%2Flimited%3FsectionId%3Dlimited
+                - generic [ref=f13e96]:
+                  - heading "Cinnamon Apple Pie" [level=3] [ref=f13e97]
+                  - paragraph [ref=f13e98]: A warm cinnamon apple pie with a flaky golden crust.
+                  - paragraph [ref=f13e99]: $3.49
+          - region "Sandwiches" [ref=f13e122]:
+            - heading "Sandwiches" [level=2] [ref=f13e123]
+            - generic [ref=f13e124]:
+              - link [ref=f13e125] [cursor=pointer]:
+                - /url: /menu/picker/classic-sandwich?callbackUrl=%2Fmenu%2Fsection%2Fsandwiches%3FsectionId%3Dsandwiches
+                - generic [ref=f13e126]:
+                  - heading "Classic Chicken Sandwich" [level=3] [ref=f13e127]
+                  - paragraph [ref=f13e128]: Classic crispy chicken fillet on brioche, with pickles & mayo.
+                  - paragraph [ref=f13e129]: $5.99
+              - link [ref=f13e169] [cursor=pointer]:
+                - /url: /menu/picker/spicy-classic?callbackUrl=%2Fmenu%2Fsection%2Fsandwiches%3FsectionId%3Dsandwiches
+                - generic [ref=f13e170]:
+                  - heading "Spicy Chicken Sandwich" [level=3] [ref=f13e171]
+                  - paragraph [ref=f13e172]: Classic crispy chicken fillet on brioche, with pickles & spicy mayo.
+                  - paragraph [ref=f13e173]: $5.99
+              - link [ref=f13e214] [cursor=pointer]:
+                - /url: /menu/picker/bacon-sandwich?callbackUrl=%2Fmenu%2Fsection%2Fsandwiches%3FsectionId%3Dsandwiches
+                - generic [ref=f13e215]:
+                  - heading "Bacon & Cheese Chicken Sandwich" [level=3] [ref=f13e216]
+                  - paragraph [ref=f13e217]: Classic crispy chicken fillet on brioche with bacon & cheese.
+                  - paragraph [ref=f13e218]: $7.49
+              - link [ref=f13e258] [cursor=pointer]:
+                - /url: /menu/picker/honey-biscuit?callbackUrl=%2Fmenu%2Fsection%2Fsandwiches%3FsectionId%3Dsandwiches
+                - generic [ref=f13e259]:
+                  - heading "Honey Chicken Biscuit" [level=3] [ref=f13e260]
+                  - paragraph [ref=f13e261]: Classic crispy chicken fillet on a buttermilk biscuit with honey.
+                  - paragraph [ref=f13e262]: $4.99
+          - region "Build Your Own Bundle" [ref=f13e280]:
+            - heading "Build Your Own Bundle" [level=2] [ref=f13e281]
+            - link [ref=f13e282] [cursor=pointer]:
+              - /url: /menu/bundle/bundle-1
+              - generic [ref=f13e315]:
+                - heading "Build Your Own Bundle" [level=3] [ref=f13e316]
+                - paragraph [ref=f13e317]: Pick your favorites and make the meal your own.
+          - region "Signature Chicken" [ref=f13e318]:
+            - heading "Signature Chicken" [level=2] [ref=f13e319]
+            - generic [ref=f13e320]:
+              - link [ref=f13e321] [cursor=pointer]:
+                - /url: /menu/picker/signature-3?callbackUrl=%2Fmenu%2Fsection%2Fchicken%3FsectionId%3Dchicken
+                - generic [ref=f13e322]:
+                  - heading "3Pc Signature Chicken" [level=3] [ref=f13e323]
+                  - paragraph [ref=f13e324]: Three pieces of signature chicken, marinated and battered by hand.
+                  - paragraph [ref=f13e325]: $8.99
+              - link [ref=f13e348] [cursor=pointer]:
+                - /url: /menu/picker/signature-5?callbackUrl=%2Fmenu%2Fsection%2Fchicken%3FsectionId%3Dchicken
+                - generic [ref=f13e349]:
+                  - heading "5Pc Signature Chicken" [level=3] [ref=f13e350]
+                  - paragraph [ref=f13e351]: Five pieces of signature chicken for a bigger craving.
+                  - paragraph [ref=f13e352]: $12.99
+          - region "Tenders" [ref=f13e375]:
+            - heading "Tenders" [level=2] [ref=f13e376]
+            - generic [ref=f13e377]:
+              - link [ref=f13e378] [cursor=pointer]:
+                - /url: /menu/picker/tenders-3?callbackUrl=%2Fmenu%2Fsection%2Ftenders%3FsectionId%3Dtenders
+                - generic [ref=f13e379]:
+                  - heading "3Pc Tenders" [level=3] [ref=f13e380]
+                  - paragraph [ref=f13e381]: Three crispy tenders with your choice of dipping sauce.
+                  - paragraph [ref=f13e382]: $7.99
+              - link [ref=f13e402] [cursor=pointer]:
+                - /url: /menu/picker/tenders-5?callbackUrl=%2Fmenu%2Fsection%2Ftenders%3FsectionId%3Dtenders
+                - generic [ref=f13e403]:
+                  - heading "5Pc Tenders" [level=3] [ref=f13e404]
+                  - paragraph [ref=f13e405]: Five crispy tenders, ready to share or keep all to yourself.
+                  - paragraph [ref=f13e406]: $10.99
+          - region "Chicken Wraps" [ref=f13e426]:
+            - heading "Chicken Wraps" [level=2] [ref=f13e427]
+            - generic [ref=f13e428]:
+              - link [ref=f13e429] [cursor=pointer]:
+                - /url: /menu/picker/wrap?callbackUrl=%2Fmenu%2Fsection%2Fwraps%3FsectionId%3Dwraps
+                - generic [ref=f13e430]:
+                  - heading "Chicken Wrap" [level=3] [ref=f13e431]
+                  - paragraph [ref=f13e432]: A convenient chicken wrap with crunchy slaw and pickles.
+                  - paragraph [ref=f13e433]: $5.49
+              - link [ref=f13e465] [cursor=pointer]:
+                - /url: /menu/picker/spicy-wrap?callbackUrl=%2Fmenu%2Fsection%2Fwraps%3FsectionId%3Dwraps
+                - generic [ref=f13e466]:
+                  - heading "Spicy Chicken Wrap" [level=3] [ref=f13e467]
+                  - paragraph [ref=f13e468]: A chicken wrap with a spicy finish and cool slaw.
+                  - paragraph [ref=f13e469]: $5.49
+          - region "Wings" [ref=f13e501]:
+            - heading "Wings" [level=2] [ref=f13e502]
+            - generic [ref=f13e503]:
+              - link [active] [ref=f13e504] [cursor=pointer]:
+                - /url: /menu/picker/wings-6?callbackUrl=%2Fmenu%2Fsection%2Fwings%3FsectionId%3Dwings
+                - generic [ref=f13e505]:
+                  - heading "6Pc Wings" [level=3] [ref=f13e506]
+                  - paragraph [ref=f13e507]: Six pieces of classic bone-in wings.
+                  - paragraph [ref=f13e508]: $9.49
+              - link [ref=f13e527] [cursor=pointer]:
+                - /url: /menu/picker/wings-12?callbackUrl=%2Fmenu%2Fsection%2Fwings%3FsectionId%3Dwings
+                - generic [ref=f13e528]:
+                  - heading "12Pc Wings" [level=3] [ref=f13e529]
+                  - paragraph [ref=f13e530]: Twelve classic bone-in wings for the whole table.
+                  - paragraph [ref=f13e531]: $17.99
+          - region "Seafood" [ref=f13e550]:
+            - heading "Seafood" [level=2] [ref=f13e551]
+            - link [ref=f13e553] [cursor=pointer]:
+              - /url: /menu/picker/shrimp?callbackUrl=%2Fmenu%2Fsection%2Fseafood%3FsectionId%3Dseafood
+              - generic [ref=f13e554]:
+                - heading "Seafood Shrimp" [level=3] [ref=f13e555]
+                - paragraph [ref=f13e556]: Golden crispy shrimp with a classic dipping sauce.
+                - paragraph [ref=f13e557]: $6.99
+          - region "Family Style Meals" [ref=f13e580]:
+            - heading "Family Style Meals" [level=2] [ref=f13e581]
+            - generic [ref=f13e582]:
+              - link [ref=f13e583] [cursor=pointer]:
+                - /url: /menu/picker/family-8?callbackUrl=%2Fmenu%2Fsection%2Ffamily%3FsectionId%3Dfamily
+                - generic [ref=f13e584]:
+                  - heading "8Pc Family Meal" [level=3] [ref=f13e585]
+                  - paragraph [ref=f13e586]: Eight pieces of chicken, two large sides and four biscuits.
+                  - paragraph [ref=f13e587]: $28.99
+              - link [ref=f13e620] [cursor=pointer]:
+                - /url: /menu/picker/family-12?callbackUrl=%2Fmenu%2Fsection%2Ffamily%3FsectionId%3Dfamily
+                - generic [ref=f13e621]:
+                  - heading "12Pc Family Feast" [level=3] [ref=f13e622]
+                  - paragraph [ref=f13e623]: Twelve pieces of chicken, three large sides and six biscuits.
+                  - paragraph [ref=f13e624]: $38.99
+          - region "Sides & Sweets" [ref=f13e657]:
+            - heading "Sides & Sweets" [level=2] [ref=f13e658]
+            - generic [ref=f13e659]:
+              - link [ref=f13e660] [cursor=pointer]:
+                - /url: /menu/picker/fries?callbackUrl=%2Fmenu%2Fsection%2Fsides%3FsectionId%3Dsides
+                - generic [ref=f13e661]:
+                  - heading "Cajun Fries" [level=3] [ref=f13e662]
+                  - paragraph [ref=f13e663]: Seasoned Cajun fries, crispy and golden.
+                  - paragraph [ref=f13e664]: $3.49
+              - link [ref=f13e696] [cursor=pointer]:
+                - /url: /menu/picker/biscuit?callbackUrl=%2Fmenu%2Fsection%2Fsides%3FsectionId%3Dsides
+                - generic [ref=f13e697]:
+                  - heading "Buttermilk Biscuit" [level=3] [ref=f13e698]
+                  - paragraph [ref=f13e699]: A warm buttermilk biscuit baked fresh.
+                  - paragraph [ref=f13e700]: $1.99
+          - region "Crunchicks Faves" [ref=f13e718]:
+            - heading "Crunchicks Faves" [level=2] [ref=f13e719]
+            - link [ref=f13e721] [cursor=pointer]:
+              - /url: /menu/picker/faves-combo?callbackUrl=%2Fmenu%2Fsection%2Ffaves%3FsectionId%3Dfaves
+              - generic [ref=f13e722]:
+                - heading "$6 Faves Combo" [level=3] [ref=f13e723]
+                - paragraph [ref=f13e724]: A fan-favorite combo at a favorite price.
+                - paragraph [ref=f13e725]: $6.00
+          - region "Drinks" [ref=f13e758]:
+            - heading "Drinks" [level=2] [ref=f13e759]
+            - generic [ref=f13e760]:
+              - link [ref=f13e761] [cursor=pointer]:
+                - /url: /menu/picker/drink?callbackUrl=%2Fmenu%2Fsection%2Fdrinks%3FsectionId%3Ddrinks
+                - generic [ref=f13e762]:
+                  - heading "Small Drink" [level=3] [ref=f13e763]
+                  - paragraph [ref=f13e764]: A cold fountain drink in your choice of flavor.
+                  - paragraph [ref=f13e765]: $1.99
+              - link [ref=f13e777] [cursor=pointer]:
+                - /url: /menu/picker/lemonade?callbackUrl=%2Fmenu%2Fsection%2Fdrinks%3FsectionId%3Ddrinks
+                - generic [ref=f13e778]:
+                  - heading "Lemonade" [level=3] [ref=f13e779]
+                  - paragraph [ref=f13e780]: A refreshing lemonade with ice.
+                  - paragraph [ref=f13e781]: $2.49
+          - region "Kids Meals" [ref=f13e793]:
+            - heading "Kids Meals" [level=2] [ref=f13e794]
+            - link [ref=f13e796] [cursor=pointer]:
+              - /url: /menu/picker/kids-meal?callbackUrl=%2Fmenu%2Fsection%2Fkids%3FsectionId%3Dkids
+              - generic [ref=f13e797]:
+                - heading "Kids Chicken Meal" [level=3] [ref=f13e798]
+                - paragraph [ref=f13e799]: A kid-sized chicken meal with a side and drink.
+                - paragraph [ref=f13e800]: $6.49
+          - region "Sauces" [ref=f13e833]:
+            - heading "Sauces" [level=2] [ref=f13e834]
+            - link [ref=f13e836] [cursor=pointer]:
+              - /url: /menu/picker/sauce-cup?callbackUrl=%2Fmenu%2Fsection%2Fsauces%3FsectionId%3Dsauces
+              - generic [ref=f13e837]:
+                - heading "Dipping Sauce" [level=3] [ref=f13e838]
+                - paragraph [ref=f13e839]: An extra cup of your favorite dipping sauce.
+                - paragraph [ref=f13e840]: $0.49
+  - contentinfo [ref=f13e848]:
+    - generic [ref=f13e849]:
+      - generic [ref=f13e850]:
+        - generic [ref=f13e851]:
+          - link "Crunchicks Home" [ref=f13e852] [cursor=pointer]:
+            - /url: /
+            - generic "Crunchicks" [ref=f13e853]
+          - paragraph [ref=f13e855]: Love that chicken from Crunchicks. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f13e856]:
+            - img "Facebook" [ref=f13e857]: f
+            - img "Instagram" [ref=f13e858]: â—Ž
+            - img "YouTube" [ref=f13e859]: â–¶
+            - img "X" [ref=f13e860]: "ð\x9d•\x8f"
+        - navigation "Footer navigation" [ref=f13e861]:
+          - generic [ref=f13e862]:
+            - heading "Order" [level=2] [ref=f13e863]
+            - generic [ref=f13e864]:
+              - link "Menu" [ref=f13e865] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f13e866] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f13e867] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f13e868] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f13e869] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f13e870]:
+            - heading "Company" [level=2] [ref=f13e871]
+            - generic [ref=f13e872]:
+              - link "Our Story" [ref=f13e873] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f13e874] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f13e875] [cursor=pointer]:
+                - /url: /foundation
+              - link "Franchise" [ref=f13e876] [cursor=pointer]:
+                - /url: /franchise
+          - generic [ref=f13e877]:
+            - heading "Support" [level=2] [ref=f13e878]
+            - generic [ref=f13e879]:
+              - link "FAQs" [ref=f13e880] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f13e881] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f13e882] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Accessibility" [ref=f13e883] [cursor=pointer]:
+                - /url: /accessibility-statement
+          - generic [ref=f13e884]:
+            - heading "Legal" [level=2] [ref=f13e885]
+            - generic [ref=f13e886]:
+              - link "Terms of Service" [ref=f13e887] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f13e888] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Delivery Terms" [ref=f13e889] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Sitemap" [ref=f13e890] [cursor=pointer]:
+                - /url: /sitemap
+      - generic [ref=f13e891]:
+        - generic [ref=f13e892]:
+          - generic [ref=f13e893]:
+            - link "Terms of Service" [ref=f13e894] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f13e895] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Accessibility" [ref=f13e896] [cursor=pointer]:
+              - /url: /accessibility-statement
+            - link "Sitemap" [ref=f13e897] [cursor=pointer]:
+              - /url: /sitemap
+          - paragraph [ref=f13e898]: Â© 2026 Crunchicks Restaurant Platform Reconstruction
+        - paragraph [ref=f13e899]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - navigation "Mobile navigation" [ref=f13e900]:
+    - link "Home" [ref=f13e901] [cursor=pointer]:
+      - /url: /
+    - link "Offers" [ref=f13e905] [cursor=pointer]:
+      - /url: /offers
+    - link "Menu" [ref=f13e909] [cursor=pointer]:
+      - /url: /menu
+    - link "Rewards" [ref=f13e913] [cursor=pointer]:
+      - /url: /rewards
+    - link "Bag" [ref=f13e917] [cursor=pointer]:
+      - /url: /cart
+  - button "Open Next.js Dev Tools" [ref=f13e926] [cursor=pointer]
+  - alert [ref=f13e930]: Menu

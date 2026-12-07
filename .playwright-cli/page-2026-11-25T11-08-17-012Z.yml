@@ -1,0 +1,118 @@
+- generic [active] [ref=f5e1]:
+  - banner [ref=f5e2]:
+    - generic [ref=f5e3]:
+      - generic [ref=f5e4]:
+        - button "Open navigation menu" [ref=f5e5]
+        - navigation "Main navigation" [ref=f5e9]:
+          - link "Menu" [ref=f5e10] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=f5e12] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=f5e13] [cursor=pointer]:
+            - /url: /offers
+      - link "Crunchicks Home" [ref=f5e14] [cursor=pointer]:
+        - /url: /
+        - generic "Crunchicks" [ref=f5e15]
+      - generic [ref=f5e17]:
+        - link "Rewards" [ref=f5e18] [cursor=pointer]:
+          - /url: /rewards
+        - button "Sign Up" [ref=f5e19]
+        - link "View shopping bag" [ref=f5e20] [cursor=pointer]:
+          - /url: /cart
+          - text: Bag
+  - main [ref=f5e23]:
+    - dialog "Spice City Sandwich" [ref=f5e26]:
+      - button "Close Window" [ref=f5e27]
+      - generic [ref=f5e30]:
+        - generic [ref=f5e72]:
+          - heading "Spice City Sandwich" [level=1] [ref=f5e73]
+          - generic [ref=f5e74]:
+            - heading "Description" [level=2] [ref=f5e75]
+            - paragraph [ref=f5e76]: Two crispy chicken fillets, on a buttery toasted brioche. Valid from 11/19-11/22 only.
+          - generic [ref=f5e77]:
+            - heading "Additional Information" [level=2] [ref=f5e78]
+            - paragraph [ref=f5e79]: Product availability, prices, offers and discounts may vary from restaurant to restaurant. This is a frontend preview, so no order is placed and no payment is processed.
+            - paragraph [ref=f5e80]:
+              - text: 2,000 calories a day is used for general nutrition advice, but calorie needs vary.
+              - link "For additional nutrition or allergen information, click here." [ref=f5e81] [cursor=pointer]:
+                - /url: /nutritional-information
+        - generic [ref=f5e82]:
+          - paragraph [ref=f5e83]: $6.00
+          - generic [ref=f5e84]:
+            - button "Add to bag" [ref=f5e86]
+            - link "Check Price & Availability" [ref=f5e87] [cursor=pointer]:
+              - /url: /store-locator?callbackUrl=/menu
+  - contentinfo [ref=f5e88]:
+    - generic [ref=f5e89]:
+      - generic [ref=f5e90]:
+        - generic [ref=f5e91]:
+          - link "Crunchicks Home" [ref=f5e92] [cursor=pointer]:
+            - /url: /
+            - generic "Crunchicks" [ref=f5e93]
+          - paragraph [ref=f5e95]: Love that chicken from Crunchicks. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f5e96]:
+            - img "Facebook" [ref=f5e97]: f
+            - img "Instagram" [ref=f5e98]: â—Ž
+            - img "YouTube" [ref=f5e99]: â–¶
+            - img "X" [ref=f5e100]: "ð\x9d•\x8f"
+        - navigation "Footer navigation" [ref=f5e101]:
+          - generic [ref=f5e102]:
+            - heading "Order" [level=2] [ref=f5e103]
+            - generic [ref=f5e104]:
+              - link "Menu" [ref=f5e105] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f5e106] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f5e107] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f5e108] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f5e109] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f5e110]:
+            - heading "Company" [level=2] [ref=f5e111]
+            - generic [ref=f5e112]:
+              - link "Our Story" [ref=f5e113] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f5e114] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f5e115] [cursor=pointer]:
+                - /url: /foundation
+              - link "Franchise" [ref=f5e116] [cursor=pointer]:
+                - /url: /franchise
+          - generic [ref=f5e117]:
+            - heading "Support" [level=2] [ref=f5e118]
+            - generic [ref=f5e119]:
+              - link "FAQs" [ref=f5e120] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f5e121] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f5e122] [cursor=pointer]:
+                - /url: /nutritional-information
+              - link "Accessibility" [ref=f5e123] [cursor=pointer]:
+                - /url: /accessibility-statement
+          - generic [ref=f5e124]:
+            - heading "Legal" [level=2] [ref=f5e125]
+            - generic [ref=f5e126]:
+              - link "Terms of Service" [ref=f5e127] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f5e128] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Delivery Terms" [ref=f5e129] [cursor=pointer]:
+                - /url: /delivery-terms
+              - link "Sitemap" [ref=f5e130] [cursor=pointer]:
+                - /url: /sitemap
+      - generic [ref=f5e131]:
+        - generic [ref=f5e132]:
+          - generic [ref=f5e133]:
+            - link "Terms of Service" [ref=f5e134] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f5e135] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Accessibility" [ref=f5e136] [cursor=pointer]:
+              - /url: /accessibility-statement
+            - link "Sitemap" [ref=f5e137] [cursor=pointer]:
+              - /url: /sitemap
+          - paragraph [ref=f5e138]: Â© 2026 Crunchicks Restaurant Platform Reconstruction
+        - paragraph [ref=f5e139]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - button "Open Next.js Dev Tools" [ref=f5e145] [cursor=pointer]
