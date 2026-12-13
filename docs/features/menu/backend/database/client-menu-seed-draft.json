@@ -1,0 +1,558 @@
+{
+  "datasetId": "client-menu-images-2026-12-11",
+  "status": "draft_unreviewed",
+  "approvedForProduction": false,
+  "source": {
+    "kind": "client-provided menu-board images",
+    "receivedDate": "2026-12-11",
+    "storeId": null,
+    "effectiveDate": null,
+    "currencySymbol": "$",
+    "isoCurrency": null,
+    "evidenceIds": [
+      "client-image-1",
+      "client-image-2",
+      "client-image-3",
+      "client-image-4",
+      "client-image-5",
+      "client-image-6"
+    ]
+  },
+  "sourceNotes": [
+    "This is normalized review data, not a SQL migration or production seed; backend/scripts/d1/seed_phase1.py transforms it into Phase 1 demo data.",
+    "Dollar amounts are preserved as decimal strings; currency, store scope, tax treatment, and effective dates are unconfirmed.",
+    "Menu-board placeholder labels such as 'Wing Meal Picture' are not media assets.",
+    "Price conflicts are preserved in priceObservations and must not be resolved by selecting the first value."
+  ],
+  "comboInclusionStatement": {
+    "visibleTextSummary": "Combos include a small side, buttermilk biscuit, and drink; rice platters use half flat bread instead of biscuit.",
+    "evidenceIds": [
+      "client-image-2",
+      "client-image-3",
+      "client-image-5",
+      "client-image-6"
+    ],
+    "status": "unconfirmed_rule"
+  },
+  "categories": [
+    { "categoryId": "combo-meals", "name": "Combo Meals", "displayOrder": 1 },
+    { "categoryId": "family-meals", "name": "Family Meal", "displayOrder": 2 },
+    { "categoryId": "kids-meals", "name": "Kid's Meal", "displayOrder": 3 },
+    { "categoryId": "sides", "name": "Sides", "displayOrder": 4 },
+    { "categoryId": "desserts", "name": "Desserts", "displayOrder": 5 },
+    { "categoryId": "beverages", "name": "Beverages", "displayOrder": 6 },
+    { "categoryId": "smoothies", "name": "Fresh & Fruity Smoothies", "displayOrder": 7 },
+    { "categoryId": "milkshakes", "name": "Sweet & Creamy Shake it Up!", "displayOrder": 8 },
+    { "categoryId": "signature-sauces", "name": "Signature Sauces", "displayOrder": 9 }
+  ],
+  "products": [
+    {
+      "productId": "classic-tender",
+      "name": "Classic Tender",
+      "categoryId": "combo-meals",
+      "descriptionSummary": "Breaded tenders with a choice of dipping sauce on the side.",
+      "variants": [
+        { "name": "3 Pc Combo", "priceObservations": [{ "amount": "9.89", "evidenceId": "client-image-3" }] },
+        { "name": "Tender Only - 3 Pc", "priceObservations": [{ "amount": "3.89", "evidenceId": "client-image-3" }] },
+        { "name": "5 Pc Combo", "priceObservations": [{ "amount": "11.89", "evidenceId": "client-image-3" }] },
+        { "name": "Tender Only - 5 Pc", "priceObservations": [{ "amount": "5.89", "evidenceId": "client-image-3" }] }
+      ],
+      "configurationEvidence": ["choice of dipping sauce"]
+    },
+    {
+      "productId": "classic-whole-wing",
+      "name": "Classic Whole Wing",
+      "categoryId": "combo-meals",
+      "descriptionSummary": "Breaded whole wings with a choice of dipping sauce on the side.",
+      "variants": [
+        { "name": "3 Pc Combo", "priceObservations": [{ "amount": "9.89", "evidenceId": "client-image-3" }] },
+        { "name": "Tender Only - 3 Pc", "sourceLabel": "Tender Only", "priceObservations": [{ "amount": "3.89", "evidenceId": "client-image-3" }] },
+        { "name": "5 Pc Combo", "priceObservations": [{ "amount": "11.89", "evidenceId": "client-image-3" }] },
+        { "name": "Tender Only - 5 Pc", "sourceLabel": "Tender Only", "priceObservations": [{ "amount": "5.89", "evidenceId": "client-image-3" }] }
+      ],
+      "configurationEvidence": ["choice of dipping sauce"],
+      "unresolved": ["Solo variant label says Tender Only under a whole-wing product."]
+    },
+    {
+      "productId": "classic-party-wing",
+      "name": "Classic Party Wing",
+      "categoryId": "combo-meals",
+      "descriptionSummary": "Breaded jumbo party wings with dipping sauce on the side.",
+      "variants": [
+        { "name": "6 Pc Combo", "priceObservations": [{ "amount": "11.89", "evidenceId": "client-image-3" }] },
+        { "name": "Wings Only - 6 Pc", "priceObservations": [{ "amount": "5.89", "evidenceId": "client-image-3" }] },
+        { "name": "12 Pc Combo", "priceObservations": [{ "amount": "17.89", "evidenceId": "client-image-3" }] },
+        { "name": "Wings Only - 12 Pc", "priceObservations": [{ "amount": "11.89", "evidenceId": "client-image-3" }] },
+        { "name": "Wings Only - 24 Pc", "priceObservations": [{ "amount": "23.89", "evidenceId": "client-image-3" }] }
+      ],
+      "unresolved": ["No 24 Pc Combo price is shown."]
+    },
+    {
+      "productId": "shawarma-classic-or-spicy",
+      "name": "Shawarma (Classic or Spicy)",
+      "categoryId": "combo-meals",
+      "descriptionSummary": "Shawarma with protein, fries, pickle, roasted onion, sauces, and pomegranate molasses sauce.",
+      "variants": [
+        { "name": "Combo", "priceObservations": [{ "amount": "16.89", "evidenceId": "client-image-3" }] },
+        { "name": "Shawarma Only", "priceObservations": [{ "amount": "10.89", "evidenceId": "client-image-3" }] }
+      ],
+      "modifierGroups": [
+        {
+          "name": "Protein",
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            { "name": "Grilled Chicken" },
+            { "name": "Crispy Chicken" },
+            { "name": "Falafel" },
+            { "name": "Lamb", "priceAdjustmentObservations": [{ "amount": "3.00", "evidenceId": "client-image-3" }] },
+            { "name": "Beef", "priceAdjustmentObservations": [{ "amount": "3.00", "evidenceId": "client-image-3" }] }
+          ]
+        },
+        {
+          "name": "Add cheese or lettuce",
+          "options": [
+            { "name": "Cheese", "priceAdjustmentObservations": [{ "amount": "1.00", "evidenceId": "client-image-3" }] },
+            { "name": "Lettuce", "priceAdjustmentObservations": [{ "amount": "1.00", "evidenceId": "client-image-3" }] }
+          ],
+          "selectionBounds": "not shown"
+        }
+      ]
+    },
+    {
+      "productId": "classic-rice-platter",
+      "name": "Classic Rice Platter",
+      "categoryId": "combo-meals",
+      "descriptionSummary": "Premium rice, protein, mixed salad, feta, chickpeas, and half gyro bread.",
+      "variants": [
+        { "name": "Combo", "priceObservations": [{ "amount": "16.89", "evidenceId": "client-image-3" }] },
+        { "name": "Platter Only", "priceObservations": [{ "amount": "10.89", "evidenceId": "client-image-3" }] }
+      ],
+      "modifierGroups": [
+        {
+          "name": "Protein",
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            { "name": "Grilled Chicken" },
+            { "name": "Crispy Chicken" },
+            { "name": "Falafel" },
+            { "name": "Lamb", "priceAdjustmentObservations": [{ "amount": "3.00", "evidenceId": "client-image-3" }] },
+            { "name": "Beef", "priceAdjustmentObservations": [{ "amount": "3.00", "evidenceId": "client-image-3" }] }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "crunchicks-rice-platter",
+      "name": "Crunchicks Rice Platter",
+      "categoryId": "combo-meals",
+      "descriptionSummary": "Premium rice, mixed salad, feta, red beans with gravy, half flat bread, and white/creamy chipotle sauce.",
+      "variants": [
+        { "name": "Combo", "priceObservations": [{ "amount": "16.89", "evidenceId": "client-image-3" }] },
+        { "name": "Platter Only", "priceObservations": [{ "amount": "10.89", "evidenceId": "client-image-3" }] }
+      ],
+      "modifierGroups": [
+        {
+          "name": "Protein",
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            { "name": "3 Pc Crispy Tenders" },
+            { "name": "3 Pc Whole Wings" },
+            { "name": "3 Party Wings" },
+            { "name": "6 Falafel" }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "loaded-fries",
+      "name": "Loaded Fries",
+      "categoryId": "combo-meals",
+      "descriptionSummary": "Cajun fries with protein, vegetables, jalapeño, melted cheese, and two dipping sauces.",
+      "variants": [
+        {
+          "name": "Combo",
+          "priceObservations": [
+            { "amount": "16.89", "evidenceId": "client-image-2" },
+            { "amount": "10.89", "evidenceId": "client-image-5" }
+          ]
+        },
+        {
+          "name": "Loaded Fries Only",
+          "priceObservations": [
+            { "amount": "10.89", "evidenceId": "client-image-2" },
+            { "amount": "10.89", "evidenceId": "client-image-5" }
+          ]
+        }
+      ],
+      "modifierGroups": [
+        {
+          "name": "Protein",
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            { "name": "Grilled Chicken" },
+            { "name": "Crispy Chicken" },
+            { "name": "Falafel" },
+            { "name": "Lamb", "priceAdjustmentObservations": [{ "amount": "3.00", "evidenceId": "client-image-2" }] },
+            { "name": "Beef", "priceAdjustmentObservations": [{ "amount": "3.00", "evidenceId": "client-image-2" }] }
+          ]
+        },
+        {
+          "name": "Dipping Sauce",
+          "minSelect": 2,
+          "maxSelect": 2,
+          "selectionText": "any two dipping sauce on or on the side"
+        }
+      ]
+    },
+    {
+      "productId": "classic-nuggets",
+      "name": "Classic Nuggets",
+      "categoryId": "combo-meals",
+      "descriptionSummary": "Crispy classic nuggets with choice of sauce.",
+      "variants": [
+        { "name": "6 Pc Combo", "priceObservations": [{ "amount": "9.89", "evidenceId": "client-image-2" }] },
+        { "name": "Nuggets Only - 6 Pc", "priceObservations": [{ "amount": "4.39", "evidenceId": "client-image-2" }] },
+        { "name": "10 Pc Combo", "priceObservations": [{ "amount": "11.89", "evidenceId": "client-image-2" }] },
+        { "name": "Nuggets Only - 10 Pc", "priceObservations": [{ "amount": "6.39", "evidenceId": "client-image-2" }] }
+      ],
+      "modifierGroups": [{ "name": "Sauce", "selectionText": "choice of sauce", "selectionBounds": "not shown" }]
+    },
+    {
+      "productId": "crispy-chicken-sandwich",
+      "name": "Crispy Chicken Sandwich",
+      "categoryId": "combo-meals",
+      "descriptionSummary": "Crispy chicken fillet on a toasted buttered bun with sauce, lettuce, and pickle.",
+      "variants": [
+        { "name": "Combo", "priceObservations": [{ "amount": "11.89", "evidenceId": "client-image-2" }] },
+        { "name": "Sandwich Only", "priceObservations": [{ "amount": "5.89", "evidenceId": "client-image-2" }] }
+      ],
+      "configurationEvidence": ["Classic mayo or creamy chipotle spicy sauce."]
+    },
+    {
+      "productId": "cajun-butterfly-shrimp",
+      "name": "Cajun Butterfly Shrimp",
+      "sourceLabel": "Cajun Buttfly Shrimp",
+      "categoryId": "combo-meals",
+      "descriptionSummary": "Eight crispy Cajun jumbo butterfly shrimp with cocktail sauce on the side.",
+      "variants": [
+        { "name": "Combo", "priceObservations": [{ "amount": "11.89", "evidenceId": "client-image-2" }] },
+        { "name": "Shrimps Only", "priceObservations": [{ "amount": "7.89", "evidenceId": "client-image-2" }] }
+      ],
+      "unresolved": ["Confirm the client-approved spelling/display name; the source heading reads 'Cajun Buttfly Shrimp'."]
+    },
+    {
+      "productId": "haddock-fish",
+      "name": "Haddock Fish",
+      "categoryId": "combo-meals",
+      "descriptionSummary": "Combo is described as two 8 oz crispy fish pieces with tartar sauce.",
+      "variants": [
+        { "name": "Combo", "priceObservations": [{ "amount": "17.89", "evidenceId": "client-image-2" }] },
+        { "name": "8 Oz Fish Only", "priceObservations": [{ "amount": "12.89", "evidenceId": "client-image-2" }] }
+      ]
+    },
+    {
+      "productId": "fish-sandwich",
+      "name": "Fish Sandwich",
+      "categoryId": "combo-meals",
+      "descriptionSummary": "Crispy fish fillet on a toasted buttered bun with sauce, lettuce, and pickle.",
+      "variants": [
+        { "name": "Combo", "priceObservations": [{ "amount": "14.89", "evidenceId": "client-image-2" }, { "amount": "14.89", "evidenceId": "client-image-5" }] },
+        {
+          "name": "Sandwich Only",
+          "priceObservations": [
+            { "amount": "9.89", "evidenceId": "client-image-2" },
+            { "amount": "8.89", "evidenceId": "client-image-5" }
+          ]
+        }
+      ],
+      "configurationEvidence": ["Tartar or creamy chipotle spicy sauce."]
+    },
+    {
+      "productId": "family-meal-8pc",
+      "name": "8 Pc Family Meal",
+      "categoryId": "family-meals",
+      "proteinChoices": ["Whole Wings", "Tenders"],
+      "variants": [
+        { "name": "Meal", "priceObservations": [{ "amount": "22.99", "evidenceId": "client-image-1" }, { "amount": "22.99", "evidenceId": "client-image-4" }], "visibleInclusions": ["1 large side", "3 biscuits", "3 sauces"] },
+        { "name": "Chicken Only", "priceObservations": [{ "amount": "9.99", "evidenceId": "client-image-1" }, { "amount": "9.99", "evidenceId": "client-image-4" }] }
+      ],
+      "unresolved": ["Confirm whether both protein choices are available at these prices and what Chicken Only includes."]
+    },
+    {
+      "productId": "family-meal-12pc",
+      "name": "12 Pc Family Meal",
+      "categoryId": "family-meals",
+      "proteinChoices": ["Whole Wings", "Tenders"],
+      "variants": [
+        { "name": "Meal", "priceObservations": [{ "amount": "35.99", "evidenceId": "client-image-1" }, { "amount": "35.99", "evidenceId": "client-image-4" }], "visibleInclusions": ["2 large sides", "4 biscuits", "4 sauces"] },
+        { "name": "Chicken Only", "priceObservations": [{ "amount": "13.99", "evidenceId": "client-image-1" }, { "amount": "13.99", "evidenceId": "client-image-4" }] }
+      ],
+      "unresolved": ["Confirm whether both protein choices are available at these prices and what Chicken Only includes."]
+    },
+    {
+      "productId": "family-meal-16pc",
+      "name": "16 Pc Family Meal",
+      "categoryId": "family-meals",
+      "proteinChoices": ["Whole Wings", "Tenders"],
+      "variants": [
+        { "name": "Meal", "priceObservations": [{ "amount": "49.99", "evidenceId": "client-image-1" }, { "amount": "49.99", "evidenceId": "client-image-4" }], "visibleInclusions": ["3 large sides", "5 biscuits", "5 sauces"] },
+        { "name": "Chicken Only", "priceObservations": [{ "amount": "17.99", "evidenceId": "client-image-1" }, { "amount": "17.99", "evidenceId": "client-image-4" }] }
+      ],
+      "unresolved": ["Confirm whether both protein choices are available at these prices and what Chicken Only includes."]
+    },
+    {
+      "productId": "kids-2-tender-meal",
+      "name": "2 Tender Meal",
+      "categoryId": "kids-meals",
+      "priceObservations": [{ "amount": "7.99", "evidenceId": "client-image-1" }, { "amount": "7.99", "evidenceId": "client-image-4" }],
+      "visibleInclusions": ["small side", "small drink or apple juice"],
+      "unresolved": ["Exact side/drink choices and substitutions are not shown."]
+    },
+    {
+      "productId": "kids-4-nuggets-meal",
+      "name": "4 Nuggets Meal",
+      "categoryId": "kids-meals",
+      "priceObservations": [{ "amount": "7.99", "evidenceId": "client-image-1" }, { "amount": "7.99", "evidenceId": "client-image-4" }],
+      "visibleInclusions": ["small side", "small drink or apple juice"],
+      "unresolved": ["Exact side/drink choices and substitutions are not shown."]
+    },
+    {
+      "productId": "kids-2-wings-meal",
+      "name": "2 Wings Meal",
+      "categoryId": "kids-meals",
+      "priceObservations": [{ "amount": "7.99", "evidenceId": "client-image-1" }, { "amount": "7.99", "evidenceId": "client-image-4" }],
+      "visibleInclusions": ["small side", "small drink or apple juice"],
+      "unresolved": ["Exact side/drink choices and substitutions are not shown."]
+    },
+    {
+      "productId": "cajun-fries",
+      "name": "Cajun Fries",
+      "categoryId": "sides",
+      "variants": [
+        { "name": "Small", "priceObservations": [{ "amount": "4.49", "evidenceId": "client-image-1" }] },
+        { "name": "Large", "priceObservations": [{ "amount": "7.99", "evidenceId": "client-image-1" }] }
+      ]
+    },
+    {
+      "productId": "plain-fries",
+      "name": "Plain Fries",
+      "categoryId": "sides",
+      "variants": [
+        { "name": "Small", "priceObservations": [{ "amount": "4.49", "evidenceId": "client-image-1" }] },
+        { "name": "Large", "priceObservations": [{ "amount": "7.99", "evidenceId": "client-image-1" }] }
+      ]
+    },
+    {
+      "productId": "cheesy-fries",
+      "name": "Cheesy Fries",
+      "categoryId": "sides",
+      "variants": [
+        { "name": "Small", "priceObservations": [{ "amount": "6.99", "evidenceId": "client-image-1" }] },
+        { "name": "Large", "priceObservations": [{ "amount": "9.99", "evidenceId": "client-image-1" }] }
+      ]
+    },
+    {
+      "productId": "beans-and-rice",
+      "name": "Beans and Rice",
+      "categoryId": "sides",
+      "variants": [
+        { "name": "Small", "priceObservations": [{ "amount": "4.99", "evidenceId": "client-image-1" }] },
+        { "name": "Large", "priceObservations": [{ "amount": "8.99", "evidenceId": "client-image-1" }] }
+      ]
+    },
+    {
+      "productId": "mash-potato",
+      "name": "Mash Potato",
+      "categoryId": "sides",
+      "variants": [
+        { "name": "Small", "priceObservations": [{ "amount": "4.99", "evidenceId": "client-image-1" }] },
+        { "name": "Large", "priceObservations": [{ "amount": "8.99", "evidenceId": "client-image-1" }] }
+      ]
+    },
+    {
+      "productId": "classic-rice",
+      "name": "Classic Rice",
+      "categoryId": "sides",
+      "variants": [
+        { "name": "Small", "priceObservations": [{ "amount": "4.49", "evidenceId": "client-image-1" }] },
+        { "name": "Large", "priceObservations": [{ "amount": "7.99", "evidenceId": "client-image-1" }] }
+      ]
+    },
+    {
+      "productId": "flat-bread",
+      "name": "Flat Bread",
+      "categoryId": "sides",
+      "variants": [
+        { "name": "2 Pc", "priceObservations": [{ "amount": "2.99", "evidenceId": "client-image-1" }] },
+        { "name": "4 Pc", "priceObservations": [{ "amount": "5.99", "evidenceId": "client-image-1" }] }
+      ]
+    },
+    {
+      "productId": "pita-bread",
+      "name": "Pita Bread",
+      "categoryId": "sides",
+      "variants": [
+        { "name": "2 Pc", "priceObservations": [{ "amount": "2.99", "evidenceId": "client-image-1" }] },
+        { "name": "4 Pc", "priceObservations": [{ "amount": "5.99", "evidenceId": "client-image-1" }] }
+      ]
+    },
+    {
+      "productId": "falafel-side",
+      "name": "Falafel",
+      "categoryId": "sides",
+      "variants": [
+        { "name": "6 Pc", "priceObservations": [{ "amount": "5.99", "evidenceId": "client-image-1" }] },
+        { "name": "12 Pc", "priceObservations": [{ "amount": "10.99", "evidenceId": "client-image-1" }] }
+      ]
+    },
+    {
+      "productId": "can-drink",
+      "name": "Can Drink",
+      "categoryId": "beverages",
+      "variants": [
+        { "name": "Can", "priceObservations": [{ "amount": "3.99", "evidenceId": "client-image-1", "scope": "group price; per-choice applicability unconfirmed" }] }
+      ],
+      "choices": ["Coke", "Diet Coke", "Sprite", "Dr Pepper", "Fanta Strawberry", "Fanta Orange"],
+      "unresolved": ["Confirm can size and whether the displayed group price applies to every choice."]
+    },
+    {
+      "productId": "bottle-water",
+      "name": "Bottle Water",
+      "categoryId": "beverages",
+      "priceObservations": [{ "amount": "1.99", "evidenceId": "client-image-1" }]
+    },
+    {
+      "productId": "fountain-drink",
+      "name": "Fountain Drink",
+      "categoryId": "beverages",
+      "status": "heading_or_media_label_only",
+      "priceObservations": [],
+      "unresolved": ["A Fountain Drink label is visible, but no distinct product options, size, or price is shown."]
+    },
+    {
+      "productId": "mango-smoothie",
+      "name": "Mango Smoothie",
+      "categoryId": "smoothies",
+      "priceObservations": [{ "amount": "5.99", "evidenceId": "client-image-1" }, { "amount": "5.99", "evidenceId": "client-image-4" }]
+    },
+    {
+      "productId": "strawberry-smoothie",
+      "name": "Strawberry Smoothie",
+      "categoryId": "smoothies",
+      "priceObservations": [{ "amount": "5.99", "evidenceId": "client-image-1" }, { "amount": "5.99", "evidenceId": "client-image-4" }]
+    },
+    {
+      "productId": "orange-smoothie",
+      "name": "Orange Smoothie",
+      "categoryId": "smoothies",
+      "priceObservations": [{ "amount": "5.99", "evidenceId": "client-image-1" }, { "amount": "5.99", "evidenceId": "client-image-4" }]
+    },
+    {
+      "productId": "vanilla-milkshake",
+      "name": "Vanilla Milkshake",
+      "categoryId": "milkshakes",
+      "priceObservations": [{ "amount": "5.99", "evidenceId": "client-image-1" }, { "amount": "5.99", "evidenceId": "client-image-4" }]
+    },
+    {
+      "productId": "chocolate-milkshake",
+      "name": "Chocolate Milkshake",
+      "categoryId": "milkshakes",
+      "priceObservations": [{ "amount": "5.99", "evidenceId": "client-image-1" }, { "amount": "5.99", "evidenceId": "client-image-4" }]
+    },
+    {
+      "productId": "strawberry-milkshake",
+      "name": "Strawberry Milkshake",
+      "categoryId": "milkshakes",
+      "priceObservations": [{ "amount": "5.99", "evidenceId": "client-image-1" }, { "amount": "5.99", "evidenceId": "client-image-4" }]
+    },
+    {
+      "productId": "cookies-and-cream-milkshake",
+      "name": "Cookies & Cream Milkshake",
+      "categoryId": "milkshakes",
+      "priceObservations": [{ "amount": "5.99", "evidenceId": "client-image-1" }, { "amount": "5.99", "evidenceId": "client-image-4" }]
+    },
+    {
+      "productId": "classic-cheese-cake",
+      "name": "Classic Cheese Cake",
+      "categoryId": "desserts",
+      "variants": [{ "name": "Each", "priceObservations": [{ "amount": "4.99", "evidenceId": "client-image-1" }, { "amount": "4.99", "evidenceId": "client-image-4" }] }]
+    },
+    {
+      "productId": "funnel-cake-fries",
+      "name": "Funnel Cake Fries",
+      "categoryId": "desserts",
+      "variants": [{ "name": "Small", "priceObservations": [{ "amount": "4.99", "evidenceId": "client-image-1" }, { "amount": "4.99", "evidenceId": "client-image-4" }] }]
+    },
+    {
+      "productId": "dubai-chocolate-strawberry-cup",
+      "name": "Dubai Chocolate Strawberry Cup",
+      "categoryId": "desserts",
+      "variants": [
+        { "name": "Small - 8 Oz", "priceObservations": [{ "amount": "7.99", "evidenceId": "client-image-1" }, { "amount": "7.99", "evidenceId": "client-image-4" }] },
+        { "name": "Large - 16 Oz", "priceObservations": [{ "amount": "15.99", "evidenceId": "client-image-1" }, { "amount": "15.99", "evidenceId": "client-image-4" }] }
+      ]
+    },
+    {
+      "productId": "beignets",
+      "name": "Beignets",
+      "categoryId": "desserts",
+      "variants": [
+        { "name": "3 Pc", "priceObservations": [{ "amount": "5.99", "evidenceId": "client-image-1" }, { "amount": "5.99", "evidenceId": "client-image-4" }] },
+        { "name": "6 Pc", "priceObservations": [{ "amount": "11.49", "evidenceId": "client-image-1" }, { "amount": "11.49", "evidenceId": "client-image-4" }] }
+      ]
+    }
+  ],
+  "signatureSauces": [
+    { "name": "Spicy Garlic", "evidenceId": "client-image-1" },
+    { "name": "Louisiana Hot", "evidenceId": "client-image-1" },
+    { "name": "Buffalo", "evidenceId": "client-image-1" },
+    { "name": "Creamy Chipotle", "evidenceId": "client-image-1" },
+    { "name": "Boss", "evidenceId": "client-image-1" },
+    { "name": "Hot Honey", "evidenceId": "client-image-1" },
+    { "name": "BBQ", "evidenceId": "client-image-1" },
+    { "name": "Garlic Sauce", "evidenceId": "client-image-1" },
+    { "name": "Garlic Parmesan", "evidenceId": "client-image-1" },
+    { "name": "Country Sweet", "evidenceId": "client-image-1" },
+    { "name": "Honey Mustard", "evidenceId": "client-image-1" },
+    { "name": "White Sauce", "evidenceId": "client-image-1" },
+    { "name": "Cocktail", "evidenceId": "client-image-1" },
+    { "name": "Tartar Sauce", "evidenceId": "client-image-1" }
+  ],
+  "knownConflicts": [
+    {
+      "productId": "loaded-fries",
+      "variant": "Combo",
+      "observations": [
+        { "amount": "16.89", "evidenceId": "client-image-2" },
+        { "amount": "10.89", "evidenceId": "client-image-5" }
+      ],
+      "resolution": null
+    },
+    {
+      "productId": "fish-sandwich",
+      "variant": "Sandwich Only",
+      "observations": [
+        { "amount": "9.89", "evidenceId": "client-image-2" },
+        { "amount": "8.89", "evidenceId": "client-image-5" }
+      ],
+      "resolution": null
+    },
+    {
+      "productId": "classic-whole-wing",
+      "field": "solo variant label",
+      "observation": "Tender Only",
+      "resolution": null
+    }
+  ],
+  "notYetRepresented": [
+    "No restaurant, address, timezone, menu release, effective dates, or availability schedule was supplied.",
+    "No tax, delivery, pickup, online ordering, or price-channel rules were supplied.",
+    "No nutrition, allergens, SKU/barcode, image rights, or inventory values were supplied.",
+    "No explicit sizes or prices were given for the Fountain Drink label.",
+    "No sauce quantities/prices or complete modifier lists are available for every product."
+  ]
+}

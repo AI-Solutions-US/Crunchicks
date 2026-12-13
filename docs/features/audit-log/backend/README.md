@@ -1,0 +1,49 @@
+# Audit Log Backend
+
+## Status
+
+The Cloudflare D1 foundation is in place, but the audit table, its migration,
+repository, and API are not implemented. This document defines a proposed
+cross-domain persistence responsibility. The proposed record design is in
+[`database/README.md`](./database/README.md).
+
+## Purpose and scope
+
+Maintain a durable, append-only audit trail for security-sensitive actions and
+material changes that authorized operations and customer-support staff need to
+investigate. Candidate events include CMS changes and approved customer-support
+actions, with references to the affected customer and resource where
+applicable.
+
+The audit trail is not an application diagnostic log, a public customer
+activity feed, or a replacement for order-status events, payment-provider event
+records, or the rewards ledger. Those domain-specific histories remain their
+own sources of truth.
+
+## Backend responsibilities
+
+- Write audit events from trusted backend workflows; never accept arbitrary
+  event documents from the frontend.
+- Authorize and scope support/operations history reads on the backend, then
+  return only the approved event fields using bounded, deterministic
+  pagination.
+- Correlate an event with application logs using a request identifier without
+  copying sensitive log or provider payloads into the audit record.
+- Ensure required audit writes are not silently best-effort. Select and test a
+  transaction or durable outbox strategy where an audited domain write must
+  succeed atomically with its audit event.
+
+Exact event vocabularies, read APIs, role scopes, and whether sensitive record
+reads are themselves audited remain unresolved and require approval before
+implementation.
+
+## Privacy and retention
+
+Store internal identifiers and minimal allowlisted change summaries only. Do
+not persist raw request bodies, credentials, session tokens, payment-card data,
+unrestricted provider payloads, or unnecessary personal data. Audit records
+must not be exposed directly to customers or unauthenticated callers.
+
+Retention, export, correction, erasure, legal-hold, and access-auditing rules
+are unresolved. Do not expire or delete audit history until an approved
+retention policy exists.

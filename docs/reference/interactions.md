@@ -2,6 +2,21 @@
 
 | Starting page | Element | Action | Observed result | Confidence |
 |---|---|---|---|---|
+| Crunchicks homepage in user's Chrome | About | Click | Navigated to `/#about`; marketing copy listed broad food types but no product-level options | Observed in Chrome |
+| Crunchicks homepage in user's Chrome | Featured / Explore menu | Click | Navigated to `/#menu` or opened the Order Online provider. After user verification, the DoorDash Commerce Platform menu for 355 Child St, Rochester, NY loaded; later product requests could trigger another Cloudflare verification | Observed in Chrome; partial |
+| Crunchicks Order Online | Category navigation | Click | Switched among Most Ordered, Combos, Family Meals, Wings, Tenders, Shawarma's & Bowl, Sides Items, Desserts, Drinks, Limited Time Offer, and Sauces | Observed in Chrome |
+| Crunchicks Order Online | Product card | Click | Opened a scrollable product-specific detail/customizer modal with a sticky required-selection CTA | Observed in Chrome |
+| Crunchicks 3pc Tenders | Required sauce group | Inspect | One sauce was required; options included BBQ, Boss, Buffalo Sauce, Country Sweet, Creamy Chipotle, Garlic Sauce, Honey Mustard, Hot Honey, Louisiana Hot, Nashville Hot Sauce, Ranch, Spicy Garlic Sauce, and White Sauce | Observed in Chrome |
+| Crunchicks 6pc Party Wings | Required flavor and optional groups | Inspect | One required flavor; optional Wing Sauce Options included Plain Wing or Sauce On The Side; recommended sides/apps, beverages, desserts, and radio-style bundles were also shown | Observed in Chrome |
+| Crunchicks 12pc Party Wings | Flavor groups | Inspect | Two separate required one-choice groups, “1st 6pc Flavor” and “2nd 6pc Flavor,” demonstrating quantity-dependent repeated groups | Observed in Chrome |
+| Crunchicks 24pc Party Wings | Flavor groups | Inspect | “1st 6pc Flavor” was visible as a required one-choice group; footer reported four required selections total; remaining groups were not captured | Observed in Chrome; partial |
+| Crunchicks Chicken Sandwich Combo | Product configuration | Inspect | Required sandwich flavor, side, and drink; optional sandwich customizations and recommended sides, beverages, and desserts | Observed in Chrome |
+| Crunchicks Chicken Gyro | Product configuration | Inspect | Required “Select Your Toppings & Sauce” group included sauces, seasoning, and vegetable toppings; optional recommendations followed | Observed in Chrome |
+| Crunchicks Chicken Over Rice | Product detail | Inspect | Loaded modal showed quantity controls and a base-price add CTA, with no modifier groups visible | Observed in Chrome; absence limited to this modal |
+| Crunchicks 3pc Tender Combo | Product configuration | Inspect | Four required groups: Classic/Spicy flavor, sauce, side, and drink; separate “Add Dessert for 10% OFF” and optional recommendations | Observed in Chrome |
+| Crunchicks 9pc Tenders Meal | Product configuration | Inspect | Three required groups: garlic-toast choice, sauce (up to 3), and sides (up to 3); optional dessert promotion and recommendations | Observed in Chrome |
+| Crunchicks 15pc Tenders Meal | Product configuration | Inspect | Toast choice was already selected; required sauce and side groups allowed up to 5 each and required at least 1; large sides showed +$1.55 | Observed in Chrome |
+| Crunchicks Order Online | Add to cart / checkout | Not activated | Cart remained at 0 items; no sign-in, payment, or order submission was performed | Observed |
 | Homepage | Privacy banner | Accept All | Banner entered a closed/consent state and homepage remained accessible | Observed |
 | Homepage | Previous/Next slide | Click | Carousel advanced or reversed; slide indicator changed | Observed |
 | Homepage | Carousel pagination | Click | Carousel changed to the corresponding slide | Observed |
@@ -21,6 +36,7 @@
 | `/menu/section/sandwiches` | Deep link with `?sectionId=<uuid>` | Load URL | Page loaded and scrolled to the matching section after hydration | Observed |
 | `/menu/section/sandwiches` | `Build Your Own Bundle` sidebar item | Click | Scrolled to the bundle section on the same page; did not navigate to the bundle route | Observed |
 | `/menu/section/sandwiches` | Menu product card | Click | Navigated to `/menu/picker/<id>?callbackUrl=...`; the menu page stayed mounted behind a `role="dialog"` modal; body scroll locked; history gained one entry | Observed |
+| Compact product detail with no selected location | `Start Order` | Click | Navigated to `/store-locator?callbackUrl=<encoded picker route>`; no order was placed | Observed 2026-12-10 |
 | Product modal | Backdrop area | Click | Modal remained open; backdrop click does not dismiss in the reference | Observed |
 | Product modal | Close button or Escape | Click / keypress | Modal closed; URL returned to the `callbackUrl`; previous section scroll position restored | Observed |
 | `/menu/picker/<id>` | Direct URL without `callbackUrl` | Load URL | Modal rendered over the homepage as the default background | Observed |
@@ -97,6 +113,10 @@
 - Real pickup or delivery checkout
 - Payment or purchase submission
 - Personal or location details submission
+- The 2026-12-10 location search returned no nearby locations, so full
+  customization could not be re-opened in that session. Previously documented
+  selected-location customizers are prior-run evidence; see
+  [`../features/menu/frontend/catalog-research.md`](../features/menu/frontend/catalog-research.md).
 - Catering flows
 - Map pin click/zoom interactions
 - Near-me geolocation request

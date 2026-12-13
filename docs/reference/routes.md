@@ -35,6 +35,17 @@
 | `/delivery-terms` | Delivery terms | Footer link observed | Not separately inspected |
 | `/catering` | Catering | Link observed; excluded from storefront audit | Link exists but catering implementation is not included in this audit |
 
+## Crunchicks site routes and ordering
+
+These are separate from the Popeyes reference routes above.
+
+| Route | Page | Status | Notes |
+|---|---|---|---|
+| `https://crunchicks.com/` | Marketing homepage | Accessible in user's open Chrome | About, Featured, Reviews, and Order Online links; Playwright CLI was separately blocked by HTTP 403 |
+| `https://crunchicks.com/#about` | About section | Observed in user's open Chrome | About copy mentions bone-in chicken, wings, tenders, loaded wraps, seafood, lemonades, funnel cake fries, and loaded fries |
+| `https://crunchicks.com/#menu` | Featured/menu anchor | Link observed | The homepage's menu actions link to the external Order Online provider; no itemized catalog was exposed on the page |
+| `https://order.online/business/14650281` | Crunchicks ordering entry | Catalog and sample customizers inspected in user's Chrome after verification | Redirected to `https://order.online/business/14650281/store/35427845?pickup=true&redirected=true`; 355 Child St, Rochester, NY, pickup selected. DoorDash Commerce Platform footer. Cloudflare challenge separately blocked Playwright CLI and reappeared during a later item request. Catalog evidence is partial and store-scoped; see [`../features/menu/frontend/catalog-research.md`](../features/menu/frontend/catalog-research.md). |
+
 ## Audit note
 
 The route list describes navigation coverage, not visual parity. The current
@@ -75,6 +86,13 @@ destinations, and reference-level page composition remain inconsistent. See
   rendered `Uh oh! Sorry… Your selection is not available or could not be
   found.`; after selecting `358 7th Ave, New York, NY 10001` it rendered the
   complete customizer.
+- On the 2026-12-10 Chrome recheck, a direct Classic Wrap picker visit without
+  a selected store showed a compact information modal. `Start Order` navigated
+  to `/store-locator?callbackUrl=<encoded picker route>`. Location search
+  returned no nearby locations, so this session did not reach a full
+  customizer. The Crunchicks site itself returned a Cloudflare verification
+  page; see
+  [`../features/menu/frontend/catalog-research.md`](../features/menu/frontend/catalog-research.md).
 - Successful add navigated to the decoded `callbackUrl`, preserving `id` and
   `sectionId` query params.
 - Bag `Edit` opens `/menu/picker/{id}?isEdit=true&isFromCart=true`; the CTA reads

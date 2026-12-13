@@ -28,7 +28,8 @@ Before implementation:
 - Implement feature-level containers and presenters.
 - Extract reusable logic into custom hooks.
 - Implement responsive layouts.
-- Use mock data and simulated interactions.
+- Integrate feature UI through documented typed frontend services and API
+  contracts. Use mocks only for tests or explicitly configured demo states.
 - Maintain TypeScript types.
 - Verify the implementation using Playwright CLI.
 - Keep feature documentation updated.
@@ -85,8 +86,11 @@ interactions, and important decisions.
 
 ## Constraints
 
-- Do not implement backend services.
-- Do not introduce real payment or authentication integrations.
+- Do not implement backend services or database access in the frontend.
+- Do not invent auth, payment-provider, checkout, order, rewards, or CMS
+  contracts; coordinate with the Backend Agent and Database Agent.
+- Never put secrets in frontend code or send raw payment-card data to the
+  application API.
 - Do not invent undocumented features.
 - Do not bypass the established frontend architecture.
 - Do not introduce dependencies without justification.

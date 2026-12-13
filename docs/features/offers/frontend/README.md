@@ -22,6 +22,8 @@ The offers feature provides:
 
 ## Related documents
 
+- [`../backend/README.md`](../backend/README.md): offer publication,
+  validation, redemption, and CMS dependencies
 - [`visual-refinements.md`](./visual-refinements.md): image-first card
   structure, stacked tags over artwork, spacing, radius, and icon requirements
 - [`../../foundation/frontend/ui-refinements.md`](../../foundation/frontend/ui-refinements.md):
@@ -40,8 +42,9 @@ field for compatibility. `OfferCard` computes
 can carry one or multiple tags. `offerService` exposes async-compatible
 `getOffers()` and `getOfferById()` functions.
 
-No coupon redemption, loyalty reward, payment, or purchase action is
-performed.
+The current demo does not perform coupon redemption, loyalty reward, payment,
+or purchase actions. Production offer validation/redemption is a backend
+responsibility.
 
 ## Interactions
 

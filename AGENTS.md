@@ -3,17 +3,13 @@
 
 ## Objective
 
-Make a restaurant platform that includes:
+Build a full-stack restaurant platform with a Next.js frontend and a FastAPI
+backend. The target includes integrated customer, ordering, payment, rewards,
+tracking, and CMS workflows; distinguish this target from the current mock
+frontend implementation.
 
-- Restaurant discovery and browsing
-- Food menus and item details
-- Cart and ordering workflows
-- Delivery and order tracking interfaces
-- Customer-facing pages
-- Restaurant management CMS
-- Administrative CMS
-
-Keep the architecture ready for future backend integration.
+Keep frontend and backend responsibilities explicit and integrate through
+documented, typed API contracts.
 
 ## Project-wide Principles
 
@@ -22,8 +18,11 @@ Keep the architecture ready for future backend integration.
 - Avoid unnecessary dependencies and abstractions.
 - Do not invent requirements or behavior that has not been documented.
 - Distinguish observed requirements from assumptions.
-- Do not introduce real payment processing, authentication, or external
-  side effects in the frontend-only implementation.
+- Keep authentication, authorization, pricing decisions, order placement,
+  payment orchestration, rewards, and external-provider side effects on the
+  backend. The frontend must not contain secrets or collect raw card data.
+- Implement provider-specific behavior only after its provider, credentials,
+  environment, and business rules are documented.
 
 ## Feature Workflow
 
@@ -44,12 +43,18 @@ For every feature, bug fix, or behavior change:
 
    docs/features/{feature-name}/backend/
 
+   Database design and migration notes belong in:
+
+   docs/features/{feature-name}/backend/database/
+
 7. Implement in small, verifiable steps.
 8. Test the affected functionality.
 9. Update the documentation when implementation decisions or behavior change.
 
-For frontend-only features, backend documentation can describe the
-future API contract or be omitted when it is not relevant.
+For integrated features, maintain both frontend behavior documentation and a
+backend API/domain contract. Add database design and migration notes when the
+feature persists data. Frontend-only documentation is appropriate only for
+features that have no backend responsibility.
 
 ## Documentation Principles
 

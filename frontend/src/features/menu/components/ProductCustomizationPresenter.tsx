@@ -167,8 +167,12 @@ export function ProductCustomizationPresenter({
     if (missingGroups.length > 0) okayRef.current?.focus();
   }, [missingGroups.length]);
 
-  const ctaLabel =
-    mode === "edit" ? `Update - $${total.toFixed(2)}` : `Add to Bag - $${total.toFixed(2)}`;
+  const isUnavailable = customization.product.available === false;
+  const ctaLabel = isUnavailable
+    ? "Currently Unavailable"
+    : mode === "edit"
+      ? `Update - $${total.toFixed(2)}`
+      : `Add to Bag - $${total.toFixed(2)}`;
 
   return (
     <>
@@ -187,7 +191,16 @@ export function ProductCustomizationPresenter({
           {customization.product.name}
         </h1>
         <p className="mt-2 text-center text-sm font-bold text-secondary">
-          ${customization.product.price.toFixed(2)} ∙ {customization.caloriesLabel}
+          {isUnavailable ? (
+            "Not available at this restaurant"
+          ) : (
+            <>
+              ${customization.product.price.toFixed(2)}
+              {customization.caloriesLabel
+                ? ` ∙ ${customization.caloriesLabel}`
+                : null}
+            </>
+          )}
         </p>
         <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-6 text-secondary">
           {customization.product.description}
@@ -202,6 +215,7 @@ export function ProductCustomizationPresenter({
           />
         ))}
 
+        {customization.recommendedAddOns.length > 0 ? (
         <section className="mt-7 border-t border-border pt-6">
           <h2 className="text-lg font-bold text-primary">Recommended for You</h2>
           <div className="hide-scrollbar mt-4 flex gap-3 overflow-x-auto pb-2">
@@ -232,6 +246,7 @@ export function ProductCustomizationPresenter({
             ))}
           </div>
         </section>
+        ) : null}
 
         {selectedLabels.length > 0 ? (
           <section className="mt-7 rounded-lg bg-surface p-4">
@@ -285,7 +300,8 @@ export function ProductCustomizationPresenter({
         <button
           type="button"
           onClick={onSubmit}
-          className="min-h-12 flex-1 rounded-full bg-brand px-6 text-sm font-bold text-white transition-colors hover:bg-brand-dark"
+          disabled={isUnavailable}
+          className="min-h-12 flex-1 rounded-full bg-brand px-6 text-sm font-bold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-border disabled:text-secondary"
         >
           {ctaLabel}
         </button>

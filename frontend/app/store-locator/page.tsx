@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { LoadingState } from "@/src/components/ui/LoadingState";
 import { RestaurantContainer } from "@/src/features/restaurants";
 import type { FulfillmentMode } from "@/src/features/restaurants/types/restaurant.types";
 
@@ -32,9 +33,7 @@ export default function StoreLocatorPage({
   searchParams: Promise<LocatorSearchParams>;
 }) {
   return (
-    <Suspense
-      fallback={<div className="p-8 text-secondary">Loading locations...</div>}
-    >
+    <Suspense fallback={<LoadingState label="Loading locations" size="inline" />}>
       <LocationContent searchParams={searchParams} />
     </Suspense>
   );

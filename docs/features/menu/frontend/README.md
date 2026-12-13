@@ -16,8 +16,17 @@ Catering routes and real order submission are excluded.
 
 ## Related documents
 
+- [`../backend/README.md`](../backend/README.md): menu/catalog API ownership
+  and unresolved integration rules
+- [`../backend/database/catalog-domain-model.md`](../backend/database/catalog-domain-model.md):
+  future catalog/modifier persistence recommendation; not an approved schema
 - [`section-browsing.md`](./section-browsing.md): single-page section model,
   sidebar/tab scrolling, scroll-spy, deep links, URL synchronization
+- [`catalog-research.md`](./catalog-research.md): current live-reference
+  findings, product customization patterns, catalog-source limitations, and
+  links to screenshots
+- [`../backend/database/catalog-domain-model.md`](../backend/database/catalog-domain-model.md):
+  future catalog/modifier persistence recommendation; not an approved schema
 - [`product-modal.md`](./product-modal.md): product detail modal behavior,
   backdrop blur, routing, scroll restoration, accessibility
 - [`../../foundation/frontend/ui-refinements.md`](../../foundation/frontend/ui-refinements.md):
@@ -76,6 +85,48 @@ items, and promotions include an `art` key that maps to the original
 - `getMenuSection(sectionId)`
 - `getMenuItem(itemId)`
 
+### API mode (Phase 1, implemented)
+
+With `NEXT_PUBLIC_DATA_SOURCE=api`, menu services take a `restaurantId` and
+call the store-scoped endpoints through `apiRequest`; wire types are in
+`types/menuApi.types.ts` and mappers in `services/menuApiMappers.ts`.
+
+- `getRestaurantMenu(id)` → `GET /api/v1/restaurants/{id}/menu`.
+  `getMenuCategories`, `getMenuSections`, and `getMenuSection` derive from it.
+- `getMenuItem(itemId, id)` → product detail endpoint;
+  `menu_product_not_found` → `null`.
+- `getMenuPromotions()` returns `[]` (no promotions contract); the promo rail
+  is hidden when empty.
+- Category mapping: `href` = `/menu/section/{categoryId}`. Landing categories
+  are the categories that have a section, so every card resolves.
+- Product mapping: `price` is a display-only number parsed from the decimal
+  `fromPrice` string (`priceIsFrom` adds a "From" label when
+  `variantCount > 1`). A product that is unavailable, not `active`, or has no
+  `fromPrice` is mapped with `available: false`; its card shows "Currently
+  unavailable" instead of a price and its picker cannot add to bag.
+- Art: `mediaRefs` are empty and no Crunchicks imagery is approved, so all
+  API categories/products/options use the generic `FoodIllustration`
+  `chicken` art (`API_PLACEHOLDER_ART`). Never substitute Popeyes assets.
+
+**Store context.** Menu server components call
+`loadForSelectedRestaurant()` (`services/storeContext.ts`). In mock mode it
+never reads cookies, so mock routes stay statically prerendered. In API mode
+it reads the `crunchicks_restaurant_id` cookie; with no selection, or when the
+API returns `restaurant_not_found`, the route renders `ChooseRestaurantState`
+("Choose a restaurant to see its menu", linking to `/store-locator` with a
+callback). No default store is ever chosen. A restaurant without a published
+release (`releaseId: null`, empty sections) renders `EmptyMenuState`. Any
+other `ApiError` (e.g. `service_unavailable`, `network_error`) propagates to
+`app/error.tsx`.
+
+**Static params.** `generateStaticParams` in `menu/section/[sectionId]`,
+`menu/picker/[productId]`, and the `@modal` intercept returns mock IDs in mock
+mode. In API mode it returns the single placeholder `_`
+(`API_MODE_STATIC_PARAM`) because Cache Components requires at least one
+param; the routes render dynamically for any ID and the build performs no API
+requests. `app/menu/page.tsx` wraps `MenuContainer` in `Suspense` for the
+request-time cookie read.
+
 ## State and Interactions
 
 - Category cards on the landing page link to `/menu/section/[sectionId]` and
@@ -115,12 +166,24 @@ header and sticky mobile tabs.
 
 ## Known Limitations
 
+API mode (Phase 1): menu reads are store-scoped and live, but category/product
+art is a placeholder, nutrition/calories are not served, menu promotions are
+empty, fulfillment-mode-specific availability (`fulfillmentModes`) is not yet
+used to filter, and the `bundles` special-case card only applies to mock data.
+The seeded catalog is demo input, not an approved production menu.
+
+
 Item modifiers, combo rules, real availability, and real prices require
-future business data and CMS integration. The bundle route remains a minimal
-shell compared with the product picker. The local product modal keeps the
-existing `Add to bag` CTA instead of the reference `Start Order` label, and its
-height is content-driven rather than forced to the exact reference pixel
-height. Imagery uses original illustrations rather than licensed photography.
+verified Crunchicks catalog data and CMS/API integration. The live
+Crunchicks site could not be inspected because it returned a Cloudflare
+verification page; current local menu/mock-customization records are not
+evidence of the client's actual menu. See
+[`catalog-research.md`](./catalog-research.md) before extending the catalog.
+The bundle route remains a minimal shell compared with the product picker. The
+local product modal keeps the existing `Add to bag` CTA instead of the
+reference `Start Order` label, and its height is content-driven rather than
+forced to the exact reference pixel height. Imagery uses original
+illustrations rather than licensed photography.
 See [`section-browsing.md`](./section-browsing.md) and
 [`product-modal.md`](./product-modal.md) for implementation details and
 accepted deviations.

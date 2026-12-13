@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { Card } from "@/src/components/ui/Card";
+import { LoadingState } from "@/src/components/ui/LoadingState";
 
 export function generateStaticParams() {
   return [{ bundleId: "bundle-1" }];
@@ -47,13 +48,7 @@ export default function BundlePage({
   params: Promise<{ bundleId: string }>;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-5xl px-5 py-12 text-secondary">
-          Loading bundle...
-        </div>
-      }
-    >
+    <Suspense fallback={<LoadingState label="Loading bundle" size="inline" />}>
       <BundleContent params={params} />
     </Suspense>
   );

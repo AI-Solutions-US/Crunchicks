@@ -1,9 +1,16 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { LoadingState } from "@/src/components/ui/LoadingState";
 import { MenuPickerModal } from "@/src/features/menu/components/MenuPickerModal";
 import { ProductCustomizationContainer } from "@/src/features/menu/containers/ProductCustomizationContainer";
 import { menuItems } from "@/src/features/menu/data/mockMenu";
+import { ChooseRestaurantState } from "@/src/features/menu/components/MenuStoreStates";
 import { getProductCustomization } from "@/src/features/menu/services/customizationService";
+import {
+  API_MODE_STATIC_PARAM,
+  loadForSelectedRestaurant,
+} from "@/src/features/menu/services/storeContext";
+import { getDataSource } from "@/src/lib/api/dataSource";
 
 type PickerSearchParams = {
   callbackUrl?: string | string[];
@@ -13,6 +20,12 @@ type PickerSearchParams = {
 };
 
 export function generateStaticParams() {
+  // API product IDs are store-specific and unknown at build time; the route
+  // renders dynamically for any ID. Cache Components needs one sample param.
+  if (getDataSource() === "api") {
+    return [{ productId: API_MODE_STATIC_PARAM }];
+  }
+
   return menuItems.map((item) => ({
     productId: item.id,
   }));
@@ -30,7 +43,20 @@ async function MenuPickerContent({
   searchParams: Promise<PickerSearchParams>;
 }) {
   const [{ productId }, query] = await Promise.all([params, searchParams]);
-  const customization = await getProductCustomization(productId);
+  const result = await loadForSelectedRestaurant((restaurantId) =>
+    getProductCustomization(productId, restaurantId),
+  );
+
+  if (result.status === "restaurant-required") {
+    return (
+      <ChooseRestaurantState
+        reason={result.reason}
+        callbackPath={`/menu/picker/${encodeURIComponent(productId)}`}
+      />
+    );
+  }
+
+  const customization = result.data;
 
   if (!customization) {
     return (
@@ -74,13 +100,7 @@ export default function MenuPickerPage({
   searchParams: Promise<PickerSearchParams>;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-5xl px-5 py-12 text-secondary">
-          Loading menu item...
-        </div>
-      }
-    >
+    <Suspense fallback={<LoadingState label="Loading menu item" size="inline" />}>
       <MenuPickerContent params={params} searchParams={searchParams} />
     </Suspense>
   );

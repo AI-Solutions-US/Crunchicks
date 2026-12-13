@@ -1,5 +1,9 @@
 ﻿# Homepage Frontend
 
+The current homepage reads mock content. Its target published-content and
+promotion data boundary is documented in
+[`../backend/README.md`](../backend/README.md).
+
 ## Scope
 
 The homepage implementation is based on observed reference structure:
@@ -30,8 +34,20 @@ Catering content is intentionally excluded.
 
 Homepage slides, crowd favorites, and promotional cards are kept in
 `src/features/home/data/mockHome.ts`. Slides include `theme`, `badge`, `legal`,
-and `actionLabel` fields. `homeService.ts` provides an async-compatible read
-contract for future API replacement.
+and `actionLabel` fields. `homeService.ts` is currently a mock service and should
+be replaced by the typed published-content service for production.
+
+## API mode (Phase 1)
+
+The backend has no homepage-content contract. With
+`NEXT_PUBLIC_DATA_SOURCE=api`, `getHomeContent()` returns explicitly
+frontend-owned static content from `src/features/home/data/staticHome.ts`
+instead of throwing: two slides ("Order Ahead" → store locator, "Explore the
+Menu" → `/menu`) and the community promotion. This content has no product
+names, prices, badges, or product links, because menus and prices are
+restaurant-specific. Crowd favorites reference mock product IDs, so they are
+omitted and the section is hidden. `HomePromotion.eyebrow` optionally overrides
+the position-based card label. Mock mode is unchanged.
 
 ## State and Interactions
 

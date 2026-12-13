@@ -7,7 +7,7 @@ type MapSurfaceProps = {
   onSelect: (store: StoreSummary) => void;
 };
 
-function pinPosition(store: StoreSummary) {
+function pinPosition(store: StoreSummary & { latitude: number; longitude: number }) {
   const x = ((store.longitude + 74.02) / 0.24) * 100;
   const y = ((40.83 - store.latitude) / 0.13) * 100;
 
@@ -31,12 +31,19 @@ export function MapSurface({ stores, selectedId, onSelect }: MapSurfaceProps) {
       <div className="absolute bottom-[12%] left-[10%] h-[16%] w-[26%] rounded-lg bg-[#dbe7d5]" />
 
       {stores.map((store) => {
+        // Restaurants without API coordinates are listed but not pinned.
+        if (store.latitude === null || store.longitude === null) return null;
+        const pinnedStore = {
+          ...store,
+          latitude: store.latitude,
+          longitude: store.longitude,
+        };
         const isSelected = selectedId === store.id;
         return (
           <button
             key={store.id}
             type="button"
-            style={pinPosition(store)}
+            style={pinPosition(pinnedStore)}
             onClick={() => onSelect(store)}
             aria-label={`Select ${store.name} on map`}
             aria-pressed={isSelected}

@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "crunchicks",
+  "compatibility_date": "2026-12-13",
+  "d1_databases": [
+    {
+      // Wrangler commands accept this binding name as the DATABASE argument,
+      // e.g. `npx wrangler d1 migrations apply crunchicks_binding --remote`.
+      "binding": "crunchicks_binding",
+      "database_id": "f1889adb-430e-4828-9531-61cdb1fc7435",
+      // Single schema source shared with `python -m scripts.d1.migrate`.
+      "migrations_dir": "migrations"
+    }
+  ]
+}

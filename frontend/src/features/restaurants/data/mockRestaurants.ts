@@ -36,7 +36,11 @@ export const mockGeocodeSuggestions: GeocodeSuggestion[] = [
   },
 ];
 
-type MockStore = Omit<StoreSummary, "distanceMiles" | "healthRatingUrl">;
+type MockStore = Omit<
+  StoreSummary,
+  "distanceMiles" | "healthRatingUrl" | "latitude" | "longitude"
+> &
+  LatLng;
 
 export const mockRestaurants: MockStore[] = [
   {

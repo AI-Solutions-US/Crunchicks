@@ -16,14 +16,15 @@ The frontend is a fresh Next.js 16 App Router project located in `frontend/`.
 - Package alias: `@/*` maps to `frontend/*`
 - Available scripts: `dev`, `build`, `start`, and `lint`
 
-The current project has no domain components or custom routes. It contains only:
-
-- Root layout
-- Home page placeholder
-- Global Tailwind stylesheet
-- Public asset placeholders
-
-No existing component, routing, state, or styling convention needs replacement. Preserve the existing App Router location and Tailwind setup; do not introduce a state library or component framework as part of the initial implementation.
+The frontend already contains implemented storefront, menu, cart, CMS, and
+supporting-page routes with feature-level components, hooks, and mock services.
+The backend foundation uses Cloudflare D1 with versioned SQL migrations, and
+the Phase 1 restaurant and menu read APIs exist; other feature APIs and
+repositories are not yet implemented. Preserve the existing
+App Router location and feature organization while replacing production mock
+reads/writes with the typed API services described in
+[`system-integration.md`](./system-integration.md). Do not introduce a state
+library or component framework without a demonstrated need.
 
 ## 2. Route Structure
 
@@ -164,10 +165,11 @@ The following remain the project-owner/backend or operations responsibilities:
 5. Production monitoring
 6. Deployment server and infrastructure cost
 
-This document covers frontend architecture and frontend/backend integration
-contracts. It does not turn the frontend-only reconstruction into a real
-payment system, authentication provider, CMS backend, database, payment
-processor, or fulfillment provider.
+The frontend is one part of the full-stack target. It consumes typed FastAPI
+contracts and owns UI state; the backend owns authorization, domain rules,
+final pricing, persistence, payment orchestration, and external-provider
+calls. Shared boundaries and open provider decisions are documented in
+[`system-integration.md`](./system-integration.md).
 
 ### Payment boundary
 
@@ -177,11 +179,12 @@ The frontend implementation should include:
 - Order summary and confirmation states
 - Loading, success, failure, and retry UI
 - Typed payment and checkout service contracts
-- Mock payment responses for verification
+- Provider sandbox/test responses for verification
 
-The frontend must not collect or transmit real card data or initiate a real
-payment transaction. A real provider integration requires a backend-owned
-checkout session, provider credentials, and server-side verification.
+The frontend must not collect or transmit raw card data or make the final
+payment decision. The backend creates/verifies the provider payment session;
+the browser uses only the approved secure provider-hosted/tokenized flow.
+Provider and payment lifecycle choices must be recorded before implementation.
 
 ### CMS boundary
 
@@ -195,9 +198,9 @@ frontend architecture must separate:
 - **CMS backend responsibilities:** authentication, authorization, validation,
   persistence, media storage, publishing, audit history, and monitoring.
 
-The reconstruction should not create fake CMS infrastructure. CMS route
-groups and components may be scaffolded only when a frontend implementation
-phase explicitly calls for them.
+CMS pages call authorized backend APIs. CMS write operations, role checks,
+publishing, and audit behavior are backend responsibilities; client-side
+visibility checks are not authorization.
 
 ### Home
 
@@ -219,10 +222,12 @@ Responsibilities:
 - Pickup/delivery mode
 - Address/search input
 - Near-me action
-- Mock restaurant results
+- Restaurant results from the location/restaurant API
 - Selected-location state
 
-Use a feature hook for search and selection state. Location geolocation can be simulated if browser geolocation is unavailable.
+Use a feature hook for search and selection state. Geocoding and location
+provider integrations remain backend/provider decisions; request device
+geolocation only under the documented privacy and permission behavior.
 
 ### Menu
 
@@ -235,7 +240,10 @@ Responsibilities:
 - Route-backed product modal (with standalone fallback) and bundle views
 - Location availability messaging
 
-The landing page and section pages may load mock data in Server Components. Product customization controls should be isolated in client components. The section navigator, scroll-spy, and modal shell are client components; see
+The landing page and section pages load through typed menu services backed by
+the API. Product customization controls should be isolated in client
+components. The section navigator, scroll-spy, and modal shell are client
+components; see
 [`../features/menu/frontend/section-browsing.md`](../features/menu/frontend/section-browsing.md) and
 [`../features/menu/frontend/product-modal.md`](../features/menu/frontend/product-modal.md).
 
@@ -248,7 +256,9 @@ Responsibilities:
 - Location-dependent availability
 - Store-locator callback parameters
 
-No coupon or loyalty redemption should perform external effects.
+Coupon validation/redemption and loyalty operations use backend contracts.
+The frontend renders server-calculated eligibility and outcomes; it does not
+grant discounts or points locally.
 
 ### Rewards
 
@@ -258,9 +268,10 @@ Responsibilities:
 - Reward tiers
 - FAQ tabs
 - Account state presentation
-- Simulated sign-in UI
+- Sign-in and account-state UI backed by the identity/session API
 
-Do not implement real authentication or external account integration. The frontend may render a mock authenticated state if explicitly needed for UI verification.
+Use the backend-owned session and permissions. Do not treat local component
+state or a client-provided role as authentication.
 
 ### Cart
 
@@ -272,7 +283,9 @@ Responsibilities:
 - Totals
 - Checkout summary
 
-Use local feature state and a custom hook for the initial implementation. Cart state is not a reason to introduce a global state library.
+Use feature services and a custom hook to access persisted cart state, with
+local UI state for transient edits. Keep the backend authoritative for cart
+contents, pricing, totals, and order eligibility.
 
 ### Supporting pages
 
@@ -323,9 +336,11 @@ Create hooks only for meaningful stateful responsibilities:
 
 Avoid hooks for ordinary derived values or one-line calculations.
 
-## 8. Mock Data and Services
+## 8. API Services and Mock Data
 
-Use typed mock data and service modules by feature:
+Use typed feature services as the frontend data boundary. Production services
+call the shared API adapter; mock implementations remain explicit and are used
+only by tests or selected demo fixtures. For example:
 
 ```text
 src/features/menu/
@@ -338,7 +353,7 @@ src/features/menu/
 â””â”€â”€ index.ts
 ```
 
-Service functions should provide async-compatible contracts that can later be replaced by API calls:
+Service contracts should map API responses into feature-domain types:
 
 - `getMenuCategories()`
 - `getMenuSection(sectionId)`
@@ -347,7 +362,36 @@ Service functions should provide async-compatible contracts that can later be re
 - `getRestaurants(query)`
 - `getCart()`
 
-Mock operations must be described as mock behavior in code and documentation. The initial implementation will not include fake backend infrastructure.
+Mock operations must be described as mock behavior in code and documentation.
+Never silently fall back to mock success data when a production API call fails.
+Do not duplicate backend business rules in frontend services.
+
+### Implemented Phase 0 foundation
+
+- [`frontend/src/lib/config/environment.ts`](../../frontend/src/lib/config/environment.ts)
+  reads `NEXT_PUBLIC_API_BASE_URL` and `NEXT_PUBLIC_DATA_SOURCE` (`mock` by
+  default). `NEXT_PUBLIC_*` values are build-time inlined; a relative API base
+  is supported only in the browser.
+- [`frontend/src/lib/api/client.ts`](../../frontend/src/lib/api/client.ts) is the
+  shared typed request adapter. It handles URL/query composition, JSON
+  request/response bodies, timeouts, abort signals, `no-store` defaults, and
+  the backend error envelope.
+- [`frontend/src/lib/api/errors.ts`](../../frontend/src/lib/api/errors.ts)
+  defines `ApiError` with `code`, `status`, `requestId`, and `details`, and
+  maps non-envelope responses to stable codes.
+- [`frontend/src/lib/api/dataSource.ts`](../../frontend/src/lib/api/dataSource.ts)
+  provides `mockService(operation, loader)`. Feature services call it so mock
+  fixtures are returned only while `NEXT_PUBLIC_DATA_SOURCE=mock`; API mode
+  fails explicitly with `DataSourceNotConfiguredError` until a contract and
+  adapter exist.
+- [`frontend/src/components/ui/LoadingState.tsx`](../../frontend/src/components/ui/LoadingState.tsx)
+  and
+  [`frontend/src/components/ui/ErrorState.tsx`](../../frontend/src/components/ui/ErrorState.tsx)
+  provide shared accessible loading/error presentation. `app/loading.tsx` and
+  `app/error.tsx` apply them at the route level.
+
+Feature service modules remain the only data boundary; presenters and UI
+components do not import fixtures or call `fetch` directly.
 
 ## 9. Design Tokens
 
@@ -374,8 +418,8 @@ Server Components are the default:
 
 - Route pages
 - Layout composition
-- Static menu and promotional content
-- Mock service reads
+- Route-level API reads where appropriate
+- Static promotional content
 - Page metadata
 
 Client Components should be limited to:
@@ -399,11 +443,11 @@ State will follow this order:
 3. Context only for a genuinely shared feature state
 4. External state libraries only if a future requirement proves necessary
 
-Likely shared contexts:
+Likely shared frontend state:
 
-- Selected location
-- Cart state
-- Optional simulated authentication state
+- Selected location/fulfillment selection
+- Cached cart state synchronized with the API
+- Authenticated user/session presentation from the backend
 
 These contexts should remain independent and avoid storing derived values that can be calculated from source state.
 
@@ -426,7 +470,7 @@ Initial implementation assets may be clearly marked placeholders or original sub
 
 ### Phase 2: Homepage
 
-1. Add home mock data and service.
+1. Define the homepage content API/service contract.
 2. Implement carousel and crowd-favorite sections.
 3. Add pickup/delivery entry UI.
 4. Add promotional cards and privacy dialog.
@@ -444,33 +488,35 @@ Initial implementation assets may be clearly marked placeholders or original sub
 
 ### Phase 4: Restaurant Discovery
 
-1. Define location and restaurant types.
-2. Implement mock search and nearby-results service.
+1. Define location and restaurant API response types.
+2. Implement the frontend service adapter for search and nearby results.
 3. Implement location modal/page.
 4. Implement pickup/delivery switching and selected-location state.
 5. Connect menu and offers to callback URLs.
 
 ### Phase 5: Offers
 
-1. Define offer types and mock data.
+1. Define offer API response and validation types.
 2. Implement offers page and promo-code entry.
 3. Implement offer detail/landing behavior.
 4. Route offer actions through the location selector.
 
 ### Phase 6: Cart
 
-1. Define cart item and totals types.
-2. Implement cart mock service and `useCart`.
+1. Define cart, quote, and totals API types.
+2. Implement cart API service and `useCart`.
 3. Implement empty and populated bag states.
 4. Implement quantity controls and fulfillment summary.
-5. Add checkout-summary UI without real payment behavior.
+5. Connect checkout UI to the backend order/payment lifecycle and secure
+   provider flow defined in the checkout contract.
 
-### Phase 7: Rewards and Authentication Simulation
+### Phase 7: Authentication and Rewards Integration
 
 1. Implement rewards promotional and FAQ UI.
-2. Implement an optional simulated sign-in/modal state.
-3. Render account/points UI only as frontend mock behavior.
-4. Do not add a real identity provider or account backend.
+2. Integrate sign-up, sign-in, session, and account UI with the backend-owned
+   identity contract.
+3. Integrate points, reward eligibility, and redemption with backend services.
+4. Enforce authorization in the backend; represent session state in the UI.
 
 ### Phase 8: Supporting Pages
 
@@ -489,14 +535,15 @@ Initial implementation assets may be clearly marked placeholders or original sub
 4. Implement product combination and price configuration UI.
 5. Implement promotion and availability management.
 6. Implement image/media selection using mock or provided assets.
-7. Keep all write operations behind future backend service contracts.
+7. Connect CMS writes to authenticated and authorized backend APIs.
 
 ### Phase 10: Tracking and Recommendations
 
 1. Define order status and recommendation types.
-2. Implement mock order timeline and tracking states.
+2. Implement the order timeline from the tracking API.
 3. Implement recommendation cards and ranking presentation.
-4. Keep tracking and recommendation ranking data behind service interfaces.
+4. Keep tracking and recommendation data behind typed backend service
+   contracts.
 
 ### Phase 11: Deployment and Verification
 
@@ -520,13 +567,17 @@ For each feature, verify:
 
 Store local comparison screenshots under `screenshots/local/`.
 
-## 15. Future Backend Integration
+## 15. Frontend/Backend Integration
 
-Feature services should expose promise-based operations and typed domain models. The UI should depend on service interfaces, not direct fetch calls or mock data imports.
+Feature services expose typed asynchronous operations and domain models. UI
+components depend on those services, not direct endpoint calls or mock-data
+imports. API boundaries, authentication, payment safety, and provider
+decisions are defined in [`system-integration.md`](./system-integration.md).
 
-Future API integration can replace service implementations without moving route composition or presenter responsibilities.
-
-Authentication, payment, location inventory, fulfillment, and order tracking require backend contracts and should remain simulated until the relevant requirements are approved.
+Authentication, authorization, catalog/pricing, cart, order placement,
+payment orchestration, rewards, tracking, and CMS are part of the target
+integration. Provider-specific implementations require an approved provider
+and documented workflow.
 
 ## 16. Unresolved Decisions
 
@@ -547,11 +598,13 @@ Authentication, payment, location inventory, fulfillment, and order tracking req
 - Monitoring stack and production support owner
 - Recommendation ranking rules and personalization source
 
-## 17. Explicit Exclusions
+## 17. Remaining Exclusions and Decisions
 
 - Catering routes and catering UI
-- Real authentication provider integration
-- Real payment processing or card-data handling
-- Real checkout, purchase, fulfillment, or delivery side effects
-- Backend services or database implementation
+- Raw card-data handling by the application
+- Choosing identity, payment, geocoding, or fulfillment providers without
+  project-owner approval
+- Production credentials, live provider side effects, and deployment settings
+  before the required operational decisions are documented
+- Business rules not verified from Crunchicks or approved by the business
 

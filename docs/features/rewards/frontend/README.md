@@ -1,5 +1,9 @@
 ﻿# Rewards Frontend
 
+The current points/account state is mock UI. Production identity, points
+ledger, eligibility, and redemption responsibilities are documented in
+[`../backend/README.md`](../backend/README.md).
+
 The `/rewards` route presents a reference-aligned rewards acquisition page:
 
 - In-page navigation for Freebies, Rewards, How it Works, and FAQ
@@ -49,8 +53,9 @@ FAQ content. Each visual reward includes an `art` key mapped to the original
 
 ## Known Limitations
 
-Points, tiers, and account state are mock values. Production loyalty,
-identity, redemption, and expiration behavior require a future backend.
+Points, tiers, and account state are currently mock values. Production
+loyalty, identity, redemption, and expiration behavior require the backend
+integration described above.
 Campaign artwork is original and does not reuse licensed brand assets. The
 hero was increased to `794px` at `lg` and uses the documented headline, support
 line, and gradient; see [`hero-banner.md`](./hero-banner.md). The entrance

@@ -1,4 +1,5 @@
 import { Card } from "@/src/components/ui/Card";
+import { LoadingState } from "@/src/components/ui/LoadingState";
 import { Suspense } from "react";
 import { RecommendationGrid } from "@/src/features/recommendations/components/RecommendationGrid";
 import { getRecommendations } from "@/src/features/recommendations/services/recommendationService";
@@ -29,13 +30,7 @@ async function OrderContent({ params }: { params: Promise<{ orderId: string }> }
 
 export default function OrderPage({ params }: { params: Promise<{ orderId: string }> }) {
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-6xl px-5 py-12 text-secondary">
-          Loading order tracking...
-        </div>
-      }
-    >
+    <Suspense fallback={<LoadingState label="Loading order tracking" size="inline" />}>
       <OrderContent params={params} />
     </Suspense>
   );

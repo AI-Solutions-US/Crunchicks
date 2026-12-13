@@ -19,8 +19,9 @@ export type StoreSummary = {
   city: string;
   state: string;
   postalCode: string;
-  latitude: number;
-  longitude: number;
+  /** `null` when the API has no coordinates for the restaurant. */
+  latitude: number | null;
+  longitude: number | null;
   status: "open" | "closed";
   orderAheadHours: string;
   distanceMiles?: number;

@@ -1,13 +1,14 @@
+import { serverMockService as mockService } from "@/src/lib/api/serverMockService";
 import { cmsAssets, cmsProducts, cmsPromotions } from "../data/mockCms";
 
 export async function getCmsProducts() {
-  return cmsProducts;
+  return mockService("cms.getProducts", () => cmsProducts);
 }
 
 export async function getCmsPromotions() {
-  return cmsPromotions;
+  return mockService("cms.getPromotions", () => cmsPromotions);
 }
 
 export async function getCmsAssets() {
-  return cmsAssets;
+  return mockService("cms.getAssets", () => cmsAssets);
 }

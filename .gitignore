@@ -9,11 +9,18 @@ screenshots/
 
 # Dependencies
 node_modules/
+.venv/
 
 # Build outputs
 .next/
 dist/
 out/
+*.egg-info/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
 
 # Testing
 test-results/
@@ -21,3 +28,7 @@ playwright-report/
 
 # Logs
 *.log
+# Local D1 data and generated SQL
+.data/
+.wrangler/
+backend/build/
