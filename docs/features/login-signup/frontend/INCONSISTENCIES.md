@@ -79,7 +79,8 @@ should aim to match.
 ### 3. Rewards Account State
 - **Reference**: When signed in, shows "Welcome, [name]" with points balance and "Sign out" button
 - **Implementation**: Mock/simulated account state (no backend auth)
-- **Status**: âš ï¸ **BY DESIGN** â€” Architecture constraint; documented as known limitation
+- **Status**: âš ï¸ **INTEGRATION REQUIRED** â€” Current mock is temporary; use the
+  authenticated account/session contract in `../backend/README.md`.
 
 ## Summary Table (All Inconsistencies Resolved or Documented)
 
@@ -106,7 +107,9 @@ When implementing or modifying the signup/modal flow:
 3. **Body overflow must be locked** (`document.body.style.overflow = "hidden"`) when modal is open to match the reference blur effect
 4. **Close behaviors**: Ã— button, outside click, and Escape key must all close the modal and return focus to page content
 5. **Do not show disclaimer text** about "simulated" or "demo" nature â€” match the reference which shows no such text
-6. **localStorage persistence** (Option B) is implemented but transparent; state restores on refresh if previously opened
+6. **Demo localStorage persistence** only restores mock UI state. Replace it
+   with backend-managed sessions; never store auth credentials/tokens in
+   localStorage.
 7. **All interactions should be clickable and functional** â€” typing, button clicks, escape key, etc.
 8. **The modal should NOT have `stopPropagation` on the dialog div** â€” this was interfering with button and input interactions; removed in the current implementation
 
@@ -129,7 +132,8 @@ When implementing or modifying the signup/modal flow:
 - [ ] Verify body overflow is locked when modal opens, restored when closed
 - [ ] Verify all close behaviors work (Ã—, outside click, Escape)
 - [ ] Verify no "simulated/demo" disclaimer text is shown to users
-- [ ] Verify localStorage persistence works (state restores on refresh)
+- [ ] Verify demo-only mock state restoration; do not use localStorage for
+      authenticated session persistence
 - [ ] Verify all buttons are functional (Apple, Google, Sign Up, Cancel, Guest)
 - [ ] Verify INCONSISTENCIES.md status column shows âœ… for all 11 items
 - [ ] Build and lint pass with 0 warnings

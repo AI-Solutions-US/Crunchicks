@@ -1,5 +1,10 @@
 # Cart frontend
 
+This documents the current mock UI. The target persisted cart, validation,
+pricing, and quote responsibilities are in
+[`../backend/README.md`](../backend/README.md); checkout and payment are in
+[`../../checkout/backend/README.md`](../../checkout/backend/README.md).
+
 The `/cart` route connects the async-compatible mock cart service to
 `useCart`. `CartProvider` shares local cart state between product pickers and
 the bag, while the hook owns item quantities and pickup or delivery selection.
@@ -26,5 +31,5 @@ state rather than creating a second store.
 
 ## Known Limitations
 
-Cart state is in memory and resets on a full reload. No persistence, backend,
-promotions, or checkout integration exists.
+Cart state is currently in memory and resets on a full reload. No persistence
+or production checkout integration exists yet.

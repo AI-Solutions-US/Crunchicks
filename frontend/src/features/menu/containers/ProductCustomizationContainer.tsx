@@ -50,7 +50,11 @@ export function ProductCustomizationContainer({
   });
   const product = customizationState.resolvedCustomization.product;
 
+  const isUnavailable = product.available === false;
+
   function handleSubmit() {
+    if (isUnavailable) return;
+
     if (customizationState.missingGroups.length > 0) {
       setShowValidation(true);
       return;
@@ -60,7 +64,7 @@ export function ProductCustomizationContainer({
       menuItemId: product.id,
       name: product.name,
       description: product.description,
-      unitPrice: product.price,
+      unitPrice: customizationState.unitPrice,
       art: product.art,
       quantity: customizationState.draft.quantity,
       customizationLines: customizationState.selectedLabels,

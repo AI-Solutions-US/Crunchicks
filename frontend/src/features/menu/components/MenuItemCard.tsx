@@ -24,9 +24,15 @@ export function MenuItemCard({
         <p className="mt-1 line-clamp-3 text-sm leading-5 text-secondary">
           {item.description}
         </p>
-        <p className="mt-auto pt-2 text-sm font-bold text-primary">
-          ${item.price.toFixed(2)}
-        </p>
+        {item.available === false ? (
+          <p className="mt-auto pt-2 text-sm font-bold text-secondary">
+            Currently unavailable
+          </p>
+        ) : (
+          <p className="mt-auto pt-2 text-sm font-bold text-primary">
+            {item.priceIsFrom ? "From " : null}${item.price.toFixed(2)}
+          </p>
+        )}
       </div>
       <FoodIllustration
         variant={item.art}

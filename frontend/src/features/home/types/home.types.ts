@@ -27,4 +27,6 @@ export type HomePromotion = {
   actionLabel: string;
   href: string;
   art: string;
+  /** Card label; mock content falls back to the position-based label. */
+  eyebrow?: string;
 };

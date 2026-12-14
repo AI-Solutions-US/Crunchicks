@@ -128,7 +128,7 @@ as ordinary functions.
 
 Follow these conventions:
 
-- Keep route files in src/app.
+- Keep route files in the existing `frontend/app/` directory.
 - Use layouts for shared structures.
 - Use route groups to separate different application areas when useful.
 - Keep Server Components as the default.
@@ -139,7 +139,7 @@ Follow these conventions:
 
 Example route organization:
 
-src/app/
+frontend/app/
 ├── (storefront)/
 │   ├── page.tsx
 │   ├── restaurants/
@@ -157,11 +157,13 @@ src/app/
 
 Use route groups to organize layouts without adding URL segments.
 
-## 6. Data and Mock Services
+## 6. API Services and Mock Data
 
-The current application does not require a real backend.
+The project target includes a real FastAPI backend. Inspect the current feature
+contract before deciding whether a route is still mock-only or is ready for API
+integration.
 
-Keep mock data separate from components.
+Keep data access in typed feature services/API adapters rather than components.
 
 Example:
 
@@ -173,7 +175,8 @@ src/features/restaurants/
 └── types/
     └── restaurant.types.ts
 
-Use service functions to provide a consistent data access interface.
+Use service functions to provide a consistent data access interface and map
+API responses into feature types.
 
 Example responsibilities:
 
@@ -182,11 +185,13 @@ Example responsibilities:
 - getRestaurantMenu(id)
 - searchRestaurants(query)
 
-Use realistic, typed mock data.
+Use realistic, typed mock data only for tests or explicitly selected demo
+states. Do not silently use it as a production fallback when an API fails.
 
 Keep the service contract suitable for future API integration.
 
-Do not pretend that mock operations are real backend operations.
+Do not present mock operations as completed production operations. Never put
+secrets in browser code or send raw payment-card data to the application API.
 
 ## 7. Component Reuse
 

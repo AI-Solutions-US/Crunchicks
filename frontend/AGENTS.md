@@ -29,37 +29,37 @@ Keep Next.js route files in the existing `app/` directory:
 
 ```text
 frontend/
-â”œâ”€â”€ app/
-â”‚   â”œâ”€â”€ layout.tsx
-â”‚   â”œâ”€â”€ page.tsx
-â”‚   â”œâ”€â”€ menu/
-â”‚   â”œâ”€â”€ store-locator/
-â”‚   â”œâ”€â”€ offers/
-â”‚   â”œâ”€â”€ rewards/
-â”‚   â”œâ”€â”€ signup/
-â”‚   â””â”€â”€ cart/
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ components/
-â”‚   â”‚   â”œâ”€â”€ ui/
-â”‚   â”‚   â””â”€â”€ shared/
-â”‚   â”œâ”€â”€ features/
-â”‚   â”‚   â”œâ”€â”€ home/
-â”‚   â”‚   â”œâ”€â”€ restaurants/
-â”‚   â”‚   â”œâ”€â”€ menu/
-â”‚   â”‚   â”œâ”€â”€ offers/
-â”‚   â”‚   â”œâ”€â”€ rewards/
-â”‚   â”‚   â”œâ”€â”€ cart/
-â”‚   â”‚   â”œâ”€â”€ checkout/
-â”‚   â”‚   â”œâ”€â”€ tracking/
-â”‚   â”‚   â”œâ”€â”€ recommendations/
-â”‚   â”‚   â””â”€â”€ cms/
-â”‚   â”œâ”€â”€ hooks/
-â”‚   â”œâ”€â”€ lib/
-â”‚   â”œâ”€â”€ services/
-â”‚   â”œâ”€â”€ types/
-â”‚   â””â”€â”€ data/
-â”œâ”€â”€ public/
-â””â”€â”€ package.json
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx
+│   ├── menu/
+│   ├── store-locator/
+│   ├── offers/
+│   ├── rewards/
+│   ├── signup/
+│   └── cart/
+├── src/
+│   ├── components/
+│   │   ├── ui/
+│   │   └── shared/
+│   ├── features/
+│   │   ├── home/
+│   │   ├── restaurants/
+│   │   ├── menu/
+│   │   ├── offers/
+│   │   ├── rewards/
+│   │   ├── cart/
+│   │   ├── checkout/
+│   │   ├── tracking/
+│   │   ├── recommendations/
+│   │   └── cms/
+│   ├── hooks/
+│   ├── lib/
+│   ├── services/
+│   ├── types/
+│   └── data/
+├── public/
+└── package.json
 ```
 
 Create directories only when they contain implemented files. Do not create
@@ -68,7 +68,8 @@ empty placeholder directories or move the existing `app/` directory.
 Route groups may be introduced later if separate storefront, customer,
 restaurant-CMS, or admin-CMS layouts are required. Catering routes are outside
 the current scope. CMS interfaces may be added as frontend route shells, but
-their backend services and permissions remain out of scope.
+their backend services and server-side authorization are part of the full-stack
+target. Do not treat the current mock CMS actions as persistent or authorized.
 
 ## Feature Structure
 
@@ -78,14 +79,14 @@ Use only the folders needed for the feature:
 
 ```text
 src/features/menu/
-â”œâ”€â”€ components/
-â”œâ”€â”€ containers/
-â”œâ”€â”€ presenters/
-â”œâ”€â”€ hooks/
-â”œâ”€â”€ services/
-â”œâ”€â”€ data/
-â”œâ”€â”€ types/
-â””â”€â”€ index.ts
+├── components/
+├── containers/
+├── presenters/
+├── hooks/
+├── services/
+├── data/
+├── types/
+└── index.ts
 ```
 
 Do not split trivial components or small interactions into unnecessary
@@ -153,14 +154,22 @@ Create hooks only for meaningful stateful feature logic, such as:
 
 Do not create hooks for trivial calculations or simple derived values.
 
-## Data and Mock Services
+## API Services and Mock Data
 
-- Keep mock data separate from components.
-- Use typed domain models and typed mock service functions.
-- Keep service contracts suitable for future API replacement.
-- Use async-compatible service functions for future backend integration.
-- Do not make mock actions appear like real backend operations.
-- Do not implement fake backend infrastructure.
+- Route production data access through typed feature services/API adapters; do
+  not call endpoints directly from presenters or UI components.
+- Follow the FastAPI/OpenAPI contracts documented under
+  `../docs/architecture/` and `../docs/features/<feature-name>/backend/`.
+- Keep mock fixtures separate from production services and use them only for
+  tests, explicitly selected demo states, or local development fixtures.
+- Surface production API failures as loading, empty, or error states; never
+  silently fall back to success-shaped mock data.
+- Keep public API base URLs in environment configuration. Never expose
+  credentials, private keys, payment secrets, or authorization decisions in
+  browser code.
+- The frontend may collect a payment-provider token through an approved secure
+  provider component, but must never read or transmit raw card data through
+  application code.
 
 Use feature service responsibilities similar to:
 
@@ -212,7 +221,7 @@ Implement features in this order unless a dependency requires a change:
 5. Restaurant/location discovery
 6. Offers
 7. Cart and checkout summary
-8. Rewards and simulated authentication
+8. Rewards and authentication integration
 9. Supporting customer pages
 
 Before implementation:
@@ -239,35 +248,43 @@ Maintain feature documentation under:
 
 `../docs/features/<feature-name>/frontend/`
 
+For integrated features, also maintain backend API/domain documentation under:
+
+`../docs/features/<feature-name>/backend/`
+
+Coordinate API shapes and persistence notes with the Backend Agent and Database
+Agent rather than duplicating contracts in frontend-only documents.
+
 Document:
 
 - Component structure and responsibilities
 - Container-presenter decisions
 - Hooks and state
-- Types and mock service contracts
+- Types and frontend service/API contracts
 - Interactions and empty states
 - Responsive behavior
 - Known limitations
 
 Update documentation when implementation behavior changes.
 
-## Explicit Exclusions
+## Frontend Boundaries
 
-Do not implement or create routes for:
-
-- Catering
-- Real authentication provider integrations
-- Real payment processing or card-data handling
-- Real checkout, purchase, fulfillment, or delivery side effects
-- Backend services or databases
+- The frontend integrates with backend services; it does not implement backend
+  business rules, database access, authorization, payment processing, or
+  fulfillment directly.
+- Authentication/session handling, checkout, order submission, rewards, and
+  CMS actions must use the documented backend/provider contracts.
+- Do not put secrets or private credentials in client bundles, localStorage, or
+  source control. Do not submit raw card data to the application API.
+- Catering remains out of scope unless separately approved.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
 
-This version has breaking changes â€” APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
-This block is written and re-added by `next dev` â€” verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
 

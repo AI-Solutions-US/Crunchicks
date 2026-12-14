@@ -1,0 +1,29 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      # Local D1 mode keeps the SQLite file on a persistent named volume.
+      CRUNCHICKS_D1_LOCAL_PATH: /app/.data/d1-local.sqlite
+    volumes:
+      - d1-data:/app/.data
+      # Read-only access to the research seed draft for the seed command.
+      - ../docs/features/menu/backend/database:/seed:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=2)"
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  d1-data:

@@ -48,7 +48,8 @@ export function useProductCustomization({
 }: UseProductCustomizationOptions) {
   const [draft, setDraft] = useState<CustomizationDraft>({
     quantity: Math.max(1, initialDraft?.quantity ?? 1),
-    selections: initialDraft?.selections ?? {},
+    selections:
+      initialDraft?.selections ?? customization.defaultSelections ?? {},
     addOns: initialDraft?.addOns ?? {},
   });
 
@@ -86,7 +87,9 @@ export function useProductCustomization({
             ? currentSelection.filter((id) => id !== optionId)
             : currentSelection
           : max > 1
-            ? [...currentSelection, optionId]
+            ? currentSelection.length >= max
+              ? currentSelection
+              : [...currentSelection, optionId]
             : [optionId];
 
         return {
@@ -122,9 +125,15 @@ export function useProductCustomization({
     () =>
       resolvedCustomization.groups
         .filter((group) => group.required)
-        .filter(
-          (group) => (draft.selections[group.id] ?? []).length < group.min,
-        )
+        .filter((group) => {
+          // Count only selections that belong to the group as currently
+          // resolved (a variant change can replace a group's options).
+          const optionIds = new Set(group.options.map((option) => option.id));
+          const selected = (draft.selections[group.id] ?? []).filter((id) =>
+            optionIds.has(id),
+          );
+          return selected.length < group.min;
+        })
         .map((group) => group.heading),
     [resolvedCustomization.groups, draft.selections],
   );
@@ -144,7 +153,31 @@ export function useProductCustomization({
     [resolvedCustomization.groups, draft.selections],
   );
 
-  const total = resolvedCustomization.product.price * draft.quantity;
+  const optionPriceTotal = useMemo(() => {
+    if (!customization.applyOptionPriceDeltas) return 0;
+
+    return resolvedCustomization.groups.reduce((sum, group) => {
+      const selected = draft.selections[group.id] ?? [];
+      return (
+        sum +
+        group.options
+          .filter((option) => selected.includes(option.id))
+          .reduce((groupSum, option) => groupSum + (option.priceDelta ?? 0), 0)
+      );
+    }, 0);
+  }, [
+    customization.applyOptionPriceDeltas,
+    resolvedCustomization.groups,
+    draft.selections,
+  ]);
+
+  const unitPrice = customization.applyOptionPriceDeltas
+    ? Math.round((resolvedCustomization.product.price + optionPriceTotal) * 100) /
+      100
+    : resolvedCustomization.product.price;
+  const total = customization.applyOptionPriceDeltas
+    ? Math.round(unitPrice * draft.quantity * 100) / 100
+    : resolvedCustomization.product.price * draft.quantity;
 
   return {
     addAddOn,
@@ -155,5 +188,6 @@ export function useProductCustomization({
     selectOption,
     setQuantity,
     total,
+    unitPrice,
   };
 }

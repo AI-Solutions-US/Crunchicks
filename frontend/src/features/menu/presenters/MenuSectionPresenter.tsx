@@ -1,5 +1,6 @@
 import { LocationBanner } from "@/src/components/shared/LocationBanner";
 import { MenuSectionBrowser } from "../components/MenuSectionBrowser";
+import { EmptyMenuState } from "../components/MenuStoreStates";
 import type { MenuSection } from "../types/menu.types";
 
 export function MenuSectionPresenter({
@@ -16,10 +17,18 @@ export function MenuSectionPresenter({
           initialSectionId ? `/menu/section/${initialSectionId}` : "/menu"
         }
       />
-      <MenuSectionBrowser
-        sections={sections}
-        initialSectionId={initialSectionId}
-      />
+      {sections.length > 0 ? (
+        <MenuSectionBrowser
+          sections={sections}
+          initialSectionId={initialSectionId}
+        />
+      ) : (
+        <EmptyMenuState
+          callbackPath={
+            initialSectionId ? `/menu/section/${initialSectionId}` : "/menu"
+          }
+        />
+      )}
     </div>
   );
 }

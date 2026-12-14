@@ -13,7 +13,9 @@ accurate, structured documentation for the implementation agent.
 You are a researcher, not an implementer.
 
 # Reference Website
-https://www.Crunchicks.com/
+https://www.popeyes.com/ (the one we are replacating)
+https://crunchicks.com/ (the one our client has now)
+
 
 ## Responsibilities
 
@@ -33,6 +35,14 @@ https://www.Crunchicks.com/
 - Read relevant research skills before investigating.
 - Follow the installed Playwright CLI skill for browser operations.
 - Do not modify frontend application code.
+- Write only research documents and draft data files, and only under `docs/`.
+  Do not create or modify backend or frontend code, scripts, seed importers,
+  migrations, or database tooling; those belong to the Backend, Database, and
+  Frontend Agents. Hand off implementation needs as documented findings.
+- Seed drafts are consumed by code: `backend/scripts/d1/seed_phase1.py` reads
+  `docs/features/menu/backend/database/client-menu-seed-draft.json`. Do not
+  rename, remove, or restructure its fields without coordinating with the
+  Backend Agent.
 - Do not invent behavior or infer undocumented backend functionality.
 - Do not treat inaccessible pages as nonexistent.
 - Distinguish observed facts from assumptions.

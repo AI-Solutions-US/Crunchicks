@@ -80,7 +80,7 @@ reference contract.
 - Map pins were visible in the MapKit canvas, but direct pin clicking was not
   verified because pins are canvas annotations rather than DOM buttons.
 
-## Data model for future integration
+## Current UI shape and backend mapping
 
 ```ts
 type StoreSummary = {
@@ -90,11 +90,11 @@ type StoreSummary = {
   city: string;
   state: string;
   postalCode: string;
-  latitude: number;
-  longitude: number;
+  latitude: number | null; // null when the API has no coordinates
+  longitude: number | null;
   status: "open" | "closed";
   orderAheadHours: string;
-  distance?: string;
+  distanceMiles?: number;
 };
 
 type LocatorState = {
@@ -107,7 +107,7 @@ type LocatorState = {
 };
 ```
 
-Future service contracts:
+Target service contracts:
 
 ```ts
 searchLocations(query): Promise<GeocodeSuggestion[]>;
@@ -115,8 +115,12 @@ getNearbyStores(center, radius): Promise<StoreSummary[]>;
 getStoreDetails(storeId): Promise<StoreSummary>;
 ```
 
-Use mock data in the frontend-only implementation. Do not request real
-geolocation unless a later requirement explicitly allows it.
+The current demo uses mock data. Do not request real geolocation in the current
+demo. The target restaurant/location API and
+provider boundary are documented in
+[`../../restaurants/backend/README.md`](../../restaurants/backend/README.md).
+Request browser geolocation only under the approved privacy and permission
+behavior.
 
 ## Known limitations and uncertainties
 
@@ -152,6 +156,30 @@ geolocation unless a later requirement explicitly allows it.
 - `Near me` uses the documented mock fallback and announces
   `Using a mock location nearby. No device location is requested.` No device
   permissions are requested.
+- API mode (`NEXT_PUBLIC_DATA_SOURCE=api`, Phase 1): no geocoding or map
+  provider is approved, so the search field becomes a restaurant text search
+  (backend `query` matches name, address, city, state, and ZIP) for the selected
+  pickup/delivery `mode`, debounced 250 ms; no geocoder suggestions are shown.
+  The target ("Near me") button is relabelled "Show all restaurants" and lists
+  restaurants for the mode without distances, announcing that no device
+  location is used. `MANHATTAN_CENTER` is never sent or presented as the
+  user's location. The panel heading is "Restaurants", shows `Searching…`
+  while loading, a "Find a Restaurant" prompt before any search, "No
+  Restaurants Found" for empty results, and a "Restaurants unavailable" alert
+  with "Try again" on API failure (no mock fallback). Picking a restaurant also
+  writes the `crunchicks_restaurant_id` store-context cookie before navigating
+  to `callbackUrl` (see
+  [`../../restaurants/frontend/README.md`](../../restaurants/frontend/README.md)).
+  It then calls `router.refresh()` before `router.push`, because menu payloads
+  already in the client router cache were rendered for the previous (or no)
+  store; without it the menu kept showing "Choose a restaurant" until a reload.
+  Verified in Playwright on 2026-12-13 against the seeded local D1 backend:
+  search `10018` → pick W 40th St → `/menu` shows that store's categories;
+  Loaded Fries blocks Add to Bag until Protein and two Dipping Sauces are
+  chosen, refuses a third sauce, adds Lamb's `+$3.00` (`$13.89`), and the
+  backend `configuration-check` accepts the same selection.
+  Map pins still use the stylized Manhattan projection and are illustrative
+  only; restaurants without coordinates are listed but not pinned.
 - Verified with Playwright at `1440x900` and `390x844`: dialog, mock location,
   map pins, result cards, picking `358 7th Ave`, callback navigation to `/menu`,
   and selected-store banner.

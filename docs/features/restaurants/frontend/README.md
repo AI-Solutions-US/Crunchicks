@@ -40,12 +40,51 @@ Mock restaurants are separated from components in `mockRestaurants.ts`.
 - Continue and close both route to the optional `callbackUrl`, defaulting to
   `/menu`.
 
-## Future Integration
+## API mode (Phase 1, implemented)
 
-Real geolocation, restaurant inventory, delivery eligibility, and address
-validation require backend or provider APIs.
+With `NEXT_PUBLIC_DATA_SOURCE=api`, `restaurantService.ts` calls the Phase 1
+restaurant API through the shared `apiRequest` adapter and maps
+`ApiRestaurantSummary` (`types/restaurantApi.types.ts`) to `StoreSummary`
+with `mapApiRestaurant`:
+
+| Service | API call | Notes |
+|---|---|---|
+| `getRestaurants(query, _, mode)` | `GET /api/v1/restaurants?query=&mode=&limit=50` | Text search; `center` is ignored and coordinates are never sent. |
+| `getNearbyStores(_, mode)` | `GET /api/v1/restaurants?mode=&limit=50` | Lists restaurants without distances. |
+| `searchLocations(query)` | none | Returns `[]`: no geocoder is approved. |
+| `getStoreDetails(id)` | `GET /api/v1/restaurants/{id}` | `restaurant_not_found` → `null`; other errors throw. |
+
+Mapping: `status` other than `"open"` → `"closed"`; unknown fulfillment
+values are dropped; `latitude`/`longitude` may be `null` (such restaurants are
+listed but not pinned on the stylized map); `distanceMiles` and
+`healthRatingUrl` are omitted when `null`.
+
+### Store context cookie
+
+Selecting a restaurant in API mode sets the non-sensitive cookie
+`crunchicks_restaurant_id` (`Path=/`, `SameSite=Lax`, 30-day `Max-Age`,
+`Secure` on HTTPS) via `services/selectedRestaurantCookie.ts`. The value is a
+public restaurant ID only (validated against `[A-Za-z0-9_-]{1,128}`), never an
+authorization token. Server components read it with
+`services/selectedRestaurant.server.ts` (`next/headers` `cookies()`).
+`SelectedLocationProvider` still holds the selected `StoreSummary` in memory;
+in API mode it hydrates from the cookie on load via `getStoreDetails` and
+clears the cookie when the API returns `restaurant_not_found`. Mock mode does
+not write or read the cookie.
+
+## Backend Integration Target
+
+Restaurant search, store details, geocoding, inventory, delivery eligibility,
+and address validation are target backend/provider integrations. See
+[`../backend/README.md`](../backend/README.md) for responsibilities and
+unresolved provider decisions.
 
 ## Known Limitations
 
-Distance and hours are mock values. The near-me action is explicitly
+- API mode: no geocoding or device location, so results have no distances and
+  are not proximity-ranked; at most 50 results are requested.
+- API mode: restaurant `status` and `orderAheadHours` are displayed as stored
+  by the backend demo seed, not evaluated against real hours.
+
+In mock mode, distance and hours are mock values. The near-me action is explicitly
 simulated and does not call the browser geolocation API.

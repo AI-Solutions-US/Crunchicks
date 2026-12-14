@@ -1,0 +1,92 @@
+/**
+ * Wire types for the Phase 1 menu API
+ * (`backend/app/features/menu/schemas.py`). They mirror the camelCase JSON;
+ * UI code consumes the mapped `MenuItem`/`ProductCustomization` types.
+ */
+
+/** Money is an exact decimal string plus an ISO currency code. */
+export type ApiMoney = {
+  amount: string;
+  currency: string;
+};
+
+export type ApiMenuCategory = {
+  id: string;
+  name: string;
+  displayOrder: number;
+  parentId: string | null;
+};
+
+export type ApiMenuProductSummary = {
+  id: string;
+  name: string;
+  description: string;
+  mediaRefs: unknown[];
+  categoryIds: string[];
+  displayOrder: number;
+  status: string;
+  fromPrice: ApiMoney | null;
+  variantCount: number;
+  available: boolean;
+};
+
+export type ApiMenuSection = {
+  category: ApiMenuCategory;
+  items: ApiMenuProductSummary[];
+};
+
+export type ApiMenuResponse = {
+  restaurantId: string;
+  releaseId: string | null;
+  version: number | null;
+  currency: string;
+  categories: ApiMenuCategory[];
+  sections: ApiMenuSection[];
+};
+
+export type ApiModifierOption = {
+  id: string;
+  name: string;
+  priceAdjustment: ApiMoney | null;
+  defaultSelected: boolean;
+  minQuantity: number;
+  maxQuantity: number;
+  displayOrder: number;
+};
+
+export type ApiModifierGroup = {
+  id: string;
+  slotKey: string;
+  title: string;
+  presentationHint: string;
+  required: boolean;
+  minSelect: number;
+  maxSelect: number;
+  displayOrder: number;
+  options: ApiModifierOption[];
+};
+
+export type ApiRecommendation = {
+  productId: string;
+  variantId: string | null;
+  displayOrder: number;
+};
+
+export type ApiProductVariant = {
+  id: string;
+  name: string;
+  status: string;
+  price: ApiMoney | null;
+  available: boolean;
+  fulfillmentModes: string[];
+  modifierGroups: ApiModifierGroup[];
+  recommendations: ApiRecommendation[];
+};
+
+export type ApiProductDetailResponse = {
+  restaurantId: string;
+  releaseId: string;
+  currency: string;
+  product: ApiMenuProductSummary;
+  variants: ApiProductVariant[];
+};

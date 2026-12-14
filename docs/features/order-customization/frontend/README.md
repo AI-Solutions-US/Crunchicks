@@ -8,6 +8,17 @@ The sections below remain the observed reference contract.
 
 ## Evidence
 
+- Fresh live-site recheck (2026-12-10, Chrome/Playwright): the direct Classic
+  Wrap route without a selected store showed the compact information modal
+  (`Start Order`, `Check Price & Availability`), not the full customizer.
+  `Start Order` navigated to `/store-locator` with the picker route as
+  `callbackUrl`. The location search returned no nearby locations in that
+  session, so location-specific price and full customization could not be
+  revalidated. Existing full-customizer notes below are prior-run observations.
+- See [`../../menu/frontend/catalog-research.md`](../../menu/frontend/catalog-research.md)
+  for the cross-site evidence boundary and future catalog-model guidance.
+- See [`../../menu/backend/README.md`](../../menu/backend/README.md) for the
+  target catalog/customization API responsibilities.
 - Reference product URL provided by the user:
   `https://www.popeyes.com/menu/picker/4c708ef0-a467-44e7-b6ac-44e361602b90?callbackUrl=%2Fmenu%2Fsection%2Fb6d2ad62-af9c-4dfb-8d6d-5f8b642d8f0e%3Fid%3Db6d2ad62-af9c-4dfb-8d6d-5f8b642d8f0e%26sectionId%3Dc17aefeb-aabe-4c21-ae57-137eb724f565`
 - Chrome/Playwright session: `popeyes`, desktop `1440x900`, mobile `390x844`.
@@ -154,7 +165,7 @@ Exact copy and deltas for these products are in
 Close-by-backdrop and Escape were not verified for this product surface. Do not
 assume them.
 
-## Data contract for future backend integration
+## Target backend data contract
 
 Do not implement real ordering. Model the UI around async-compatible service
 contracts:
@@ -233,5 +244,44 @@ calories, and availability are location-dependent.
   callback navigation, bag edit link, and `Update - $22.38` for quantity `2`.
   The four documented UUID routes and wrap large-combo dynamic groups/validation
   were also checked.
+- API mode (`NEXT_PUBLIC_DATA_SOURCE=api`, Phase 1): both picker routes read
+  the `crunchicks_restaurant_id` cookie through `loadForSelectedRestaurant` and
+  call `getProductCustomization(productId, restaurantId)`, which requests
+  `GET /api/v1/restaurants/{id}/menu/products/{productId}` and maps it with
+  `mapApiProductCustomization` (`services/menuApiMappers.ts`):
+  - Orderable variants = `status: "active"`, `available`, and a price.
+  - One orderable variant: its price is the product price and its modifier
+    groups are shown directly.
+  - Several orderable variants: a required single-select `cards` group
+    "Choose an Option" (id `meal`, which the hook already treats as the variant
+    selector) whose options show each variant's price; selecting one applies
+    that price and its modifier groups via `variant.additionalGroups`.
+  - No orderable variant: the picker shows "Not available at this restaurant"
+    and a disabled "Currently Unavailable" CTA.
+  - Modifier groups: `title` → heading, `minSelect`/`maxSelect`/`required` →
+    `min`/`max`/`required`, `presentationHint` `radio` → `radio` layout,
+    anything else → `cards`; helper text states optional/choose-up-to limits.
+    Options: `priceAdjustment` → `priceDelta`; `defaultSelected` options seed
+    the initial draft (`defaultSelections`) for new items.
+  - `applyOptionPriceDeltas: true` makes the hook add selected option deltas
+    to the unit price, CTA total, and the bag line's `unitPrice`. Mock data
+    leaves it unset and keeps the base-price-only arithmetic above.
+  - Recommendations have no product-lookup contract, so `recommendedAddOns`
+    is empty and the "Recommended for You" section is hidden. Calories are not
+    served, so the calories label is omitted.
+  - `menu_product_not_found` renders "Item not found"; no selected restaurant
+    or `restaurant_not_found` renders "Choose a restaurant to see its menu";
+    other API errors reach `app/error.tsx`.
+  - The `productAliases` table (reference UUID → fixture ID) is mock-only.
+  - The bag stays local (Phase 4): adding an API product stores the resolved
+    name, display unit price, selections, and labels like a mock product. Cart
+    lines still do not store a restaurant ID, and no server-side configuration
+    validation or quote exists yet; displayed totals are not authoritative.
+  - Hook changes that also apply to mock data without changing its behavior:
+    multi-select groups now stop at `max` (all mock groups have `max: 1`), and
+    required-group validation counts only selections that exist in the group as
+    currently resolved (so a variant switch cannot satisfy a group with stale
+    option IDs). Per-option quantities (`minQuantity`/`maxQuantity`) are not
+    supported; each option is selected at most once.
 - Product images are licensed Popeyes assets. The local implementation should
   keep original illustrations behind a stable asset contract.

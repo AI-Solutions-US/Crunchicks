@@ -7,6 +7,12 @@ with pickup details, customized line items, recommended add-ons, optional
 signup, disabled payment choices, and a totals error state. `/cart` now redirects
 to `/bag`. The sections below remain the observed reference contract.
 
+This describes the current frontend demo only. Target cart persistence,
+checkout, order placement, payment, and account integration are documented in
+[`../../cart/backend/README.md`](../../cart/backend/README.md),
+[`../../checkout/backend/README.md`](../../checkout/backend/README.md), and
+[`../../login-signup/backend/README.md`](../../login-signup/backend/README.md).
+
 ## Evidence
 
 - Route: `https://www.popeyes.com/bag`
@@ -109,7 +115,7 @@ At `390x844`:
 - Quantity controls remain `34x34`; `Edit` remains `26x18`.
 - Recommended rail and payment buttons stack vertically.
 
-## Data model for future integration
+## Current UI shape and backend mapping
 
 ```ts
 type BagLine = {
@@ -133,8 +139,9 @@ type BagState = {
 };
 ```
 
-Use mock services only. Do not implement payment, authentication, or real
-order placement.
+The current implementation uses mock services. Production integration must
+follow the linked cart, checkout/payment, and authentication contracts; do not
+treat the mock state as a real order or payment.
 
 ## Known limitations and uncertainties
 

@@ -1,5 +1,9 @@
+import { mockService } from "@/src/lib/api/dataSource";
 import { mockRecommendations } from "../data/mockRecommendations";
 
 export async function getRecommendations() {
-  return mockRecommendations;
+  return mockService(
+    "recommendations.getRecommendations",
+    () => mockRecommendations,
+  );
 }

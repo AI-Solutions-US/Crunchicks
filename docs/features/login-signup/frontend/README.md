@@ -1,5 +1,10 @@
 ﻿# Login / Signup Frontend
 
+The current interactions and localStorage state described below are mock UI,
+not an authenticated session. Real identity/session integration and CMS
+authorization are in [`../backend/README.md`](../backend/README.md) and
+[`../../cms/backend/README.md`](../../cms/backend/README.md).
+
 The `/signup` route presents a sign-up / log-in modal dialog **in the current page** â€” it does **not** navigate away to a new page. This matches the reference website behavior at https://www.Crunchicks.com/signup.
 
 - Modal appears **in-place** over the current page content
@@ -38,7 +43,8 @@ The `/signup` route presents a sign-up / log-in modal dialog **in the current pa
 2. Click "OR" or "Sign up with email" â€” email form appears in-place
 3. Type email address, click "Sign Up / Log In"
 4. Modal closes, user remains on `/signup`
-5. If the user refreshes, localStorage persistence (Option B) may restore the last state
+5. A refresh may restore mock UI state from localStorage; this is demo-only and
+   must not be used for authenticated session persistence.
 
 ### Interactions That Must Work
 - [x] Typing in the Email Address textbox
@@ -55,15 +61,22 @@ The `/signup` route presents a sign-up / log-in modal dialog **in the current pa
 
 ## Data & Types
 
-**No disclaimer text** about "simulated sign-up" or "no credentials collected" is shown to the user â€” this matches the reference website which does not show such text to end users. The demo/mock nature is implied by the frontend-only architecture but not explicitly advertised.
+**No disclaimer text** about "simulated sign-up" or "no credentials collected"
+is shown in the current UI. The current mock behavior is an implementation
+state, not an instruction to keep authentication frontend-only; see the linked
+backend contract above.
 
 **`SignupAccount` type**: `{ name: string; email: string; signedIn: boolean }`
-- Used for localStorage persistence (Option B)
-- Stored under key `Crunchicks_signup_modal_state`
+- Demo-only mock account state currently uses localStorage under
+  `Crunchicks_signup_modal_state`.
+- This is not an authenticated session and must be removed/replaced during
+  backend integration. Never store session credentials or tokens in
+  localStorage; use the approved backend session contract.
 
 **`SignupModalState` type**: Manages `isModalOpen`, `isEmailForm`, `email`, and `account` state
-- Initialized from `localStorage` if available
-- Persisted to `localStorage` on every state change via `useEffect`
+- Currently initialized from and persisted to localStorage for the mock flow.
+- Replace mock account persistence with backend-managed session state during
+  integration; localStorage may only retain non-sensitive UI preferences.
 
 ## Interactions Priority Checklist
 
@@ -89,8 +102,10 @@ The `/signup` route presents a sign-up / log-in modal dialog **in the current pa
 
 ## Documentation Notes
 
-- **No "simulated" or "demo" text** shown to users â€” the architecture is frontend-only but this is not advertised in the UI
-- **localStorage persistence** (Option B) is implemented but transparent to the user â€” state restores on refresh if previously opened
+- **No "simulated" or "demo" text** shown to users â€” the current mock status is
+  documented here rather than advertised in the UI
+- **Mock localStorage persistence** is currently implemented but is not an
+  authentication mechanism; replace it with backend-managed session state.
 - **The `/signup` route always renders the modal** â€” there is no "empty" `/signup` page without the modal; the modal is the page UI
 - **All component interactions follow the Container-Presenter pattern** with `useSignupModal` hook
 - **Reuses existing UI components** (Button, Input, Icon) from `src/components/ui/`

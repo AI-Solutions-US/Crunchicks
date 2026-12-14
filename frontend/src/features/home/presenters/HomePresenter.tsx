@@ -43,6 +43,7 @@ export function HomePresenter({
         </div>
       </section>
 
+      {crowdFavorites.length > 0 ? (
       <section className="mx-auto mt-8 max-w-[1440px] px-4 md:mt-10 md:px-6">
         <h2 className="text-[21px] font-bold text-primary md:text-[26px]">
           Try out our crowd favorites
@@ -67,6 +68,7 @@ export function HomePresenter({
           ))}
         </div>
       </section>
+      ) : null}
 
       <section className="mx-auto mt-10 max-w-[1440px] px-4 md:mt-14 md:px-6">
         <div className="grid gap-4 md:grid-cols-3 md:gap-5">
@@ -83,7 +85,8 @@ export function HomePresenter({
               />
               <div className="p-5 md:p-6">
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand">
-                  {index === 0 ? "Limited time" : index === 1 ? "New" : "Community"}
+                  {promotion.eyebrow ??
+                    (index === 0 ? "Limited time" : index === 1 ? "New" : "Community")}
                 </p>
                 <h2 className="mt-2 text-xl font-bold text-primary">
                   {promotion.title}
