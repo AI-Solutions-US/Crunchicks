@@ -4,6 +4,7 @@ import { BrandMark } from "./BrandMark";
 import { HeaderNav } from "./HeaderNav";
 import { Icon } from "./Icon";
 import { Sidebar } from "./Sidebar";
+import { AccountLink } from "@/src/features/account/components/AccountLink";
 import { SignupTrigger } from "@/src/features/signup/components/SignupTrigger";
 
 export function Header() {
@@ -39,9 +40,11 @@ export function Header() {
           >
             Rewards
           </Link>
-          <SignupTrigger className="inline-flex min-h-9 items-center rounded-full border border-brand px-3.5 text-[13px] font-bold text-brand transition-colors hover:bg-cream md:min-h-11 md:px-5 md:text-sm">
-            Sign Up
-          </SignupTrigger>
+          <AccountLink className="inline-flex min-h-9 items-center rounded-full border border-brand px-3.5 text-[13px] font-bold text-brand transition-colors hover:bg-cream md:min-h-11 md:px-5 md:text-sm">
+            <SignupTrigger className="inline-flex min-h-9 items-center rounded-full border border-brand px-3.5 text-[13px] font-bold text-brand transition-colors hover:bg-cream md:min-h-11 md:px-5 md:text-sm">
+              Sign Up
+            </SignupTrigger>
+          </AccountLink>
           <Link
             href="/bag"
 

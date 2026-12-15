@@ -12,7 +12,7 @@ once approved.
 | Frontend, backend and database all run on Cloudflare | Project owner |
 | Continuous deployment from the `develop` branch | Project owner |
 | No custom domain yet; the app is reached through a Cloudflare-provided address | Project owner |
-| Lowest possible cost, free tier preferred | Project owner |
+| Lowest possible cost, free tier preferred; Workers Paid ($5/month) approved 2026-12-15 | Project owner |
 | Read-heavy traffic (menu, restaurants, offers browsed far more than written) | Project owner |
 | Security controls across edge, app, data and pipeline | Project owner |
 | FastAPI backend, D1 database, Next.js 16 frontend | Current code (PR #2) |

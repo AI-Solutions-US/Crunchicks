@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BrandMark } from "./BrandMark";
 import { Icon } from "./Icon";
+import { AccountLink } from "@/src/features/account/components/AccountLink";
 import { SignupTrigger } from "@/src/features/signup/components/SignupTrigger";
 
 const primaryLinks = [
@@ -94,18 +95,24 @@ export function Sidebar() {
                 More chicken, less spending. Start earning rewards today!
               </p>
               <div className="mt-4 grid gap-2">
-                <SignupTrigger
-                  className="flex min-h-11 items-center justify-center rounded-full border border-brand bg-white text-sm font-bold text-brand"
-                  onBeforeOpen={() => setIsOpen(false)}
-                >
-                  Log In
-                </SignupTrigger>
-                <SignupTrigger
+                <AccountLink
                   className="flex min-h-11 items-center justify-center rounded-full bg-brand text-sm font-bold text-white"
-                  onBeforeOpen={() => setIsOpen(false)}
+                  onNavigate={() => setIsOpen(false)}
                 >
-                  Sign Up
-                </SignupTrigger>
+                  <SignupTrigger
+                    mode="login"
+                    className="flex min-h-11 items-center justify-center rounded-full border border-brand bg-white text-sm font-bold text-brand"
+                    onBeforeOpen={() => setIsOpen(false)}
+                  >
+                    Log In
+                  </SignupTrigger>
+                  <SignupTrigger
+                    className="flex min-h-11 items-center justify-center rounded-full bg-brand text-sm font-bold text-white"
+                    onBeforeOpen={() => setIsOpen(false)}
+                  >
+                    Sign Up
+                  </SignupTrigger>
+                </AccountLink>
               </div>
             </div>
 

@@ -30,7 +30,7 @@ export function BagContainer() {
         showToast("Added to your bag!");
       }}
       onCondiments={() => showToast("Condiments are not available in this preview.")}
-      onSignIn={openModal}
+      onSignIn={() => openModal("login")}
     />
   );
 }

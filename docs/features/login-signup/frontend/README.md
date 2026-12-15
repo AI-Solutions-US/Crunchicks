@@ -1,7 +1,11 @@
 ﻿# Login / Signup Frontend
 
-The current interactions and localStorage state described below are mock UI,
-not an authenticated session. Real identity/session integration and CMS
+With API data, the dialog shows a real form to log in or create an account, the
+header links to `/account`, and the session is an `HttpOnly` cookie
+(`src/features/account`). See [`../backend/accounts.md`](../backend/accounts.md).
+
+The interactions and localStorage state described below are the mock UI, not an
+authenticated session. Real identity/session integration and CMS
 authorization are in [`../backend/README.md`](../backend/README.md) and
 [`../../cms/backend/README.md`](../../cms/backend/README.md).
 

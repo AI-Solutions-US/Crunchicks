@@ -6,7 +6,7 @@ import time
 import pytest
 
 from app.features.staff import service as staff_service
-from app.features.staff.passwords import hash_password, verify_password
+from app.core.passwords import hash_password, verify_password
 from scripts.d1.sql import render_statement
 from scripts.d1.staff import build_upsert
 from tests.conftest import STAFF_PASSWORD

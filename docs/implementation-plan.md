@@ -117,7 +117,7 @@ Status labels:
 | Product details and customization | Product picker, options, quantity, validation, add-ons, add/edit bag line | Prior reference notes; local picker route verified | **FRONTEND ONLY — PARTIAL.** The demo supports configured mock products; catalog coverage, real prices, availability, and store-specific menu data are absent. |
 | Offers and promo codes | Offer cards, location callback, promo-code entry/feedback | Prior reference notes; local `/offers` verified | **FRONTEND ONLY — DONE** as a mock demo. No real coupon validation or redemption. |
 | Rewards | Rewards content, sign-up entry, points and reward information | Prior reference notes; local `/rewards` verified | **FRONTEND ONLY — PARTIAL.** Points/account state and rewards are simulated; no real identity, earning, or redemption. |
-| Sign-up / sign-in | Account entry UI and modal interactions | Prior reference notes | **FRONTEND ONLY — PARTIAL.** UI state is simulated; there is no real authentication or account service. |
+| Sign-up / sign-in | Account entry UI and modal interactions | Prior reference notes | **DONE** with API data for email and password, sessions, and profile. Email verification and password reset wait for a domain. |
 | Bag and cart | Add/edit/remove lines, quantities, fulfillment context, order summary | Prior reference notes; local `/bag` verified | **FRONTEND ONLY — PARTIAL.** Bag state and pre-checkout UI are local/mock. Cart lines have no store/restaurant ID, and the app has only one selected-store context. |
 | Ordering from multiple stores | Build an order containing items from more than one selected store | **USER-REPORTED; REFERENCE UNVERIFIED** because the configured site returned 403 | **NOT IMPLEMENTED.** The current cart cannot attribute or group items by store. |
 | Checkout, payment, and order placement | Submit an order and pay | Prior reference notes document disabled payment controls / unavailable totals; no successful purchase was verified | **NOT IMPLEMENTED.** The bag/checkout surfaces are previews; no order is submitted and no payment is processed. |
@@ -151,6 +151,27 @@ depend on the earlier domain boundaries.
 | **5. Orders, payment, and tracking** | Checkout/order placement; payment; order history/status; customer tracking; fulfillment integration | Implement checkout confirmation, secure provider handoff, order confirmation/history, and live status/error states. Replace the mock order timeline only when a real order/status contract is ready. | Approve payment and fulfillment providers, state machines, cancellation/refund, fees/taxes, and webhook rules. Implement idempotent order creation, provider-hosted/tokenized payment handoff, verified callbacks, reconciliation, authorized tracking, and status history. Never accept raw card data or trust browser redirects as payment confirmation. | Sandbox checkout is idempotent; webhook verification/replay handling and ownership checks pass; tracking reflects persisted order events; tests trigger no live external side effects. |
 | **6. Remaining customer and operational capabilities** | Support workflows; dynamic nutrition/gift-card data; recommendations; remaining reference-parity work | Complete documented supporting routes and accessible/responsive interaction gaps. Keep static content local only when it is approved and not operationally managed. Add personalized recommendations only if product requirements approve personalization. | Define contracts before adding dynamic support, gift-card, nutrition, recommendation, or notification integrations. Add authorization, privacy, retention, and audit requirements where applicable. | Each dynamic capability has an approved owner/provider and a tested contract; no placeholder is represented as a successful production action. |
 | **7. Release readiness** | Cross-platform quality, operations, security, recovery, deployment | Verify full customer and CMS journeys on desktop/mobile, API loading/error states, and accessibility; confirm production API origins and environment configuration. | Verify API/database/repository/end-to-end suites, indexes and migrations, authorization, observability, secret handling, backup/restore, recovery, and deployment topology. | Project owner approves unresolved provider/business rules; production-like release checks pass with sandbox/test services and documented operational ownership. |
+
+### Build order from 2026-12-15
+
+Project owner decisions: Workers Paid plan ($5/month), Stripe for payment,
+email and password for customers, pickup plus a courier service, and guests may
+order. Each step is one pull request into `develop`.
+
+| Step | Scope | Needs from the owner |
+|---|---|---|
+| 1. Customer accounts | Register, log in, profile | Done |
+| 2. Bag and pickup orders | Server-side prices and totals, guest and account orders, order history and tracking, staff order list with status changes | Sales tax rate per restaurant; opening hours; preparation time |
+| 3. Payment | Stripe hosted checkout, verified webhooks, refunds from the CMS | Stripe account and test keys |
+| 4. Courier delivery | Delivery address, quote, dispatch, courier status | Choice of service (for example DoorDash Drive or Uber Direct), its business account, and who pays the fee |
+| 5. Offers | Offers and promo codes, managed in the CMS, applied by the server | Which discounts exist and whether they combine |
+| 6. Rewards | Points ledger, earning on completed orders, redemption | Earning rate (the site currently says 10 points per $1) and reward list |
+| 7. CMS item editing | Edit single products, prices, availability, and restaurants | Confirmed `admin`/`editor` permissions |
+| 8. CMS images | Upload product and offer images to Cloudflare R2 | Image rights |
+| 9. Email and two-factor sign-in | Verification, password reset, receipts, 2FA for staff | A domain and an email provider |
+
+Online ordering stays switched off for customers until step 3, so nobody can
+place an order that is never paid for.
 
 ### Phase dependencies and decisions
 

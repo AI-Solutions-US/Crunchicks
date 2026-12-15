@@ -1,12 +1,11 @@
 from fastapi import APIRouter, Depends, Request, Response, status
 
 from app.api.errors import ErrorResponse
+from app.api.security import client_ip, reject_cross_site
 from app.features.staff.dependencies import (
     SESSION_COOKIE,
-    client_ip,
     current_staff,
     get_staff_service,
-    reject_cross_site,
 )
 from app.features.staff.models import StaffUser
 from app.features.staff.schemas import (

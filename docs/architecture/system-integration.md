@@ -96,9 +96,10 @@ Browser
 - Do not place session tokens or credentials in localStorage. Do not log them.
 - CMS routes and API operations require backend-enforced roles/permissions;
   hiding a UI control is not authorization.
-- Identity-provider choice, account recovery/verification flow, session
-  lifetime, and CMS roles are unresolved and must be documented before
-  implementation.
+- Customers and CMS staff have separate backend-managed accounts; see
+  [customer accounts](../features/login-signup/backend/accounts.md) and
+  [staff sign-in](../features/cms/backend/authentication.md). Account recovery
+  and verification are unresolved, and the CMS roles need owner confirmation.
 
 ## Orders and payments
 
@@ -178,10 +179,12 @@ Every integrated feature should verify:
 - Crunchicks authoritative menu and item-specific modifier data. The live
   reference was blocked by Cloudflare; see
   [`../features/menu/frontend/catalog-research.md`](../features/menu/frontend/catalog-research.md).
-- Identity provider and registration/verification/recovery policy.
-- Payment provider, provider-hosted UI, payment methods, refunds, and webhook
-  lifecycle.
-- Fulfillment/delivery providers, geocoding/maps, delivery eligibility, fees,
+- Email verification and recovery policy, once a domain exists. Customers sign in
+  with email and password (decided 2026-12-15).
+- Payment methods, refunds, and webhook lifecycle. Stripe with its hosted
+  checkout is the provider (decided 2026-12-15).
+- Which courier service delivers (pickup plus courier delivery is decided),
+  geocoding/maps, delivery eligibility, fees,
   taxes, and service hours.
 - Whether carts can contain items from multiple restaurants. This was
   user-reported but not verified on the reference.

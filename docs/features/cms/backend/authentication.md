@@ -2,8 +2,8 @@
 
 ## Scope
 
-Staff accounts for `/cms` only. Customer accounts are a separate, undecided
-topic; see [`../../login-signup/backend/README.md`](../../login-signup/backend/README.md).
+Staff accounts for `/cms` only. Customer accounts are separate; see
+[`../../login-signup/backend/accounts.md`](../../login-signup/backend/accounts.md).
 
 ## API
 

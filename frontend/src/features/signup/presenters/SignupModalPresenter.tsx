@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Button } from "@/src/components/ui/Button";
 import { Input } from "@/src/components/ui/Input";
 import { Icon } from "@/src/components/shared/Icon";
@@ -16,6 +16,8 @@ type Props = {
   onContinueGoogle: () => void;
   onShowEmailForm: () => void;
   onHideEmailForm: () => void;
+  /** API mode: the real account form, instead of the demo options. */
+  accountForm?: ReactNode;
 };
 
 export function SignupModalPresenter({
@@ -29,6 +31,7 @@ export function SignupModalPresenter({
   onContinueGoogle,
   onShowEmailForm,
   onHideEmailForm,
+  accountForm,
 }: Props) {
   useEffect(() => {
     if (!isModalOpen) return;
@@ -56,7 +59,7 @@ export function SignupModalPresenter({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md overflow-hidden rounded-xl bg-white shadow-2xl"
+        className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-xl bg-white shadow-2xl"
         role="dialog"
         aria-modal="true"
         aria-labelledby="sign-up-title"
@@ -79,7 +82,9 @@ export function SignupModalPresenter({
             Sign Up / Log In
           </h2>
 
-          {isEmailForm ? (
+          {accountForm ? (
+            accountForm
+          ) : isEmailForm ? (
             <form
               className="mt-6"
               onSubmit={(event) => {

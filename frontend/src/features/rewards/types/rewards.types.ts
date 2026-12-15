@@ -1,4 +1,9 @@
-export type RewardsAccount = { name: string; points: number; signedIn: boolean };
+export type RewardsAccount = {
+  name: string;
+  /** `null` while no points service exists (API mode). */
+  points: number | null;
+  signedIn: boolean;
+};
 
 export type RewardTier = {
   title: string;
