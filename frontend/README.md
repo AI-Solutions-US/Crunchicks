@@ -79,12 +79,21 @@ for the adapter and loading/error foundation.
 
 ## Deploying to Cloudflare
 
-The frontend runs as the Cloudflare Worker `crunchicks` through
-[`@opennextjs/cloudflare`](https://opennext.js.org/cloudflare). It is
-server-rendered, so it is not deployed as a static `dist`/`out` folder. It is
-configured by `wrangler.jsonc` and `open-next.config.ts`.
+Two Workers are deployed from this repository:
 
-Workers Builds settings (Worker `crunchicks` → Settings → Builds):
+| Worker | Source | Address |
+|---|---|---|
+| `crunchicks` | `frontend/`, through [`@opennextjs/cloudflare`](https://opennext.js.org/cloudflare) | Public (`workers.dev`) |
+| `crunchicks-api` | `backend/`, FastAPI as a Python Worker on D1 | None; reached through the `API` service binding |
+
+The browser only talks to `crunchicks`. Its route handler
+(`app/api/v1/[...path]/route.ts`) proxies `/api/v1/*` to the API.
+
+Only `crunchicks` is connected to Workers Builds. Its deploy command deploys
+everything in order: D1 migrations, demo data (only when the database is empty),
+the API, then the frontend.
+
+Settings (Worker `crunchicks` → Settings → Build):
 
 | Setting | Value |
 |---|---|
@@ -92,14 +101,18 @@ Workers Builds settings (Worker `crunchicks` → Settings → Builds):
 | Root directory | `frontend` |
 | Build command | `npm run cf:build` |
 | Deploy command | `npm run cf:deploy` |
-| Non-production branch deploy command | `npm run cf:upload` |
+| Preview (non-production branch) command | `npm run cf:upload` |
+| API token | Must also have **Account → D1 → Edit**; the token Cloudflare creates does not include it |
 
-- Use the `cf:*` scripts rather than a bare `wrangler deploy`; they also
-  publish the prerendered page cache.
+- Previews use the **live** API and database, and fail until `crunchicks-api`
+  has been deployed once from `develop`.
+- `cf:build` defaults to API data. Override it with the build variables
+  `NEXT_PUBLIC_DATA_SOURCE` and `NEXT_PUBLIC_API_BASE_URL`. They are inlined at
+  build time, so rebuild after changing them.
 - Wrangler needs Node.js 22.19 or newer. `.node-version` pins it for builds.
-- Set `NEXT_PUBLIC_*` values as **build** variables, because they are inlined
-  at build time. With none set, the site uses `mock` data.
-- Run `npm run cf:preview` to build and test locally in the Workers runtime.
+- `npm run cf:preview` runs this Worker locally. Start the API first (see
+  [`../backend/README.md`](../backend/README.md)); Wrangler connects them. The
+  `cf:*` scripts need a POSIX shell, so use WSL on Windows.
 
 Known limits: OpenNext does not fully support Next.js Cache Components
 (`cacheComponents` in `next.config.ts`) yet, so retest with `cf:preview` when

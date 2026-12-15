@@ -1,7 +1,7 @@
 """Cloudflare D1 database adapter.
 
 D1 is SQLite-based, so the application issues the same parameterized SQL in
-both supported modes:
+every supported mode:
 
 ``local``
     A SQLite file on disk. Used for local development, Compose, and tests. It
@@ -14,6 +14,13 @@ both supported modes:
     authenticated with an API token. This is how a FastAPI process running
     outside a Cloudflare Worker reaches the real D1 database.
 
+``binding``
+    The native D1 binding of a Cloudflare Python Worker. This is how the
+    deployed API reaches D1; it needs no API token. See ``worker/entry.py``.
+
+``sqlite3`` and ``httpx`` are imported by the modes that use them, because
+neither is needed (or necessarily available) inside a Worker.
+
 Feature repositories depend on :class:`D1Database` query methods. Services must
 not build SQL; they depend on feature-owned repository ports.
 """
@@ -25,13 +32,15 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 import logging
 from pathlib import Path
-import sqlite3
-from typing import Any, Protocol
-
-import httpx
+from typing import TYPE_CHECKING, Any, Protocol
 
 from app.core.config import Settings
 from app.db.errors import DatabaseUnavailableError
+
+if TYPE_CHECKING:
+    import sqlite3
+
+    import httpx
 
 logger = logging.getLogger(__name__)
 
@@ -68,6 +77,8 @@ class _SqliteBackend:
     async def open(self) -> None:
         if self._connection is not None:
             return
+        import sqlite3
+
         if str(self._path) != ":memory:":
             self._path.parent.mkdir(parents=True, exist_ok=True)
         connection = sqlite3.connect(
@@ -86,6 +97,8 @@ class _SqliteBackend:
         return self._connection
 
     async def query(self, statement: Statement) -> list[Row]:
+        import sqlite3
+
         connection = self._require()
 
         def run() -> list[Row]:
@@ -99,6 +112,8 @@ class _SqliteBackend:
                 raise DatabaseUnavailableError(str(exc)) from exc
 
     async def run_batch(self, statements: Sequence[Statement]) -> None:
+        import sqlite3
+
         connection = self._require()
 
         def run() -> None:
@@ -147,6 +162,8 @@ class _HttpBackend:
 
     async def open(self) -> None:
         if self._client is None:
+            import httpx
+
             self._client = httpx.AsyncClient(
                 timeout=self._timeout,
                 transport=self._transport,
@@ -156,6 +173,8 @@ class _HttpBackend:
     async def query(self, statement: Statement) -> list[Row]:
         if self._client is None:
             raise DatabaseUnavailableError("D1 database is not connected")
+        import httpx
+
         try:
             response = await self._client.post(
                 self._url,
@@ -204,6 +223,46 @@ class _HttpBackend:
             self._client = None
 
 
+class _BindingBackend:
+    """Native D1 binding backend for Cloudflare Python Workers.
+
+    ``binding`` is the D1 binding as wrapped by the Workers Python SDK, which
+    converts parameters (``None`` to ``null``) and result rows (to ``dict``).
+    """
+
+    def __init__(self, binding: Any) -> None:
+        self._binding = binding
+
+    async def open(self) -> None:
+        return None
+
+    def _prepare(self, statement: Statement) -> Any:
+        prepared = self._binding.prepare(statement.sql)
+        return prepared.bind(*statement.params) if statement.params else prepared
+
+    async def query(self, statement: Statement) -> list[Row]:
+        try:
+            result = await self._prepare(statement).all()
+        except Exception as exc:
+            raise DatabaseUnavailableError(f"D1 query failed: {exc}") from exc
+        return [dict(row) for row in result["results"] or []]
+
+    async def run_batch(self, statements: Sequence[Statement]) -> None:
+        """Run the statements as one atomic D1 batch."""
+
+        if not statements:
+            return
+        try:
+            await self._binding.batch(
+                [self._prepare(statement) for statement in statements]
+            )
+        except Exception as exc:
+            raise DatabaseUnavailableError(f"D1 batch failed: {exc}") from exc
+
+    async def close(self) -> None:
+        return None
+
+
 class D1Database:
     """Application database lifecycle plus parameterized D1 queries."""
 
@@ -238,6 +297,10 @@ class D1Database:
     def local(cls, path: Path | str) -> "D1Database":
         return cls(_SqliteBackend(Path(path)), mode="local")
 
+    @classmethod
+    def from_binding(cls, binding: Any) -> "D1Database":
+        return cls(_BindingBackend(binding), mode="binding")
+
     async def connect(self) -> None:
         await self._backend.open()
 
@@ -258,5 +321,5 @@ class D1Database:
         await self._backend.query(Statement(sql, params))
 
     async def run_batch(self, statements: Sequence[Statement]) -> None:
-        """Run statements in order; atomic in local mode."""
+        """Run statements in order; atomic in local and binding modes."""
         await self._backend.run_batch(statements)

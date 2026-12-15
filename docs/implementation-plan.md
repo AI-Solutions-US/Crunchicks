@@ -230,11 +230,10 @@ Open before the production gate (owner/client decisions, not code gaps):
   groups (for example "choice of dipping sauce" on tenders is not modeled).
 - Homepage published content has no backend contract. In API mode the
   homepage shows static, price-free content (CMS/content decision, Phase 3).
-- Geocoding/map provider, store-specific prices/availability, and the
-  production D1 access topology (HTTP API vs Worker) are undecided.
-- Remote D1 has not been migrated or seeded from this workstation (no
-  Cloudflare credentials). Use the wrangler commands in
-  [`../backend/README.md`](../backend/README.md).
+- Geocoding/map provider and store-specific prices/availability are undecided.
+  The API reaches D1 as a Cloudflare Python Worker through a native binding.
+- Remote D1 is migrated, and seeded when empty, by the Cloudflare deploy
+  (`scripts/deploy-cloudflare.sh`).
 
 ## Next planning work
 

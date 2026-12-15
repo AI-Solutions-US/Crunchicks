@@ -2,6 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   // Must match the Worker name in the Cloudflare dashboard (Workers Builds).
   "name": "crunchicks",
+  // The Cloudflare account that owns this project (an ID, not a secret). It
+  // stops a deploy from landing in another account you are logged in to.
+  "account_id": "366f7b5ba36c19c435ca064bab842a54",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
@@ -10,5 +13,8 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  // The API Worker (backend/wrangler.jsonc) has no public address. This binding
+  // is the only way to reach it, so it must be deployed before this Worker.
+  "services": [{ "binding": "API", "service": "crunchicks-api" }],
   "observability": { "enabled": true }
 }

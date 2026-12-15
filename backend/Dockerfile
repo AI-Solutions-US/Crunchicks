@@ -13,7 +13,7 @@ COPY app ./app
 COPY scripts ./scripts
 COPY migrations ./migrations
 
-RUN pip install --no-cache-dir . \
+RUN pip install --no-cache-dir ".[server]" \
     && mkdir -p /app/.data \
     && chown app:app /app/.data
 

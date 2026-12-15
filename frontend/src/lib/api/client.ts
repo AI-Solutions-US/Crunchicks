@@ -59,14 +59,20 @@ function buildRequestUrl(
     return url;
   }
 
-  if (typeof window === "undefined") {
-    throw new ApiError(
-      "A relative NEXT_PUBLIC_API_BASE_URL is only supported in the browser. Configure an absolute API origin for server-side reads.",
-      { code: "api_configuration_error" },
-    );
+  // A relative base URL means "same origin" in the browser. On the server there
+  // is no origin, so `sendRequest` hands the path to the server transport.
+  return typeof window === "undefined"
+    ? url
+    : new URL(url, window.location.origin).toString();
+}
+
+async function sendRequest(url: string, init: RequestInit): Promise<Response> {
+  if (typeof window === "undefined" && !isAbsoluteUrl(url)) {
+    const { fetchFromApi } = await import("./serverTransport");
+    return fetchFromApi(url, init);
   }
 
-  return new URL(url, window.location.origin).toString();
+  return fetch(url, init);
 }
 
 function statusToErrorCode(status: number): string {
@@ -170,7 +176,7 @@ export async function apiRequest<T>(
   }
 
   try {
-    const response = await fetch(url, {
+    const response = await sendRequest(url, {
       method: options.method ?? "GET",
       headers,
       body: hasBody ? JSON.stringify(options.body) : undefined,

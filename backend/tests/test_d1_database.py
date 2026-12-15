@@ -235,3 +235,64 @@ def test_local_file_is_created_with_parent_directory(tmp_path) -> None:
     _run(scenario())
     assert path.exists()
     sqlite3.connect(path).close()
+
+
+# --- Worker binding mode ---------------------------------------------------
+
+
+class _FakePrepared:
+    def __init__(self, binding: "_FakeBinding", sql: str) -> None:
+        self.binding, self.sql, self.params = binding, sql, ()
+
+    def bind(self, *params):
+        self.params = params
+        return self
+
+    async def all(self):
+        if self.binding.error:
+            raise RuntimeError(self.binding.error)
+        self.binding.queries.append((self.sql, self.params))
+        return {"results": self.binding.rows, "success": True}
+
+
+class _FakeBinding:
+    """Mimics a D1 binding as wrapped by the Workers Python SDK."""
+
+    def __init__(self, rows=None, error: str | None = None) -> None:
+        self.rows, self.error = rows or [], error
+        self.queries: list = []
+        self.batches: list = []
+
+    def prepare(self, sql: str) -> _FakePrepared:
+        return _FakePrepared(self, sql)
+
+    async def batch(self, statements) -> None:
+        if self.error:
+            raise RuntimeError(self.error)
+        self.batches.append([(s.sql, s.params) for s in statements])
+
+
+def test_binding_mode_queries_and_batches_atomically() -> None:
+    binding = _FakeBinding(rows=[{"id": "a", "value": None}])
+    database = D1Database.from_binding(binding)
+
+    async def scenario() -> None:
+        await database.connect()
+        await database.ping()
+        assert await database.fetch_one("SELECT ?", "x") == {"id": "a", "value": None}
+        await database.run_batch([Statement("A ?", (1,)), Statement("B")])
+        await database.run_batch([])
+        await database.close()
+
+    _run(scenario())
+    assert binding.queries == [("SELECT 1 AS ok", ()), ("SELECT ?", ("x",))]
+    # One batch call, because only a single D1 batch is atomic.
+    assert binding.batches == [[("A ?", (1,)), ("B", ())]]
+
+
+def test_binding_mode_maps_failures_to_database_unavailable() -> None:
+    database = D1Database.from_binding(_FakeBinding(error="D1_ERROR"))
+    with pytest.raises(DatabaseUnavailableError):
+        _run(database.ping())
+    with pytest.raises(DatabaseUnavailableError):
+        _run(database.run_batch([Statement("A")]))
