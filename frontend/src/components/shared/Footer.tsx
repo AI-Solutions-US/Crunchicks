@@ -18,7 +18,6 @@ const footerGroups = [
       { href: "/our-story", label: "Our Story" },
       { href: "/company", label: "Company" },
       { href: "/foundation", label: "Foundation" },
-      { href: "/franchise", label: "Franchise" },
     ],
   },
   {
@@ -27,7 +26,6 @@ const footerGroups = [
       { href: "/faq", label: "FAQs" },
       { href: "/support", label: "Support" },
       { href: "/nutritional-information", label: "Nutrition & Allergen" },
-      { href: "/accessibility-statement", label: "Accessibility" },
     ],
   },
   {
@@ -35,17 +33,15 @@ const footerGroups = [
     links: [
       { href: "/terms-of-service", label: "Terms of Service" },
       { href: "/privacy-policy", label: "Privacy Policy" },
-      { href: "/delivery-terms", label: "Delivery Terms" },
-      { href: "/sitemap", label: "Sitemap" },
     ],
   },
 ];
 
 const socialLinks = [
   { label: "Facebook", short: "f" },
-  { label: "Instagram", short: "â—Ž" },
-  { label: "YouTube", short: "â–¶" },
-  { label: "X", short: "ð•" },
+  { label: "Instagram", short: "◎" },
+  { label: "YouTube", short: "▶" },
+  { label: "X", short: "𝕏" },
 ];
 
 export function Footer() {
@@ -107,15 +103,9 @@ export function Footer() {
               <Link href="/privacy-policy" className="hover:text-brand">
                 Privacy Policy
               </Link>
-              <Link href="/accessibility-statement" className="hover:text-brand">
-                Accessibility
-              </Link>
-              <Link href="/sitemap" className="hover:text-brand">
-                Sitemap
-              </Link>
             </div>
             <p className="text-xs text-secondary">
-              Â© 2026 Crunchicks Restaurant Platform Reconstruction
+              © 2026 Crunchicks Restaurant Platform Reconstruction
             </p>
           </div>
           <p className="mt-5 max-w-5xl text-[11px] leading-5 text-secondary">

@@ -19,10 +19,9 @@ const utilityLinks = [
 
 const legalLinks = [
   { href: "/terms-of-service", label: "Legal Terms & Policies" },
-  { href: "/company", label: "Weâ€™re Hiring" },
+  { href: "/company", label: "We’re Hiring" },
   { href: "/nutritional-information", label: "Nutrition & Allergen" },
   { href: "/foundation", label: "Foundation" },
-  { href: "/franchise", label: "Open A Crunchicks" },
   { href: "/store-locator", label: "All Locations" },
 ];
 
