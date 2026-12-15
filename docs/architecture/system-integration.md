@@ -188,7 +188,8 @@ Every integrated feature should verify:
 - Rewards earning/redemption rules and account history.
 - CMS roles, approval/publishing workflow, and audit retention.
 - Hosting topology, API origins, domain names, secret management, and
-  production operations.
+  production operations. Proposed in the
+  [Cloudflare deployment plan](./cloudflare-deployment-plan.md).
 
 Agents must resolve these decisions with the project owner or authoritative
 business documentation; do not infer them from the Popeyes reference.
