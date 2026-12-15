@@ -27,7 +27,8 @@ The current frontend is a demo, not a production integration:
   Rewards, offers, payment, and delivery are not connected to real backend
   services.
 - With API data, `/cms` has staff sign-in, an order list, ordering settings
-  per restaurant, a read-only product view, and CSV import of restaurants, menu, and prices; see
+  per restaurant, a read-only product view, and CSV import of restaurants,
+  menu, and prices; see
   [`docs/features/cms/backend/`](./docs/features/cms/backend/). Its other
   sections are mock-only.
 - The FastAPI backend exists with Cloudflare D1 persistence, versioned SQL
