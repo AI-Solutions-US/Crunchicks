@@ -24,7 +24,7 @@
       // Wrangler commands accept this binding name as the DATABASE argument,
       // e.g. `npx wrangler d1 migrations apply crunchicks_binding --remote`.
       "binding": "crunchicks_binding",
-      "database_id": "f1889adb-430e-4828-9531-61cdb1fc7435",
+      "database_id": "261ec49b-95fd-416d-a4f6-7ab5f3d86d06",
       // Single schema source shared with `python -m scripts.d1.migrate`.
       "migrations_dir": "migrations"
     }

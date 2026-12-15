@@ -32,7 +32,7 @@ Anything not committed can be rebuilt from `migrations/` plus the seed.
 |---|---|---|
 | **Local file** `.data/d1-local.sqlite` | Daily development. Tests use throwaway copies. | `CRUNCHICKS_D1_MODE=local` (default) |
 | **Wrangler local** `.wrangler/` | Optional rehearsal on Cloudflare's real D1 engine before touching remote. No login needed. | `npx wrangler ... --local` |
-| **Remote D1** `f1889adb-430e-4828-9531-61cdb1fc7435` | The real database. Only receives changes already proven locally. | `npx wrangler ... --remote`, or `CRUNCHICKS_D1_MODE=remote` |
+| **Remote D1** `261ec49b-95fd-416d-a4f6-7ab5f3d86d06` | The real database. Only receives changes already proven locally. | `npx wrangler ... --remote`, or `CRUNCHICKS_D1_MODE=remote` |
 
 The local file is plain SQLite running the same SQL as D1, so behavior matches
 apart from production limits and network latency.
@@ -183,7 +183,7 @@ Run the API against remote D1 by setting this in `backend/.env`:
 ```dotenv
 CRUNCHICKS_D1_MODE=remote
 CRUNCHICKS_D1_ACCOUNT_ID=<your Cloudflare account ID>
-CRUNCHICKS_D1_DATABASE_ID=f1889adb-430e-4828-9531-61cdb1fc7435
+CRUNCHICKS_D1_DATABASE_ID=261ec49b-95fd-416d-a4f6-7ab5f3d86d06
 CRUNCHICKS_D1_API_TOKEN=<API token with D1 Edit permission>
 ```
 

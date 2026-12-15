@@ -24,7 +24,7 @@ parameterized SQL through one of two modes, selected by `CRUNCHICKS_D1_MODE`:
 | Mode | Backing store | Use |
 |---|---|---|
 | `local` (default) | SQLite file at `CRUNCHICKS_D1_LOCAL_PATH` (default `.data/d1-local.sqlite`), with `PRAGMA foreign_keys = ON` to match D1 | Development, Compose, and tests |
-| `remote` | Cloudflare D1 HTTP query API, `POST /accounts/{account}/d1/database/{database}/query` with a bearer API token | The real D1 database `f1889adb-430e-4828-9531-61cdb1fc7435` |
+| `remote` | Cloudflare D1 HTTP query API, `POST /accounts/{account}/d1/database/{database}/query` with a bearer API token | The real D1 database `261ec49b-95fd-416d-a4f6-7ab5f3d86d06` |
 
 Remote mode requires `CRUNCHICKS_D1_ACCOUNT_ID`, `CRUNCHICKS_D1_DATABASE_ID`,
 and `CRUNCHICKS_D1_API_TOKEN` (a token with D1 edit permission). Settings
