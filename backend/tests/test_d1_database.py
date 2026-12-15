@@ -61,9 +61,9 @@ def test_migrations_are_idempotent_and_tracked(tmp_path) -> None:
             await database.close()
 
     first, second, tracked = _run(scenario())
-    assert first == ["0001_phase1_catalog.sql"]
+    assert first == [migration.name for migration in load_migrations()]
     assert second == []
-    assert tracked == ["0001_phase1_catalog.sql"]
+    assert tracked == first
 
 
 def test_schema_rejects_invalid_money_and_json(tmp_path) -> None:

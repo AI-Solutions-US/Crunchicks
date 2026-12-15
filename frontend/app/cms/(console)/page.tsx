@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { Card } from "@/src/components/ui/Card";
+import { getDataSource } from "@/src/lib/api/dataSource";
 
 export default function CmsPage() {
-  const areas = [
+  const areas = getDataSource() === "api" ? [
+    ["Account", "Change your password.", "/cms/account"],
+  ] : [
     ["Products", "Manage menu item names, categories, and publishing state.", "/cms/products"],
     ["Combinations", "Configure bundle and combination relationships.", "/cms/combinations"],
     ["Pricing", "Review mock base prices and location overrides.", "/cms/pricing"],

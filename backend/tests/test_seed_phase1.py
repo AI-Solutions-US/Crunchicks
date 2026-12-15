@@ -8,6 +8,7 @@ import pytest
 
 from app.db.d1 import D1Database
 from app.db.errors import DatabaseUnavailableError
+from app.db.migrations import load_migrations
 from scripts.d1 import seed_phase1
 from scripts.d1.seed_phase1 import (
     DEFAULT_DRAFT,
@@ -180,7 +181,7 @@ def test_seed_writes_d1_and_is_idempotent(tmp_path) -> None:
     path = tmp_path / "d1.sqlite"
     payload = _seed()
 
-    assert _write(path, payload) == ["0001_phase1_catalog.sql"]
+    assert _write(path, payload) == [m.name for m in load_migrations()]
     expected = {
         "restaurants": 3,
         "catalog_releases": 1,

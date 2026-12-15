@@ -1,4 +1,5 @@
 import logging
+import sys
 
 from app.core.request_context import get_request_id
 
@@ -21,11 +22,16 @@ def configure_logging(level: str) -> None:
     if any(isinstance(handler, logging.StreamHandler) for handler in app_logger.handlers):
         return
 
-    handler = logging.StreamHandler()
-    handler.setFormatter(
-        logging.Formatter(
-            "%(asctime)s %(levelname)s [%(request_id)s] %(name)s: %(message)s"
-        )
+    formatter = logging.Formatter(
+        "%(asctime)s %(levelname)s [%(request_id)s] %(name)s: %(message)s"
     )
-    handler.addFilter(RequestIdFilter())
-    app_logger.addHandler(handler)
+    # Cloudflare records everything on stderr as an error, so only warnings and
+    # above go there.
+    routine = logging.StreamHandler(sys.stdout)
+    routine.addFilter(lambda record: record.levelno < logging.WARNING)
+    problems = logging.StreamHandler(sys.stderr)
+    problems.setLevel(logging.WARNING)
+    for handler in (routine, problems):
+        handler.setFormatter(formatter)
+        handler.addFilter(RequestIdFilter())
+        app_logger.addHandler(handler)

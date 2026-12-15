@@ -53,6 +53,13 @@ class Settings(BaseSettings):
         ),
     )
     cors_allow_credentials: bool = False
+    session_cookie_secure: bool = Field(
+        default=True,
+        description=(
+            "Send the CMS session cookie over HTTPS only. Browsers treat "
+            "http://localhost as secure, except Safari; disable it only there."
+        ),
+    )
     log_level: LogLevel = "INFO"
 
     @field_validator("cors_origins")

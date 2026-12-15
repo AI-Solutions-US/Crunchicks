@@ -2,9 +2,11 @@ from fastapi import APIRouter
 
 from app.features.menu.router import router as menu_router
 from app.features.restaurants.router import router as restaurants_router
+from app.features.staff.router import router as staff_router
 
 # Feature routers must mount below this versioned prefix. The canonical API
 # contract is published in the application OpenAPI document.
 api_router = APIRouter(prefix="/api/v1")
 api_router.include_router(restaurants_router)
 api_router.include_router(menu_router)
+api_router.include_router(staff_router)
