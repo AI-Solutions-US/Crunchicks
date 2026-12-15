@@ -6,6 +6,7 @@ import { CartProvider } from "@/src/features/cart";
 import { initialCartItems } from "@/src/features/cart/data/mockCart";
 import { getDataSource } from "@/src/lib/api/dataSource";
 import { SelectedLocationProvider } from "@/src/features/restaurants/hooks/useSelectedLocation";
+import { AccountProvider } from "@/src/features/account/hooks/useAccount";
 import { SignupModalProvider } from "@/src/features/signup/hooks/useSignupModal";
 
 
@@ -20,11 +21,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full">
         <SelectedLocationProvider>
           <ToastProvider>
-            <SignupModalProvider>
-              <CartProvider initialItems={getDataSource() === "mock" ? initialCartItems : []}>
-                <AppShell>{children}</AppShell>
-              </CartProvider>
-            </SignupModalProvider>
+            <AccountProvider>
+              <SignupModalProvider>
+                <CartProvider initialItems={getDataSource() === "mock" ? initialCartItems : []}>
+                  <AppShell>{children}</AppShell>
+                </CartProvider>
+              </SignupModalProvider>
+            </AccountProvider>
           </ToastProvider>
         </SelectedLocationProvider>
       </body>

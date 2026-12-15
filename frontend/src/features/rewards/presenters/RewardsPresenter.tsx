@@ -171,12 +171,14 @@ export function RewardsPresenter({
                 className="rewards-animate-cta mt-6 flex flex-wrap items-center gap-4"
                 style={{ animationDelay: "200ms" }}
               >
-                <div className="rounded-lg bg-white/15 px-5 py-3">
-                  <p className="text-3xl font-bold leading-none">{account.points}</p>
-                  <p className="mt-1 text-xs font-bold uppercase tracking-[0.1em] text-white/80">
-                    points
-                  </p>
-                </div>
+                {account.points === null ? null : (
+                  <div className="rounded-lg bg-white/15 px-5 py-3">
+                    <p className="text-3xl font-bold leading-none">{account.points}</p>
+                    <p className="mt-1 text-xs font-bold uppercase tracking-[0.1em] text-white/80">
+                      points
+                    </p>
+                  </div>
+                )}
                 <p className="text-sm text-white/90">
                   Welcome, <span className="font-bold">{account.name}</span>
                 </p>

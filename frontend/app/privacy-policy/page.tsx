@@ -5,10 +5,10 @@ export default function PrivacyPolicyPage() {
     <InformationalPage
       eyebrow="Legal"
       title="Privacy policy"
-      introduction="This placeholder page reserves the customer-facing privacy-policy route without collecting personal information."
+      introduction="This placeholder describes what the site stores today. It is not an approved privacy policy."
       sections={[
-        { title: "Information use", body: "The frontend reconstruction does not submit account, payment, or order data to an external service." },
-        { title: "Cookies and preferences", body: "Production cookie and privacy behavior should be described using approved legal content and consent requirements." },
+        { title: "Information use", body: "When you create an account we store your name, email address, optional phone number, and a protected form of your password. Orders and payments are not available yet." },
+        { title: "Cookies and preferences", body: "Logging in sets cookies that keep you logged in for up to 30 days. Approved legal content and consent requirements are still needed before launch." },
         { title: "Contact", body: "Approved privacy contact details should replace this preview content before production use." },
       ]}
     />

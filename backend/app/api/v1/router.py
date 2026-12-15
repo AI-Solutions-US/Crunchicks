@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 
 from app.features.catalog_import.router import router as catalog_import_router
+from app.features.customers.router import router as customers_router
 from app.features.menu.router import router as menu_router
 from app.features.restaurants.router import router as restaurants_router
 from app.features.staff.router import router as staff_router
@@ -12,3 +13,4 @@ api_router.include_router(restaurants_router)
 api_router.include_router(menu_router)
 api_router.include_router(staff_router)
 api_router.include_router(catalog_import_router)
+api_router.include_router(customers_router)

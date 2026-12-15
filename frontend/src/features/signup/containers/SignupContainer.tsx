@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { AccountAccessForm } from "@/src/features/account/components/AccountAccessForm";
+import { getDataSource } from "@/src/lib/api/dataSource";
 import { useSignupModal } from "../hooks/useSignupModal";
 import { SignupModalPresenter } from "../presenters/SignupModalPresenter";
 
@@ -20,6 +22,8 @@ export function SignupContainer() {
     handleContinueApple,
     handleGoogleSignIn,
     setIsEmailForm,
+    accessMode,
+    setAccessMode,
   } = useSignupModal();
 
   useEffect(() => {
@@ -68,6 +72,15 @@ export function SignupContainer() {
       onContinueGoogle={handleGoogleSignIn}
       onShowEmailForm={() => setIsEmailForm(true)}
       onHideEmailForm={() => setIsEmailForm(false)}
+      accountForm={
+        getDataSource() === "api" ? (
+          <AccountAccessForm
+            mode={accessMode}
+            onModeChange={setAccessMode}
+            onDone={handleClose}
+          />
+        ) : undefined
+      }
     />
   );
 }

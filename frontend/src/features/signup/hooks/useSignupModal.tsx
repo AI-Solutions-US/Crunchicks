@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useCallback, useEffect, useState } from "react";
+import type { AccountAccessMode } from "@/src/features/account/components/AccountAccessForm";
 import type {
   SignupAccount,
   SignupModalActions,
@@ -40,6 +41,7 @@ export function SignupModalProvider({ children }: { children: ReactNode }) {
   const [account, setAccount] = useState<SignupAccount>(
     stored?.account?.signedIn ? stored.account : DEFAULT_ACCOUNT,
   );
+  const [accessMode, setAccessMode] = useState<AccountAccessMode>("create");
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [isEmailForm, setIsEmailForm] = useState<boolean>(
     typeof stored?.isEmailForm === "boolean" ? stored.isEmailForm : false,
@@ -58,7 +60,10 @@ export function SignupModalProvider({ children }: { children: ReactNode }) {
     }
   }, [account, email, isEmailForm]);
 
-  const openModal = useCallback(() => setIsModalOpen(true), []);
+  const openModal = useCallback((mode?: AccountAccessMode) => {
+    if (mode) setAccessMode(mode);
+    setIsModalOpen(true);
+  }, []);
   const closeModal = useCallback(() => {
     setIsModalOpen(false);
     setIsEmailForm(false);
@@ -95,6 +100,8 @@ export function SignupModalProvider({ children }: { children: ReactNode }) {
   const value = useMemo(
     () => ({
       account,
+      accessMode,
+      setAccessMode,
       isModalOpen,
       isEmailForm,
       email,
@@ -109,6 +116,7 @@ export function SignupModalProvider({ children }: { children: ReactNode }) {
       handleSignUp,
     }),
     [
+      accessMode,
       account,
       closeModal,
       email,

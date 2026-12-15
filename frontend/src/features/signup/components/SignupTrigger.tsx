@@ -1,14 +1,16 @@
 ﻿"use client";
 
+import type { AccountAccessMode } from "@/src/features/account/components/AccountAccessForm";
 import { useSignupModal } from "@/src/features/signup/hooks/useSignupModal";
 
 type Props = {
+  mode?: AccountAccessMode;
   className?: string;
   children: React.ReactNode;
   onBeforeOpen?: () => void;
 };
 
-export function SignupTrigger({ className, children, onBeforeOpen }: Props) {
+export function SignupTrigger({ mode = "create", className, children, onBeforeOpen }: Props) {
   const { openModal } = useSignupModal();
 
   return (
@@ -17,7 +19,7 @@ export function SignupTrigger({ className, children, onBeforeOpen }: Props) {
       className={className}
       onClick={() => {
         onBeforeOpen?.();
-        openModal();
+        openModal(mode);
         if (window.location.pathname !== "/signup") {
           window.history.pushState({ signupModal: true }, "", "/signup");
         }

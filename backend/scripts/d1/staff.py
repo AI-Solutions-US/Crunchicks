@@ -26,7 +26,7 @@ import uuid
 
 from app.core.config import Settings
 from app.db.d1 import D1Database, Statement
-from app.features.staff.passwords import MAX_LENGTH, MIN_LENGTH, hash_password
+from app.core.passwords import MAX_LENGTH, MIN_LENGTH, hash_password
 from scripts.d1.sql import render_statement
 
 
