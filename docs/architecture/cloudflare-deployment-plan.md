@@ -235,9 +235,12 @@ as a domain exists.
   coupon validation and checkout endpoints.
 - **Turnstile** (free) on signup, login, password reset, coupon apply and
   checkout once those exist.
-- **Security headers** from Next.js: `Content-Security-Policy`,
-  `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`,
-  `frame-ancestors 'none'`.
+- **Security headers** are set in `frontend/next.config.ts`:
+  `Content-Security-Policy` (including `frame-ancestors 'none'`),
+  `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and
+  `Strict-Transport-Security`. The policy does not restrict scripts yet.
+  `workers.dev` addresses also send `X-Robots-Tag: noindex`, so the demo stays
+  out of search engines; a real domain does not.
 - **Server-side authority:** prices, totals, coupon validity and reward
   balances are computed in the API, never trusted from the browser (already a
   project rule in `AGENTS.md`).
