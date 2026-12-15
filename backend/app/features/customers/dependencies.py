@@ -3,6 +3,7 @@ from __future__ import annotations
 from fastapi import Depends, Request
 
 from app.api.security import reject_cross_site
+from app.core.auth import NotSignedInError
 from app.db.dependencies import get_d1_database
 from app.features.customers.models import Customer
 from app.features.customers.ports import CustomerRepository
@@ -33,3 +34,16 @@ async def current_customer(
 
     reject_cross_site(request)
     return await service.authenticate(request.cookies.get(SESSION_COOKIE))
+
+
+async def optional_customer(
+    request: Request,
+    service: CustomerService = Depends(get_customer_service),
+) -> Customer | None:
+    """The signed-in customer, or None for a guest."""
+
+    reject_cross_site(request)
+    try:
+        return await service.authenticate(request.cookies.get(SESSION_COOKIE))
+    except NotSignedInError:
+        return None

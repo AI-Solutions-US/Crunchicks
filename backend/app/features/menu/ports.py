@@ -28,8 +28,17 @@ class MenuRepository(Protocol):
         product_id: str,
     ) -> ProductRecord | None: ...
 
+    async def get_products(
+        self,
+        release_id: str,
+        product_ids: list[str],
+    ) -> list[ProductRecord]: ...
+
     async def list_entries(
         self,
         restaurant_id: str,
         release_id: str,
-    ) -> list[MenuEntryRecord]: ...
+        product_ids: list[str] | None = None,
+    ) -> list[MenuEntryRecord]:
+        """Prices of the whole menu, or of `product_ids` only."""
+        ...

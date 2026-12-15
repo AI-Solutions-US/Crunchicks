@@ -207,6 +207,7 @@ export function mapApiProductCustomization(
         price: moneyToDisplayNumber(variant.price) ?? summary.price,
         available: true,
       },
+      variantId: variant.id,
       groups: mapApiModifierGroups(variant.modifierGroups),
       defaultSelections: defaultSelections(variant.modifierGroups),
     };

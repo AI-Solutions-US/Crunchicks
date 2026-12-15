@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from app.db.d1 import D1Database, Row
+from app.db.d1 import D1Database, Row, SqlValue
 from app.features.menu.models import (
     ActiveCatalogRecord,
     MenuEntryRecord,
@@ -77,17 +77,34 @@ class D1MenuRepository:
         )
         return _to_product(row) if row is not None else None
 
+    async def get_products(
+        self,
+        release_id: str,
+        product_ids: list[str],
+    ) -> list[ProductRecord]:
+        rows = await self._database.fetch_all(
+            "SELECT * FROM catalog_products WHERE release_id = ? AND status = 'active' "
+            "AND product_id IN (SELECT value FROM json_each(?))",
+            release_id,
+            json.dumps(product_ids),
+        )
+        return [_to_product(row) for row in rows]
+
     async def list_entries(
         self,
         restaurant_id: str,
         release_id: str,
+        product_ids: list[str] | None = None,
     ) -> list[MenuEntryRecord]:
-        rows = await self._database.fetch_all(
+        sql = (
             "SELECT * FROM restaurant_menu_entries "
-            "WHERE restaurant_id = ? AND release_id = ?",
-            restaurant_id,
-            release_id,
+            "WHERE restaurant_id = ? AND release_id = ?"
         )
+        params: list[SqlValue] = [restaurant_id, release_id]
+        if product_ids is not None:
+            sql += " AND product_id IN (SELECT value FROM json_each(?))"
+            params.append(json.dumps(product_ids))
+        rows = await self._database.fetch_all(sql, *params)
         return [_to_entry(row) for row in rows]
 
 

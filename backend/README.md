@@ -46,6 +46,7 @@ Configuration is loaded from environment variables prefixed with
 | `CRUNCHICKS_D1_DATABASE_ID` | — | D1 database UUID, matching `wrangler.jsonc` (remote mode). |
 | `CRUNCHICKS_D1_API_TOKEN` | — | API token with D1 edit permission (remote mode). Secret. |
 | `CRUNCHICKS_D1_TIMEOUT_SECONDS` | `10` | HTTP timeout for remote mode. |
+| `CRUNCHICKS_ORDERING_ENABLED` | `false` | Master switch for placing orders; keep it off until payment exists. |
 | `CRUNCHICKS_CORS_ORIGINS` | `[]` | JSON array of explicit trusted browser origins. |
 | `CRUNCHICKS_CORS_ALLOW_CREDENTIALS` | `false` | Whether cross-origin credentials are allowed. |
 | `CRUNCHICKS_LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR`, or `CRITICAL`. |

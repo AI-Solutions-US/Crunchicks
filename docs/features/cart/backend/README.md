@@ -2,8 +2,10 @@
 
 ## Status
 
-Target backend contract; cart persistence and APIs do not exist. The current
-frontend cart is in-memory demo state.
+The bag is kept in the browser and priced by the backend; see
+[`../../checkout/backend/orders.md`](../../checkout/backend/orders.md). A bag
+stored on the server, as described below, is not implemented and not needed for
+pickup orders.
 
 ## Responsibilities
 

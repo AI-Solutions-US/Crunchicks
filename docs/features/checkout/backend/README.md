@@ -2,8 +2,7 @@
 
 ## Status
 
-Order placement and payment orchestration are target features. There is no
-backend checkout or payment implementation. Provider and business decisions
+Pickup orders are implemented; see [`orders.md`](./orders.md). Payment is not. Provider and business decisions
 remain open; do not connect live payment or fulfillment services until approved
 and configured.
 

@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+from dataclasses import dataclass, field
 import logging
 from datetime import datetime, timezone
+from decimal import Decimal
 
 from app.core.errors import ApplicationError
 from app.features.menu.models import (
@@ -33,6 +35,18 @@ from app.features.menu.schemas import (
 from app.features.restaurants.service import RestaurantNotFoundError
 
 logger = logging.getLogger(__name__)
+
+
+@dataclass(frozen=True)
+class PricedConfiguration:
+    """A configured product; `unit_price` is None when there are issues."""
+
+    product_name: str | None = None
+    variant_name: str | None = None
+    options: list[str] = field(default_factory=list)
+    unit_price: Decimal | None = None
+    currency: str = "USD"
+    issues: list[ConfigurationIssue] = field(default_factory=list)
 
 
 class MenuProductNotFoundError(ApplicationError):
@@ -195,6 +209,90 @@ class MenuService:
             valid=not issues,
             issues=issues,
         )
+
+
+    async def price_configurations(
+        self,
+        restaurant_id: str,
+        configurations: list[tuple[str, ConfigurationCheckRequest]],
+    ) -> list[PricedConfiguration]:
+        """Validate and price (product ID, configuration) pairs, in order.
+
+        The unit price is the restaurant's variant price plus each selected
+        option's adjustment times its quantity.
+        """
+
+        product_ids = sorted({product_id for product_id, _ in configurations})
+        products: dict[str, ProductRecord] = {}
+        entry_map: dict[tuple[str, str], MenuEntryRecord] = {}
+        active_catalog = await self._repository.get_active_catalog(restaurant_id)
+        release = (
+            await self._repository.get_release(active_catalog.active_release_id)
+            if active_catalog is not None
+            else None
+        )
+        if release is not None and release.status == "published":
+            products = {
+                product.product_id: product
+                for product in await self._repository.get_products(
+                    release.id, product_ids
+                )
+            }
+            entry_map = _entry_map(
+                await self._repository.list_entries(
+                    restaurant_id, release.id, product_ids
+                )
+            )
+        now = datetime.now(timezone.utc)
+        return [
+            _price_configuration(products.get(product_id), entry_map, request, now)
+            for product_id, request in configurations
+        ]
+
+
+def _price_configuration(
+    product: ProductRecord | None,
+    entry_map: dict[tuple[str, str], MenuEntryRecord],
+    request: ConfigurationCheckRequest,
+    now: datetime,
+) -> PricedConfiguration:
+    if product is None:
+        return PricedConfiguration(
+            issues=[
+                ConfigurationIssue(
+                    code="product_not_found",
+                    message="This item is not on this restaurant's menu.",
+                )
+            ]
+        )
+    issues = _configuration_issues(product, entry_map, request, now)
+    if issues:
+        return PricedConfiguration(product_name=product.name, issues=issues)
+
+    variants = [v for v in product.variants if v.status == "active"]
+    variant = next(v for v in variants if v.variant_id == request.variant_id)
+    entry = entry_map[(product.product_id, variant.variant_id)]
+    unit_price = entry.price.amount
+    options: list[str] = []
+    chosen = {(s.group_id, s.option_id): s.quantity for s in request.selections}
+    for group in sorted(variant.modifier_groups, key=lambda g: g.display_order):
+        for option in sorted(group.options, key=lambda o: o.display_order):
+            quantity = chosen.get((group.group_id, option.option_id))
+            if quantity is None:
+                continue
+            if option.price_adjustment is not None:
+                unit_price += option.price_adjustment.amount * quantity
+            options.append(
+                f"{option.name} x{quantity}" if quantity > 1 else option.name
+            )
+    return PricedConfiguration(
+        product_name=product.name,
+        # A single variant is an implementation detail such as "Regular".
+        variant_name=variant.name if len(variants) > 1 else None,
+        options=options,
+        unit_price=unit_price,
+        currency=entry.price.currency,
+    )
 
 
 def _configuration_issues(

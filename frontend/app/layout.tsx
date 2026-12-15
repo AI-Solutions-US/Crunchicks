@@ -23,7 +23,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <ToastProvider>
             <AccountProvider>
               <SignupModalProvider>
-                <CartProvider initialItems={getDataSource() === "mock" ? initialCartItems : []}>
+                <CartProvider
+                  initialItems={getDataSource() === "mock" ? initialCartItems : []}
+                  persist={getDataSource() === "api"}
+                >
                   <AppShell>{children}</AppShell>
                 </CartProvider>
               </SignupModalProvider>

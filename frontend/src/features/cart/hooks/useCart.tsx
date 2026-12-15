@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { loadSavedItems, saveItems } from "../services/savedCart";
 import type { CartItem, CartTotals, FulfillmentMode } from "../types/cart.types";
 
 const taxRate = 0.08;
@@ -27,8 +28,24 @@ function createLineId(item: AddItemInput) {
   return `cart-${item.menuItemId}-${Math.abs(hash).toString(36)}`;
 }
 
-export function useCart(initialItems: CartItem[]) {
+export function useCart(initialItems: CartItem[], persist = false) {
   const [items, setItems] = useState(initialItems);
+  const [isLoaded, setIsLoaded] = useState(!persist);
+
+  // Saved items are read after the first render, which must match the server's.
+  useEffect(() => {
+    if (!persist) return;
+    const frame = requestAnimationFrame(() => {
+      setItems((current) => [...loadSavedItems(), ...current]);
+      setIsLoaded(true);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [persist]);
+
+  useEffect(() => {
+    if (persist && isLoaded) saveItems(items);
+  }, [persist, isLoaded, items]);
+
   const [fulfillmentMode, setFulfillmentMode] =
     useState<FulfillmentMode>("pickup");
 
@@ -83,6 +100,7 @@ export function useCart(initialItems: CartItem[]) {
           customizationLines: input.customizationLines,
           selections: input.selections,
           addOns: input.addOns,
+          configuration: input.configuration,
           id,
           quantity,
         },
@@ -102,8 +120,14 @@ export function useCart(initialItems: CartItem[]) {
     setItems((currentItems) => currentItems.filter((item) => item.id !== itemId));
   }
 
+  function clear() {
+    setItems([]);
+  }
+
   return {
     addItem,
+    clear,
+    isLoaded,
     items,
     fulfillmentMode,
     removeItem,
@@ -119,12 +143,15 @@ const CartContext = createContext<CartState | null>(null);
 
 export function CartProvider({
   initialItems,
+  persist,
   children,
 }: {
   initialItems: CartItem[];
+  /** Keep the bag in this browser between visits. */
+  persist?: boolean;
   children: ReactNode;
 }) {
-  const cart = useCart(initialItems);
+  const cart = useCart(initialItems, persist);
   return <CartContext.Provider value={cart}>{children}</CartContext.Provider>;
 }
 

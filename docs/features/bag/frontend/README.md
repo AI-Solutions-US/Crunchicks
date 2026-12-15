@@ -7,7 +7,11 @@ with pickup details, customized line items, recommended add-ons, optional
 signup, disabled payment choices, and a totals error state. `/cart` now redirects
 to `/bag`. The sections below remain the observed reference contract.
 
-This describes the current frontend demo only. Target cart persistence,
+With API data, `/bag` is `src/features/orders/components/BagCheckout.tsx`: real
+totals, pickup times, and order placement; see
+[`../../checkout/backend/orders.md`](../../checkout/backend/orders.md).
+
+The rest describes the mock demo. Target cart persistence,
 checkout, order placement, payment, and account integration are documented in
 [`../../cart/backend/README.md`](../../cart/backend/README.md),
 [`../../checkout/backend/README.md`](../../checkout/backend/README.md), and

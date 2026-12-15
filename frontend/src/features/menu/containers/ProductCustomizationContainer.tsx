@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useToast } from "@/src/components/shared/ToastProvider";
 import { useSharedCart } from "@/src/features/cart/hooks/useCart";
+import { toCartConfiguration } from "../services/cartConfiguration";
 import { useProductCustomization } from "../hooks/useProductCustomization";
 import { ProductCustomizationPresenter } from "../components/ProductCustomizationPresenter";
 import type {
@@ -70,6 +71,10 @@ export function ProductCustomizationContainer({
       customizationLines: customizationState.selectedLabels,
       selections: customizationState.draft.selections,
       addOns: customizationState.draft.addOns,
+      configuration: toCartConfiguration(
+        customizationState.resolvedCustomization,
+        customizationState.draft,
+      ),
     };
 
     if (mode === "edit" && cartLineId) {

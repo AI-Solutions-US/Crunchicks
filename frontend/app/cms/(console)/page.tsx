@@ -4,6 +4,8 @@ import { getDataSource } from "@/src/lib/api/dataSource";
 
 export default function CmsPage() {
   const areas = getDataSource() === "api" ? [
+    ["Orders", "See open orders and move them along.", "/cms/orders"],
+    ["Restaurants", "Set sales tax, preparation time, and pickup hours.", "/cms/restaurants"],
     ["Products", "See the menu and prices each restaurant shows.", "/cms/products"],
     ["Import", "Replace restaurants, menu, and prices from CSV files.", "/cms/import"],
     ["Account", "Change your password.", "/cms/account"],

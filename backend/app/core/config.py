@@ -60,6 +60,13 @@ class Settings(BaseSettings):
             "http://localhost as secure, except Safari; disable it only there."
         ),
     )
+    ordering_enabled: bool = Field(
+        default=False,
+        description=(
+            "Master switch for placing orders. Keep it off wherever real "
+            "customers can reach the site until online payment exists."
+        ),
+    )
     log_level: LogLevel = "INFO"
 
     @field_validator("cors_origins")

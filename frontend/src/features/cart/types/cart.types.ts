@@ -1,5 +1,12 @@
 export type FulfillmentMode = "pickup" | "delivery";
 
+/** What the backend needs to validate and price a line. */
+export type CartConfiguration = {
+  productId: string;
+  variantId: string;
+  selections: { groupId: string; optionId: string; quantity: number }[];
+};
+
 export type CartItem = {
   id: string;
   menuItemId: string;
@@ -11,6 +18,8 @@ export type CartItem = {
   customizationLines?: string[];
   selections?: Record<string, string[]>;
   addOns?: Record<string, number>;
+  /** Set in API mode. `unitPrice` is then only a preview. */
+  configuration?: CartConfiguration;
 };
 
 export type CartTotals = {
