@@ -36,6 +36,8 @@ export type RecommendedAddOn = ModifierOption & {
 
 export type ProductCustomization = {
   product: MenuItem;
+  /** API mode: the only variant, when there is no variant to choose. */
+  variantId?: string;
   /** Empty when nutrition data is unavailable (API mode). */
   caloriesLabel: string;
   groups: ModifierGroup[];

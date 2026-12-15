@@ -18,6 +18,8 @@ const demoLinks: NavLink[] = [
 
 const links: NavLink[] = [
   { href: "/cms", label: "Overview" },
+  { href: "/cms/orders", label: "Orders" },
+  { href: "/cms/restaurants", label: "Restaurants" },
   { href: "/cms/products", label: "Products" },
   { href: "/cms/import", label: "Import" },
   { href: "/cms/account", label: "Account" },

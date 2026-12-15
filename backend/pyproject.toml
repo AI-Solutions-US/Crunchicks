@@ -12,6 +12,8 @@ requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115,<1",
     "pydantic-settings>=2.6,<3",
+    # Restaurant opening hours; the Worker has no system time zone data.
+    "tzdata>=2025.1",
 ]
 
 [project.optional-dependencies]

@@ -5,6 +5,7 @@ import { useToast } from "@/src/components/shared/ToastProvider";
 import { Button } from "@/src/components/ui/Button";
 import { Card } from "@/src/components/ui/Card";
 import { LoadingState } from "@/src/components/ui/LoadingState";
+import { OrderHistory } from "@/src/features/orders/components/OrderHistory";
 import { useSignupModal } from "@/src/features/signup/hooks/useSignupModal";
 import { isApiError } from "@/src/lib/api/errors";
 import { accountErrorText, MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "../accountRules";
@@ -127,6 +128,7 @@ export function AccountPanel() {
 
   return (
     <div className="space-y-6">
+      <OrderHistory key={customer.id} />
       <Card className="p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>

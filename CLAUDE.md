@@ -18,13 +18,17 @@ The current frontend is a demo, not a production integration:
   product detail, and the customizer read the backend (Phase 1, demo catalog);
   see [`frontend/README.md`](./frontend/README.md) and the Phase 1 status in
   [`docs/implementation-plan.md`](./docs/implementation-plan.md).
-- Delivery selection does not complete an order. Cart state is local and cart
-  lines do not currently store a restaurant ID.
-- With API data, customers can register, log in, and edit their profile. Rewards,
-  checkout, payment, order placement, and tracking are not connected to real
-  backend services.
-- With API data, `/cms` has staff sign-in, a read-only product view, and CSV
-  import of restaurants, menu, and prices; see
+- Delivery selection does not complete an order. The bag lives in the browser
+  and follows the selected restaurant.
+- With API data, customers can register, log in, edit their profile, and
+  place and track pickup orders. Placing orders is switched off until payment
+  exists; see
+  [`docs/features/checkout/backend/orders.md`](./docs/features/checkout/backend/orders.md).
+  Rewards, offers, payment, and delivery are not connected to real backend
+  services.
+- With API data, `/cms` has staff sign-in, an order list, ordering settings
+  per restaurant, a read-only product view, and CSV import of restaurants,
+  menu, and prices; see
   [`docs/features/cms/backend/`](./docs/features/cms/backend/). Its other
   sections are mock-only.
 - The FastAPI backend exists with Cloudflare D1 persistence, versioned SQL
@@ -33,9 +37,8 @@ The current frontend is a demo, not a production integration:
   [D1 persistence README](./docs/features/foundation/backend/database/README.md).
 - The backend catalog is a demo seed transcribed from client menu images; it is
   not client-approved.
-- Cart persistence, checkout, payment, orders,
-  rewards, tracking, and editing single CMS items are not yet implemented in
-  the backend.
+- Payment, delivery, offers, rewards, and editing single CMS items are not yet
+  implemented in the backend.
 
 These are current-state facts, not project exclusions. Full backend integration
 for authentication, authorization, catalog and pricing, cart, order placement,

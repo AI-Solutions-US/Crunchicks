@@ -29,5 +29,9 @@
       "migrations_dir": "migrations"
     }
   ],
+  "vars": {
+    // Master switch for placing orders. Keep "false" until online payment works.
+    "CRUNCHICKS_ORDERING_ENABLED": "false"
+  },
   "observability": { "enabled": true }
 }

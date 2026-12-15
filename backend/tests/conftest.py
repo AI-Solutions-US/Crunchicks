@@ -56,8 +56,10 @@ def make_client(d1: LocalD1):
 
     clients: list[TestClient] = []
 
-    def build() -> TestClient:
-        settings = Settings(_env_file=None, d1_mode="local", d1_local_path=d1.path)
+    def build(**overrides) -> TestClient:
+        settings = Settings(
+            _env_file=None, d1_mode="local", d1_local_path=d1.path, **overrides
+        )
         # https, because the session cookie is Secure.
         client = TestClient(create_app(settings=settings), base_url="https://testserver")
         client.__enter__()

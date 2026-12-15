@@ -118,11 +118,11 @@ Status labels:
 | Offers and promo codes | Offer cards, location callback, promo-code entry/feedback | Prior reference notes; local `/offers` verified | **FRONTEND ONLY — DONE** as a mock demo. No real coupon validation or redemption. |
 | Rewards | Rewards content, sign-up entry, points and reward information | Prior reference notes; local `/rewards` verified | **FRONTEND ONLY — PARTIAL.** Points/account state and rewards are simulated; no real identity, earning, or redemption. |
 | Sign-up / sign-in | Account entry UI and modal interactions | Prior reference notes | **DONE** with API data for email and password, sessions, and profile. Email verification and password reset wait for a domain. |
-| Bag and cart | Add/edit/remove lines, quantities, fulfillment context, order summary | Prior reference notes; local `/bag` verified | **FRONTEND ONLY — PARTIAL.** Bag state and pre-checkout UI are local/mock. Cart lines have no store/restaurant ID, and the app has only one selected-store context. |
+| Bag and cart | Add/edit/remove lines, quantities, fulfillment context, order summary | Prior reference notes; local `/bag` verified | **DONE** with API data for pickup: the bag is kept in the browser and priced by the backend. |
 | Ordering from multiple stores | Build an order containing items from more than one selected store | **USER-REPORTED; REFERENCE UNVERIFIED** because the configured site returned 403 | **NOT IMPLEMENTED.** The current cart cannot attribute or group items by store. |
-| Checkout, payment, and order placement | Submit an order and pay | Prior reference notes document disabled payment controls / unavailable totals; no successful purchase was verified | **NOT IMPLEMENTED.** The bag/checkout surfaces are previews; no order is submitted and no payment is processed. |
+| Checkout, payment, and order placement | Submit an order and pay | Prior reference notes document disabled payment controls / unavailable totals; no successful purchase was verified | **PARTIAL.** Pickup orders work but stay switched off until payment exists. |
 | Delivery ordering | Choose delivery and complete a delivery order | Prior notes document a delivery selection surface; successful delivery checkout was not verified | **FRONTEND ONLY — PARTIAL.** A delivery mode control is present, but address validation, eligibility, fees, and order submission are not backed by services. |
-| Order tracking | View status/timeline for a submitted order | No public reference flow confirmed in the current evidence | **FRONTEND ONLY — PARTIAL.** A mock order timeline exists, but it is not connected to a placed order or fulfillment service. |
+| Order tracking | View status/timeline for a submitted order | No public reference flow confirmed in the current evidence | **DONE** with API data: live status page and order history. |
 | Supporting customer pages | FAQs, support, company, gift cards, foundation, nutrition, and legal pages | Routes/links in prior reference notes | **FRONTEND ONLY — PARTIAL.** Route coverage exists, but some pages remain simplified or stub content. |
 | Restaurant/operations CMS | Manage menu and merchandising data | Not established as a public reference feature | **PARTIAL.** Staff sign-in, `admin`/`editor` roles, a read-only product view, and CSV import of restaurants, menu, and prices work with the backend. Combinations, pricing, images, and promotions are mock views. |
 | Administrative CMS | Administrative management and permissions | Not established as a public reference feature | **NOT IMPLEMENTED** as a distinct admin workflow. |
@@ -161,7 +161,7 @@ order. Each step is one pull request into `develop`.
 | Step | Scope | Needs from the owner |
 |---|---|---|
 | 1. Customer accounts | Register, log in, profile | Done |
-| 2. Bag and pickup orders | Server-side prices and totals, guest and account orders, order history and tracking, staff order list with status changes | Sales tax rate per restaurant; opening hours; preparation time |
+| 2. Bag and pickup orders | Server-side prices and totals, guest and account orders, order history and tracking, staff order list with status changes | Done; enter each restaurant's sales tax, hours, and preparation time in the CMS |
 | 3. Payment | Stripe hosted checkout, verified webhooks, refunds from the CMS | Stripe account and test keys |
 | 4. Courier delivery | Delivery address, quote, dispatch, courier status | Choice of service (for example DoorDash Drive or Uber Direct), its business account, and who pays the fee |
 | 5. Offers | Offers and promo codes, managed in the CMS, applied by the server | Which discounts exist and whether they combine |

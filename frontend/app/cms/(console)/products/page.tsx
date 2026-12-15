@@ -1,23 +1,16 @@
 import { Suspense } from "react";
 import { LoadingState } from "@/src/components/ui/LoadingState";
 import { CmsCatalog } from "@/src/features/cms/components/CmsCatalog";
+import { readRestaurantSelection, type CmsSearchParams } from "@/src/features/cms/components/RestaurantPicker";
 import { getDataSource } from "@/src/lib/api/dataSource";
 import { CmsTable } from "@/src/features/cms/components/CmsTable";
 import { getCmsProducts } from "@/src/features/cms/services/cmsService";
 
-type SearchParams = Promise<Record<string, string | string[] | undefined>>;
-
-async function LiveProducts({ searchParams }: { searchParams: SearchParams }) {
-  const { q, restaurant } = await searchParams;
-  return (
-    <CmsCatalog
-      query={typeof q === "string" ? q.slice(0, 120) : undefined}
-      restaurantId={typeof restaurant === "string" && restaurant ? restaurant : undefined}
-    />
-  );
+async function LiveProducts({ searchParams }: { searchParams: CmsSearchParams }) {
+  return <CmsCatalog {...await readRestaurantSelection(searchParams)} />;
 }
 
-export default async function CmsProductsPage({ searchParams }: { searchParams: SearchParams }) {
+export default async function CmsProductsPage({ searchParams }: { searchParams: CmsSearchParams }) {
   if (getDataSource() === "api") {
     return (
       <Suspense fallback={<LoadingState label="Loading products" />}>

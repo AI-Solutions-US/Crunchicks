@@ -12,6 +12,7 @@ from decimal import Decimal, InvalidOperation
 import io
 import re
 from typing import Any
+from zoneinfo import available_timezones
 
 from app.core.text import slugify
 from app.features.catalog_import.models import (
@@ -217,6 +218,9 @@ def parse_restaurants(text: str, issues: Issues) -> list[ParsedRestaurant]:
         longitude = row.decimal("longitude", -180, 180)
         if bool(row.values.get("latitude")) != bool(row.values.get("longitude")):
             row.error("latitude", "Give both latitude and longitude, or neither.")
+        zone = row.text("timezone", max_length=60, default=DEFAULT_TIMEZONE)
+        if zone not in available_timezones():
+            row.error("timezone", f"Use a time zone such as {DEFAULT_TIMEZONE}.")
         modes = [
             mode for mode in ("pickup", "delivery") if row.yes_no(mode, default=True)
         ]
@@ -229,7 +233,7 @@ def parse_restaurants(text: str, issues: Issues) -> list[ParsedRestaurant]:
             state=row.required("state", max_length=50),
             postal_code=row.required("postal_code", max_length=20),
             country=row.text("country", max_length=50, default="US"),
-            timezone=row.text("timezone", max_length=60, default=DEFAULT_TIMEZONE),
+            timezone=zone,
             latitude=latitude,
             longitude=longitude,
             hours=row.text("hours", max_length=120),

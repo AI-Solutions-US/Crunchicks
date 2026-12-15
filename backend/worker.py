@@ -24,7 +24,11 @@ def _get_app(env: Any) -> FastAPI:
     if _app is None:
         database = D1Database.from_binding(env.crunchicks_binding)
         application = create_app(
-            settings=Settings(_env_file=None), database=database
+            settings=Settings(
+                _env_file=None,
+                ordering_enabled=env.CRUNCHICKS_ORDERING_ENABLED == "true",
+            ),
+            database=database,
         )
         application.state.database = database
         _app = application
