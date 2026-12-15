@@ -119,7 +119,7 @@ named volume; the menu seed draft is mounted read-only at `/seed`. Ports bind to
 
 ## Remote Cloudflare D1
 
-The database `f1889adb-430e-4828-9531-61cdb1fc7435` is declared in
+The database `261ec49b-95fd-416d-a4f6-7ab5f3d86d06` is declared in
 [`wrangler.jsonc`](wrangler.jsonc) with binding `crunchicks_binding` and
 `migrations_dir: "migrations"`. Wrangler is a dev dependency (`npm install`).
 
