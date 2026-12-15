@@ -1,6 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "crunchicks",
+  // Keep distinct from the frontend Worker ("crunchicks" in
+  // frontend/wrangler.jsonc), or deploying one would overwrite the other.
+  "name": "crunchicks-api",
   "compatibility_date": "2026-12-13",
   "d1_databases": [
     {

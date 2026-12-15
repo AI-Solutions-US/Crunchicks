@@ -77,6 +77,35 @@ tracking still raise `DataSourceNotConfiguredError` in `api` mode. See
 [`../docs/features/foundation/frontend/README.md`](../docs/features/foundation/frontend/README.md)
 for the adapter and loading/error foundation.
 
+## Deploying to Cloudflare
+
+The frontend runs as the Cloudflare Worker `crunchicks` through
+[`@opennextjs/cloudflare`](https://opennext.js.org/cloudflare). It is
+server-rendered, so it is not deployed as a static `dist`/`out` folder. It is
+configured by `wrangler.jsonc` and `open-next.config.ts`.
+
+Workers Builds settings (Worker `crunchicks` → Settings → Builds):
+
+| Setting | Value |
+|---|---|
+| Production branch | `develop` |
+| Root directory | `frontend` |
+| Build command | `npm run cf:build` |
+| Deploy command | `npm run cf:deploy` |
+| Non-production branch deploy command | `npm run cf:upload` |
+
+- Use the `cf:*` scripts rather than a bare `wrangler deploy`; they also
+  publish the prerendered page cache.
+- Wrangler needs Node.js 22.19 or newer. `.node-version` pins it for builds.
+- Set `NEXT_PUBLIC_*` values as **build** variables, because they are inlined
+  at build time. With none set, the site uses `mock` data.
+- Run `npm run cf:preview` to build and test locally in the Workers runtime.
+
+Known limits: OpenNext does not fully support Next.js Cache Components
+(`cacheComponents` in `next.config.ts`) yet, so retest with `cf:preview` when
+adding `use cache` or upgrading. The page cache is read-only; move to the R2
+cache before adding revalidation.
+
 ## Architecture
 
 - Route files stay in `app/`; feature logic and data access live in
