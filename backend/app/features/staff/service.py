@@ -10,8 +10,8 @@ from app.core.auth import (
     TooManyAttemptsError,
     hash_token,
 )
-from app.features.staff.models import NewSession, StaffUser
 from app.core.passwords import hash_password, verify_password
+from app.features.staff.models import NewSession, StaffUser
 from app.features.staff.ports import StaffRepository
 
 SESSION_SECONDS = 12 * 60 * 60

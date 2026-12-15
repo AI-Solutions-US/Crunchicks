@@ -2,10 +2,10 @@
 
 ## Status
 
-Real account authentication and session management are in scope. No identity
-provider or backend authentication implementation has been selected or built.
-The current frontend sign-up/sign-in UI is simulated and must not be treated as
-an authenticated session.
+Registration, sign-in, sessions, and profiles are implemented with email and
+password; see [`accounts.md`](./accounts.md). Email verification and recovery
+wait for a domain that can send email. With mock data the sign-up UI is still
+simulated.
 
 This document covers customers. CMS staff sign-in is implemented separately; see
 [`../../cms/backend/authentication.md`](../../cms/backend/authentication.md).
@@ -45,9 +45,8 @@ implementation.
 
 ## Unresolved decisions
 
-- Identity provider and supported sign-in methods (email/OTP, password,
-  social providers, or a combination).
-- Email/phone verification, recovery, account linking, session expiry, and
-  guest-to-account cart behavior.
+- Whether to add social sign-in later.
+- Email/phone verification, recovery, account linking, and guest-to-account
+  cart behavior.
 - Required account fields, consent handling, and privacy/retention policy.
 - CMS roles, scopes, and administrative account lifecycle.

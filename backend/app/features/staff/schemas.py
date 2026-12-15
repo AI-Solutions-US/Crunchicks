@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.features.staff.models import StaffRole, StaffUser
 from app.core.passwords import MAX_LENGTH, MIN_LENGTH
+from app.features.staff.models import StaffRole, StaffUser
 
 
 class SignInRequest(BaseModel):
