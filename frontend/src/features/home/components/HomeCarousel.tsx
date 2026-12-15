@@ -143,7 +143,7 @@ export function HomeCarousel({ slides }: HomeCarouselProps) {
           className="grid h-7 w-7 place-items-center rounded-full bg-[#d9d4ce] text-[9px] font-black text-primary transition-colors hover:bg-[#c7c1ba]"
           aria-label={carousel.paused ? "Play automatic slideshow" : "Pause automatic slideshow"}
         >
-          {carousel.paused ? "â–¶" : "II"}
+          {carousel.paused ? "▶" : "II"}
         </button>
         <div className="flex items-center gap-2">
           {slides.map((item, index) => (
