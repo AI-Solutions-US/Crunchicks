@@ -74,8 +74,8 @@ combination of files.
 - All writes go in one D1 batch, which is atomic: a failure leaves the current
   data unchanged.
 - A menu import creates a new catalog release (`import-v<n>`), points every
-  restaurant to it, and marks older releases `retired`. Prices live in
-  `restaurant_menu_entries` and are replaced.
+  restaurant to it, and marks older releases `retired`. Products and prices
+  belong to a release, so older ones stay in D1 as unused history.
 - Rows are inserted through `json_each`, so a large menu needs few statements.
 - `audit_events` records each import as `catalog.imported`.
 - Limits: 5,000 rows and 1.5 million characters per file, 40,000 prices
@@ -83,7 +83,8 @@ combination of files.
 
 ## Limits and open points
 
-- There is no undo. To go back, import the previous files, so keep them.
+- There is no undo in the CMS. To go back, import the previous files, so keep
+  them. Restaurant changes overwrite the old values.
 - Images are not part of the files.
 - The Workers Free plan allows 10 ms of CPU time per request. Locally an import
   of 6,600 prices took about 190 ms in total, so large imports may need the
