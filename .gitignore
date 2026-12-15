@@ -32,3 +32,10 @@ playwright-report/
 .data/
 .wrangler/
 backend/build/
+
+# Cloudflare Python Worker build output (pywrangler, scripts/stage_worker.mjs)
+backend/.worker/
+backend/python_modules/
+backend/pylock.toml
+backend/uv.lock
+.venv-workers/

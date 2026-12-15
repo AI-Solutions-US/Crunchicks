@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: frontend/.node-version
+      - uses: astral-sh/setup-uv@v6
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - run: npm ci
+      - name: Apply migrations on the D1 engine
+        run: npx wrangler d1 migrations apply crunchicks_binding --local
+      - name: Bundle the API Worker
+        run: uv run --no-project --with "workers-py==1.17.10" pywrangler deploy --dry-run
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: frontend/.node-version
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - name: Build with mock data
+        run: npm run build
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Build the Cloudflare Worker
+        run: npm run cf:build
+      - name: Bundle the frontend Worker
+        run: npx wrangler deploy --dry-run

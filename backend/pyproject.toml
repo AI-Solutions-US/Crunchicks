@@ -7,15 +7,20 @@ name = "crunchicks-backend"
 version = "0.1.0"
 description = "FastAPI backend for the Crunchicks restaurant platform"
 requires-python = ">=3.12"
+# Only what the Cloudflare Worker needs: pywrangler bundles this list. Packages
+# for running outside a Worker belong in the "server" extra.
 dependencies = [
     "fastapi>=0.115,<1",
     "pydantic-settings>=2.6,<3",
-    "httpx>=0.27,<1",
-    "uvicorn[standard]>=0.30,<1",
 ]
 
 [project.optional-dependencies]
+server = [
+    "httpx>=0.27,<1",
+    "uvicorn[standard]>=0.30,<1",
+]
 dev = [
+    "crunchicks-backend[server]",
     "pytest>=8,<10",
 ]
 

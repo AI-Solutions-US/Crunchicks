@@ -77,6 +77,48 @@ tracking still raise `DataSourceNotConfiguredError` in `api` mode. See
 [`../docs/features/foundation/frontend/README.md`](../docs/features/foundation/frontend/README.md)
 for the adapter and loading/error foundation.
 
+## Deploying to Cloudflare
+
+Two Workers are deployed from this repository:
+
+| Worker | Source | Address |
+|---|---|---|
+| `crunchicks` | `frontend/`, through [`@opennextjs/cloudflare`](https://opennext.js.org/cloudflare) | Public (`workers.dev`) |
+| `crunchicks-api` | `backend/`, FastAPI as a Python Worker on D1 | None; reached through the `API` service binding |
+
+The browser only talks to `crunchicks`. Its route handler
+(`app/api/v1/[...path]/route.ts`) proxies `/api/v1/*` to the API.
+
+Only `crunchicks` is connected to Workers Builds. Its deploy command deploys
+everything in order: D1 migrations, demo data (only when the database is empty),
+the API, then the frontend.
+
+Settings (Worker `crunchicks` → Settings → Build):
+
+| Setting | Value |
+|---|---|
+| Production branch | `develop` |
+| Root directory | `frontend` |
+| Build command | `npm run cf:build` |
+| Deploy command | `npm run cf:deploy` |
+| Preview (non-production branch) command | `npm run cf:upload` |
+| API token | Must also have **Account → D1 → Edit**; the token Cloudflare creates does not include it |
+
+- Previews use the **live** API and database, and fail until `crunchicks-api`
+  has been deployed once from `develop`.
+- `cf:build` defaults to API data. Override it with the build variables
+  `NEXT_PUBLIC_DATA_SOURCE` and `NEXT_PUBLIC_API_BASE_URL`. They are inlined at
+  build time, so rebuild after changing them.
+- Wrangler needs Node.js 22.19 or newer. `.node-version` pins it for builds.
+- `npm run cf:preview` runs this Worker locally. Start the API first (see
+  [`../backend/README.md`](../backend/README.md)); Wrangler connects them. The
+  `cf:*` scripts need a POSIX shell, so use WSL on Windows.
+
+Known limits: OpenNext does not fully support Next.js Cache Components
+(`cacheComponents` in `next.config.ts`) yet, so retest with `cf:preview` when
+adding `use cache` or upgrading. The page cache is read-only; move to the R2
+cache before adding revalidation.
+
 ## Architecture
 
 - Route files stay in `app/`; feature logic and data access live in

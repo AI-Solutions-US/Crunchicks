@@ -124,7 +124,7 @@ Status labels:
 | Delivery ordering | Choose delivery and complete a delivery order | Prior notes document a delivery selection surface; successful delivery checkout was not verified | **FRONTEND ONLY — PARTIAL.** A delivery mode control is present, but address validation, eligibility, fees, and order submission are not backed by services. |
 | Order tracking | View status/timeline for a submitted order | No public reference flow confirmed in the current evidence | **FRONTEND ONLY — PARTIAL.** A mock order timeline exists, but it is not connected to a placed order or fulfillment service. |
 | Supporting customer pages | FAQs, support, company, gift cards, foundation, nutrition, and legal pages | Routes/links in prior reference notes | **FRONTEND ONLY — PARTIAL.** Route coverage exists, but some pages remain simplified or stub content. |
-| Restaurant/operations CMS | Manage menu and merchandising data | Not established as a public reference feature | **FRONTEND ONLY — PARTIAL.** `/cms` has read-only/mock management views; actions do not persist and there is no authorization. |
+| Restaurant/operations CMS | Manage menu and merchandising data | Not established as a public reference feature | **PARTIAL.** Staff sign-in, `admin`/`editor` roles, a read-only product view, and CSV import of restaurants, menu, and prices work with the backend. Combinations, pricing, images, and promotions are mock views. |
 | Administrative CMS | Administrative management and permissions | Not established as a public reference feature | **NOT IMPLEMENTED** as a distinct admin workflow. |
 | Catering | Catering-specific ordering | Link was noted in prior reference research; excluded from current scope | **OUT OF SCOPE.** |
 
@@ -230,11 +230,10 @@ Open before the production gate (owner/client decisions, not code gaps):
   groups (for example "choice of dipping sauce" on tenders is not modeled).
 - Homepage published content has no backend contract. In API mode the
   homepage shows static, price-free content (CMS/content decision, Phase 3).
-- Geocoding/map provider, store-specific prices/availability, and the
-  production D1 access topology (HTTP API vs Worker) are undecided.
-- Remote D1 has not been migrated or seeded from this workstation (no
-  Cloudflare credentials). Use the wrangler commands in
-  [`../backend/README.md`](../backend/README.md).
+- Geocoding/map provider and store-specific prices/availability are undecided.
+  The API reaches D1 as a Cloudflare Python Worker through a native binding.
+- Remote D1 is migrated, and seeded when empty, by the Cloudflare deploy
+  (`scripts/deploy-cloudflare.sh`).
 
 ## Next planning work
 

@@ -2,8 +2,9 @@
 
 ## Status
 
-The Cloudflare D1 foundation is in place, but the audit table, its migration,
-repository, and API are not implemented. This document defines a proposed
+A minimal append-only `audit_events` table exists (migration `0002`), written
+through `app/core/audit.py` in the same D1 batch as the audited change. There is
+no read API. This document defines a proposed
 cross-domain persistence responsibility. The proposed record design is in
 [`database/README.md`](./database/README.md).
 

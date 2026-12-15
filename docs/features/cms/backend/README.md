@@ -2,9 +2,11 @@
 
 ## Status
 
-An authenticated and authorized operations CMS is in scope. The current
-`/cms` UI uses mock/read-only data and its actions do not persist. There is no
-CMS backend, user authorization, or media service yet.
+An authenticated and authorized operations CMS is in scope. Staff sign-in and
+roles exist; see [`authentication.md`](./authentication.md). Admins can replace
+restaurants, menu, and prices from CSV files; see
+[`catalog-import.md`](./catalog-import.md). Editing single items, drafts, promotions, and media do not exist yet. With mock data, `/cms` is a demo
+whose actions do not persist.
 
 ## Responsibilities
 
@@ -45,8 +47,8 @@ before implementation.
 
 ## Unresolved decisions
 
-- CMS roles, permissions, restaurant/store scopes, and staff account
-  provisioning.
+- Confirmation of the proposed `admin`/`editor` roles, and whether staff are
+  limited to certain restaurants.
 - Draft/review/publish and rollback/version-history workflow.
 - Media storage provider, upload mechanism, retention, and licensing.
 - Audit-event retention, search, export, and operational ownership.

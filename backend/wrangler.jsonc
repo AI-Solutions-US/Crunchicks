@@ -1,7 +1,24 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "crunchicks",
-  "compatibility_date": "2026-12-13",
+  // Keep distinct from the frontend Worker ("crunchicks" in
+  // frontend/wrangler.jsonc), or deploying one would overwrite the other.
+  "name": "crunchicks-api",
+  // The Cloudflare account that owns this project (an ID, not a secret). It
+  // stops a deploy from landing in another account you are logged in to.
+  "account_id": "366f7b5ba36c19c435ca064bab842a54",
+  // Wrangler uploads every Python file next to the entry point. Staging the
+  // entry point and `app/` alone keeps tests, scripts, and node_modules out.
+  "main": ".worker/worker.py",
+  "build": {
+    "command": "node scripts/stage_worker.mjs",
+    "watch_dir": "app"
+  },
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["python_workers"],
+  // Not reachable from the internet: only the frontend Worker calls it,
+  // through its service binding.
+  "workers_dev": false,
+  "preview_urls": false,
   "d1_databases": [
     {
       // Wrangler commands accept this binding name as the DATABASE argument,
@@ -11,5 +28,6 @@
       // Single schema source shared with `python -m scripts.d1.migrate`.
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  "observability": { "enabled": true }
 }

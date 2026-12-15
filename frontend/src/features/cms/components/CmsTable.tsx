@@ -4,7 +4,7 @@ import { Card } from "@/src/components/ui/Card";
 type CmsTableProps = {
   title: string;
   description: string;
-  actionLabel: string;
+  actionLabel?: string;
   headers: string[];
   rows: ReactNode[][];
 };
@@ -17,7 +17,7 @@ export function CmsTable({ title, description, actionLabel, headers, rows }: Cms
           <h1 className="text-2xl font-bold text-primary">{title}</h1>
           <p className="mt-2 text-sm text-secondary">{description}</p>
         </div>
-        <button type="button" className="inline-flex min-h-11 items-center rounded-full bg-brand px-5 text-sm font-bold text-white">{actionLabel}</button>
+        {actionLabel ? <button type="button" className="inline-flex min-h-11 items-center rounded-full bg-brand px-5 text-sm font-bold text-white">{actionLabel}</button> : null}
       </div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[560px] text-left text-sm">

@@ -14,11 +14,13 @@ contracts.
 
 Stack: Python, FastAPI, Pydantic v2, Pydantic Settings, HTTPX, Pytest, and
 Uvicorn. Persistence is Cloudflare D1 (SQLite-based), reached through
-[`app/db/d1.py`](app/db/d1.py) in one of two modes:
+[`app/db/d1.py`](app/db/d1.py) in one of three modes:
 
 - `local` (default): a SQLite file that receives the same migrations as D1.
   Used for development, Compose, and tests.
 - `remote`: the real D1 database through the Cloudflare D1 HTTP query API.
+- `binding`: the native D1 binding, used by the deployed Cloudflare Worker. It
+  is not a `CRUNCHICKS_D1_MODE` value; `worker.py` selects it.
 
 Feature-owned repository ports keep services independent of SQL. D1 replaced
 the earlier MongoDB foundation on 2026-12-13. MongoDB held no production data,
@@ -150,6 +152,33 @@ It is idempotent and touches only the demo release and stores. Options:
 `--dry-run`, `--emit-sql PATH`, `--file PATH`. The draft's designed-board price
 wins where the draft records a price conflict, and the unpriced
 `fountain-drink` is skipped. This is demo data, not an approved catalog.
+
+## Cloudflare Worker
+
+The API is deployed as the Python Worker `crunchicks-api`. `worker.py` is the
+entry point, `wrangler.jsonc` the configuration. It has no public address: the
+frontend Worker proxies `/api/v1/*` to it through a service binding.
+
+It is deployed together with the frontend by
+[`../scripts/deploy-cloudflare.sh`](../scripts/deploy-cloudflare.sh); see
+"Deploying to Cloudflare" in [`../frontend/README.md`](../frontend/README.md).
+
+Run it locally in the Workers runtime (needs [uv](https://docs.astral.sh/uv/)
+and Node.js 22.19+):
+
+```bash
+npm ci
+npx wrangler d1 migrations apply crunchicks_binding --local
+python -m scripts.d1.seed_phase1 --emit-sql build/phase1-seed.sql
+npx wrangler d1 execute crunchicks_binding --local --file build/phase1-seed.sql
+uv run --no-project --with workers-py==1.17.10 pywrangler dev   # :8787
+```
+
+- `[project] dependencies` in `pyproject.toml` is what gets bundled. Keep it
+  minimal: the bundle is about 2.4 MiB compressed and the Workers Free limit is
+  3 MiB. Server-only packages go in the `server` extra.
+- The runtime is Pyodide. It has no OpenSSL, so `hashlib.pbkdf2_hmac` and
+  `hashlib.scrypt` do not exist there.
 
 ## Tests
 

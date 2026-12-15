@@ -7,6 +7,9 @@ provider or backend authentication implementation has been selected or built.
 The current frontend sign-up/sign-in UI is simulated and must not be treated as
 an authenticated session.
 
+This document covers customers. CMS staff sign-in is implemented separately; see
+[`../../cms/backend/authentication.md`](../../cms/backend/authentication.md).
+
 ## Responsibilities
 
 - Register/authenticate users using approved identity methods.

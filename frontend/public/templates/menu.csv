@@ -1,0 +1,5 @@
+category,product_id,product,description,variant,price,restaurants,available
+Sandwiches,example-sandwich,Example Sandwich,"Crispy chicken, pickles, and sauce",Sandwich Only,6.99,,yes
+Sandwiches,example-sandwich,Example Sandwich,,Combo,10.99,,yes
+Sandwiches,example-sandwich,Example Sandwich,,Combo,11.99,park-ave,yes
+Drinks,example-lemonade,Example Lemonade,Freshly made,,2.99,,yes

@@ -58,8 +58,14 @@ def create_app(
                 "name": "menu",
                 "description": "Published store menus and product detail.",
             },
+            {
+                "name": "cms",
+                "description": "Staff sign-in and protected CMS operations.",
+            },
         ],
     )
+
+    application.state.settings = app_settings
 
     application.add_middleware(
         CORSMiddleware,

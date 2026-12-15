@@ -1,5 +1,7 @@
+import { FeatureUnavailable } from "@/src/components/shared/FeatureUnavailable";
 import { Card } from "@/src/components/ui/Card";
 import { LoadingState } from "@/src/components/ui/LoadingState";
+import { getDataSource } from "@/src/lib/api/dataSource";
 import { Suspense } from "react";
 import { RecommendationGrid } from "@/src/features/recommendations/components/RecommendationGrid";
 import { getRecommendations } from "@/src/features/recommendations/services/recommendationService";
@@ -29,6 +31,15 @@ async function OrderContent({ params }: { params: Promise<{ orderId: string }> }
 }
 
 export default function OrderPage({ params }: { params: Promise<{ orderId: string }> }) {
+  if (getDataSource() === "api") {
+    return (
+      <FeatureUnavailable
+        title="Order tracking is coming soon"
+        description="Online ordering is not available yet, so there are no orders to track."
+      />
+    );
+  }
+
   return (
     <Suspense fallback={<LoadingState label="Loading order tracking" size="inline" />}>
       <OrderContent params={params} />

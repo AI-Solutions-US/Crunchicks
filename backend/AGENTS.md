@@ -12,8 +12,8 @@ unresolved decisions rather than inventing business rules.
 - FastAPI
 - Pydantic v2
 - Cloudflare D1 (SQLite-based) is the approved persistence provider, reached
-  through `app/db/d1.py`: a local SQLite file in `local` mode and the D1 HTTP
-  query API in `remote` mode. Keep domain services independent through
+  through `app/db/d1.py`: a local SQLite file in `local` mode, the D1 HTTP
+  query API in `remote` mode, and the native binding in the deployed Worker. Keep domain services independent through
   feature-owned repository ports; add another provider only after explicit
   approval and conformance testing.
 - Pytest
