@@ -1,0 +1,5 @@
+product_id,variant,group,min,max,option,price_adjustment,default
+example-sandwich,,Choose a Sauce,1,1,Ranch,,yes
+example-sandwich,,Choose a Sauce,1,1,Hot Honey,0.50,
+example-sandwich,Combo,Choose a Side,1,1,Fries,,yes
+example-sandwich,Combo,Choose a Side,1,1,Mac & Cheese,1.00,

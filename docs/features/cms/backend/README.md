@@ -3,8 +3,9 @@
 ## Status
 
 An authenticated and authorized operations CMS is in scope. Staff sign-in and
-roles exist; see [`authentication.md`](./authentication.md). Editing content,
-drafts, promotions, and media do not exist yet. With mock data, `/cms` is a demo
+roles exist; see [`authentication.md`](./authentication.md). Admins can replace
+restaurants, menu, and prices from CSV files; see
+[`catalog-import.md`](./catalog-import.md). Editing single items, drafts, promotions, and media do not exist yet. With mock data, `/cms` is a demo
 whose actions do not persist.
 
 ## Responsibilities

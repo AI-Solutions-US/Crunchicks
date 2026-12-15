@@ -33,11 +33,10 @@ from decimal import Decimal
 import json
 import logging
 from pathlib import Path
-import re
 from typing import Any
-import unicodedata
 
 from app.core.config import Settings
+from app.core.text import slugify
 from app.db.d1 import D1Database, Statement
 from app.db.migrations import apply_migrations
 from scripts.d1.sql import render_statement
@@ -487,11 +486,7 @@ def _variant_slug(product_id: str, variant_name: str) -> str:
 
 
 def _slugify(value: str) -> str:
-    ascii_value = (
-        unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode("ascii")
-    )
-    slug = re.sub(r"[^a-zA-Z0-9]+", "-", ascii_value).strip("-").lower()
-    return slug or "item"
+    return slugify(value) or "item"
 
 
 def _unique_slug(slug: str, used: set[str]) -> str:

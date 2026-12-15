@@ -1,6 +1,7 @@
 # CMS administration frontend
 
-The current views and actions use mock data. Target backend authorization,
+With API data, Products (read-only) and Import use the backend; the other
+views use mock data only. Target backend authorization,
 validation, persistence, publishing, and audit contracts are in
 [`../backend/README.md`](../backend/README.md).
 
@@ -11,6 +12,11 @@ feed the read-only management tables.
 The action buttons are presentation-only. Authentication, authorization,
 validation, persistence, media storage, publishing, and audit history remain
 backend responsibilities.
+
+## CSV import
+
+`/cms/import` checks files before importing and sends exactly the content that
+was checked. See [`../backend/catalog-import.md`](../backend/catalog-import.md).
 
 ## Sign-in
 

@@ -1,0 +1,3 @@
+id,name,address,city,state,postal_code,country,latitude,longitude,hours,status,pickup,delivery,timezone
+main-st,Example Main St,100 Main St,New York,NY,10001,US,40.7506,-73.9897,10:30 AM - 11:00 PM,open,yes,yes,America/New_York
+park-ave,Example Park Ave,200 Park Ave,New York,NY,10166,US,,,11:00 AM - 10:00 PM,closed,yes,no,America/New_York
