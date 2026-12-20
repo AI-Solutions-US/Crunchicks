@@ -4,6 +4,10 @@ Replaces restaurants, menu, prices, and product options from CSV files. Admins
 only. Use it in the CMS under **Import** (`/cms/import`): choose files, check
 them, review the summary, then import.
 
+Import is for bulk changes. Adding or editing one restaurant or product at a
+time from forms is planned for build step 7; see
+[`README.md`](./README.md#single-items-and-bulk-import).
+
 ## Files
 
 Examples: `frontend/public/templates/`, also linked from the page. The first row

@@ -355,6 +355,19 @@ def test_ordering_settings(staff, d1) -> None:
     assert json.loads(audit[0]["summary_json"])["taxRatePercent"] == "8.875"
 
 
+def test_storefront_hours_come_from_ordering_hours(staff, guest) -> None:
+    hours = guest.get("/api/v1/restaurants/a").json()["orderAheadHours"]
+    assert hours in {"10:30 AM - 11:00 PM EST", "10:30 AM - 11:00 PM EDT"}
+    weekend = [{"day": day, "open": "11:00", "close": "22:00"} for day in (5, 6)]
+    assert save_settings(staff, hours=SETTINGS["hours"][:5] + weekend).status_code == 200
+    hours = guest.get("/api/v1/restaurants/a").json()["orderAheadHours"]
+    assert hours.startswith("Mon–Fri 10:30 AM - 11:00 PM, Sat–Sun 11:00 AM - 10:00 PM")
+    # Without ordering settings the CSV text is used; this CSV has none.
+    assert guest.get("/api/v1/restaurants/b").json()["orderAheadHours"] == ""
+    listed = guest.get("/api/v1/restaurants").json()["items"]
+    assert [item["orderAheadHours"][:7] for item in listed] == ["Mon–Fri", ""]
+
+
 def test_settings_survive_a_restaurant_import(staff) -> None:
     body = {"restaurantsCsv": RESTAURANTS, "dryRun": False}
     assert staff.post("/api/v1/cms/catalog-imports", json=body).json()["applied"]

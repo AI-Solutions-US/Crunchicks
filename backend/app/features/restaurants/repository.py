@@ -13,6 +13,13 @@ from app.features.restaurants.models import (
 
 _SEARCH_COLUMNS = ("name", "address_line", "city", "state", "postal_code")
 
+# Ordering hours, when set, are the hours customers see.
+_SELECT = (
+    "SELECT restaurants.*, restaurant_ordering.hours_json AS ordering_hours_json "
+    "FROM restaurants LEFT JOIN restaurant_ordering "
+    "ON restaurant_ordering.restaurant_id = restaurants.id"
+)
+
 
 def _escape_like(term: str) -> str:
     return term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
@@ -49,7 +56,7 @@ class D1RestaurantRepository:
             params.append(mode)
         where = f" WHERE {' AND '.join(clauses)}" if clauses else ""
 
-        sql = f"SELECT * FROM restaurants{where} ORDER BY name ASC, id ASC"
+        sql = f"{_SELECT}{where} ORDER BY restaurants.name ASC, restaurants.id ASC"
         row_params = list(params)
         if limit is not None:
             sql += " LIMIT ?"
@@ -66,7 +73,7 @@ class D1RestaurantRepository:
 
     async def get(self, restaurant_id: str) -> RestaurantRecord | None:
         row = await self._database.fetch_one(
-            "SELECT * FROM restaurants WHERE id = ?", restaurant_id
+            f"{_SELECT} WHERE restaurants.id = ?", restaurant_id
         )
         return _to_record(row) if row is not None else None
 
@@ -98,6 +105,7 @@ def _to_record(row: Row) -> RestaurantRecord:
             else None
         ),
         hours=_json(row.get("hours_json"), []),
+        ordering_hours=_json(row.get("ordering_hours_json"), None),
         service_modes=_json(row.get("service_modes_json"), []),
         external_refs=_json(row.get("external_refs_json"), {}),
         created_at=row.get("created_at"),

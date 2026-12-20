@@ -8,9 +8,15 @@ versioned `/api/v1` mount point, a shared error contract, request IDs,
 logging, CORS configuration, versioned SQL migrations, Docker packaging,
 local Compose, restaurant discovery, and published store menus with product
 detail. The catalog is a demo seed from client menu images, not a
-client-approved catalog. Authentication, cart, order placement, payments,
-rewards, and CMS writes remain unimplemented and require approved feature
-contracts.
+client-approved catalog. Build-order steps 1 and 2 are also in place: customer
+accounts, CMS staff sign-in with CSV import and ordering settings, and pickup
+orders with tracking (migrations `0002`–`0004`). Step 7 is done: admins add,
+edit, and hide single restaurants and products and change prices
+(`app/features/catalog_admin/`, see
+[`../docs/features/cms/backend/catalog-editing.md`](../docs/features/cms/backend/catalog-editing.md)).
+Migration `0005` adds checks on order money and tax rates and audit columns.
+Payment, delivery, offers, and rewards remain unimplemented and require
+approved feature contracts.
 
 Stack: Python, FastAPI, Pydantic v2, Pydantic Settings, HTTPX, Pytest, and
 Uvicorn. Persistence is Cloudflare D1 (SQLite-based), reached through

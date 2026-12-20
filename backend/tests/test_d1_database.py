@@ -107,6 +107,79 @@ def test_schema_rejects_invalid_money_and_json(tmp_path) -> None:
     _run(scenario())
 
 
+def test_order_money_tax_rates_and_audit_defaults_are_checked(tmp_path) -> None:
+    """Migration 0005: triggers on orders and restaurant_ordering, audit columns."""
+
+    async def scenario() -> None:
+        database = D1Database.local(tmp_path / "d1.sqlite")
+        await database.connect()
+        try:
+            await apply_migrations(database)
+            await database.execute(
+                "INSERT INTO restaurants (id, name, status, created_at, updated_at) "
+                "VALUES ('r', 'R', 'open', 't', 't')"
+            )
+            settings = (
+                "INSERT INTO restaurant_ordering (restaurant_id, accepts_orders, "
+                "tax_rate_percent, prep_minutes, hours_json, updated_at) "
+                "VALUES ('r', 1, ?, 20, '[]', 't') "
+                "ON CONFLICT (restaurant_id) DO UPDATE SET "
+                "tax_rate_percent = excluded.tax_rate_percent"
+            )
+            for good in ("8", "8.875", "10.5", "0"):
+                await database.execute(settings, good)
+            for bad in (".", "1.", "1.2.3", "123", "8.12345", "", "8,5"):
+                with pytest.raises(DatabaseUnavailableError):
+                    await database.execute(settings, bad)
+
+            order = (
+                "INSERT INTO orders (id, number, idempotency_key, restaurant_id, "
+                "restaurant_json, fulfillment_mode, status, contact_name, contact_phone, "
+                "ready_at, is_asap, include_utensils, items_json, currency, subtotal, "
+                "tax_rate_percent, tax, total, created_at, updated_at) "
+                "VALUES (?, 'N1', ?, 'r', '{}', 'pickup', 'received', 'Sam', '555', "
+                "0, 1, 0, '[]', 'USD', ?, ?, ?, ?, 0, 0)"
+            )
+            good = ("21.78", "8.875", "1.93", "23.71")
+            await database.execute(order, "o" * 20, "k" * 16, *good)
+            for index, bad in enumerate(
+                [
+                    ("21.7", "8.875", "1.93", "23.71"),
+                    ("21.78", "8.875", "1.9", "23.71"),
+                    ("21.78", "8.875", "1.93", "-23.71"),
+                    ("21.78", "1.2.3", "1.93", "23.71"),
+                ]
+            ):
+                with pytest.raises(DatabaseUnavailableError):
+                    await database.execute(order, f"{index}" * 20, f"{index}" * 16, *bad)
+            with pytest.raises(DatabaseUnavailableError):
+                await database.execute(
+                    "UPDATE orders SET total = '23.7' WHERE id = ?", "o" * 20
+                )
+            # Status changes do not touch money and are unaffected.
+            await database.execute(
+                "UPDATE orders SET status = 'ready' WHERE id = ?", "o" * 20
+            )
+
+            await database.execute(
+                "INSERT INTO audit_events (id, occurred_at, actor_type, action) "
+                "VALUES ('a', 't', 'system', 'x')"
+            )
+            row = await database.fetch_one(
+                "SELECT outcome, subject_customer_id FROM audit_events WHERE id = 'a'"
+            )
+            assert row == {"outcome": "succeeded", "subject_customer_id": None}
+            with pytest.raises(DatabaseUnavailableError):
+                await database.execute(
+                    "INSERT INTO audit_events (id, occurred_at, actor_type, action, "
+                    "outcome) VALUES ('b', 't', 'system', 'x', 'maybe')"
+                )
+        finally:
+            await database.close()
+
+    _run(scenario())
+
+
 def test_split_sql_handles_comments_and_semicolons_in_strings() -> None:
     statements = split_sql(
         "-- heading\nCREATE TABLE t (x TEXT DEFAULT 'a;b');\n\n"
@@ -123,9 +196,13 @@ def test_split_sql_handles_comments_and_semicolons_in_strings() -> None:
 def test_repository_migration_files_are_loadable() -> None:
     migrations = load_migrations()
     assert [m.name for m in migrations][0] == "0001_phase1_catalog.sql"
-    assert all(
-        "BEGIN" not in s.upper().split() for m in migrations for s in m.statements
-    )
+    # D1 rejects transaction statements. A trigger body's BEGIN ... END is not one.
+    for migration in migrations:
+        for statement in migration.statements:
+            words = statement.upper().split()
+            if words[:2] == ["CREATE", "TRIGGER"]:
+                continue
+            assert "BEGIN" not in words and "COMMIT" not in words, migration.name
 
 
 # --- Remote HTTP mode ------------------------------------------------------

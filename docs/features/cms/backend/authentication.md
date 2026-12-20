@@ -25,7 +25,13 @@ owner.
 | | editor | admin |
 |---|---|---|
 | View the CMS, change own password | Yes | Yes |
-| Replace restaurant or menu data | No | Yes |
+| View orders and ordering settings; move an order to its next status | Yes | Yes |
+| Change ordering settings | No | Yes |
+| Add, edit, and hide restaurants and products; change prices ([`catalog-editing.md`](./catalog-editing.md)) | No | Yes |
+| Replace restaurant or menu data by CSV import | No | Yes |
+
+For now only `admin` is designed for. The `editor` role keeps read-only access
+until its rules are decided.
 
 ## Design
 

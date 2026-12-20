@@ -2,10 +2,17 @@
 
 ## Status
 
-A minimal append-only `audit_events` table exists (migration `0002`), written
-through `app/core/audit.py` in the same D1 batch as the audited change. There is
-no read API. This document defines a proposed
-cross-domain persistence responsibility. The proposed record design is in
+An append-only `audit_events` table exists. Migration `0002` created it;
+`0005` added the customer subject, the outcome, and the lookup indexes. Rows
+are written through `app/core/audit.py` in the same D1 batch as the audited
+change. Today it records:
+
+- staff sign-in and password changes
+- catalog imports and changes to a restaurant's ordering settings
+- single-item CMS edits of products, prices, and restaurants
+
+There is no read API. No action writes a customer subject or a non-success
+outcome yet. The applied columns and the proposed fuller record are in
 [`database/README.md`](./database/README.md).
 
 ## Purpose and scope

@@ -1,13 +1,13 @@
 import { Suspense } from "react";
 import { LoadingState } from "@/src/components/ui/LoadingState";
-import { CmsCatalog } from "@/src/features/cms/components/CmsCatalog";
+import { CmsProducts } from "@/src/features/cms/components/CmsProducts";
 import { readRestaurantSelection, type CmsSearchParams } from "@/src/features/cms/components/RestaurantPicker";
 import { getDataSource } from "@/src/lib/api/dataSource";
 import { CmsTable } from "@/src/features/cms/components/CmsTable";
 import { getCmsProducts } from "@/src/features/cms/services/cmsService";
 
 async function LiveProducts({ searchParams }: { searchParams: CmsSearchParams }) {
-  return <CmsCatalog {...await readRestaurantSelection(searchParams)} />;
+  return <CmsProducts {...await readRestaurantSelection(searchParams)} />;
 }
 
 export default async function CmsProductsPage({ searchParams }: { searchParams: CmsSearchParams }) {

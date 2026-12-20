@@ -1,9 +1,11 @@
 # Backend Engineering Guidelines
 
 Backend work must follow `../AGENTS.md` and the relevant feature documentation.
-The backend foundation, Cloudflare D1 persistence, and the Phase 1 restaurant
-and menu read APIs exist; other feature APIs and repositories must be built
-from documented contracts. Record
+The backend foundation, Cloudflare D1 persistence, the Phase 1 restaurant and
+menu read APIs, customer accounts, CMS staff sign-in, CSV import, single-item
+catalog editing, and pickup orders exist; other feature APIs and repositories must be built from
+documented contracts. The applied ER diagram is in
+`docs/architecture/database-schema-draft.md`. Record
 unresolved decisions rather than inventing business rules.
 
 ## Technology

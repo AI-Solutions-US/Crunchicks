@@ -83,6 +83,9 @@ The “choose any one protein” wording is visible for shawarma, Classic Rice
 Platter, and Loaded Fries. The Crunchicks Rice Platter lists a separate set of
 protein/portion choices. Do not copy one product's choices to another.
 
+Per-product option-group evidence, repeated groups, a draft options CSV, and
+client questions are in [`crunchicks-options-research.md`](./crunchicks-options-research.md).
+
 ### Family meals
 
 The board says “Whole wings or Tenders.” A separate picture label is shown for
