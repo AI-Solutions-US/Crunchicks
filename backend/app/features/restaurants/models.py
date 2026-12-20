@@ -40,6 +40,8 @@ class RestaurantRecord(BaseModel):
     timezone: str = "UTC"
     location: LocationRecord | None = None
     hours: list[Any] = Field(default_factory=list)
+    # From `restaurant_ordering.hours_json`; None when ordering is not set up.
+    ordering_hours: list[Any] | None = None
     service_modes: list[str] = Field(default_factory=list, alias="serviceModes")
     external_refs: dict[str, Any] = Field(default_factory=dict, alias="externalRefs")
     created_at: datetime | None = Field(default=None, alias="createdAt")

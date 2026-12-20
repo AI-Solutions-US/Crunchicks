@@ -70,9 +70,14 @@ The `restaurants` table is defined in
 - `latitude`/`longitude` map directly; both or neither must be set.
 - `service_modes_json` maps to `fulfillment`; the `mode` filter matches an
   element of that JSON array.
-- `orderAheadHours` is a demo/display value derived from the first non-empty
-  `hours[].display` or `hours[].label` value in `hours_json`. A real hours
-  model still needs approval.
+- `orderAheadHours` comes from the restaurant's ordering hours
+  (`restaurant_ordering.hours_json`, set by an admin in the CMS), formatted by
+  `app/features/restaurants/hours.py`. When every day has the same hours it
+  shows one range ("10:30 AM - 11:00 PM EST"). Otherwise it groups
+  consecutive days ("Mon–Fri 10:30 AM - 11:00 PM, Sat–Sun 11:00 AM - 10:00 PM
+  EST"). Closed days are left out. Without ordering hours, it falls back to
+  the first non-empty `hours[].display` or `hours[].label` in the CSV
+  `restaurants.hours_json`.
 - Results are ordered by `name`, then `id`. `total` counts all matches before
   `limit`.
 - The provider-neutral `RestaurantRecord` is defined in

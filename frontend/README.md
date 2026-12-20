@@ -47,7 +47,7 @@ the frontend origin, for example `CRUNCHICKS_CORS_ORIGINS=["http://localhost:300
 
 ```powershell
 $env:NEXT_PUBLIC_DATA_SOURCE = "api"
-$env:NEXT_PUBLIC_API_BASE_URL = "http://127.0.0.1:8000"
+$env:NEXT_PUBLIC_API_BASE_URL = "/"   # proxied to API_ORIGIN, default http://127.0.0.1:8000
 npm run dev
 ```
 

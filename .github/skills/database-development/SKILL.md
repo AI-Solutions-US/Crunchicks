@@ -11,8 +11,10 @@ Design and maintain the platform's persistence. Cloudflare D1 (SQLite-based)
 is the approved provider; keep services provider-independent through
 feature-owned repository contracts, and add another provider only after
 explicit approval. The canonical D1 decision, local/remote access modes,
-migration commands, Phase 1 schema, and seed are in
-`docs/features/foundation/backend/database/README.md`.
+migration commands, applied schema (`0001`–`0005`), and seed are in
+`docs/features/foundation/backend/database/README.md`; the applied ER diagram,
+candidate tables, and known schema gaps are in
+`docs/architecture/database-schema-draft.md`.
 
 Follow `backend/AGENTS.md`, `AGENTS.md`, and the relevant feature
 documentation.
@@ -62,9 +64,9 @@ to match.
 - Enforce required uniqueness with primary/unique keys or unique indexes and
   define case-normalization semantics explicitly.
 - Use partial indexes only when their semantics are understood.
-- Represent money exactly, with an explicit currency. Phase 1 stores amounts as
+- Represent money exactly, with an explicit currency. Store amounts as
   decimal text with exactly two fraction digits (for example `10.89`), enforced
-  by `CHECK`. Never use binary floating-point (SQLite `REAL`) for authoritative
+  by `CHECK` or a trigger (`0001` uses `CHECK`; `0005` adds triggers for the `0004` order columns). Never use binary floating-point (SQLite `REAL`) for authoritative
   amounts or totals.
 - Store timestamps as UTC instants in one documented text format and define
   expiry semantics explicitly; D1 has no native timestamp or TTL type.

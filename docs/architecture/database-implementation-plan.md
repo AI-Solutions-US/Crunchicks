@@ -11,15 +11,16 @@ this plan does not repeat them. Production hosting topology and operational
 ownership remain to be confirmed.
 
 The backend has the `D1Database` adapter, health/readiness checks, versioned
-SQL migrations, and Phase 1 restaurant and catalog tables with read
-repositories and APIs. Other feature repositories and domain APIs are not yet
+SQL migrations, and repositories for the restaurant and catalog tables
+(`0001`), CMS staff and audit (`0002`), customer accounts (`0003`), and pickup
+orders (`0004`). Payment, delivery, offers, and rewards persistence is not yet
 implemented. Do not invent feature persistence rules while extending this
 foundation.
 
-The [database schema draft](./database-schema-draft.md) is the cross-phase
-relational candidate design, not the provider-neutral application contract;
-only its Phase 1 tables are applied. Keep unresolved business rules in their
-feature contracts.
+The [database schema draft](./database-schema-draft.md) holds the applied ER
+diagram, the candidate tables for later steps, and the known gaps in the
+applied schema. It is not the provider-neutral application contract. Keep
+unresolved business rules in their feature contracts.
 
 ## Goal
 
@@ -118,7 +119,7 @@ using isolated prototypes where a claim is uncertain:
 
 | Candidate | Initial fit to investigate | Constraints to verify |
 |---|---|---|
-| Cloudflare D1 | Approved provider (SQLite-based, relational). Phase 1 catalog and restaurant tables are applied. | Production access topology (remote HTTP API rate limits and latency versus a Worker binding), multi-statement atomicity for cart/order/ledger writes, database size and throughput limits, backup and Time Travel restore, and operational cost. |
+| Cloudflare D1 | Approved provider (SQLite-based, relational). Migrations `0001`–`0005` are applied. The deployed API uses the Worker binding, where batches are atomic. | Multi-statement atomicity for payment and ledger writes (batches are atomic over the binding, not over the remote HTTP API), database size and throughput limits, backup and Time Travel restore, and operational cost. |
 | DynamoDB | Managed key-value/document storage with explicit key and index design. | Each required query must map to partition/sort keys or indexes; assess denormalization, conditional writes, transaction limits, hot-key risk, and migration/operations needs. |
 | Cloudflare Workers KV | Edge-distributed, read-heavy, cacheable values such as published configuration or cached projections. | Cloudflare documents KV as eventually consistent and not suitable where atomic operations or transactional reads/writes are required. Do not select it as the sole authoritative store for workflows needing those guarantees without an approved redesign. |
 

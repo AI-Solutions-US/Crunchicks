@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { Card } from "@/src/components/ui/Card";
 import { LoadingState } from "@/src/components/ui/LoadingState";
@@ -7,6 +8,9 @@ import {
   RestaurantPicker,
   type CmsSearchParams,
 } from "@/src/features/cms/components/RestaurantPicker";
+import { RestaurantDetailsForm } from "@/src/features/cms/components/RestaurantDetailsForm";
+import { cmsRestaurantPath } from "@/src/features/cms/services/catalogAdminService";
+import type { CmsRestaurant } from "@/src/features/cms/types/catalogAdmin.types";
 import { requireStaff, staffRequest } from "@/src/features/cms/services/staffSession.server";
 import { OrderingSettingsForm } from "@/src/features/orders/components/OrderingSettingsForm";
 import { orderingSettingsPath } from "@/src/features/orders/services/staffOrderService";
@@ -17,19 +21,30 @@ async function Restaurants({ searchParams }: { searchParams: CmsSearchParams }) 
   const staff = await requireStaff();
   const selection = await readRestaurantSelection(searchParams);
   const { restaurants, selected } = await loadRestaurantPicker(selection);
-  const ordering = selected
-    ? await staffRequest<RestaurantOrdering>(orderingSettingsPath(selected.id))
-    : null;
+  const isAdmin = staff.role === "admin";
+  const [ordering, details] = selected
+    ? await Promise.all([
+        staffRequest<RestaurantOrdering>(orderingSettingsPath(selected.id)),
+        isAdmin ? staffRequest<CmsRestaurant>(cmsRestaurantPath(selected.id)) : null,
+      ])
+    : [null, null];
 
   return (
     <div className="space-y-6">
+      {isAdmin ? (
+        <div className="flex justify-end">
+          <Link href="/cms/restaurants/new" className="inline-flex min-h-11 items-center rounded-full bg-brand px-5 text-sm font-bold text-white hover:bg-brand-dark">
+            Add restaurant
+          </Link>
+        </div>
+      ) : null}
       <RestaurantPicker path="/cms/restaurants" query={selection.query} restaurants={restaurants} selectedId={selected?.id} />
-      {ordering ? (
-        <OrderingSettingsForm
-          key={ordering.restaurantId}
-          ordering={ordering}
-          canEdit={staff.role === "admin"}
-        />
+      {selected ? (
+        // One keyed wrapper, so switching restaurants replaces both forms.
+        <div key={selected.id} className="space-y-6">
+          {details ? <RestaurantDetailsForm restaurant={details} /> : null}
+          {ordering ? <OrderingSettingsForm ordering={ordering} canEdit={isAdmin} /> : null}
+        </div>
       ) : null}
     </div>
   );

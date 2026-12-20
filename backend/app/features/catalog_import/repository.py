@@ -9,9 +9,13 @@ from typing import Any
 from app.core.audit import audit_statement
 from app.db.d1 import D1Database, Statement
 from app.features.catalog_import.models import CurrentState, ImportPlan, ImportSummary
-from app.features.catalog_import.parser import CURRENCY
+from app.features.catalog_import.rules import (
+    CURRENCY,
+    SCOPE_ID as _SCOPE_ID,
+    hours_document,
+    variant_document,
+)
 
-_SCOPE_ID = "global"
 # D1 accepts values up to 2 MB; stay well below it.
 _CHUNK_BYTES = 800_000
 
@@ -99,9 +103,7 @@ def _restaurant_statements(plan: ImportPlan, now: str) -> Iterator[Statement]:
             r.timezone,
             r.latitude,
             r.longitude,
-            _json(
-                [{"label": "orderAheadHours", "display": r.hours}] if r.hours else []
-            ),
+            _json(hours_document(r.hours)),
             _json(r.service_modes),
             now,
             now,
@@ -161,18 +163,14 @@ def _menu_statements(plan: ImportPlan, release_id: str, now: str) -> Iterator[St
                 "active",
                 _json(
                     [
-                        {
-                            "variantId": variant.id,
-                            "name": variant.name,
-                            "sku": variant.id,
-                            "status": "active",
-                            "allergens": [],
-                            "modifierGroups": [
+                        variant_document(
+                            variant.id,
+                            variant.name,
+                            [
                                 {**group, "displayOrder": order}
                                 for order, group in enumerate(variant.modifier_groups)
                             ],
-                            "recommendations": [],
-                        }
+                        )
                         for variant in product.variants.values()
                     ]
                 ),

@@ -1,0 +1,23 @@
+import { isApiError } from "@/src/lib/api/errors";
+
+/** A message for a failed CMS save, from the API error. */
+export function cmsErrorText(cause: unknown): string {
+  if (isApiError(cause)) {
+    if (cause.status === 401) return "Your session has ended. Sign in again.";
+    if (cause.status === 403) return "Only administrators can make this change.";
+    if (cause.code === "edit_conflict") {
+      return "Someone else changed this, or a menu import replaced it. Reload the page and try again.";
+    }
+    if (cause.status === 409 || cause.status === 404) return cause.message;
+    if (cause.status === 422) {
+      const detail = cause.details[0];
+      if (detail) {
+        // "body.variants.0.price" names the field; "body" alone is a whole-form rule.
+        const name = detail.field?.split(".").filter((part) => part !== "body" && !/^\d+$/.test(part)).pop();
+        return `${name ? `${name}: ` : ""}${detail.message.replace(/^Value error, /, "")}`;
+      }
+      return cause.message;
+    }
+  }
+  return "Unable to save. Please try again.";
+}

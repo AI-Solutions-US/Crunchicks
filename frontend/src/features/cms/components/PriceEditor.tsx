@@ -1,0 +1,154 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState, type FormEvent } from "react";
+import { Button } from "@/src/components/ui/Button";
+import { Card } from "@/src/components/ui/Card";
+import { Input } from "@/src/components/ui/Input";
+import { savePrices } from "../services/catalogAdminService";
+import type { PriceRow, RestaurantPrices } from "../types/catalogAdmin.types";
+import { cmsErrorText } from "./cmsErrorText";
+
+type Draft = { price: string; available: boolean };
+
+function draftsFrom(items: PriceRow[]): Record<string, Draft> {
+  return Object.fromEntries(
+    items.map((row) => [row.variantId, { price: row.price ?? "", available: row.available }]),
+  );
+}
+
+/**
+ * Prices and availability at one restaurant. Only changed rows are sent; an
+ * empty price means the restaurant does not sell that variant.
+ */
+export function PriceEditor({ sheet }: { sheet: RestaurantPrices }) {
+  const router = useRouter();
+  const [items, setItems] = useState(sheet.items);
+  const [drafts, setDrafts] = useState(() => draftsFrom(sheet.items));
+  const [applyToAll, setApplyToAll] = useState(false);
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const [pending, setPending] = useState(false);
+
+  const changed = items.filter((row) => {
+    const draft = drafts[row.variantId];
+    return draft.price !== (row.price ?? "") || (draft.price !== "" && draft.available !== row.available);
+  });
+
+  function update(variantId: string, change: Partial<Draft>) {
+    setDrafts((all) => ({ ...all, [variantId]: { ...all[variantId], ...change } }));
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const removed = changed.find((row) => drafts[row.variantId].price === "");
+    if (removed) {
+      setMessage({
+        ok: false,
+        text: `${removed.productName} (${removed.variantName}) needs a price. To stop selling it, untick Available.`,
+      });
+      return;
+    }
+    setMessage(null);
+    setPending(true);
+    try {
+      const saved = await savePrices(sheet.restaurantId, {
+        releaseId: sheet.releaseId,
+        applyToAllRestaurants: applyToAll,
+        prices: changed.map((row) => ({ variantId: row.variantId, ...drafts[row.variantId] })),
+      });
+      setItems(saved.items);
+      setDrafts(draftsFrom(saved.items));
+      setMessage({
+        ok: true,
+        text: `Saved ${changed.length} ${changed.length === 1 ? "price" : "prices"}${applyToAll ? " at every restaurant" : ""}.`,
+      });
+      router.refresh();
+    } catch (cause) {
+      setMessage({ ok: false, text: cmsErrorText(cause) });
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return (
+    <Card className="overflow-hidden">
+      <form method="post" onSubmit={handleSubmit}>
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border p-5">
+          <div>
+            <h2 className="text-2xl font-bold text-primary">{sheet.restaurantName}</h2>
+            <p className="mt-2 text-sm text-secondary">
+              Changes go live when saved. An empty price means this restaurant does not sell it.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <label className="flex items-center gap-2 text-sm text-primary">
+              <input type="checkbox" checked={applyToAll} onChange={(event) => setApplyToAll(event.target.checked)} className="h-5 w-5" />
+              Apply to every restaurant
+            </label>
+            <Button type="submit" disabled={pending || changed.length === 0}>
+              {pending ? "Saving…" : changed.length > 0 ? `Save ${changed.length}` : "Save"}
+            </Button>
+          </div>
+        </div>
+        {message ? (
+          <p role={message.ok ? "status" : "alert"} className={`border-b border-border px-5 py-3 text-sm ${message.ok ? "text-primary" : "text-error"}`}>
+            {message.text}
+          </p>
+        ) : null}
+        <fieldset disabled={pending} className="overflow-x-auto">
+          <table className="w-full min-w-[560px] text-left text-sm">
+            <thead className="bg-surface text-secondary">
+              <tr>
+                <th className="px-5 py-3 font-bold">Product</th>
+                <th className="px-5 py-3 font-bold">Variant</th>
+                <th className="px-5 py-3 font-bold">Price ($)</th>
+                <th className="px-5 py-3 font-bold">Available</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((row) => {
+                const draft = drafts[row.variantId];
+                return (
+                  <tr key={row.variantId} className="border-t border-border">
+                    <td className={`px-5 py-3 ${row.productStatus === "hidden" ? "text-secondary" : "text-primary"}`}>
+                      {row.productName}
+                      {row.productStatus === "hidden" ? " (hidden)" : ""}
+                    </td>
+                    <td className="px-5 py-3 text-primary">{row.variantName}</td>
+                    <td className="px-5 py-3">
+                      <Input
+                        value={draft.price}
+                        onChange={(event) => {
+                          const price = event.target.value.trim();
+                          // A variant that starts selling is available unless unticked.
+                          update(row.variantId, draft.price === "" && price !== "" ? { price, available: true } : { price });
+                        }}
+                        inputMode="decimal"
+                        pattern="\d{1,5}\.\d{2}"
+                        title="A price such as 5.99"
+                        placeholder="Not sold"
+                        aria-label={`Price of ${row.productName}, ${row.variantName}`}
+                        className="min-h-10 w-28"
+                      />
+                    </td>
+                    <td className="px-5 py-3">
+                      <input
+                        type="checkbox"
+                        checked={draft.available}
+                        onChange={(event) => update(row.variantId, { available: event.target.checked })}
+                        disabled={draft.price === ""}
+                        aria-label={`${row.productName}, ${row.variantName} available`}
+                        className="h-5 w-5"
+                      />
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          {items.length === 0 ? <p className="p-5 text-sm text-secondary">The menu has no products yet.</p> : null}
+        </fieldset>
+      </form>
+    </Card>
+  );
+}

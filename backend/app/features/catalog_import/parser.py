@@ -15,6 +15,20 @@ from typing import Any
 from zoneinfo import available_timezones
 
 from app.core.text import slugify
+from app.features.catalog_import.rules import (
+    DEFAULT_TIMEZONE,
+    DEFAULT_VARIANT,
+    ID_PATTERN,
+    MAX_GROUP_TITLE,
+    MAX_OPTION_NAME,
+    MAX_PRICE,
+    group_document,
+    group_id as make_group_id,
+    option_document,
+    option_id as make_option_id,
+    selection_bounds_error,
+    variant_id as make_variant_id,
+)
 from app.features.catalog_import.models import (
     Issue,
     Issues,
@@ -25,13 +39,7 @@ from app.features.catalog_import.models import (
     Price,
 )
 
-CURRENCY = "USD"
 MAX_ROWS = 5_000
-MAX_PRICE = Decimal("10000")
-DEFAULT_VARIANT = "Regular"
-DEFAULT_TIMEZONE = "America/New_York"
-
-_ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]{0,79}$")
 _TRUE = {"yes", "y", "true", "1"}
 _FALSE = {"no", "n", "false", "0"}
 
@@ -83,7 +91,7 @@ class _Row:
 
         explicit = self.values.get(column, "")
         value = explicit or slugify(fallback)[:80].strip("-")
-        if not _ID_PATTERN.match(value):
+        if not ID_PATTERN.match(value):
             if explicit or fallback:
                 self.error(
                     column,
@@ -287,7 +295,7 @@ def parse_menu(text: str, known_restaurants: set[str], issues: Issues) -> Parsed
                 continue
             product.description = product.description or description
 
-        variant_id = f"{product_id}-{slugify(variant_name) or 'variant'}"
+        variant_id = make_variant_id(product_id, variant_name)
         owner = variant_owners.setdefault(variant_id, product_id)
         if owner != product_id:
             row.error("variant", f"This option has the same ID as one of {owner!r}.")
@@ -323,8 +331,8 @@ def parse_modifiers(text: str, menu: ParsedMenu, issues: Issues) -> int:
     for row in _read(text, file="modifiers", columns=MODIFIER_COLUMNS, issues=issues):
         product_id = row.required("product_id", max_length=80)
         variant_name = row.text("variant", max_length=80)
-        title = row.required("group", max_length=80)
-        option_name = row.required("option", max_length=80)
+        title = row.required("group", max_length=MAX_GROUP_TITLE)
+        option_name = row.required("option", max_length=MAX_OPTION_NAME)
         minimum, maximum = row.whole_number("min"), row.whole_number("max")
         adjustment = row.money("price_adjustment", optional=True)
         selected = row.yes_no("default", default=False)
@@ -343,23 +351,15 @@ def parse_modifiers(text: str, menu: ParsedMenu, issues: Issues) -> int:
         if not variants:
             row.error("variant", f"{product.name!r} has no option {variant_name!r}.")
             continue
-        group_id = slugify(title) or "group"
+        group_id = make_group_id(title)
 
         key = (product_id, variant_name, group_id)
         group = groups.get(key)
         if group is None:
-            if maximum < 1 or minimum > maximum:
-                row.error("max", "max must be at least 1 and not less than min.")
-            group = {
-                "groupId": group_id,
-                "slotKey": group_id,
-                "title": title,
-                "presentationHint": "cards" if maximum > 1 else "radio",
-                "minSelect": minimum,
-                "maxSelect": maximum,
-                "displayOrder": 0,
-                "options": [],
-            }
+            bounds_error = selection_bounds_error(minimum, maximum)
+            if bounds_error:
+                row.error("max", bounds_error)
+            group = group_document(group_id, title, minimum, maximum, 0, [])
             groups[key] = group
             for variant in variants:
                 if any(g["groupId"] == group_id for g in variant.modifier_groups):
@@ -370,25 +370,15 @@ def parse_modifiers(text: str, menu: ParsedMenu, issues: Issues) -> int:
             row.error("min", f"min and max must be the same on every {title!r} row.")
 
         # Option IDs are unique across a product, so include the group.
-        option_id = f"{group_id}-{slugify(option_name) or 'option'}"
+        option_id = make_option_id(group_id, option_name)
         if any(option["optionId"] == option_id for option in group["options"]):
             row.error("option", f"{option_name!r} is listed twice in {title!r}.")
             continue
-        option: dict[str, Any] = {
-            "optionId": option_id,
-            "name": option_name,
-            "displayOrder": len(group["options"]),
-            "defaultSelected": selected,
-            "minQuantity": 1,
-            "maxQuantity": 1,
-        }
-        if adjustment:
-            option["priceAdjustment"] = {
-                "amount": str(adjustment),
-                "currency": CURRENCY,
-                "type": "per_unit",
-            }
-        group["options"].append(option)
+        group["options"].append(
+            option_document(
+                option_id, option_name, len(group["options"]), selected, adjustment
+            )
+        )
         count += 1
 
     for (product_id, _, _), group in groups.items():

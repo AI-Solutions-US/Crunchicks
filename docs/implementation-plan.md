@@ -82,9 +82,13 @@ store continued to `/menu`.
 ## Current implementation baseline
 
 The backend has a FastAPI foundation on Cloudflare D1 (local SQLite mode for
-development/tests, remote mode over the D1 HTTP API), versioned SQL
-migrations, health/readiness endpoints, and the Phase 1 restaurant and menu
-read APIs backed by a demo seed. D1 replaced MongoDB on 2026-12-13; MongoDB
+development/tests, remote mode over the D1 HTTP API, and the native binding in
+the deployed Worker), versioned SQL migrations, health/readiness endpoints,
+the Phase 1 restaurant and menu read APIs backed by a demo seed, and the
+build-order steps 1 and 2: CMS staff sign-in and CSV import (`0002`), customer
+accounts (`0003`), and pickup orders (`0004`). The applied ER diagram and known
+schema gaps are in
+[`architecture/database-schema-draft.md`](./architecture/database-schema-draft.md). D1 replaced MongoDB on 2026-12-13; MongoDB
 held no production data, so nothing was migrated (see
 [`features/foundation/backend/database/README.md`](./features/foundation/backend/database/README.md)).
 The frontend Phase 0 foundation includes an environment-configured typed API
@@ -166,7 +170,8 @@ order. Each step is one pull request into `develop`.
 | 4. Courier delivery | Delivery address, quote, dispatch, courier status | Choice of service (for example DoorDash Drive or Uber Direct), its business account, and who pays the fee |
 | 5. Offers | Offers and promo codes, managed in the CMS, applied by the server | Which discounts exist and whether they combine |
 | 6. Rewards | Points ledger, earning on completed orders, redemption | Earning rate (the site currently says 10 points per $1) and reward list |
-| 7. CMS item editing | Edit single products, prices, availability, and restaurants | Confirmed `admin`/`editor` permissions |
+| 7. CMS single items | Add, edit, and hide single restaurants and products one at a time, and change prices and availability per restaurant, from forms in the CMS. CSV import stays for bulk changes. | Done (admin only; editor rules not designed yet). See [`features/cms/backend/catalog-editing.md`](./features/cms/backend/catalog-editing.md). |
+| 7b. CMS product options | Add, edit, and remove a product's option groups (for example spice level or sauce choice) and their choices from the product's page in the CMS: the group title, how many choices are allowed, which variants it applies to, each choice's extra price, and preselected choices. Same rules as step 7: admins only, live at once, audited, stale saves rejected. No schema change. CSV import stays for bulk changes. Done (2026-12-20). See [`features/cms/backend/catalog-editing.md`](./features/cms/backend/catalog-editing.md#product-options) and the plan in [`features/cms/backend/product-options-plan.md`](./features/cms/backend/product-options-plan.md). | Still needed from the owner: the real Crunchicks option lists per product (spice levels, sauces, add-ons, and their prices). The demo menu has few options, and the live site could not be researched. Research and client questions: [`crunchicks-options-research.md`](./features/menu/backend/database/crunchicks-options-research.md). |
 | 8. CMS images | Upload product and offer images to Cloudflare R2 | Image rights |
 | 9. Email and two-factor sign-in | Verification, password reset, receipts, 2FA for staff | A domain and an email provider |
 

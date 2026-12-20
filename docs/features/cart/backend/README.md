@@ -57,8 +57,8 @@ The current frontend cart limitations are documented in
 [`../frontend/README.md`](../frontend/README.md) and
 [`../../bag/frontend/README.md`](../../bag/frontend/README.md).
 
-The candidate D1 schema stores cart headers in `carts` and configured lines in
-a separate `cart_lines` table because no approved per-cart line limit exists.
-Neither table is migrated yet; see the
-[platform database draft](../../../architecture/database-schema-draft.md#4-cart-and-configuration)
-and the [D1 persistence README](../../foundation/backend/database/README.md).
+There are no `carts` or `cart_lines` tables and none are planned while the
+bag lives in the browser. If a server-side cart is later required, the
+earlier candidate design (a `carts` header row and a separate `cart_lines`
+table, because no per-cart line limit is approved) is kept in the
+[platform database draft](../../../architecture/database-schema-draft.md#4-cart-and-configuration).

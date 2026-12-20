@@ -21,6 +21,7 @@ const links: NavLink[] = [
   { href: "/cms/orders", label: "Orders" },
   { href: "/cms/restaurants", label: "Restaurants" },
   { href: "/cms/products", label: "Products" },
+  { href: "/cms/pricing", label: "Pricing" },
   { href: "/cms/import", label: "Import" },
   { href: "/cms/account", label: "Account" },
 ];

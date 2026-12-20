@@ -27,18 +27,23 @@ The current frontend is a demo, not a production integration:
   Rewards, offers, payment, and delivery are not connected to real backend
   services.
 - With API data, `/cms` has staff sign-in, an order list, ordering settings
-  per restaurant, a read-only product view, and CSV import of restaurants,
-  menu, and prices; see
+  per restaurant, admin forms to add, edit, and hide single restaurants and
+  products, to change prices and availability, and to edit product options,
+  and CSV import of
+  restaurants, menu, and prices; see
   [`docs/features/cms/backend/`](./docs/features/cms/backend/). Its other
   sections are mock-only.
 - The FastAPI backend exists with Cloudflare D1 persistence, versioned SQL
-  migrations, and the Phase 1 restaurant and menu read APIs. See
-  [`backend/README.md`](./backend/README.md) and the
-  [D1 persistence README](./docs/features/foundation/backend/database/README.md).
+  migrations (`0001`–`0005`: catalog, staff and audit, customer accounts,
+  orders, schema fixes), and the APIs listed above. See
+  [`backend/README.md`](./backend/README.md), the
+  [D1 persistence README](./docs/features/foundation/backend/database/README.md),
+  and the applied ER diagram in
+  [`docs/architecture/database-schema-draft.md`](./docs/architecture/database-schema-draft.md).
 - The backend catalog is a demo seed transcribed from client menu images; it is
   not client-approved.
-- Payment, delivery, offers, rewards, and editing single CMS items are not yet
-  implemented in the backend.
+- Payment, delivery, offers, and rewards are not yet implemented in the
+  backend.
 
 These are current-state facts, not project exclusions. Full backend integration
 for authentication, authorization, catalog and pricing, cart, order placement,

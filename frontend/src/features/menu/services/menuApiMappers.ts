@@ -103,7 +103,10 @@ function mapLayout(presentationHint: string): CustomizationLayout {
   return presentationHint === "radio" ? "radio" : "cards";
 }
 
-function groupHelperText(group: ApiModifierGroup): string | undefined {
+/** The line under a group's title in the product picker; also previewed in the CMS. */
+export function groupHelperText(
+  group: Pick<ApiModifierGroup, "required" | "minSelect" | "maxSelect">,
+): string | undefined {
   if (!group.required) {
     return group.maxSelect > 1 ? `Optional · choose up to ${group.maxSelect}` : "Optional";
   }

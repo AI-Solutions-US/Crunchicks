@@ -4,6 +4,7 @@ import math
 from typing import Any
 
 from app.core.errors import ApplicationError
+from app.features.restaurants.hours import format_ordering_hours
 from app.features.restaurants.models import RestaurantRecord
 from app.features.restaurants.ports import RestaurantRepository
 from app.features.restaurants.schemas import (
@@ -101,7 +102,10 @@ class RestaurantService:
             latitude=record.location.latitude if record.location else None,
             longitude=record.location.longitude if record.location else None,
             status=record.status,
-            order_ahead_hours=_extract_order_ahead_hours(record.hours),
+            order_ahead_hours=(
+                format_ordering_hours(record.ordering_hours or [], record.timezone)
+                or _extract_order_ahead_hours(record.hours)
+            ),
             distance_miles=(
                 round(distance_miles, 2) if distance_miles is not None else None
             ),

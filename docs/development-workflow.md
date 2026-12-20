@@ -61,9 +61,11 @@ npm install
 Copy-Item .env.example .env.local
 ```
 
-Set `NEXT_PUBLIC_DATA_SOURCE=api` and
-`NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8000` in `.env.local` to use the
-backend. Keep `mock` to use the built-in fixtures. `NEXT_PUBLIC_*` values are
+Set `NEXT_PUBLIC_DATA_SOURCE=api` and `NEXT_PUBLIC_API_BASE_URL=/` in
+`.env.local` to use the backend. With `/`, the frontend forwards `/api/v1` to
+`API_ORIGIN` (default `http://127.0.0.1:8000`, the local or Compose backend).
+Do not point the browser straight at `http://127.0.0.1:8000`: sign-in and
+every other write are then cross-origin, and the API rejects them with `403`. Keep `mock` to use the built-in fixtures. `NEXT_PUBLIC_*` values are
 baked in at build time, so restart `npm run dev` (or rebuild) after changing
 them.
 
@@ -108,24 +110,26 @@ Compose and a host `uvicorn` both use port 8000; run one at a time.
 
 ## 5. Building a feature that needs new tables
 
-Follow this order for every new feature; Phase 2 identity is used as the
+Follow this order for every new feature; payment (build step 3) is used as the
 example. Agent roles are defined in `.opencode/agents/` and `.github/agents/`.
 
 1. **Contract.** The Backend Agent writes or updates
    `docs/features/<feature>/backend/README.md` (endpoints, request/response,
    errors, rules). Open business decisions are recorded, not invented.
 2. **Data design.** The Database Agent designs the tables in
-   `docs/features/<feature>/backend/database/`, using the ER diagram in
+   `docs/features/<feature>/backend/database/`, using the applied ER diagram,
+   planned tables, and known gaps in
    [`architecture/database-schema-draft.md`](./architecture/database-schema-draft.md)
-   as input. Only tables the contract needs are added.
+   as input. Only tables the contract needs are added. Update that diagram in
+   the same change as the migration.
 3. **Migration.** Add the next numbered file, for example
-   `backend/migrations/0002_identity.sql`:
+   `backend/migrations/0006_payments.sql`:
    - Use the name pattern `NNNN_lowercase_words.sql`.
    - Do not write `BEGIN`/`COMMIT`; D1 rejects them.
    - Prefer `CREATE TABLE IF NOT EXISTS`, foreign keys with an explicit
      `ON DELETE`, `CHECK` constraints, and `json_valid(...)` on JSON columns.
    - **Never edit a migration that has been applied anywhere.** To change an
-     existing table, add another file (`0003_...` with `ALTER TABLE`, or create
+     existing table, add another file (`0007_...` with `ALTER TABLE`, or create
      a new table, copy the data, and rename).
 4. **Apply and rehearse locally:**
    ```powershell
@@ -210,6 +214,7 @@ makes one HTTP call per query and is subject to Cloudflare API rate limits.
 | `/ready` returns `503` in remote mode | Wrong or missing account ID, database ID, or token, or no network. |
 | Startup fails with "Remote D1 mode requires …" | Remote mode is set without all three Cloudflare settings. |
 | Store search fails in the browser (CORS error) | Open `http://localhost:3000`, and check that `CRUNCHICKS_CORS_ORIGINS` includes it. |
+| CMS sign-in, account sign-in, or a save returns `403` (`cross_site_request`) | The browser calls the API on another origin, and writes must be same-origin. Set `NEXT_PUBLIC_API_BASE_URL=/` and restart `npm run dev`: the frontend then proxies `/api/v1` to `API_ORIGIN` (default `http://127.0.0.1:8000`). |
 | `/menu` says "Choose a restaurant" | No store selected yet (cookie `crunchicks_restaurant_id`); pick one in `/store-locator`. |
 | Frontend still shows mock data | `NEXT_PUBLIC_DATA_SOURCE` is not `api`, or the dev server was not restarted after changing it. |
 | Port 8000 already in use | A Compose container or another `uvicorn` is running; stop one. |

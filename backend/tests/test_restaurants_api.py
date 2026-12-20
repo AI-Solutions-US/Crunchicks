@@ -1,10 +1,12 @@
 import asyncio
+from datetime import datetime, timezone
 
 from fastapi.testclient import TestClient
 import pytest
 
 from app.core.config import Settings
 from app.features.restaurants.dependencies import get_restaurant_service
+from app.features.restaurants.hours import format_ordering_hours
 from app.features.restaurants.models import (
     AddressRecord,
     LocationRecord,
@@ -230,3 +232,34 @@ def test_openapi_exposes_restaurant_routes() -> None:
 
     assert "/api/v1/restaurants" in schema["paths"]
     assert "/api/v1/restaurants/{restaurant_id}" in schema["paths"]
+
+
+# --- Opening-hours text from ordering hours --------------------------------
+
+WINTER = datetime(2026, 12, 15, 17, 0, tzinfo=timezone.utc)
+SUMMER = datetime(2026, 7, 15, 16, 0, tzinfo=timezone.utc)
+
+
+def _week(open_: str = "10:30", close: str = "23:00", days=range(7)):
+    return [{"day": day, "open": open_, "close": close} for day in days]
+
+
+def test_same_hours_every_day_read_as_one_span() -> None:
+    text = format_ordering_hours(_week(), "America/New_York", now=WINTER)
+    assert text == "10:30 AM - 11:00 PM EST"
+    assert format_ordering_hours(_week(), "America/New_York", now=SUMMER).endswith("EDT")
+
+
+def test_days_with_different_hours_are_grouped() -> None:
+    hours = _week(days=range(5)) + _week("11:00", "04:00", days=(5,))
+    text = format_ordering_hours(hours, "America/New_York", now=WINTER)
+    # Sunday is closed and therefore left out.
+    assert text == "Mon–Fri 10:30 AM - 11:00 PM, Sat 11:00 AM - 4:00 AM EST"
+
+
+def test_midnight_noon_and_unusable_input() -> None:
+    hours = [{"day": 2, "open": "00:00", "close": "12:00"}]
+    assert format_ordering_hours(hours, "UTC", now=WINTER) == "Wed 12:00 AM - 12:00 PM UTC"
+    assert format_ordering_hours([], "America/New_York") == ""
+    assert format_ordering_hours([{"day": 9, "open": "1", "close": "2"}], "UTC") == ""
+    assert format_ordering_hours(_week(), "Not/AZone", now=WINTER) == "10:30 AM - 11:00 PM"
