@@ -1,18 +1,15 @@
-﻿import { InformationalPage } from "@/src/components/shared/InformationalPage";
+import { InformationalPage } from "@/src/components/shared/InformationalPage";
 
 export default function CompanyPage() {
   return (
     <InformationalPage
       eyebrow="About us"
-      title="Our company"
-      introduction="Crunchicks is known for bold flavors, crispy chicken, and a menu made for sharing."
+      title="About Crunchicks"
+      introduction="Crunchicks serves crispy chicken, shawarma, and rice platters in Rochester, New York."
       sections={[
-        { title: "Our story", body: "This page provides a lightweight company-information composition for the reconstructed storefront." },
-        { title: "Our approach", body: "We focus on a simple restaurant experience: discover a location, explore the menu, and choose how to enjoy your meal." },
-        { title: "Our restaurants", body: "Use the restaurant locator to explore locations and availability in the frontend experience." },
-        { title: "Careers and partnerships", body: "External company workflows are not connected in this frontend-only implementation." },
+        { title: "The food", body: "Tenders, wings, nuggets, sandwiches, seafood, loaded fries, shawarma, and rice platters, with 14 signature sauces." },
+        { title: "Our restaurants", body: "Open Restaurants to see addresses and opening hours." },
       ]}
     />
   );
 }
-

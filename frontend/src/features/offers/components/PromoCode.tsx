@@ -47,8 +47,7 @@ export function PromoCode() {
               </button>
             </div>
             <p className="mt-2 text-sm leading-5 text-secondary">
-              Apply an offer code to a future mock order. No real order or
-              payment is created.
+              Promo codes cannot be used on orders yet.
             </p>
             <div className="mt-5">
               <label htmlFor="promo-code" className="text-sm font-bold text-primary">

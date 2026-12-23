@@ -33,13 +33,6 @@ export function HomePresenter({
             <Icon name="bag" className="h-4 w-4" />
             Order Pickup
           </Link>
-          <Link
-            href="/store-locator?mode=delivery"
-            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-brand px-6 text-sm font-bold text-white shadow-sm transition-colors hover:bg-brand-dark sm:max-w-[300px]"
-          >
-            <Icon name="delivery" className="h-5 w-5" />
-            Order Delivery
-          </Link>
         </div>
       </section>
 
@@ -70,6 +63,7 @@ export function HomePresenter({
       </section>
       ) : null}
 
+      {promotions.length > 0 ? (
       <section className="mx-auto mt-10 max-w-[1440px] px-4 md:mt-14 md:px-6">
         <div className="grid gap-4 md:grid-cols-3 md:gap-5">
           {promotions.map((promotion, index) => (
@@ -105,6 +99,7 @@ export function HomePresenter({
           ))}
         </div>
       </section>
+      ) : null}
 
       <PrivacyNotice />
     </div>

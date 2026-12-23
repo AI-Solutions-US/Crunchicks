@@ -5,12 +5,12 @@ export default function SupportPage() {
     <InformationalPage
       eyebrow="Support"
       title="How can we help?"
-      introduction="Explore help topics for restaurants, menu browsing, rewards, and your shopping bag."
+      introduction="Help with ordering, restaurants, and your account."
       sections={[
-        { title: "Ordering help", body: "Review your bag, choose pickup or delivery, and confirm the mock order summary before continuing." },
-        { title: "Restaurant help", body: "Use the store locator to search by place and view mock restaurant availability." },
-        { title: "Rewards help", body: "Rewards account actions are simulated locally for interface verification and do not collect credentials." },
-        { title: "Need more help?", body: "This reconstruction does not connect to a support system. Backend support workflows can be added when an API contract is available." },
+        { title: "Ordering", body: "Your bag shows the restaurant, the total, and the pickup time. If online ordering is not open, the bag says so." },
+        { title: "Restaurants", body: "Open Restaurants to see addresses and opening hours." },
+        { title: "Your account", body: "Log in to change your details and see past orders." },
+        { title: "A problem with an order", body: "Contact the restaurant that prepared it and give them your order number." },
       ]}
     />
   );

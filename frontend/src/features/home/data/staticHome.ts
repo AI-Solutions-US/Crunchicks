@@ -31,14 +31,5 @@ export const staticHomeSlides: HomeSlide[] = [
   },
 ];
 
-export const staticHomePromotions: HomePromotion[] = [
-  {
-    id: "foundation",
-    title: "Serving with Love",
-    description: "Learn how the brand-supported community initiative works.",
-    actionLabel: "Learn More",
-    href: "/foundation",
-    art: "foundation",
-    eyebrow: "Community",
-  },
-];
+/** Empty until there is a real promotion to show; issue #21 moves this to the CMS. */
+export const staticHomePromotions: HomePromotion[] = [];

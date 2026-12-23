@@ -33,9 +33,8 @@ export function MenuPickerCard({ item }: { item: MenuItem }) {
             Additional Information
           </h2>
           <p className="mt-2 text-sm leading-6 text-secondary">
-            Product availability, prices, offers and discounts may vary from
-            restaurant to restaurant. This is a frontend preview, so no order is
-            placed and no payment is processed.
+            Prices and availability can differ between restaurants. Pictures
+            are illustrations, so your order may look different.
           </p>
           <p className="mt-3 text-sm leading-6 text-secondary">
             2,000 calories a day is used for general nutrition advice, but

@@ -21,7 +21,7 @@ export function MapSurface({ stores, selectedId, onSelect }: MapSurfaceProps) {
   return (
     <div
       className="absolute inset-0 overflow-hidden bg-[#eef1ec]"
-      aria-label="Mock map of nearby restaurants"
+      aria-label="Map of restaurants"
     >
       <div className="absolute inset-0 opacity-60 [background-image:linear-gradient(90deg,rgba(255,255,255,.95)_1px,transparent_1px),linear-gradient(rgba(255,255,255,.95)_1px,transparent_1px)] [background-size:58px_48px]" />
       <div className="absolute left-[-8%] top-[18%] h-3 w-[120%] -rotate-6 bg-white/90" />

@@ -525,8 +525,7 @@ export function RewardsPresenter({
                 Join Crunchicks Rewards
               </h2>
               <p className="mt-2 text-sm leading-6 text-secondary">
-                This is a simulated sign-in for interface verification. No
-                credentials are collected and no account is created.
+                Rewards are not open yet, so no account is created here.
               </p>
               <ul className="mt-4 grid gap-2 text-sm text-primary">
                 <li className="flex items-center gap-2">
