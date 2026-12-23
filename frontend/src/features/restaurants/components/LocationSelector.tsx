@@ -236,7 +236,7 @@ export function LocationSelector({
               <Icon name="target" className="h-5 w-5" />
             </button>
 
-            {location.usedMockLocation ? (
+            {location.usedMockLocation && !(location.isApiMode && location.query.trim()) ? (
               <p
                 role="status"
                 className="absolute inset-x-4 bottom-20 z-20 rounded-md bg-white/95 px-3 py-2 text-xs text-secondary shadow md:bottom-4 md:right-auto md:max-w-[240px]"
@@ -303,15 +303,15 @@ export function LocationSelector({
               <div className="rounded-lg border border-border bg-white px-5 py-10 text-center">
                 <Icon name="location" className="mx-auto h-7 w-7 text-brand" />
                 <h3 className="mt-3 font-bold text-primary">
-                  {location.query.trim() || location.usedMockLocation
-                    ? "No Restaurants Found"
-                    : "Find a Restaurant"}
+                  {location.loading ? "Finding Restaurants…" : "No Restaurants Found"}
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-secondary">
-                  {location.query.trim() || location.usedMockLocation
-                    ? `No restaurants matched your search. Try a different name, city, or ZIP code.`
-                    : "Search by restaurant name, street, city, or ZIP code, or tap the target button to list all restaurants."}
-                </p>
+                {location.loading ? null : (
+                  <p className="mt-2 text-sm leading-6 text-secondary">
+                    {location.query.trim()
+                      ? "No restaurants matched your search. Try a different name, city, or ZIP code."
+                      : "There are no restaurants to show right now. Please check again later."}
+                  </p>
+                )}
               </div>
             ) : location.results.length === 0 ? (
               <div className="rounded-lg border border-border bg-white px-5 py-10 text-center">

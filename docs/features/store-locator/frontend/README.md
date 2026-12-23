@@ -161,6 +161,8 @@ behavior.
   provider is approved, so the search field becomes a restaurant text search
   (backend `query` matches name, address, city, state, and ZIP) for the selected
   pickup/delivery `mode`, debounced 250 ms; no geocoder suggestions are shown.
+  All restaurants are listed as soon as the finder opens, and an empty search
+  shows them all again. Phones start on the list, where a restaurant is picked.
   The target ("Near me") button is relabelled "Show all restaurants" and lists
   restaurants for the mode without distances, announcing that no device
   location is used. `MANHATTAN_CENTER` is never sent or presented as the
