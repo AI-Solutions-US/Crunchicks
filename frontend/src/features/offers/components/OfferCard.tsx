@@ -18,7 +18,7 @@ export function OfferCard({ offer }: { offer: Offer }) {
             {tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-br-[5px] bg-offer-teal px-2 py-0.5 text-xs font-bold uppercase tracking-[0.06em] text-white"
+                className="rounded-br-[5px] bg-sun px-2 py-0.5 text-xs font-bold uppercase tracking-[0.06em] text-primary"
               >
                 {tag}
               </span>
@@ -40,7 +40,7 @@ export function OfferCard({ offer }: { offer: Offer }) {
           </span>
           <Link
             href={offer.href}
-            className="inline-flex min-h-8 items-center rounded bg-[#1f1f1f] px-3 text-xs font-bold text-white transition-colors hover:bg-black"
+            className="inline-flex min-h-8 items-center rounded bg-primary px-3 text-xs font-bold text-white transition-colors hover:bg-black"
           >
             {offer.ctaLabel ?? "Pick Up"}
           </Link>

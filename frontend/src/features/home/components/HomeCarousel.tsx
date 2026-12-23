@@ -12,10 +12,10 @@ type HomeCarouselProps = {
 
 function slideTheme() {
   return {
-    shell: "bg-brand-deep text-white",
-    copy: "text-white/90",
-    legal: "text-white/70",
-    button: "bg-white text-brand-deep hover:bg-cream",
+    shell: "bg-brand text-white",
+    copy: "text-white",
+    legal: "text-white",
+    button: "bg-white text-brand hover:bg-cream",
   };
 }
 
@@ -99,7 +99,7 @@ export function HomeCarousel({ slides }: HomeCarouselProps) {
           {slide.badge && (
             <span
               className={`absolute right-3 top-3 max-w-[42%] text-right text-xl font-black uppercase leading-[0.9] tracking-[-0.02em] sm:text-2xl md:right-6 md:top-5 md:text-4xl lg:text-5xl ${
-                slide.theme === "cream" ? "text-brand" : "text-white/95"
+                slide.theme === "cream" ? "text-brand" : "text-white"
               }`}
             >
               {slide.badge}
@@ -138,7 +138,7 @@ export function HomeCarousel({ slides }: HomeCarouselProps) {
         <button
           type="button"
           onClick={carousel.togglePaused}
-          className="grid h-7 w-7 place-items-center rounded-full bg-[#d9d4ce] text-[9px] font-black text-primary transition-colors hover:bg-[#c7c1ba]"
+          className="grid h-7 w-7 place-items-center rounded-full bg-border text-[9px] font-black text-primary transition-colors hover:bg-cream-deep"
           aria-label={carousel.paused ? "Play automatic slideshow" : "Pause automatic slideshow"}
         >
           {carousel.paused ? "▶" : "II"}
@@ -152,7 +152,7 @@ export function HomeCarousel({ slides }: HomeCarouselProps) {
               className={`h-2.5 rounded-full transition-all ${
                 index === carousel.activeIndex
                   ? "w-2.5 bg-brand"
-                  : "w-2.5 bg-[#b9b3ac] hover:bg-[#928b83]"
+                  : "w-2.5 bg-secondary/60 hover:bg-secondary"
               }`}
               aria-label={`Go to slide ${index + 1} of ${slides.length}`}
               aria-current={index === carousel.activeIndex ? "true" : undefined}

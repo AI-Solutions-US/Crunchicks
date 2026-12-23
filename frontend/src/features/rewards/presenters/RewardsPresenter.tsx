@@ -70,7 +70,7 @@ function FreebieCard({ freebie }: { freebie: RewardFreebie }) {
       />
       <div>
         <p className="text-sm font-bold leading-5 text-primary">{freebie.title}</p>
-        <span className="mt-2 inline-flex rounded-full bg-teal px-3 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-white">
+        <span className="mt-2 inline-flex rounded-full bg-sun px-3 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-primary">
           Free
         </span>
       </div>
@@ -101,7 +101,7 @@ export function RewardsPresenter({
   return (
     <div className="bg-cream">
       <nav
-        className="border-b border-[#eadcc7] bg-cream"
+        className="border-b border-cream-deep bg-cream"
         aria-label="Rewards sections"
       >
         <div className="mx-auto flex max-w-[1120px] items-center justify-start gap-7 overflow-x-auto px-4 md:justify-center">
@@ -119,10 +119,6 @@ export function RewardsPresenter({
 
       <section
         className="relative flex min-h-[520px] items-center overflow-hidden bg-brand text-white md:min-h-[640px] lg:min-h-[794px]"
-        style={{
-          background:
-            "radial-gradient(circle at 28% 18%, #ff9d4d 0%, var(--brand) 48%, var(--brand-dark) 100%)",
-        }}
       >
         <div
           aria-hidden="true"
@@ -136,7 +132,7 @@ export function RewardsPresenter({
           {heroCoins.map((coin, index) => (
             <span
               key={coin.id}
-              className={`rewards-animate-coin absolute grid place-items-center rounded-full border-4 border-white/70 bg-[#ffcf68] text-xs font-bold text-[#8a4300] shadow-lg ${coin.className}`}
+              className={`rewards-animate-coin absolute grid place-items-center rounded-full border-4 border-white/70 bg-sun text-xs font-bold text-wood shadow-lg ${coin.className}`}
               style={
                 {
                   "--coin-start": coin.start,
@@ -160,7 +156,7 @@ export function RewardsPresenter({
               Get more of the food you love for FREE
             </h1>
             <p
-              className="rewards-animate-support mt-3 max-w-lg text-lg leading-7 text-white/90"
+              className="rewards-animate-support mt-3 max-w-lg text-lg leading-7 text-white"
               style={{ animationDelay: "120ms" }}
             >
               Earn 10 points for every $1 you spend
@@ -172,14 +168,14 @@ export function RewardsPresenter({
                 style={{ animationDelay: "200ms" }}
               >
                 {account.points === null ? null : (
-                  <div className="rounded-lg bg-white/15 px-5 py-3">
+                  <div className="rounded-lg bg-brand-dark px-5 py-3">
                     <p className="text-3xl font-bold leading-none">{account.points}</p>
-                    <p className="mt-1 text-xs font-bold uppercase tracking-[0.1em] text-white/80">
+                    <p className="mt-1 text-xs font-bold uppercase tracking-[0.1em] text-white">
                       points
                     </p>
                   </div>
                 )}
-                <p className="text-sm text-white/90">
+                <p className="text-sm text-white">
                   Welcome, <span className="font-bold">{account.name}</span>
                 </p>
                 <button
@@ -322,7 +318,7 @@ export function RewardsPresenter({
             </p>
             <h2 className="mt-2 text-3xl font-bold md:text-[40px]">$1 = 10 Points</h2>
             <p className="mt-2 text-lg font-bold">Dig in and let the rewards roll in!</p>
-            <p className="mt-3 max-w-md text-sm leading-6 text-white/85">
+            <p className="mt-3 max-w-md text-sm leading-6 text-white">
               Earn points on eligible purchases, then redeem them for free sides,
               sandwiches, chicken and more.
             </p>
@@ -337,7 +333,7 @@ export function RewardsPresenter({
                 className="h-24 w-full bg-white"
               />
               <p className="text-sm font-bold text-primary">Biscuit</p>
-              <p className="text-xs font-bold text-teal">+ 100 pts</p>
+              <p className="text-xs font-bold text-success">+ 100 pts</p>
             </div>
             <div className="flex flex-col items-center rounded-lg bg-white p-3 text-center">
               <FoodIllustration
@@ -345,7 +341,7 @@ export function RewardsPresenter({
                 className="h-24 w-full bg-white"
               />
               <p className="text-sm font-bold text-primary">Regular Side</p>
-              <p className="text-xs font-bold text-teal">+ 150 pts</p>
+              <p className="text-xs font-bold text-success">+ 150 pts</p>
             </div>
           </div>
         </div>
@@ -358,13 +354,13 @@ export function RewardsPresenter({
           ].map(([step, title, description]) => (
             <li
               key={step}
-              className="rounded-lg border border-white/20 bg-white/10 p-4"
+              className="rounded-lg bg-brand-dark p-4"
             >
-              <p className="text-xs font-bold tracking-[0.16em] text-white/70">
+              <p className="text-xs font-bold tracking-[0.16em] text-white">
                 {step}
               </p>
               <h3 className="mt-1 text-lg font-bold">{title}</h3>
-              <p className="mt-1 text-sm leading-5 text-white/80">{description}</p>
+              <p className="mt-1 text-sm leading-5 text-white">{description}</p>
             </li>
           ))}
         </ol>
@@ -372,7 +368,7 @@ export function RewardsPresenter({
 
       <section
         id="rewards"
-        className="scroll-mt-28 bg-[#eb7300] px-4 py-12 text-white"
+        className="scroll-mt-28 bg-wood px-4 py-12 text-white"
       >
         <div className="mx-auto grid max-w-[1120px] gap-8 md:grid-cols-[0.9fr_1.1fr]">
           <div className="top-0 self-start md:sticky md:top-[150px]">
@@ -384,7 +380,7 @@ export function RewardsPresenter({
             <p className="mt-2 text-lg font-bold">
               Dig in and let the rewards roll in!
             </p>
-            <p className="mt-3 max-w-md text-sm leading-6 text-white/85">
+            <p className="mt-3 max-w-md text-sm leading-6 text-white">
               Keep stacking points and your next favorite is on us.
             </p>
           </div>
@@ -422,7 +418,7 @@ export function RewardsPresenter({
                       variant={tier.art}
                       className="mx-auto h-28 w-full bg-white"
                     />
-                    <p className="mt-2 text-xs font-bold uppercase tracking-[0.08em] text-teal">
+                    <p className="mt-2 text-xs font-bold uppercase tracking-[0.08em] text-success">
                       {tier.points} points
                     </p>
                     <h3 className="mt-1 text-lg font-bold">{tier.title}</h3>
@@ -529,15 +525,15 @@ export function RewardsPresenter({
               </p>
               <ul className="mt-4 grid gap-2 text-sm text-primary">
                 <li className="flex items-center gap-2">
-                  <Icon name="check" className="h-4 w-4 text-teal" />
+                  <Icon name="check" className="h-4 w-4 text-success" />
                   Earn points on eligible orders
                 </li>
                 <li className="flex items-center gap-2">
-                  <Icon name="check" className="h-4 w-4 text-teal" />
+                  <Icon name="check" className="h-4 w-4 text-success" />
                   Unlock free menu favorites
                 </li>
                 <li className="flex items-center gap-2">
-                  <Icon name="check" className="h-4 w-4 text-teal" />
+                  <Icon name="check" className="h-4 w-4 text-success" />
                   Get member-only offers
                 </li>
               </ul>

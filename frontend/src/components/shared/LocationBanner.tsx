@@ -31,7 +31,7 @@ export function LocationBanner({
   const action = selectedStore ? "Change" : actionLabel;
 
   return (
-    <Link href={destination} className="block bg-teal text-white transition-colors hover:bg-teal-dark">
+    <Link href={destination} className="block bg-wood text-white transition-colors hover:bg-wood-dark">
       <div className="mx-auto flex max-w-[1120px] items-start justify-between gap-4 px-4 py-3.5">
         <div className="flex items-start gap-2.5">
           <Icon name="location" className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={2.2} />

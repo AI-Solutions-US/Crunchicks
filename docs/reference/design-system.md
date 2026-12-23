@@ -19,8 +19,8 @@ Unless marked as inferred, values below are directly observed in browser/compute
 - **Offer CTA dark:** `rgb(31, 31, 31)` (`#1f1f1f`).
 - **Modal scrim:** `rgba(98, 96, 96, 0.6)` plus approximately `blur(2px)` on
   the background.
-- **Local semantic tokens:** `brand #f47b20`, `brand-dark #d9600c`,
-  `teal #007a76`, `cream #fff4e3`, `surface #f5f3f0`,
+- **Local semantic tokens:** `brand #c2410c`, `brand-dark #9a3412`,
+  `wood #3a2318`, `sun #ffc629`, `cream #fff4e3`, `surface #f5f3f0`,
   `text-primary #212121`, `text-secondary #625d58`, `border #e6e1da`.
 
 ## Typography

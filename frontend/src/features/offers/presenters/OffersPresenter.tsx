@@ -26,7 +26,7 @@ export function OffersPresenter({ offers }: { offers: Offer[] }) {
               Learn More
             </Link>
           </div>
-          <div className="mt-3 flex flex-col gap-3 rounded-md bg-[#f7f5f2] px-4 py-3 sm:flex-row sm:items-center sm:gap-4 sm:py-2.5">
+          <div className="mt-3 flex flex-col gap-3 rounded-md bg-surface px-4 py-3 sm:flex-row sm:items-center sm:gap-4 sm:py-2.5">
             <div className="flex min-w-0 flex-1 items-center gap-3">
               <FoodIllustration
                 variant="meal"

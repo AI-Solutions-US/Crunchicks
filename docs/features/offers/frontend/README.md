@@ -58,6 +58,6 @@ responsibility.
 Offer prices and availability are not location-gated by real data. Campaign
 copy and artwork are original approximations based on the reference capture.
 The image-first/stacked-tag card treatment is implemented with the
-`--offer-teal` token and `4px` CTA radius; artwork uses original illustrations
+`--sun` token and `4px` CTA radius; artwork uses original illustrations
 rather than licensed campaign photography. See
 [`visual-refinements.md`](./visual-refinements.md).

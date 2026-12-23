@@ -3,12 +3,14 @@
 :root {
   --background: #ffffff;
   --foreground: #212121;
-  --brand: #f47b20;
-  --brand-dark: #d9600c;
-  --brand-deep: #e8501f;
-  --teal: #007a76;
-  --teal-dark: #005f5c;
-  --offer-teal: #01847e;
+  /* Dark enough for white text on it, and for it as text on every light
+     background below (WCAG AA). Check the contrast before changing it. */
+  --brand: #c2410c;
+  --brand-dark: #9a3412;
+  /* From the menu boards: dark wood, and yellow for tags with dark text. */
+  --wood: #3a2318;
+  --wood-dark: #2a1810;
+  --sun: #ffc629;
   --cream: #fff4e3;
   --cream-deep: #ffe8c8;
   --surface: #f5f3f0;
@@ -21,10 +23,8 @@
   --control-radius: 999px;
 }
 
-/* The staff interface: quiet neutrals, one accent dark enough for white text. */
+/* The staff interface: quiet neutrals with the brand orange. */
 .cms {
-  --brand: #b8430c;
-  --brand-dark: #96350a;
   --surface: #f6f6f5;
   --text-primary: #1d1f21;
   --text-secondary: #5c6064;
@@ -32,7 +32,6 @@
   --control-radius: 8px;
   --radius-2xl: 12px;
   --font-weight-bold: 600;
-  accent-color: var(--brand);
   background: #ffffff;
   color: var(--text-primary);
 }
@@ -42,10 +41,9 @@
   --color-foreground: var(--foreground);
   --color-brand: var(--brand);
   --color-brand-dark: var(--brand-dark);
-  --color-brand-deep: var(--brand-deep);
-  --color-teal: var(--teal);
-  --color-teal-dark: var(--teal-dark);
-  --color-offer-teal: var(--offer-teal);
+  --color-wood: var(--wood);
+  --color-wood-dark: var(--wood-dark);
+  --color-sun: var(--sun);
   --color-cream: var(--cream);
   --color-cream-deep: var(--cream-deep);
   --color-surface: var(--surface);
@@ -68,6 +66,7 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
+  accent-color: var(--brand);
   font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   text-rendering: optimizeLegibility;
@@ -95,8 +94,10 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--brand) 60%, white);
+  /* A dark ring outside a white one shows on every background. */
+  outline: 3px solid var(--wood);
   outline-offset: 3px;
+  box-shadow: 0 0 0 3px #ffffff;
 }
 
 @keyframes marquee-peek {
