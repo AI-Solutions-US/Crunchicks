@@ -1,3 +1,4 @@
+import { DEFAULT_DISH, dishFor } from "@/src/features/food-art/dishFor";
 import type {
   CustomizationLayout,
   ModifierGroup,
@@ -17,11 +18,12 @@ import type {
 import type { MenuCategory, MenuItem, MenuSection } from "../types/menu.types";
 
 /**
- * The API serves no media (`mediaRefs` are empty) and no approved Crunchicks
- * imagery exists, so API-backed categories, products, and options use the
- * codebase's generic `FoodIllustration` art. Never substitute Popeyes assets.
+ * The API serves no media yet (`mediaRefs` are empty), so pictures are chosen
+ * by name. Real photos replace them in issue #20.
  */
-export const API_PLACEHOLDER_ART = "chicken";
+function artFor(name: string, fallback: string = DEFAULT_DISH): string {
+  return dishFor(name) ?? fallback;
+}
 
 /** Group ID the customization hook treats as the variant selector. */
 export const VARIANT_GROUP_ID = "meal";
@@ -54,12 +56,13 @@ export function menuSectionHref(categoryId: string): string {
   return `/menu/section/${encodeURIComponent(categoryId)}`;
 }
 
-export function mapApiCategory(category: ApiMenuCategory): MenuCategory {
+/** A category is shown with its first product. */
+export function mapApiCategory(category: ApiMenuCategory, firstProduct?: string): MenuCategory {
   return {
     id: category.id,
     name: category.name,
     href: menuSectionHref(category.id),
-    art: API_PLACEHOLDER_ART,
+    art: artFor(firstProduct ?? category.name),
   };
 }
 
@@ -75,7 +78,7 @@ export function mapApiProductSummary(
     description: product.description,
     price: price ?? 0,
     categoryId: categoryId ?? product.categoryIds[0] ?? "",
-    art: API_PLACEHOLDER_ART,
+    art: artFor(product.name),
     available: product.available && product.status === "active" && price !== null,
     ...(product.variantCount > 1 ? { priceIsFrom: true } : {}),
   };
@@ -83,7 +86,7 @@ export function mapApiProductSummary(
 
 export function mapApiMenu(menu: ApiMenuResponse): RestaurantMenu {
   const sections = menu.sections.map((section) => ({
-    category: mapApiCategory(section.category),
+    category: mapApiCategory(section.category, section.items[0]?.name),
     items: section.items.map((item) =>
       mapApiProductSummary(item, section.category.id),
     ),
@@ -118,13 +121,13 @@ export function groupHelperText(
   return undefined;
 }
 
-function mapApiOption(option: ApiModifierOption): ModifierOption {
+function mapApiOption(option: ApiModifierOption, productArt?: string): ModifierOption {
   const priceDelta = moneyToDisplayNumber(option.priceAdjustment);
 
   return {
     id: option.id,
     label: option.name,
-    art: API_PLACEHOLDER_ART,
+    art: artFor(option.name, productArt),
     ...(priceDelta ? { priceDelta } : {}),
   };
 }
@@ -133,7 +136,10 @@ function byDisplayOrder<T extends { displayOrder: number }>(items: T[]): T[] {
   return [...items].sort((left, right) => left.displayOrder - right.displayOrder);
 }
 
-export function mapApiModifierGroups(groups: ApiModifierGroup[]): ModifierGroup[] {
+export function mapApiModifierGroups(
+  groups: ApiModifierGroup[],
+  productArt?: string,
+): ModifierGroup[] {
   return byDisplayOrder(groups).map((group) => ({
     id: group.id,
     heading: group.title,
@@ -142,7 +148,7 @@ export function mapApiModifierGroups(groups: ApiModifierGroup[]): ModifierGroup[
     min: group.minSelect,
     max: Math.max(1, group.maxSelect),
     layout: mapLayout(group.presentationHint),
-    options: byDisplayOrder(group.options).map(mapApiOption),
+    options: byDisplayOrder(group.options).map((option) => mapApiOption(option, productArt)),
   }));
 }
 
@@ -211,7 +217,7 @@ export function mapApiProductCustomization(
         available: true,
       },
       variantId: variant.id,
-      groups: mapApiModifierGroups(variant.modifierGroups),
+      groups: mapApiModifierGroups(variant.modifierGroups, summary.art),
       defaultSelections: defaultSelections(variant.modifierGroups),
     };
   }
@@ -227,10 +233,11 @@ export function mapApiProductCustomization(
       id: variant.id,
       label: variant.name,
       description: formatMoney(variant.price),
-      art: API_PLACEHOLDER_ART,
+      // A combo is told apart by what it adds; sizes look like the product.
+      art: /combo/i.test(variant.name) ? "combo" : summary.art,
       variant: {
         price: moneyToDisplayNumber(variant.price) ?? summary.price,
-        additionalGroups: mapApiModifierGroups(variant.modifierGroups),
+        additionalGroups: mapApiModifierGroups(variant.modifierGroups, summary.art),
       },
     })),
   };

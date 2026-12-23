@@ -1,0 +1,2 @@
+float map(vec3 p){ gid=0; float w=(fbm(p*1.9+4.)-.5)*.05; float d=cyl(p,1.03+w,.17,.13); float c=(vor(vec3(p.x,p.y*.6,p.z)*16.).x-.4)*.022*smoothstep(.10,.17,p.y); return d+c; }
+M mat(int id,vec3 p,vec3 n){ float top=smoothstep(.6,.9,n.y)*smoothstep(.1,.15,p.y); float r=length(p.xz); vec3 side=mix(vec3(.66,.29,.065),vec3(.86,.58,.26),smoothstep(-.12,.14,p.y)); vec3 toast=mix(vec3(.95,.82,.56),vec3(.68,.36,.10),smoothstep(.35,1.0,fbm(p*4.)*.8+r*.42)); return M(mix(side,toast,top),.5,.035,.12); }

@@ -9,7 +9,7 @@ export function MenuPickerCard({ item }: { item: MenuItem }) {
       <div className="relative h-40 shrink-0 md:h-56">
         <FoodIllustration
           variant={item.art}
-          className="h-full w-full bg-white [&_svg]:scale-125"
+          className="h-full w-full bg-white"
         />
       </div>
 

@@ -10,7 +10,7 @@ export function OfferCard({ offer }: { offer: Offer }) {
       <div className="relative">
         <FoodIllustration
           variant={offer.art}
-          className="h-40 w-full bg-white [&_svg]:scale-[1.2]"
+          className="h-40 w-full bg-white"
         />
 
         {tags.length > 0 && (

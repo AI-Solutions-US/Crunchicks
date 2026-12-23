@@ -66,7 +66,7 @@ function FreebieCard({ freebie }: { freebie: RewardFreebie }) {
     <div className="flex h-full w-full items-center gap-3 rounded-lg bg-white p-3 text-center shadow-[0_1px_5px_rgba(32,22,14,.08)] md:text-left">
       <FoodIllustration
         variant={freebie.art}
-        className="h-20 w-[110px] shrink-0 bg-white [&_svg]:scale-[1.3]"
+        className="h-20 w-[110px] shrink-0 bg-white"
       />
       <div>
         <p className="text-sm font-bold leading-5 text-primary">{freebie.title}</p>
@@ -334,7 +334,7 @@ export function RewardsPresenter({
             <div className="flex flex-col items-center rounded-lg bg-white p-3 text-center">
               <FoodIllustration
                 variant="biscuit"
-                className="h-24 w-full bg-white [&_svg]:scale-[1.3]"
+                className="h-24 w-full bg-white"
               />
               <p className="text-sm font-bold text-primary">Biscuit</p>
               <p className="text-xs font-bold text-teal">+ 100 pts</p>
@@ -342,7 +342,7 @@ export function RewardsPresenter({
             <div className="flex flex-col items-center rounded-lg bg-white p-3 text-center">
               <FoodIllustration
                 variant="fries"
-                className="h-24 w-full bg-white [&_svg]:scale-[1.3]"
+                className="h-24 w-full bg-white"
               />
               <p className="text-sm font-bold text-primary">Regular Side</p>
               <p className="text-xs font-bold text-teal">+ 150 pts</p>
@@ -420,7 +420,7 @@ export function RewardsPresenter({
                   >
                     <FoodIllustration
                       variant={tier.art}
-                      className="mx-auto h-28 w-full bg-white [&_svg]:scale-[1.3]"
+                      className="mx-auto h-28 w-full bg-white"
                     />
                     <p className="mt-2 text-xs font-bold uppercase tracking-[0.08em] text-teal">
                       {tier.points} points

@@ -1,0 +1,3 @@
+vec3 cc(int i){ return i==0?vec3(-.42,.0,.28):i==1?vec3(.44,.04,.24):vec3(.02,.09,-.36); }
+float map(vec3 p){ float d=9.; gid=0; for(int i=0;i<3;i++){ vec3 q=p-cc(i); q.xy*=rot(.05*float(i-1)); float e=cyl(q,.50,.048,.03); if(e<d){d=e;gid=i;} } return d; }
+M mat(int id,vec3 p,vec3 n){ vec3 q=p-cc(id); float r=length(q.xz)/.5,a=atan(q.z,q.x)+float(id); float w=smoothstep(.10,.30,abs(sin(a*3.)))*smoothstep(.26,.36,r)*smoothstep(.84,.74,r); vec3 c=mix(vec3(.90,.24,.12),vec3(.78,.09,.03),w); float sd=smoothstep(.75,.85,vn(vec3(q.xz*20.,float(id))))*w; c=mix(c,vec3(.93,.70,.30),sd); c=mix(c,vec3(.72,.05,.02),smoothstep(.90,.97,r)); return M(c,.10,.07,.25); }

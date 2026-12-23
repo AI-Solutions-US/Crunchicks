@@ -12,8 +12,7 @@ type HomeCarouselProps = {
 
 function slideTheme() {
   return {
-    shell: "bg-[linear-gradient(105deg,#df4a1e_0%,#ef6a1f_52%,#f47b20_100%)] text-white",
-    eyebrow: "text-white/85",
+    shell: "bg-brand-deep text-white",
     copy: "text-white/90",
     legal: "text-white/70",
     button: "bg-white text-brand-deep hover:bg-cream",
@@ -42,10 +41,7 @@ function SlideCopy({ slide }: { slide: HomeSlide }) {
 
   return (
     <div className="relative z-10 flex h-full max-w-[58%] flex-col justify-center px-5 pb-8 pt-5 sm:max-w-[55%] md:px-10 md:py-10 lg:max-w-[50%] lg:px-14">
-      <p className={`text-[11px] font-bold uppercase tracking-[0.18em] md:text-sm ${theme.eyebrow}`}>
-        {slide.eyebrow}
-      </p>
-      <h1 className="mt-1 text-[26px] font-black uppercase leading-[0.95] tracking-[-0.02em] sm:text-4xl md:mt-2 md:text-5xl lg:text-[62px]">
+      <h1 className="mt-1 text-[26px] font-bold leading-none tracking-[-0.02em] sm:text-4xl md:mt-2 md:text-5xl lg:text-[62px]">
         {slide.title}
       </h1>
       <p className={`mt-2 hidden max-w-sm text-sm leading-5 sm:block md:mt-4 md:text-base md:leading-6 ${theme.copy}`}>
@@ -96,6 +92,8 @@ export function HomeCarousel({ slides }: HomeCarouselProps) {
           <SlideCopy slide={slide} />
           <FoodIllustration
             variant={slide.art}
+            exploded
+            eager
             className="absolute bottom-0 right-0 h-[94%] w-[58%] sm:w-[56%] md:h-full md:w-[56%] lg:w-[58%]"
           />
           {slide.badge && (

@@ -14,7 +14,7 @@ export function CartItemRow({ item, onQuantityChange }: CartItemRowProps) {
     <li className="flex gap-4 border-b border-border py-5 last:border-b-0">
       <FoodIllustration
         variant={item.art}
-        className="h-24 w-24 shrink-0 rounded-xl bg-surface-soft [&_svg]:scale-[1.45]"
+        className="h-24 w-24 shrink-0 rounded-xl bg-surface-soft"
       />
       <div className="min-w-0 flex-1">
         <h2 className="text-base font-bold text-primary">{item.name}</h2>
