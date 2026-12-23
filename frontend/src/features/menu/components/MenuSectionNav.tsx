@@ -67,7 +67,7 @@ export function MenuSectionNav({
                 >
                   <FoodIllustration
                     variant={category.art}
-                    className="h-10 w-12 shrink-0 bg-transparent [&_svg]:scale-[1.55]"
+                    className="h-10 w-12 shrink-0 bg-transparent"
                   />
                   <span className="leading-5">{category.name}</span>
                 </button>

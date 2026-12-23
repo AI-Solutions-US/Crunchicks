@@ -30,7 +30,7 @@ export function OffersPresenter({ offers }: { offers: Offer[] }) {
             <div className="flex min-w-0 flex-1 items-center gap-3">
               <FoodIllustration
                 variant="meal"
-                className="h-14 w-20 shrink-0 bg-transparent [&_svg]:scale-[1.4]"
+                className="h-14 w-20 shrink-0 bg-transparent"
               />
               <div className="min-w-0 flex-1">
                 <p className="text-base font-bold text-primary">

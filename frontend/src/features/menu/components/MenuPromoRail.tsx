@@ -36,7 +36,7 @@ export function MenuPromoRail({ promotions }: { promotions: MenuPromotion[] }) {
               </div>
               <FoodIllustration
                 variant={promotion.art}
-                className="h-auto w-[42%] min-h-[106px] shrink-0 bg-white [&_svg]:scale-125"
+                className="h-auto w-[42%] min-h-[106px] shrink-0 bg-white"
               />
             </Link>
           ))}

@@ -13,11 +13,12 @@ export function MenuCategoryGrid({
         <Link
           key={category.id}
           href={category.href}
-          className="group flex items-center gap-3 bg-white px-4 py-2.5 transition-transform md:flex-col md:gap-0 md:overflow-hidden md:rounded-lg md:px-0 md:py-0 md:shadow-[0_1px_5px_rgba(32,22,14,.08)] md:hover:-translate-y-1"
+          className="group flex items-center gap-3 bg-white px-4 py-2.5 md:flex-col md:gap-0 md:overflow-hidden md:rounded-lg md:px-0 md:py-0 md:shadow-[0_1px_5px_rgba(32,22,14,.08)]"
         >
           <FoodIllustration
             variant={category.art}
-            className="h-16 w-24 shrink-0 bg-white [&_svg]:scale-[1.55] md:h-36 md:w-full md:transition-transform md:duration-300 md:group-hover:scale-[1.03] md:[&_svg]:scale-[1.3]"
+            explodeOnHover
+            className="h-16 w-24 shrink-0 md:h-40 md:w-full md:bg-surface-soft md:p-2"
           />
           <span className="flex-1 text-center text-base font-bold text-primary md:flex-none md:py-4 md:text-[17px]">
             {category.name}

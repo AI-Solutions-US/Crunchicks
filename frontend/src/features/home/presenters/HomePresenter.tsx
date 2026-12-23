@@ -39,21 +39,22 @@ export function HomePresenter({
       {crowdFavorites.length > 0 ? (
       <section className="mx-auto mt-8 max-w-[1440px] px-4 md:mt-10 md:px-6">
         <h2 className="text-[21px] font-bold text-primary md:text-[26px]">
-          Try out our crowd favorites
+          On the menu
         </h2>
         <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
           {crowdFavorites.map((item) => (
             <Link
               key={item.id}
               href={item.href}
-              className="group overflow-hidden rounded-2xl bg-white shadow-[0_2px_10px_rgba(32,22,14,.06)] transition-transform hover:-translate-y-1"
+              className="group overflow-hidden rounded-2xl bg-white transition-shadow hover:shadow-[0_6px_20px_rgba(32,22,14,.12)]"
             >
               <FoodIllustration
                 variant={item.art}
-                className="h-32 w-full bg-white transition-transform duration-300 group-hover:scale-[1.03] md:h-44"
+                explodeOnHover
+                className="aspect-[4/3] w-full bg-surface-soft p-3"
               />
-              <div className="px-3 pb-4 pt-1 text-center">
-                <h3 className="text-xs font-bold text-primary md:text-base">
+              <div className="px-3 py-4 text-center">
+                <h3 className="text-sm font-bold text-primary md:text-base">
                   {item.name}
                 </h3>
               </div>

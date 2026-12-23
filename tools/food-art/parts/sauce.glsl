@@ -1,0 +1,2 @@
+float map(vec3 p){ gid=0; float d=hollow(p,.56,.78,.36,.022); d=min(d,tor(p-vec3(0,.36,0),.80,.034)); float y=.24+.018*sin(length(p.xz)*13.-atan(p.z,p.x)*1.); float s=max(length(p.xz)-(.515+.225*(p.y+.36)/.72),abs(p.y-.12)-.12-.018*sin(length(p.xz)*13.+atan(p.z,p.x)))*.7; if(s<d){gid=1;return s;} return d; }
+M mat(int id,vec3 p,vec3 n){ if(id==1){ vec3 c=SC; c=mix(c,SF,smoothstep(.70,.80,vn(p*17.))*.8); return M(c,.10,.06,.15);} return M(vec3(.90,.87,.82),.25,.05,.1); }

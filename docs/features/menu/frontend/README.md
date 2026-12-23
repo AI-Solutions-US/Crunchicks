@@ -102,11 +102,16 @@ call the store-scoped endpoints through `apiRequest`; wire types are in
 - Product mapping: `price` is a display-only number parsed from the decimal
   `fromPrice` string (`priceIsFrom` adds a "From" label when
   `variantCount > 1`). A product that is unavailable, not `active`, or has no
-  `fromPrice` is mapped with `available: false`; its card shows "Currently
-  unavailable" instead of a price and its picker cannot add to bag.
-- Art: `mediaRefs` are empty and no Crunchicks imagery is approved, so all
-  API categories/products/options use the generic `FoodIllustration`
-  `chicken` art (`API_PLACEHOLDER_ART`). Never substitute Popeyes assets.
+  `fromPrice` is mapped with `available: false`; its card shows "Sold
+  out" instead of a price and its picker cannot add to bag.
+- Pictures: `mediaRefs` are empty, so `dishFor()` in `src/features/food-art`
+  picks a rendered dish by product or option name, and falls back to tenders.
+  A dish is a set of transparent parts from `public/food` with a place in the
+  finished dish and one in the exploded view. Cards come apart on hover, and
+  the product window opens apart with the parts named. The pictures are
+  original renders ([`tools/food-art`](../../../../tools/food-art/README.md))
+  and the product window says they are illustrations. Real photos replace them
+  in issue #20. Never substitute Popeyes assets.
 
 **Store context.** Menu server components call
 `loadForSelectedRestaurant()` (`services/storeContext.ts`). In mock mode it

@@ -1,9 +1,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import {
-  FoodIllustration,
-  explodableVariants,
-} from "@/src/components/shared/FoodIllustration";
+import { FoodIllustration, canExplode } from "@/src/components/shared/FoodIllustration";
 import { Icon } from "@/src/components/shared/Icon";
 import { QuantityStepper } from "@/src/components/ui/QuantityStepper";
 import type {
@@ -13,6 +10,8 @@ import type {
   ModifierOption,
   ProductCustomization,
 } from "../types/customization.types";
+
+const OPEN_DELAY_MS = 450;
 
 type ProductCustomizationPresenterProps = {
   customization: ProductCustomization;
@@ -62,7 +61,7 @@ function OptionCard({
           <Icon name="check" className="h-3 w-3" />
         </span>
       ) : null}
-      <FoodIllustration variant={option.art} className="h-12 w-[76px] bg-white" />
+      <FoodIllustration variant={option.art} className="h-20 w-full" />
       <span className="mt-1 text-xs font-bold leading-4 text-primary">
         {option.label}
       </span>
@@ -112,22 +111,26 @@ function ModifierSection({
                 role="radio"
                 aria-checked={selected}
                 onClick={() => onSelectOption(group.id, option.id, group.max)}
-                className={`min-h-11 rounded-full border text-sm font-bold transition-colors ${
-                  selected
-                    ? "border-brand bg-brand text-white"
-                    : "border-border bg-white text-primary hover:border-brand"
+                className={`flex min-h-14 items-center gap-2 rounded-lg border px-2 text-left text-sm font-bold text-primary transition-colors ${
+                  selected ? "border-brand bg-cream" : "border-border bg-white hover:border-brand"
                 }`}
               >
-                {option.label}
-                {delta ? (
-                  <span className={`ml-1.5 ${selected ? "" : "text-brand"}`}>{delta}</span>
+                <FoodIllustration variant={option.art} className="h-11 w-11 shrink-0" />
+                <span className="min-w-0 flex-1 leading-5">
+                  {option.label}
+                  {delta ? <span className="ml-1.5 whitespace-nowrap text-brand-dark">{delta}</span> : null}
+                </span>
+                {selected ? (
+                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-white">
+                    <Icon name="check" className="h-3 w-3" />
+                  </span>
                 ) : null}
               </button>
             );
           })}
         </div>
       ) : group.layout === "cards" ? (
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {group.options.map((option) => (
             <OptionCard
               key={option.id}
@@ -170,7 +173,15 @@ export function ProductCustomizationPresenter({
 }: ProductCustomizationPresenterProps) {
   const okayRef = useRef<HTMLButtonElement>(null);
   const [exploded, setExploded] = useState(false);
-  const canExplode = explodableVariants.includes(customization.product.art);
+  const { art } = customization.product;
+  const explodable = canExplode(art);
+
+  // Opens as a finished dish, then comes apart once.
+  useEffect(() => {
+    if (!explodable) return;
+    const timer = setTimeout(() => setExploded(true), OPEN_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [explodable, art]);
 
   useEffect(() => {
     if (missingGroups.length > 0) okayRef.current?.focus();
@@ -185,25 +196,27 @@ export function ProductCustomizationPresenter({
 
   return (
     <>
-      <div className="relative h-44 shrink-0 bg-white md:h-64 min-[1440px]:h-[288px]">
-        <FoodIllustration
-          variant={customization.product.art}
-          className="h-full w-full bg-white [&_svg]:scale-110"
-          exploded={canExplode && exploded}
-        />
-        {canExplode ? (
-          <button
-            type="button"
-            onClick={() => setExploded((value) => !value)}
-            aria-pressed={exploded}
-            className="absolute bottom-3 left-3 min-h-9 rounded-full border border-brand bg-white px-4 text-xs font-bold text-brand shadow-sm transition-colors hover:bg-brand hover:text-white aria-pressed:bg-brand aria-pressed:text-white"
-          >
-            {exploded ? "Assembled view" : "Exploded view"}
-          </button>
-        ) : null}
-      </div>
+      <div className="min-h-0 flex-1 overflow-y-auto pb-8">
+        <div className="relative h-72 bg-cream md:h-[340px]">
+          <FoodIllustration
+            variant={art}
+            className="h-full w-full py-4"
+            exploded={explodable && exploded}
+            labels
+            eager
+          />
+          {explodable ? (
+            <button
+              type="button"
+              onClick={() => setExploded((value) => !value)}
+              className="absolute bottom-3 left-3 min-h-10 rounded-full bg-white px-4 text-xs font-bold text-primary transition-colors hover:text-brand-dark"
+            >
+              {exploded ? "Put it together" : "See what’s inside"}
+            </button>
+          ) : null}
+        </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-8 pt-4 md:px-8">
+        <div className="px-5 pt-6 md:px-8">
         <h1
           id="menu-picker-title"
           className="text-center text-2xl font-bold text-primary md:text-[30px]"
@@ -244,7 +257,7 @@ export function ProductCustomizationPresenter({
                 key={addOn.id}
                 className="flex w-[150px] shrink-0 flex-col rounded-lg border border-border bg-white p-2"
               >
-                <FoodIllustration variant={addOn.art} className="h-12 w-[76px] bg-white" />
+                <FoodIllustration variant={addOn.art} className="h-20 w-full" />
                 <p className="mt-1 text-xs font-bold leading-4 text-primary">
                   {addOn.label}
                 </p>
@@ -307,6 +320,7 @@ export function ProductCustomizationPresenter({
             .
           </p>
         </section>
+        </div>
       </div>
 
       <div className="flex shrink-0 items-center justify-between gap-3 border-t border-border bg-white px-5 py-4 md:px-8">
