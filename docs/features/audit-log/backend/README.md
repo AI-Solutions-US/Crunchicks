@@ -10,8 +10,9 @@ change. Today it records:
 - staff sign-in and password changes
 - catalog imports and changes to a restaurant's ordering settings
 - single-item CMS edits of products, prices, and restaurants
+- staff account changes and restored menus
 
-There is no read API. No action writes a customer subject or a non-success
+Admins read it under **Activity** in the CMS (`GET /api/v1/cms/activity`). No action writes a customer subject or a non-success
 outcome yet. The applied columns and the proposed fuller record are in
 [`database/README.md`](./database/README.md).
 
