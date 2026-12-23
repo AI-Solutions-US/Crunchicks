@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Card } from "@/src/components/ui/Card";
 import { LoadingState } from "@/src/components/ui/LoadingState";
+import { BackLink } from "@/src/features/cms/components/BackLink";
 import { RestaurantDetailsForm } from "@/src/features/cms/components/RestaurantDetailsForm";
 import { cmsRestaurantsPath } from "@/src/features/cms/services/catalogAdminService";
 import { requireStaff, staffRequest } from "@/src/features/cms/services/staffSession.server";
@@ -16,9 +16,7 @@ async function NewRestaurant() {
 
   return (
     <div className="space-y-4">
-      <Link href="/cms/restaurants" className="text-sm font-bold text-brand hover:underline">
-        ← Restaurants
-      </Link>
+      <BackLink href="/cms/restaurants">All restaurants</BackLink>
       <RestaurantDetailsForm menuSources={restaurants.items.filter((restaurant) => restaurant.hasMenu)} />
     </div>
   );

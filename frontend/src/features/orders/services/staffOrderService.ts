@@ -12,11 +12,15 @@ function restaurantPath(restaurantId: string) {
   return `/api/v1/cms/restaurants/${encodeURIComponent(restaurantId)}`;
 }
 
+export function restaurantOrdersPath(restaurantId: string) {
+  return `${restaurantPath(restaurantId)}/orders`;
+}
+
 export function getRestaurantOrders(
   restaurantId: string,
   active: boolean,
 ): Promise<{ items: StaffOrder[] }> {
-  return apiRequest(`${restaurantPath(restaurantId)}/orders`, { query: { active } });
+  return apiRequest(restaurantOrdersPath(restaurantId), { query: { active } });
 }
 
 export function changeOrderStatus(order: StaffOrder, status: OrderStatus): Promise<StaffOrder> {

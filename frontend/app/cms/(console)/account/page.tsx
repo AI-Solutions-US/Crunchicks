@@ -9,7 +9,7 @@ export default function CmsAccountPage() {
 
   return (
     <Card className="p-6">
-      <h2 className="mb-5 text-xl font-bold text-primary">Change password</h2>
+      <h2 className="mb-5 text-lg font-bold text-primary">Change password</h2>
       <ChangePasswordForm />
     </Card>
   );

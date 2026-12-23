@@ -59,5 +59,5 @@ export default function CmsPricingPage({ searchParams }: { searchParams: CmsSear
       </Suspense>
     );
   }
-  return <CmsDemoOnly title="Pricing"><CmsTable title="Pricing" description="Review mock menu pricing before a future pricing service is connected." actionLabel="Add price rule" headers={["Product", "Rule", "Amount", "Scope"]} rows={prices} /></CmsDemoOnly>;
+  return <CmsDemoOnly title="Pricing"><CmsTable description="Review mock menu pricing before a future pricing service is connected." actionLabel="Add price rule" headers={["Product", "Rule", "Amount", "Scope"]} rows={prices} /></CmsDemoOnly>;
 }

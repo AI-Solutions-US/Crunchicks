@@ -90,16 +90,18 @@ export function RestaurantDetailsForm({
 
   return (
     <Card className="p-6">
-      <h2 className="text-xl font-bold text-primary">{current ? "Restaurant details" : "Add a restaurant"}</h2>
-      <p className="mt-1 text-sm text-secondary">
-        {current
-          ? current.hasMenu
-            ? "Changes go live when saved."
-            : "This restaurant has no menu yet. Set prices under Pricing, or run an import."
-          : "It appears in restaurant search as soon as it is saved."}
-      </p>
+      {current ? (
+        <div className="mb-6">
+          <h2 className="text-lg font-bold text-primary">Restaurant details</h2>
+          <p className="mt-1 text-sm text-secondary">
+            {current.hasMenu
+              ? "Changes go live when saved."
+              : "This restaurant has no menu yet. Set prices under Pricing, or run an import."}
+          </p>
+        </div>
+      ) : null}
 
-      <form method="post" onSubmit={handleSubmit} className="mt-6">
+      <form method="post" onSubmit={handleSubmit}>
         <fieldset disabled={pending} className="grid gap-4 md:grid-cols-2">
           <label className={labelClass}>
             Name
@@ -144,7 +146,7 @@ export function RestaurantDetailsForm({
           </label>
           <label className={labelClass}>
             Status
-            <select name="status" defaultValue={current?.status ?? "open"} className="mt-1.5 block min-h-12 w-full rounded-lg border border-border bg-white px-4 font-normal text-primary">
+            <select name="status" defaultValue={current?.status ?? "open"} className="mt-1.5 block min-h-12 w-full rounded-lg border border-border bg-white px-4 text-base font-normal text-primary">
               <option value="open">Open</option>
               <option value="closed">Closed (listed, takes no orders)</option>
             </select>
@@ -177,7 +179,7 @@ export function RestaurantDetailsForm({
           {!current ? (
             <label className={`${labelClass} md:col-span-2`}>
               Start with the menu and prices of
-              <select name="copyMenuFrom" defaultValue={menuSources[0]?.id ?? ""} className="mt-1.5 block min-h-12 w-full rounded-lg border border-border bg-white px-4 font-normal text-primary">
+              <select name="copyMenuFrom" defaultValue={menuSources[0]?.id ?? ""} className="mt-1.5 block min-h-12 w-full rounded-lg border border-border bg-white px-4 text-base font-normal text-primary">
                 <option value="">No restaurant (set prices later)</option>
                 {menuSources.map((source) => (
                   <option key={source.id} value={source.id}>{source.name} ({source.city})</option>

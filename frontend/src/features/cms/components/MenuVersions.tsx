@@ -38,7 +38,7 @@ export function MenuVersions({ versions }: { versions: MenuVersion[] }) {
 
   return (
     <Card className="p-6">
-      <h2 className="text-xl font-bold text-primary">Earlier menus</h2>
+      <h2 className="text-lg font-bold text-primary">Earlier menus</h2>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-secondary">
         Each import keeps the menu it replaced, with its prices and edits. Restaurant details are not part of a menu.
       </p>

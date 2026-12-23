@@ -12,6 +12,27 @@ and their action buttons do nothing. Authentication, authorization,
 validation, persistence, media storage, publishing, and audit history are
 backend responsibilities.
 
+## Look and layout
+
+`/cms` has its own look, set by the `.cms` class (`app/cms/layout.tsx`,
+`app/globals.css`): neutral grays, one burnt orange that passes AA contrast
+with white text, 8px corners, and the Figtree font. The class overrides the
+storefront's CSS variables, so shared `Button`, `Card`, and `Input` follow it.
+
+- Menu at the side from 1024px, one scrolling row below that.
+- The page title and its one-line description come from the path
+  (`CmsPageHeader`). Add new pages there; do not repeat the title in a card.
+- **Overview** (`CmsOverview`) shows open and late orders, online ordering, and
+  sold-out items (admins) for the first eight restaurants. Each fact links to
+  the page that changes it. A call that fails shows "Could not load".
+- **Orders** are tickets (`OrderTicket`) in New, Preparing, and Ready columns,
+  sorted by due time. Times count down within 90 minutes and turn red when late.
+- **Products** are grouped by category with the storefront's dish pictures.
+- **Pricing** names each product once and keeps Save in view while scrolling.
+- `RestaurantPicker` shows its search only above six restaurants.
+- Use sentence case, at most one filled button per section, and 44px touch
+  targets below 1024px, because the kitchen uses a tablet.
+
 ## Single items (step 7)
 
 Admins add, edit, and hide one restaurant or product at a time and change

@@ -31,8 +31,7 @@ export function ActivityLog({ initial }: { initial: ActivityPage }) {
 
   return (
     <Card className="p-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h2 className="text-xl font-bold text-primary">Activity</h2>
+      <div className="flex justify-end">
         <label className="flex items-center gap-2 text-sm text-primary">
           <input type="checkbox" checked={signIns} disabled={pending} onChange={(event) => void load(null, event.target.checked)} className="h-5 w-5" />
           Show sign-ins
@@ -53,7 +52,7 @@ export function ActivityLog({ initial }: { initial: ActivityPage }) {
               <p className="text-secondary">{item.actorName ?? "System or removed account"}</p>
               {lines.length > 0 ? (
                 <details className="mt-1">
-                  <summary className="cursor-pointer font-bold text-brand">Details</summary>
+                  <summary className="w-fit cursor-pointer py-3 lg:py-1 font-medium text-secondary hover:text-primary">Details</summary>
                   <ul className="mt-1 space-y-0.5 break-words text-primary">
                     {lines.map((line, index) => <li key={index}>{line}</li>)}
                   </ul>

@@ -31,14 +31,19 @@ async function Restaurants({ searchParams }: { searchParams: CmsSearchParams }) 
 
   return (
     <div className="space-y-6">
-      {isAdmin ? (
-        <div className="flex justify-end">
-          <Link href="/cms/restaurants/new" className="inline-flex min-h-11 items-center rounded-full bg-brand px-5 text-sm font-bold text-white hover:bg-brand-dark">
+      <div className="flex flex-col-reverse gap-3 md:flex-row md:items-end">
+        <div className="min-w-0 grow">
+          <RestaurantPicker path="/cms/restaurants" query={selection.query} restaurants={restaurants} selectedId={selected?.id} />
+        </div>
+        {isAdmin ? (
+          <Link
+            href="/cms/restaurants/new"
+            className="inline-flex min-h-11 shrink-0 items-center self-start rounded-[var(--control-radius)] bg-brand px-5 text-sm font-bold text-white hover:bg-brand-dark"
+          >
             Add restaurant
           </Link>
-        </div>
-      ) : null}
-      <RestaurantPicker path="/cms/restaurants" query={selection.query} restaurants={restaurants} selectedId={selected?.id} />
+        ) : null}
+      </div>
       {selected ? (
         // One keyed wrapper, so switching restaurants replaces both forms.
         <div key={selected.id} className="space-y-6">

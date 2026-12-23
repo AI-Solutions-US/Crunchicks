@@ -18,6 +18,23 @@
   --border: #e6e1da;
   --success: #277a3e;
   --error: #b42318;
+  --control-radius: 999px;
+}
+
+/* The staff interface: quiet neutrals, one accent dark enough for white text. */
+.cms {
+  --brand: #b8430c;
+  --brand-dark: #96350a;
+  --surface: #f6f6f5;
+  --text-primary: #1d1f21;
+  --text-secondary: #5c6064;
+  --border: #e3e3e0;
+  --control-radius: 8px;
+  --radius-2xl: 12px;
+  --font-weight-bold: 600;
+  accent-color: var(--brand);
+  background: #ffffff;
+  color: var(--text-primary);
 }
 
 @theme inline {

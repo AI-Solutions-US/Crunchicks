@@ -14,7 +14,7 @@ export function OrderItems({ order }: { order: Order }) {
               </p>
               {details ? <p className="mt-0.5 text-secondary">{details}</p> : null}
             </div>
-            <p className="text-primary">{formatAmount(item.lineTotal, order.currency)}</p>
+            <p className="tabular-nums text-primary">{formatAmount(item.lineTotal, order.currency)}</p>
           </li>
         );
       })}
