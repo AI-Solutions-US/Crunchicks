@@ -107,8 +107,12 @@ call the store-scoped endpoints through `apiRequest`; wire types are in
 - Pictures: `mediaRefs` are empty, so `dishFor()` in `src/features/food-art`
   picks a rendered dish by product or option name, and falls back to tenders.
   A dish is a set of transparent parts from `public/food` with a place in the
-  finished dish and one in the exploded view. Cards come apart on hover, and
-  the product window opens apart with the parts named. The pictures are
+  finished dish and one in the exploded view. Cards come apart on hover. In
+  the product window the picture follows the order: `composeDish.ts` builds it
+  from the chosen size, options, and description, and `LiveDish.tsx` moves the
+  parts. A chosen part drops in, a removed one lifts off, and a required choice
+  still to be made is faded. New options need no code when their names match a
+  rule in `dishFor.ts`; others are left out of the picture. The pictures are
   original renders ([`tools/food-art`](../../../../tools/food-art/README.md))
   and the product window says they are illustrations. Real photos replace them
   in issue #20. Never substitute Popeyes assets.

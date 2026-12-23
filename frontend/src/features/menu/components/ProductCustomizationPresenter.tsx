@@ -1,8 +1,10 @@
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { FoodIllustration, canExplode } from "@/src/components/shared/FoodIllustration";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { FoodIllustration } from "@/src/components/shared/FoodIllustration";
 import { Icon } from "@/src/components/shared/Icon";
 import { QuantityStepper } from "@/src/components/ui/QuantityStepper";
+import { composeDish } from "@/src/features/food-art/composeDish";
+import { LiveDish } from "@/src/features/food-art/LiveDish";
 import type {
   CustomizationDraft,
   CustomizationMode,
@@ -10,6 +12,7 @@ import type {
   ModifierOption,
   ProductCustomization,
 } from "../types/customization.types";
+import { VARIANT_GROUP_ID } from "../services/menuApiMappers";
 
 const OPEN_DELAY_MS = 450;
 
@@ -173,15 +176,46 @@ export function ProductCustomizationPresenter({
 }: ProductCustomizationPresenterProps) {
   const okayRef = useRef<HTMLButtonElement>(null);
   const [exploded, setExploded] = useState(false);
-  const { art } = customization.product;
-  const explodable = canExplode(art);
+  const [note, setNote] = useState("");
+  const { product, groups } = customization;
+
+  const dish = useMemo(() => {
+    const sizes = groups.find((group) => group.id === VARIANT_GROUP_ID);
+    const chosenSize = draft.selections[VARIANT_GROUP_ID]?.[0];
+    return composeDish({
+      art: product.art,
+      name: product.name,
+      description: product.description,
+      needsVariant: sizes !== undefined,
+      variantName: sizes?.options.find((option) => option.id === chosenSize)?.label,
+      groups: groups.filter((group) => group !== sizes),
+      selections: draft.selections,
+    });
+  }, [product.art, product.name, product.description, groups, draft.selections]);
+  const explodable = dish.comesApart;
+
+  /** Shows and says what a choice does to the dish. */
+  function choose(groupId: string, optionId: string, max: number) {
+    const group = groups.find((item) => item.id === groupId);
+    const option = group?.options.find((item) => item.id === optionId);
+    const chosen = (draft.selections[groupId] ?? []).filter((id) => group?.options.some((item) => item.id === id));
+    if (option) {
+      if (!chosen.includes(optionId)) {
+        setNote(max > 1 && chosen.length >= max ? `Up to ${max}. Remove one first.` : `Added ${option.label}`);
+      } else if (max > 1) {
+        setNote(`Removed ${option.label}`);
+      }
+      setExploded(true);
+    }
+    onSelectOption(groupId, optionId, max);
+  }
 
   // Opens as a finished dish, then comes apart once.
   useEffect(() => {
     if (!explodable) return;
     const timer = setTimeout(() => setExploded(true), OPEN_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [explodable, art]);
+  }, [explodable, product.art]);
 
   useEffect(() => {
     if (missingGroups.length > 0) okayRef.current?.focus();
@@ -196,27 +230,34 @@ export function ProductCustomizationPresenter({
 
   return (
     <>
-      <div className="min-h-0 flex-1 overflow-y-auto pb-8">
-        <div className="relative h-72 bg-cream md:h-[340px]">
-          <FoodIllustration
-            variant={art}
-            className="h-full w-full py-4"
-            exploded={explodable && exploded}
-            labels
-            eager
-          />
+      <div
+        className="min-h-0 flex-1 overflow-y-auto pb-8 [--picture-min:clamp(150px,26dvh,220px)] [scroll-padding-top:calc(var(--picture-min)+1rem)]"
+        onScroll={(event) => {
+          const scrolled = Math.max(0, event.currentTarget.scrollTop);
+          event.currentTarget.style.setProperty("--scrolled", `${scrolled}px`);
+        }}
+      >
+        {/* The picture gets smaller while scrolling and then stays in view, so
+            every choice below can be seen in it. Its box keeps its height. */}
+        <div className="pointer-events-none sticky top-0 z-10 h-[350px]">
+        <div
+          className="pointer-events-auto relative border-b border-border bg-cream"
+          style={{ height: "max(var(--picture-min), calc(350px - var(--scrolled, 0px)))" } as CSSProperties}
+        >
+          <LiveDish parts={dish.parts} exploded={explodable && exploded} note={note} className="h-full w-full" />
+        </div>
+        </div>
+
+        <div className="px-5 pt-4 md:px-8">
           {explodable ? (
             <button
               type="button"
               onClick={() => setExploded((value) => !value)}
-              className="absolute bottom-3 left-3 min-h-10 rounded-full bg-white px-4 text-xs font-bold text-primary transition-colors hover:text-brand-dark"
+              className="mx-auto mb-4 block min-h-11 rounded-full border border-border bg-white px-5 text-sm font-bold text-primary transition-colors hover:border-brand hover:text-brand-dark"
             >
               {exploded ? "Put it together" : "See what’s inside"}
             </button>
           ) : null}
-        </div>
-
-        <div className="px-5 pt-6 md:px-8">
         <h1
           id="menu-picker-title"
           className="text-center text-2xl font-bold text-primary md:text-[30px]"
@@ -244,7 +285,7 @@ export function ProductCustomizationPresenter({
             key={group.id}
             group={group}
             selection={draft.selections[group.id] ?? []}
-            onSelectOption={onSelectOption}
+            onSelectOption={choose}
           />
         ))}
 

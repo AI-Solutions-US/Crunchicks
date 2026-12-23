@@ -45,6 +45,13 @@ const rules: readonly (readonly [RegExp, DishId])[] = [
   [/beignet/, "beignets"],
 
   [/mango/, "mango-smoothie"],
+  [/^diet/, "soda-diet"],
+  [/^(coke|coca|cola|pepsi)/, "soda-cola"],
+  [/^dr\.? ?pepper/, "soda-pepper"],
+  [/^(sprite|7 ?up|lemon.?lime)/, "soda-lime"],
+  [/^fanta orange|orange soda/, "soda-orange"],
+  [/^fanta strawberry|strawberry soda/, "soda-strawberry"],
+  [/apple juice/, "soda-apple"],
   [/fanta|\bcoke|\bcola|sprite|dr\.? pepper|soda|fountain|juice|lemonade|\btea\b/, "soda"],
   [/strawberry.*(shake)/, "strawberry-shake"],
   [/strawberry/, "strawberry-smoothie"],
@@ -57,7 +64,8 @@ const rules: readonly (readonly [RegExp, DishId])[] = [
   [/\bcan\b/, "can"],
   [/drink|beverage/, "soda"],
 
-  [/lamb|beef|steak/, "meat-pieces"],
+  [/lamb/, "lamb-pieces"],
+  [/beef|steak/, "meat-pieces"],
   [/grilled/, "chicken-pieces"],
   [/crispy chicken/, "one-tender"],
   [/^lettuce/, "lettuce"],

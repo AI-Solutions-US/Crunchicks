@@ -17,6 +17,8 @@ export type DishPart = {
   width: number;
   rotate?: number;
   opacity?: number;
+  /** Replaced by what the customer chooses; see `composeDish.ts`. */
+  slot?: "sauce" | "protein" | "drink";
 };
 
 export type Dish = {
@@ -25,7 +27,7 @@ export type Dish = {
   zoom?: number;
 };
 
-type Extra = Pick<DishPart, "rotate" | "opacity">;
+type Extra = Pick<DishPart, "rotate" | "opacity" | "slot">;
 
 function p(
   part: string,
@@ -43,7 +45,7 @@ function sandwich(filling: string, fillingLabel: string, width: number): Dish {
     zoom: 1.5,
     parts: [
       p("bun-bottom", "Toasted bun", [50, 65], [50, 87], 47),
-      p("sauce-layer", "Sauce", [50, 60], [50, 75], 44),
+      p("sauce-layer", "Sauce", [50, 60], [50, 75], 44, { slot: "sauce" }),
       p(filling, fillingLabel, [50, 55], [50, 60], width),
       p("pickles", "Pickle", [50, 49], [50, 45], 38),
       p("lettuce", "Lettuce", [50, 48], [50, 30], 50),
@@ -82,6 +84,10 @@ function shake(name: string, label: string, ...extras: DishPart[]): Dish {
       p(`${name}-shake`, undefined, [50, 50], [30, 50], 38),
     ],
   };
+}
+
+function single(part: string, width: number): Dish {
+  return { parts: [p(part, undefined, [50, 50], [50, 50], width)] };
 }
 
 const biscuit = (at: DishPart["at"], open: DishPart["open"]) => p("biscuit", "Biscuit", at, open, 27);
@@ -166,9 +172,9 @@ export const dishes = {
     zoom: 1.3,
     parts: [
       p("flatbread", "Warm bread", [50, 62], [50, 83], 64),
-      p("sauce-layer", "Garlic sauce", [50, 59], [50, 73], 42),
+      p("sauce-layer-white", "Garlic sauce", [50, 59], [50, 73], 42, { slot: "sauce" }),
       p("fries-cajun", "Fries", [48, 53], [30, 53], 34, { rotate: 74 }),
-      p("meat-pieces", "Your protein", [50, 54], [60, 53], 44),
+      p("meat-pieces", "Your protein", [50, 54], [60, 53], 44, { slot: "protein" }),
       p("pickles", "Pickle", [44, 48], [34, 30], 32),
       p("onion", "Roasted onion", [58, 45], [66, 27], 26),
     ],
@@ -176,24 +182,27 @@ export const dishes = {
   "rice-platter": bowl(
     p("rice-yellow", "Premium rice", [50, 57], [50, 64], 52),
     p("salad", "Mixed salad", [38, 49], [28, 40], 34),
-    p("chicken-pieces", "Your protein", [59, 48], [68, 40], 36),
+    p("chicken-pieces", "Your protein", [59, 48], [68, 40], 36, { slot: "protein" }),
     p("feta", "Feta", [47, 43], [36, 16], 18),
     p("chickpeas", "Chickpeas", [57, 58], [66, 17], 24),
   ),
   "crunchicks-platter": bowl(
     p("rice-yellow", "Premium rice", [50, 57], [50, 64], 52),
     p("salad", "Mixed salad", [38, 49], [28, 40], 34),
-    p("meat-pieces", "Your protein", [59, 48], [68, 40], 36),
+    p("meat-pieces", "Your protein", [59, 48], [68, 40], 36, { slot: "protein" }),
     p("feta", "Feta", [47, 43], [36, 16], 18),
     p("beans", "Red beans", [57, 58], [66, 17], 26),
   ),
   "loaded-fries": bowl(
-    p("fries-cajun", undefined, [35, 51], [34, 62], 36, { rotate: -48 }),
-    p("fries-cajun", "Cajun fries", [65, 51], [66, 62], 36, { rotate: 48 }),
-    p("chicken-pieces", "Your protein", [50, 57], [36, 39], 44),
-    p("cheese", "Melted cheese", [50, 53], [34, 15], 36),
-    p("tomato", "Tomato", [41, 46], [72, 33], 24),
-    p("jalapeno", "Jalapeño", [60, 44], [62, 12], 26),
+    p("fries-cajun", undefined, [35, 51], [36, 65], 34, { rotate: -48 }),
+    p("fries-cajun", "Cajun fries", [65, 51], [64, 65], 34, { rotate: 48 }),
+    p("lettuce", "Lettuce", [38, 54], [70, 46], 28),
+    p("chicken-pieces", "Your protein", [50, 57], [32, 46], 40, { slot: "protein" }),
+    p("pickles", "Pickle", [64, 55], [70, 32], 24),
+    p("cheese", "Melted cheese", [50, 52], [30, 12], 32),
+    p("tomato", "Tomato", [40, 46], [30, 30], 23),
+    p("onion", "Roasted onion", [53, 43], [69, 18], 20),
+    p("jalapeno", "Jalapeño", [61, 46], [68, 5], 23),
   ),
   "cajun-fries": friesCup("fries-cajun", "Cajun seasoning"),
   "plain-fries": friesCup("fries-plain", "Crisp fries"),
@@ -253,9 +262,16 @@ export const dishes = {
       p("beignet", undefined, [47, 62], [36, 78], 40),
     ],
   },
-  can: { parts: [p("can", undefined, [50, 50], [50, 50], 38)] },
+  can: { parts: [p("can", undefined, [50, 50], [50, 50], 38, { slot: "drink" })] },
   water: { parts: [p("bottle", undefined, [50, 50], [50, 50], 27)] },
-  soda: { parts: [p("soda", undefined, [50, 50], [50, 50], 46)] },
+  soda: single("soda", 46),
+  "soda-cola": single("soda-cola", 46),
+  "soda-diet": single("soda-diet", 46),
+  "soda-pepper": single("soda-pepper", 46),
+  "soda-lime": single("soda-lime", 46),
+  "soda-orange": single("soda-orange", 46),
+  "soda-strawberry": single("soda-strawberry", 46),
+  "soda-apple": single("soda-apple", 46),
   "mango-smoothie": drink("mango-smoothie", p("mango", "Mango", [72, 74], [74, 44], 36)),
   "strawberry-smoothie": drink("strawberry-smoothie", p("strawberry", "Strawberry", [71, 72], [74, 44], 28)),
   "orange-smoothie": drink("orange-smoothie", p("orange", "Orange", [71, 75], [74, 44], 36)),
@@ -306,6 +322,7 @@ export const dishes = {
   biscuit: { parts: [p("biscuit", undefined, [50, 50], [50, 50], 64)] },
   "chicken-pieces": { parts: [p("chicken-pieces", undefined, [50, 50], [50, 50], 74)] },
   "meat-pieces": { parts: [p("meat-pieces", undefined, [50, 50], [50, 50], 74)] },
+  "lamb-pieces": single("lamb-pieces", 74),
   "one-tender": { parts: [p("tender", undefined, [50, 50], [50, 50], 80, { rotate: -10 })] },
   lettuce: { parts: [p("lettuce", undefined, [50, 50], [50, 50], 76)] },
   cheese: { parts: [p("cheese", undefined, [50, 50], [50, 50], 70)] },
