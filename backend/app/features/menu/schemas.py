@@ -24,6 +24,7 @@ class MenuCategory(ApiModel):
     name: str
     display_order: int = Field(serialization_alias="displayOrder")
     parent_id: str | None = Field(default=None, serialization_alias="parentId")
+    media_refs: list[Any] = Field(default_factory=list, serialization_alias="mediaRefs")
 
 
 class MenuProductSummary(ApiModel):

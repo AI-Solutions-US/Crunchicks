@@ -35,8 +35,26 @@ if [ "$releases" = "0" ]; then
     --file build/phase1-seed.sql
 fi
 
+echo "==> Checking photo storage (R2)"
+config=wrangler.jsonc
+if ! for_api npx wrangler r2 bucket info crunchicks-media >/dev/null 2>&1 &&
+  ! for_api npx wrangler r2 bucket create crunchicks-media; then
+  photos="$(for_api npx wrangler d1 execute crunchicks_binding --remote --json \
+    --command "SELECT COUNT(*) AS n FROM catalog_photos" |
+    node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s.slice(s.indexOf("[")))[0].results[0].n))')"
+  if [ "$photos" != "0" ]; then
+    # Deploying without the bucket now would make every photo disappear.
+    echo "R2 cannot be reached, but $photos photos are stored in it. Try again later." >&2
+    exit 1
+  fi
+  echo "R2 is not switched on, or the build's API token lacks the" >&2
+  echo "'Account > Workers R2 Storage > Edit' permission. Deploying without photo upload." >&2
+  node scripts/without_media.mjs
+  config=wrangler.no-media.jsonc
+fi
+
 echo "==> Deploying the API Worker"
-for_api uv run --no-project --with "workers-py==1.17.10" pywrangler deploy
+for_api uv run --no-project --with "workers-py==1.17.10" pywrangler deploy --config "$config"
 
 echo "==> Deploying the frontend Worker"
 cd "$root/frontend"

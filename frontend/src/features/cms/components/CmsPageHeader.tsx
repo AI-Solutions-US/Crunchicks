@@ -16,7 +16,7 @@ const pages: [path: string, title: string, description: string][] = [
   ["/cms/activity", "Activity", "Who changed what, and when."],
   ["/cms/account", "Account", "Change your password."],
   ["/cms/combinations", "Combinations", "Items sold together."],
-  ["/cms/images", "Images", "Product and promotion pictures."],
+  ["/cms/images", "Photos", "Pictures of products and categories."],
   ["/cms/promotions", "Promotions", "Where offers appear, and when."],
   ["/cms", "Overview", "What is happening at each restaurant now."],
 ];

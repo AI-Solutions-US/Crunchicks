@@ -521,6 +521,7 @@ def _to_category(category: CategoryRecord) -> MenuCategory:
         name=category.name,
         display_order=category.display_order,
         parent_id=category.parent_id,
+        media_refs=category.media_refs,
     )
 
 

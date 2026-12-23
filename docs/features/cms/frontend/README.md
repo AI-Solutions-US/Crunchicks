@@ -1,7 +1,7 @@
 # CMS administration frontend
 
 With API data, Orders, Restaurants, Products, Pricing, Import, and Account use
-the backend. Combinations, Images, and Promotions are mock-only and say they
+the backend. Photos does too. Combinations and Promotions are mock-only and say they
 need the backend. Target backend authorization, validation, persistence,
 publishing, and audit contracts are in
 [`../backend/README.md`](../backend/README.md).
@@ -61,6 +61,13 @@ prices and availability. Contract:
 - Forms for the selected restaurant sit in one wrapper keyed by restaurant ID.
   Without it, switching restaurants by client navigation left the previous
   restaurant's details form on the page.
+
+## Photos
+
+`/cms/images` (Photos, admins only) shows which products still need a photo and
+edits category photos. A product's photo is edited on its own page. Both use
+`PhotoEditor.tsx`; `preparePhoto.ts` makes the sizes in the browser. Contract:
+[`../backend/photos.md`](../backend/photos.md).
 
 ## Operations
 

@@ -9,6 +9,7 @@ export function cmsErrorText(cause: unknown): string {
       return "Someone else changed this, or a menu import replaced it. Reload the page and try again.";
     }
     if (cause.status === 409 || cause.status === 404) return cause.message;
+    if (cause.status === 413 || cause.code.startsWith("media_storage_")) return cause.message;
     if (cause.status === 422) {
       const detail = cause.details[0];
       if (detail) {
