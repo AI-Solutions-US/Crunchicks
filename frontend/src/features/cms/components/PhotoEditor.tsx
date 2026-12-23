@@ -2,13 +2,13 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { PhotoImage } from "@/src/components/shared/PhotoImage";
 import { Button } from "@/src/components/ui/Button";
 import { Input } from "@/src/components/ui/Input";
 import { PhotoError, preparePhoto, toBase64, type PreparedPhoto } from "../preparePhoto";
 import { describePhoto, removePhoto, savePhoto } from "../services/photoService";
 import type { CmsPhoto, PhotoTargetType } from "../types/photos.types";
 import { cmsErrorText } from "./cmsErrorText";
-import { CmsPhotoImage } from "./CmsPhotoImage";
 
 type Message = { ok: boolean; text: string } | null;
 type Chosen = PreparedPhoto & { preview: string };
@@ -121,7 +121,7 @@ export function PhotoEditor({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={chosen.preview} alt="" className="h-full w-full object-cover" />
         ) : photo ? (
-          <CmsPhotoImage photo={photo} sizes="14rem" className="h-full w-full" />
+          <PhotoImage files={photo.files} sizes="20rem" className="h-full w-full" fallback={placeholder} />
         ) : (
           placeholder
         )}

@@ -1,3 +1,4 @@
+import type { Photo } from "@/src/lib/photo";
 import type { MenuItem } from "./menu.types";
 
 export type CustomizationLayout = "cards" | "radio" | "horizontal-rail";
@@ -16,6 +17,7 @@ export type ModifierOption = {
   calories?: number;
   priceDelta?: number;
   art: string;
+  photo?: Photo;
   variant?: ProductVariant;
 };
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { FoodIllustration } from "@/src/components/shared/FoodIllustration";
+import { DishPicture } from "@/src/components/shared/DishPicture";
 import { Icon } from "@/src/components/shared/Icon";
 import type { CartItem } from "../types/cart.types";
 
@@ -12,7 +12,9 @@ type CartItemRowProps = {
 export function CartItemRow({ item, onQuantityChange }: CartItemRowProps) {
   return (
     <li className="flex gap-4 border-b border-border py-5 last:border-b-0">
-      <FoodIllustration
+      <DishPicture
+        photo={item.photo}
+        sizes="9rem"
         variant={item.art}
         className="h-24 w-24 shrink-0 rounded-xl bg-surface-soft"
       />

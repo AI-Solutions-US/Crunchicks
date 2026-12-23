@@ -1,4 +1,5 @@
 import { DEFAULT_DISH, dishFor } from "@/src/features/food-art/dishFor";
+import type { Photo } from "@/src/lib/photo";
 import type {
   CustomizationLayout,
   ModifierGroup,
@@ -6,6 +7,7 @@ import type {
   ProductCustomization,
 } from "../types/customization.types";
 import type {
+  ApiMediaRef,
   ApiMenuCategory,
   ApiMenuProductSummary,
   ApiMenuResponse,
@@ -18,11 +20,17 @@ import type {
 import type { MenuCategory, MenuItem, MenuSection } from "../types/menu.types";
 
 /**
- * The API serves no media yet (`mediaRefs` are empty), so pictures are chosen
- * by name. Real photos replace them in issue #20.
+ * The illustration, chosen by name. It is shown until staff upload a photo,
+ * and in the exploded view.
  */
 function artFor(name: string, fallback: string = DEFAULT_DISH): string {
   return dishFor(name) ?? fallback;
+}
+
+/** One photo per product or category; `undefined` shows the illustration. */
+function photoFrom(refs: ApiMediaRef[] | undefined): Photo | undefined {
+  const ref = refs?.[0];
+  return ref && ref.files.length > 0 ? { alt: ref.alt, files: ref.files } : undefined;
 }
 
 /** Group ID the customization hook treats as the variant selector. */
@@ -56,13 +64,17 @@ export function menuSectionHref(categoryId: string): string {
   return `/menu/section/${encodeURIComponent(categoryId)}`;
 }
 
-/** A category is shown with its first product. */
-export function mapApiCategory(category: ApiMenuCategory, firstProduct?: string): MenuCategory {
+/** A category without its own photo is shown with its first product. */
+export function mapApiCategory(
+  category: ApiMenuCategory,
+  firstProduct?: ApiMenuProductSummary,
+): MenuCategory {
   return {
     id: category.id,
     name: category.name,
     href: menuSectionHref(category.id),
-    art: artFor(firstProduct ?? category.name),
+    art: artFor(firstProduct?.name ?? category.name),
+    photo: photoFrom(category.mediaRefs) ?? photoFrom(firstProduct?.mediaRefs),
   };
 }
 
@@ -79,6 +91,7 @@ export function mapApiProductSummary(
     price: price ?? 0,
     categoryId: categoryId ?? product.categoryIds[0] ?? "",
     art: artFor(product.name),
+    photo: photoFrom(product.mediaRefs),
     available: product.available && product.status === "active" && price !== null,
     ...(product.variantCount > 1 ? { priceIsFrom: true } : {}),
   };
@@ -86,7 +99,7 @@ export function mapApiProductSummary(
 
 export function mapApiMenu(menu: ApiMenuResponse): RestaurantMenu {
   const sections = menu.sections.map((section) => ({
-    category: mapApiCategory(section.category, section.items[0]?.name),
+    category: mapApiCategory(section.category, section.items[0]),
     items: section.items.map((item) =>
       mapApiProductSummary(item, section.category.id),
     ),
@@ -234,7 +247,9 @@ export function mapApiProductCustomization(
       label: variant.name,
       description: formatMoney(variant.price),
       // A combo is told apart by what it adds; sizes look like the product.
-      art: /combo/i.test(variant.name) ? "combo" : summary.art,
+      ...(/combo/i.test(variant.name)
+        ? { art: "combo" }
+        : { art: summary.art, photo: summary.photo }),
       variant: {
         price: moneyToDisplayNumber(variant.price) ?? summary.price,
         additionalGroups: mapApiModifierGroups(variant.modifierGroups, summary.art),

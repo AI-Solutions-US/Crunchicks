@@ -97,7 +97,7 @@ export async function CmsEditProduct({ productId, created }: { productId: string
       <Card className="p-6">
         <h2 id="photo" className="scroll-mt-6 text-lg font-bold text-primary">Photo</h2>
         <p className="mb-4 mt-1 text-sm text-secondary">
-          Kept here until the shop pages can show photos. Customers still see the illustration.
+          Customers see it as soon as it is saved. Without a photo they see the illustration.
         </p>
         <PhotoEditor
           key={product.productId}

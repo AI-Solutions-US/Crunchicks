@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { FoodIllustration } from "@/src/components/shared/FoodIllustration";
+import { DishPicture } from "@/src/components/shared/DishPicture";
 import { Icon } from "@/src/components/shared/Icon";
 import type { MenuCategory } from "../types/menu.types";
 
@@ -65,9 +65,11 @@ export function MenuSectionNav({
                       : "text-primary hover:bg-white"
                   }`}
                 >
-                  <FoodIllustration
+                  <DishPicture
+                    photo={category.photo}
+                    sizes="5rem"
                     variant={category.art}
-                    className="h-10 w-12 shrink-0 bg-transparent"
+                    className="rounded h-10 w-12 shrink-0 bg-transparent"
                   />
                   <span className="leading-5">{category.name}</span>
                 </button>

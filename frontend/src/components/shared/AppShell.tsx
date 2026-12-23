@@ -34,7 +34,7 @@ function StorefrontShell({ children }: { children: ReactNode }) {
   return (
     <>
       <Header />
-      <main className="min-h-[calc(100vh-4.5rem)] pb-16 md:pb-0">{children}</main>
+      <main className="min-h-screen pb-16 md:pb-0">{children}</main>
       <Footer />
       <Suspense fallback={null}>
         <MobileNavigation />

@@ -104,7 +104,13 @@ call the store-scoped endpoints through `apiRequest`; wire types are in
   `variantCount > 1`). A product that is unavailable, not `active`, or has no
   `fromPrice` is mapped with `available: false`; its card shows "Sold
   out" instead of a price and its picker cannot add to bag.
-- Pictures: `mediaRefs` are empty, so `dishFor()` in `src/features/food-art`
+- Photos: `mediaRefs` of a product or category become `photo`, shown by
+  `DishPicture` in the menu grid, side navigation, product cards, option cards,
+  and bag. A category without its own photo shows its first product. A photo
+  that is missing or cannot be loaded is replaced by the illustration. The
+  product window opens with the photo and changes to the exploded view when the
+  customer makes a choice; "See the photo" goes back.
+- Illustrations: `dishFor()` in `src/features/food-art`
   picks a rendered dish by product or option name, and falls back to tenders.
   A dish is a set of transparent parts from `public/food` with a place in the
   finished dish and one in the exploded view. Cards come apart on hover. In
@@ -114,8 +120,7 @@ call the store-scoped endpoints through `apiRequest`; wire types are in
   still to be made is faded. New options need no code when their names match a
   rule in `dishFor.ts`; others are left out of the picture. The pictures are
   original renders ([`tools/food-art`](../../../../tools/food-art/README.md))
-  and the product window says they are illustrations. Real photos replace them
-  in issue #20. Never substitute Popeyes assets.
+  and the product window says they are illustrations. Never substitute Popeyes assets.
 
 **Store context.** Menu server components call
 `loadForSelectedRestaurant()` (`services/storeContext.ts`). In mock mode it

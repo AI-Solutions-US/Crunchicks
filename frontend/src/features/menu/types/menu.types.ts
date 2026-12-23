@@ -1,8 +1,11 @@
+import type { Photo } from "@/src/lib/photo";
+
 export type MenuCategory = {
   id: string;
   name: string;
   href: string;
   art: string;
+  photo?: Photo;
 };
 
 export type MenuPromotion = {
@@ -24,7 +27,10 @@ export type MenuItem = {
    */
   price: number;
   categoryId: string;
+  /** The illustration, by dish ID. */
   art: string;
+  /** Shown instead of the illustration when staff uploaded one. */
+  photo?: Photo;
   /**
    * `false` when the API reports the product as unavailable or unpriced for
    * the selected restaurant. Mock fixtures omit it (treated as available).

@@ -1,8 +1,8 @@
 /** Wire types for `backend/app/features/photos/schemas.py`. */
 
-export type PhotoTargetType = "product" | "category";
+import type { PhotoFile } from "@/src/lib/photo";
 
-export type PhotoFile = { url: string; width: number; height: number };
+export type PhotoTargetType = "product" | "category";
 
 export type CmsPhoto = {
   targetType: PhotoTargetType;

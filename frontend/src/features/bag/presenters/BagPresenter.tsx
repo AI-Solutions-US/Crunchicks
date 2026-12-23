@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DishPicture } from "@/src/components/shared/DishPicture";
 import { FoodIllustration } from "@/src/components/shared/FoodIllustration";
 import { Icon } from "@/src/components/shared/Icon";
 import { Input } from "@/src/components/ui/Input";
@@ -235,7 +236,9 @@ export function BagPresenter({
             <div className="mt-4 divide-y divide-border border-y border-border">
               {lines.map((line) => (
                 <article key={line.id} className="flex gap-3 py-4">
-                  <FoodIllustration
+                  <DishPicture
+                    photo={line.photo}
+                    sizes="6rem"
                     variant={line.art}
                     className="h-[48px] w-[64px] shrink-0 overflow-hidden rounded bg-white"
                   />
