@@ -133,13 +133,11 @@ release (`releaseId: null`, empty sections) renders `EmptyMenuState`. Any
 other `ApiError` (e.g. `service_unavailable`, `network_error`) propagates to
 `app/error.tsx`.
 
-**Static params.** `generateStaticParams` in `menu/section/[sectionId]`,
-`menu/picker/[productId]`, and the `@modal` intercept returns mock IDs in mock
-mode. In API mode it returns the single placeholder `_`
-(`API_MODE_STATIC_PARAM`) because Cache Components requires at least one
-param; the routes render dynamically for any ID and the build performs no API
-requests. `app/menu/page.tsx` wraps `MenuContainer` in `Suspense` for the
-request-time cookie read.
+**Rendering.** `menu/section/[sectionId]`, `menu/picker/[productId]`, and the
+`@modal` intercept have no `generateStaticParams`: IDs belong to a restaurant
+and are unknown at build time, so these routes render on request and the build
+performs no API requests. `app/menu/page.tsx` wraps `MenuContainer` in
+`Suspense` so the page shell shows while the menu loads.
 
 ## State and Interactions
 

@@ -3,24 +3,7 @@ import { LoadingState } from "@/src/components/ui/LoadingState";
 import { ChooseRestaurantState } from "@/src/features/menu/components/MenuStoreStates";
 import { MenuSectionPresenter } from "@/src/features/menu/presenters/MenuSectionPresenter";
 import { getMenuSections } from "@/src/features/menu/services/menuService";
-import {
-  API_MODE_STATIC_PARAM,
-  loadForSelectedRestaurant,
-} from "@/src/features/menu/services/storeContext";
-import { menuCategories } from "@/src/features/menu/data/mockMenu";
-import { getDataSource } from "@/src/lib/api/dataSource";
-
-export function generateStaticParams() {
-  // API section IDs are store-specific and unknown at build time; the route
-  // renders dynamically for any ID. Cache Components needs one sample param.
-  if (getDataSource() === "api") {
-    return [{ sectionId: API_MODE_STATIC_PARAM }];
-  }
-
-  return menuCategories.map((category) => ({
-    sectionId: category.id,
-  }));
-}
+import { loadForSelectedRestaurant } from "@/src/features/menu/services/storeContext";
 
 async function MenuSectionContent({
   params,
