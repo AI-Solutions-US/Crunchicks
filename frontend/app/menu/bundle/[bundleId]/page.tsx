@@ -1,19 +1,11 @@
 import Link from "next/link";
-import { Suspense } from "react";
 import { Card } from "@/src/components/ui/Card";
-import { LoadingState } from "@/src/components/ui/LoadingState";
 
 export function generateStaticParams() {
   return [{ bundleId: "bundle-1" }];
 }
 
-async function BundleContent({
-  params,
-}: {
-  params: Promise<{ bundleId: string }>;
-}) {
-  const { bundleId } = await params;
-
+export default function BundlePage() {
   return (
     <div className="mx-auto max-w-5xl px-5 py-10">
       <Link href="/menu" className="text-sm font-bold text-brand">
@@ -38,17 +30,5 @@ async function BundleContent({
         </Link>
       </Card>
     </div>
-  );
-}
-
-export default function BundlePage({
-  params,
-}: {
-  params: Promise<{ bundleId: string }>;
-}) {
-  return (
-    <Suspense fallback={<LoadingState label="Loading bundle" size="inline" />}>
-      <BundleContent params={params} />
-    </Suspense>
   );
 }
