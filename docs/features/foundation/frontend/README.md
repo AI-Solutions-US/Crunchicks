@@ -67,6 +67,9 @@ not import mock fixtures or call `fetch` directly.
 - Joins the configured base URL and request path, with optional query values.
 - Sends `Accept: application/json` and JSON bodies with
   `Content-Type: application/json`.
+- Tries a read (`GET`) once more after a network failure, a timeout, or an
+  HTTP 5xx answer. The first try is given up after 5 seconds. Requests that
+  change data are never repeated.
 - Uses a 10-second default timeout and supports caller-provided `AbortSignal`,
   timeout, `cache`, and `credentials` options.
 - Defaults to `cache: "no-store"`; callers must opt into caching when a
