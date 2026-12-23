@@ -3,6 +3,10 @@ import type { ActivityItem } from "./types/operations.types";
 const actions: Record<string, string> = {
   "catalog.imported": "Imported a file",
   "catalog.restored": "Restored an earlier menu",
+  "photo.added": "Added a photo",
+  "photo.described": "Changed a photo description",
+  "photo.removed": "Removed a photo",
+  "photo.replaced": "Replaced a photo",
   "prices.changed": "Changed prices",
   "product.created": "Added a product",
   "product.updated": "Edited a product",

@@ -10,6 +10,20 @@ from app.features.menu.models import (
     ProductRecord,
     ReleaseRecord,
 )
+from app.features.photos.models import media_ref
+
+# Photos belong to a product or category ID, whichever release is published.
+_PRODUCT_SELECT = (
+    "SELECT catalog_products.*, catalog_photos.photo_id, "
+    "catalog_photos.alt_text AS photo_alt, catalog_photos.files_json AS photo_files_json "
+    "FROM catalog_products LEFT JOIN catalog_photos "
+    "ON target_type = 'product' AND target_id = product_id"
+)
+_CATEGORY_PHOTOS = (
+    "(SELECT json_group_object(target_id, json_object('photo_id', photo_id, "
+    "'alt_text', alt_text, 'files', json(files_json))) "
+    "FROM catalog_photos WHERE target_type = 'category') AS category_photos_json"
+)
 
 
 class D1MenuRepository:
@@ -42,7 +56,7 @@ class D1MenuRepository:
 
     async def get_release(self, release_id: str) -> ReleaseRecord | None:
         row = await self._database.fetch_one(
-            "SELECT * FROM catalog_releases WHERE id = ?", release_id
+            f"SELECT *, {_CATEGORY_PHOTOS} FROM catalog_releases WHERE id = ?", release_id
         )
         if row is None:
             return None
@@ -51,14 +65,17 @@ class D1MenuRepository:
             scope_id=row["scope_id"],
             version=row["version"],
             status=row["status"],
-            categories=_json(row["categories_json"], []),
+            categories=_with_photos(
+                _json(row["categories_json"], []),
+                _json(row["category_photos_json"], {}),
+            ),
             created_at=row["created_at"],
             published_at=row["published_at"],
         )
 
     async def list_products(self, release_id: str) -> list[ProductRecord]:
         rows = await self._database.fetch_all(
-            "SELECT * FROM catalog_products WHERE release_id = ? AND status = 'active' "
+            f"{_PRODUCT_SELECT} WHERE release_id = ? AND status = 'active' "
             "ORDER BY display_order ASC, product_id ASC",
             release_id,
         )
@@ -70,8 +87,7 @@ class D1MenuRepository:
         product_id: str,
     ) -> ProductRecord | None:
         row = await self._database.fetch_one(
-            "SELECT * FROM catalog_products "
-            "WHERE release_id = ? AND product_id = ? AND status = 'active'",
+            f"{_PRODUCT_SELECT} WHERE release_id = ? AND product_id = ? AND status = 'active'",
             release_id,
             product_id,
         )
@@ -83,7 +99,7 @@ class D1MenuRepository:
         product_ids: list[str],
     ) -> list[ProductRecord]:
         rows = await self._database.fetch_all(
-            "SELECT * FROM catalog_products WHERE release_id = ? AND status = 'active' "
+            f"{_PRODUCT_SELECT} WHERE release_id = ? AND status = 'active' "
             "AND product_id IN (SELECT value FROM json_each(?))",
             release_id,
             json.dumps(product_ids),
@@ -114,6 +130,23 @@ def _json(value: Any, default: Any) -> Any:
     return json.loads(value)
 
 
+def _product_media(row: Row) -> list[Any]:
+    if row["photo_id"] is None:
+        return _json(row["media_refs_json"], [])
+    return [media_ref(row["photo_id"], row["photo_alt"], _json(row["photo_files_json"], []))]
+
+
+def _with_photos(
+    categories: list[dict[str, Any]], photos: dict[str, dict[str, Any]]
+) -> list[dict[str, Any]]:
+    return [
+        {**category, "mediaRefs": [media_ref(**photos[category["id"]])]}
+        if category["id"] in photos
+        else category
+        for category in categories
+    ]
+
+
 def _to_product(row: Row) -> ProductRecord:
     return ProductRecord.model_validate(
         {
@@ -121,7 +154,7 @@ def _to_product(row: Row) -> ProductRecord:
             "productId": row["product_id"],
             "name": row["name"],
             "description": row["description"],
-            "mediaRefs": _json(row["media_refs_json"], []),
+            "mediaRefs": _product_media(row),
             "categoryIds": _json(row["category_ids_json"], []),
             "displayOrder": row["display_order"],
             "status": row["status"],

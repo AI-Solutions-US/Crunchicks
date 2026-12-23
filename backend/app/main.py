@@ -16,6 +16,7 @@ from app.db.d1 import D1Database
 from app.db.dependencies import get_database
 from app.db.errors import DatabaseUnavailableError
 from app.db.ports import DatabaseConnection
+from app.storage.media import LocalMediaStorage, MediaStorage
 
 logger = logging.getLogger(__name__)
 
@@ -66,6 +67,7 @@ def create_app(
     )
 
     application.state.settings = app_settings
+    application.state.media_storage = _init_media_storage(app_settings)
 
     application.add_middleware(
         CORSMiddleware,
@@ -121,6 +123,19 @@ def _init_database(settings: Settings) -> DatabaseConnection:
     """Create the Cloudflare D1 adapter in the configured local/remote mode."""
 
     return D1Database.from_settings(settings)
+
+
+def _init_media_storage(settings: Settings) -> MediaStorage | None:
+    """Uploaded images go next to the local database file.
+
+    Outside a Worker there is no way to reach the R2 bucket, so with the remote
+    database photo uploads are off: files on this computer would be missing for
+    everyone else. `worker.py` sets the bucket.
+    """
+
+    if settings.d1_mode == "remote":
+        return None
+    return LocalMediaStorage(settings.d1_local_path.parent / "media")
 
 
 app = create_app()
