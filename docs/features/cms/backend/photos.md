@@ -1,7 +1,7 @@
 # CMS: product and category photos
 
-Status: **Upload done** (issue #19). The shop pages do not show photos yet
-(#20). Code: `backend/app/features/photos/`, `backend/app/storage/media.py`.
+Status: **Done** (issues #19 and #20). Customers see a photo as soon as it is
+saved; see the [menu frontend](../../menu/frontend/README.md). Code: `backend/app/features/photos/`, `backend/app/storage/media.py`.
 Tests: `backend/tests/test_photos_api.py`, `backend/tests/test_media_storage.py`.
 
 ## How it works

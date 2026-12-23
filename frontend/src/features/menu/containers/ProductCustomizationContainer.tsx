@@ -67,6 +67,7 @@ export function ProductCustomizationContainer({
       description: product.description,
       unitPrice: customizationState.unitPrice,
       art: product.art,
+      photo: product.photo,
       quantity: customizationState.draft.quantity,
       customizationLines: customizationState.selectedLabels,
       selections: customizationState.draft.selections,

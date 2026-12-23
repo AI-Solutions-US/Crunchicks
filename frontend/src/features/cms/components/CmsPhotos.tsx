@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FoodIllustration } from "@/src/components/shared/FoodIllustration";
+import { PhotoImage } from "@/src/components/shared/PhotoImage";
 import { Card } from "@/src/components/ui/Card";
 import { DEFAULT_DISH, dishFor } from "@/src/features/food-art/dishFor";
 import { findPhoto, photosPath } from "../services/photoService";
 import { requireStaff, staffRequest } from "../services/staffSession.server";
 import type { CmsPhotos as Photos } from "../types/photos.types";
 import { loadCatalog, NoMenu } from "./CmsProducts";
-import { CmsPhotoImage } from "./CmsPhotoImage";
 import { PhotoEditor } from "./PhotoEditor";
 
 /** Which products still need a photo, and the photos of the categories. */
@@ -31,7 +31,8 @@ export async function CmsPhotos() {
         </Card>
       )}
       <p className="text-sm text-secondary">
-        Photos are kept here until the shop pages can show them. Customers still see the illustrations.
+        Customers see a photo as soon as it is saved. Items without one show an illustration. A category without its own
+        photo shows its first product.
       </p>
 
       <Card className="p-5">
@@ -50,7 +51,12 @@ export async function CmsPhotos() {
               >
                 <span className="block aspect-square overflow-hidden rounded-lg bg-surface">
                   {product.photo ? (
-                    <CmsPhotoImage photo={product.photo} sizes="(min-width: 1024px) 12rem, 45vw" className="h-full w-full" />
+                    <PhotoImage
+                      files={product.photo.files}
+                      sizes="(min-width: 1024px) 14rem, 50vw"
+                      className="h-full w-full"
+                      fallback={<FoodIllustration variant={dishFor(product.name) ?? DEFAULT_DISH} className="h-full w-full" />}
+                    />
                   ) : (
                     <FoodIllustration variant={dishFor(product.name) ?? DEFAULT_DISH} className="h-full w-full opacity-40 grayscale" />
                   )}

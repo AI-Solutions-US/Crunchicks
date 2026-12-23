@@ -10,18 +10,26 @@ export type ApiMoney = {
   currency: string;
 };
 
+/** An uploaded photo (`backend/app/features/photos/models.py`). */
+export type ApiMediaRef = {
+  photoId: string;
+  alt: string;
+  files: { url: string; width: number; height: number }[];
+};
+
 export type ApiMenuCategory = {
   id: string;
   name: string;
   displayOrder: number;
   parentId: string | null;
+  mediaRefs: ApiMediaRef[];
 };
 
 export type ApiMenuProductSummary = {
   id: string;
   name: string;
   description: string;
-  mediaRefs: unknown[];
+  mediaRefs: ApiMediaRef[];
   categoryIds: string[];
   displayOrder: number;
   status: string;

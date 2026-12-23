@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FoodIllustration } from "@/src/components/shared/FoodIllustration";
+import { DishPicture } from "@/src/components/shared/DishPicture";
 import type { MenuCategory } from "../types/menu.types";
 
 export function MenuCategoryGrid({
@@ -15,7 +15,9 @@ export function MenuCategoryGrid({
           href={category.href}
           className="group flex items-center gap-3 bg-white px-4 py-2.5 md:flex-col md:gap-0 md:overflow-hidden md:rounded-lg md:px-0 md:py-0 md:shadow-[0_1px_5px_rgba(32,22,14,.08)]"
         >
-          <FoodIllustration
+          <DishPicture
+            photo={category.photo}
+            sizes="(min-width: 768px) 20rem, 10rem"
             variant={category.art}
             explodeOnHover
             className="h-16 w-24 shrink-0 md:h-40 md:w-full md:bg-surface-soft md:p-2"

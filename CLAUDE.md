@@ -29,7 +29,7 @@ The current frontend is a demo, not a production integration:
 - With API data, `/cms` has staff sign-in, an order list, ordering settings
   per restaurant, admin forms to add, edit, and hide single restaurants and
   products, to change prices and availability, and to edit product options,
-  to upload product and category photos (not shown to customers yet), and CSV import of
+  to upload product and category photos, and CSV import of
   restaurants, menu, and prices; see
   [`docs/features/cms/backend/`](./docs/features/cms/backend/). Its other
   sections are mock-only.

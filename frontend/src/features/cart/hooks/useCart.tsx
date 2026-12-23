@@ -97,6 +97,7 @@ export function useCart(initialItems: CartItem[], persist = false) {
           description: input.description,
           unitPrice: input.unitPrice,
           art: input.art,
+          photo: input.photo,
           customizationLines: input.customizationLines,
           selections: input.selections,
           addOns: input.addOns,

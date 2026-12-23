@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FoodIllustration } from "@/src/components/shared/FoodIllustration";
+import { DishPicture } from "@/src/components/shared/DishPicture";
 import { AddToBagButton } from "@/src/features/cart/components/AddToBagButton";
 import type { MenuItem } from "../types/menu.types";
 
@@ -7,7 +7,10 @@ export function MenuPickerCard({ item }: { item: MenuItem }) {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="relative h-40 shrink-0 md:h-56">
-        <FoodIllustration
+        <DishPicture
+          photo={item.photo}
+          sizes="(min-width: 768px) 40rem, 100vw"
+          eager
           variant={item.art}
           className="h-full w-full bg-white"
         />
@@ -33,8 +36,8 @@ export function MenuPickerCard({ item }: { item: MenuItem }) {
             Additional Information
           </h2>
           <p className="mt-2 text-sm leading-6 text-secondary">
-            Prices and availability can differ between restaurants. Pictures
-            are illustrations, so your order may look different.
+            Prices and availability can differ between restaurants. Your
+            order may look different from the picture.
           </p>
           <p className="mt-3 text-sm leading-6 text-secondary">
             2,000 calories a day is used for general nutrition advice, but
@@ -61,6 +64,7 @@ export function MenuPickerCard({ item }: { item: MenuItem }) {
               description: item.description,
               unitPrice: item.price,
               art: item.art,
+              photo: item.photo,
             }}
           />
           <Link

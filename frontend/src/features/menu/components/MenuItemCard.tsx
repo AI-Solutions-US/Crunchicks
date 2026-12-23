@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FoodIllustration } from "@/src/components/shared/FoodIllustration";
+import { DishPicture } from "@/src/components/shared/DishPicture";
 import type { MenuItem } from "../types/menu.types";
 
 export function MenuItemCard({
@@ -17,7 +17,9 @@ export function MenuItemCard({
       href={href}
       className="group flex flex-col overflow-hidden rounded-2xl bg-white transition-shadow hover:shadow-[0_6px_20px_rgba(32,22,14,.12)]"
     >
-      <FoodIllustration
+      <DishPicture
+        photo={item.photo}
+        sizes="(min-width: 1024px) 20rem, 50vw"
         variant={item.art}
         explodeOnHover
         className={`aspect-[4/3] w-full bg-surface-soft p-3 ${item.available === false ? "opacity-50 grayscale" : ""}`}

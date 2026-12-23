@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import type { Photo } from "@/src/lib/photo";
 import { useSharedCart } from "../hooks/useCart";
 
 type AddToBagButtonProps = {
@@ -11,6 +12,7 @@ type AddToBagButtonProps = {
     description: string;
     unitPrice: number;
     art: string;
+    photo?: Photo;
   };
 };
 
