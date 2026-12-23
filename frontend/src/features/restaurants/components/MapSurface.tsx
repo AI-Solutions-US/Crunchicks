@@ -51,7 +51,7 @@ export function MapSurface({ stores, selectedId, onSelect }: MapSurfaceProps) {
             type="button"
             style={{ left: `${x(store.longitude)}%`, top: `${y(-store.latitude)}%` }}
             onClick={() => onSelect(store)}
-            aria-label={`Select ${store.name} on map`}
+            aria-label={`${store.addressLine}, select ${store.name} on the map`}
             aria-pressed={isSelected}
             className={`absolute z-10 -translate-x-1/2 -translate-y-full rounded-full border-2 border-white px-2 py-1 text-[11px] font-bold shadow-md transition-transform hover:scale-105 focus-visible:scale-105 ${
               isSelected
