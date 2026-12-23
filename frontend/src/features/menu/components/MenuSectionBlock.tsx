@@ -44,7 +44,7 @@ export function MenuSectionBlock({ section }: { section: MenuSection }) {
       ) : (
         <div className="mt-4 rounded-lg bg-white p-6 shadow-sm">
           <p className="text-sm text-secondary">
-            This menu section does not contain mock items yet.
+            Nothing in this section yet.
           </p>
         </div>
       )}

@@ -17,7 +17,6 @@ const footerGroups = [
     links: [
       { href: "/our-story", label: "Our Story" },
       { href: "/company", label: "Company" },
-      { href: "/foundation", label: "Foundation" },
     ],
   },
   {
@@ -37,13 +36,6 @@ const footerGroups = [
   },
 ];
 
-const socialLinks = [
-  { label: "Facebook", short: "f" },
-  { label: "Instagram", short: "◎" },
-  { label: "YouTube", short: "▶" },
-  { label: "X", short: "𝕏" },
-];
-
 export function Footer() {
   return (
     <footer className="border-t border-border bg-[#f5f3f0] pb-24 md:pb-0">
@@ -54,21 +46,9 @@ export function Footer() {
               <BrandMark />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-6 text-secondary">
-              Love that chicken from Crunchicks. Find a restaurant, order your
-              favorites, and earn rewards along the way.
+              Crispy chicken, shawarma, and rice platters in Rochester, New
+              York.
             </p>
-            <div className="mt-5 flex gap-2" aria-label="Social links">
-              {socialLinks.map((social) => (
-                <span
-                  key={social.label}
-                  aria-label={social.label}
-                  role="img"
-                  className="grid h-9 w-9 place-items-center rounded-full border border-border bg-white text-sm font-bold text-primary"
-                >
-                  {social.short}
-                </span>
-              ))}
-            </div>
           </div>
 
           <nav
@@ -105,14 +85,12 @@ export function Footer() {
               </Link>
             </div>
             <p className="text-xs text-secondary">
-              © 2026 Crunchicks Restaurant Platform Reconstruction
+              © 2026 Crunchicks
             </p>
           </div>
           <p className="mt-5 max-w-5xl text-[11px] leading-5 text-secondary">
-            Product availability, prices, participation, delivery areas and
-            charges may vary by restaurant. Offers and rewards are subject to
-            applicable terms. This is a frontend reconstruction and does not
-            process payments or real orders.
+            Prices and availability can differ between restaurants. Pictures
+            are illustrations.
           </p>
         </div>
       </div>

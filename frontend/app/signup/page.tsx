@@ -2,7 +2,7 @@
 
 export const metadata: Metadata = {
   title: "Sign Up / Log In | Crunchicks",
-  description: "Sign up or log in to Crunchicks Rewards.",
+  description: "Sign up or log in to your Crunchicks account.",
 };
 
 export default function SignupPage() {

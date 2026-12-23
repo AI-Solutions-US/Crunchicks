@@ -27,10 +27,9 @@ async function BundleContent({
           Build Your Own Bundle
         </h1>
         <p className="mt-4 max-w-xl text-secondary">
-          Choose items and combinations from the mock menu. Detailed
-          combination rules require the supplied business data.
+          Build-your-own bundles are coming soon. Until then, the menu has
+          family meals for 8, 12, and 16 pieces.
         </p>
-        <p className="mt-6 text-xs text-secondary">Bundle ID: {bundleId}</p>
         <Link
           href="/menu"
           className="mt-6 inline-flex min-h-12 items-center rounded-full bg-brand px-6 text-sm font-bold text-white"

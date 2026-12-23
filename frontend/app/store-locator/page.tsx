@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { LoadingState } from "@/src/components/ui/LoadingState";
 import { RestaurantContainer } from "@/src/features/restaurants";
-import type { FulfillmentMode } from "@/src/features/restaurants/types/restaurant.types";
+import { offeredFulfillmentModes } from "@/src/features/restaurants/types/restaurant.types";
 
 type LocatorSearchParams = {
   callbackUrl?: string | string[];
@@ -20,7 +20,7 @@ async function LocationContent({
   const params = await searchParams;
   const callbackUrl = firstValue(params.callbackUrl);
   const requestedMode = firstValue(params.mode);
-  const mode: FulfillmentMode = requestedMode === "delivery" ? "delivery" : "pickup";
+  const mode = offeredFulfillmentModes.find((offered) => offered === requestedMode) ?? "pickup";
 
   return (
     <RestaurantContainer callbackUrl={callbackUrl} mode={mode} />

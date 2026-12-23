@@ -1,5 +1,8 @@
 export type FulfillmentMode = "pickup" | "delivery";
 
+/** What customers can choose now. Add "delivery" when it works (issue #40). */
+export const offeredFulfillmentModes: readonly FulfillmentMode[] = ["pickup"];
+
 export type LatLng = {
   latitude: number;
   longitude: number;

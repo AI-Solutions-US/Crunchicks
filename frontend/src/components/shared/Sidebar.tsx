@@ -14,15 +14,13 @@ const primaryLinks = [
 
 const utilityLinks = [
   { href: "/gift-cards", label: "Gift Cards", icon: "star" as const },
-  { href: "/foundation", label: "Foundation", icon: "heart" as const },
   { href: "/menu", label: "Order Online", icon: "bag" as const },
 ];
 
 const legalLinks = [
   { href: "/terms-of-service", label: "Legal Terms & Policies" },
-  { href: "/company", label: "We’re Hiring" },
+  { href: "/company", label: "About Us" },
   { href: "/nutritional-information", label: "Nutrition & Allergen" },
-  { href: "/foundation", label: "Foundation" },
   { href: "/store-locator", label: "All Locations" },
 ];
 
@@ -92,7 +90,7 @@ export function Sidebar() {
                 Rewards
               </Link>
               <p className="mx-auto mt-3 max-w-xs text-sm font-bold leading-5 text-primary">
-                More chicken, less spending. Start earning rewards today!
+                Rewards are coming soon. An account keeps your order history.
               </p>
               <div className="mt-4 grid gap-2">
                 <AccountLink
@@ -162,9 +160,7 @@ export function Sidebar() {
             </div>
 
             <p className="mt-5 text-[11px] leading-4 text-secondary">
-              Product availability, prices, offers and discounts may vary by
-              restaurant. This frontend preview does not process orders or
-              collect payment details.
+              Prices and availability can differ between restaurants.
             </p>
           </aside>
         </div>

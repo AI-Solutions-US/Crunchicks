@@ -43,24 +43,24 @@ export const rewardsFaqs: RewardsFaq[] = [
     category: "Earning",
     question: "How do I earn points?",
     answer:
-      "Earn 10 points for every $1 you spend on eligible orders. This frontend preview presents rewards without connecting to an account or order service.",
+      "Earn 10 points for every $1 you spend on eligible orders. Earning has not started yet.",
   },
   {
     category: "Redemptions",
     question: "When can I redeem my points?",
     answer:
-      "Points can be redeemed for the rewards shown on this page. Redemption is represented as UI only; no account or purchase action is performed.",
+      "Redeeming has not started yet.",
   },
   {
     category: "General",
     question: "Is my rewards account real?",
     answer:
-      "No. Signing in on this page is a simulated interaction used for interface verification. No credentials are collected and no external account is created.",
+      "Not yet. No rewards account is created until the program opens.",
   },
   {
     category: "Point Balances",
     question: "Do rewards expire?",
     answer:
-      "Expiration rules require the production loyalty service. This prototype does not model expirations or account history.",
+      "The rules will be published when the program opens.",
   },
 ];

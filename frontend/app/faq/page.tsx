@@ -5,12 +5,13 @@ export default function FaqPage() {
     <InformationalPage
       eyebrow="Help center"
       title="Frequently asked questions"
-      introduction="Find quick answers about ordering, restaurants, menu information, and this frontend preview."
+      introduction="Answers about ordering, restaurants, and the menu."
       sections={[
-        { title: "How do I place an order?", body: "Browse the menu, open an item to review it, and add items to your bag. Checkout is represented as a frontend-only preview." },
-        { title: "How do I find a restaurant?", body: "Use the Restaurants link to search the mock locations and choose pickup or delivery as your preferred mode." },
-        { title: "Can I change my order?", body: "The bag supports local quantity changes before checkout. No order is submitted or persisted." },
-        { title: "Where can I find nutrition information?", body: "Visit Nutrition & Allergen for the available informational content. Product nutrition values remain outside this mock data set." },
+        { title: "How do I order?", body: "Choose a restaurant, open an item, pick your options, and add it to your bag. The bag shows the total and tells you if that restaurant is taking online orders. If it is not, order at the restaurant." },
+        { title: "How do I find a restaurant?", body: "Open Restaurants and search by name, street, city, or ZIP code." },
+        { title: "Do you deliver?", body: "Not through this site yet. Orders here are for pickup." },
+        { title: "Can I change my order?", body: "You can change your bag at any time before you place the order. After that, contact the restaurant." },
+        { title: "Where is allergen information?", body: "It is not on the site yet. Ask at the restaurant before you order if you have an allergy." },
       ]}
     />
   );
