@@ -239,7 +239,7 @@ export function LocationSelector({
             {location.usedMockLocation ? (
               <p
                 role="status"
-                className="absolute bottom-4 left-4 z-20 max-w-[240px] rounded-md bg-white/95 px-3 py-2 text-xs text-secondary shadow"
+                className="absolute inset-x-4 bottom-20 z-20 rounded-md bg-white/95 px-3 py-2 text-xs text-secondary shadow md:bottom-4 md:right-auto md:max-w-[240px]"
               >
                 {location.isApiMode
                   ? "Showing all restaurants. Your location is not used, so distances are not shown."
@@ -250,7 +250,7 @@ export function LocationSelector({
             <button
               type="button"
               onClick={() => location.setListView(true)}
-              className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-primary shadow md:hidden"
+              className="absolute bottom-4 left-1/2 z-20 min-h-11 -translate-x-1/2 rounded-full bg-white px-5 text-sm font-bold text-primary shadow md:hidden"
             >
               List View
             </button>
