@@ -1,15 +1,24 @@
+import type { Photo } from "@/src/lib/photo";
 import { getDish } from "./dishFor";
 import type { DishPart } from "./dishes";
+import { mainPart, partsOf, type IngredientKind, type RecipeArt } from "./ingredientArt";
 
 /**
  * The picture in the product window, built from what the customer has chosen:
  * the main item with its number of pieces, and next to it the sauces, sides,
  * and drink. A choice still to be made is shown faded, so the picture also says
  * what is missing. Everything shown comes from the menu's names, options, and
- * description.
+ * description. Approved ingredient photos take the place of the drawings.
  */
 
-type Choice = { id: string; label: string; art: string };
+type Choice = {
+  id: string;
+  label: string;
+  art: string;
+  /** Both come from the ingredient staff linked to this choice, if any. */
+  photo?: Photo;
+  kind?: IngredientKind;
+};
 
 export type DishChoiceGroup = {
   id: string;
@@ -28,6 +37,8 @@ export type LiveDishInput = {
   /** Without the size group. */
   groups: readonly DishChoiceGroup[];
   selections: Readonly<Record<string, readonly string[]>>;
+  /** What staff say is in the product. */
+  recipe?: readonly RecipeArt[];
 };
 
 type Place = { x: number; y: number; scale: number };
@@ -35,6 +46,8 @@ type Place = { x: number; y: number; scale: number };
 export type LivePart = {
   key: string;
   part: string;
+  /** Shown in place of the drawing `part`. */
+  photo?: Photo;
   width: number;
   rotate: number;
   opacity?: number;
@@ -60,7 +73,8 @@ const PROTEINS = new Set([
   "meat-pieces", "lamb-pieces", "chicken-pieces", "one-tender", "tenders", "whole-wings", "party-wings", "nuggets", "falafel", "shrimp", "haddock",
 ]);
 
-function kindOf(option: Choice, heading: string): Kind | undefined {
+export function kindOf(option: Choice, heading: string): Kind | undefined {
+  if (option.kind) return option.kind === "bread" || option.kind === "other" ? "side" : option.kind;
   if (option.art.startsWith("soda") || option.art === "can" || option.art === "water") return "drink";
   if (SIDES.has(option.art)) return "side";
   if (option.art.startsWith("sauce-") || /sauce/i.test(`${option.label} ${heading}`)) return "sauce";
@@ -103,6 +117,10 @@ const PIECES_OF: Record<string, string> = {
   "kids-nuggets": "nuggets",
   "kids-wings": "whole-wings",
   "one-tender": "tenders",
+  tender: "tenders",
+  "wing-whole": "whole-wings",
+  drumette: "party-wings",
+  nugget: "nuggets",
 };
 const MAX_PIECES = 24;
 const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
@@ -119,10 +137,10 @@ function countPieces(input: LiveDishInput): number | undefined {
   return count > 0 && count <= MAX_PIECES ? count : undefined;
 }
 
-type MainPart = DishPart & { key: string; ghost?: boolean };
+type MainPart = DishPart & { key: string; ghost?: boolean; photo?: Photo };
 
 /** `count` pieces in rows when apart, and in a pile when served. */
-function pile(kind: string, count: number, label?: string, ghost = false): MainPart[] {
+function pile(kind: string, count: number, label?: string, ghost = false, photo?: Photo): MainPart[] {
   const { parts, label: name, aspect, width: largest } = PIECES[kind];
   let best = { columns: 1, width: 0 };
   for (let columns = 1; columns <= 6; columns++) {
@@ -150,6 +168,7 @@ function pile(kind: string, count: number, label?: string, ghost = false): MainP
       width,
       rotate: sway * (6 + (index % 3) * 3),
       ghost,
+      photo,
     };
   });
 }
@@ -159,8 +178,8 @@ function proteinParts(slot: DishPart, option: Choice, key: string): MainPart[] {
   const kind = PIECES_OF[option.art] ?? option.art;
   const pieces = PIECES[kind];
   const base = { at: slot.at, open: slot.open, key };
-  if (!pieces) {
-    return [{ ...slot, ...base, part: option.art, label: option.label }];
+  if (!pieces || option.photo) {
+    return [{ ...slot, ...base, part: mainPart(option.art), photo: option.photo, label: option.label }];
   }
   const size = pieces.aspect > 0.8 ? 0.46 : 0.72;
   return [[-0.24, -0.09], [0.24, -0.05], [0, 0.12]].map(([dx, dy], index) => ({
@@ -180,7 +199,7 @@ type Extra = {
   key: string;
   label: string;
   ghost?: boolean;
-  parts: { part: string; x?: number; y?: number; width: number }[];
+  parts: { part: string; photo?: Photo; x?: number; y?: number; width: number }[];
 };
 
 function sideParts(art: string): Extra["parts"] {
@@ -202,12 +221,19 @@ function sideParts(art: string): Extra["parts"] {
       return bowl({ part: "mash", y: -0.04, width: 0.86 });
     case "classic-rice":
       return bowl({ part: "rice", y: -0.02, width: 0.86 });
-    default:
+    case "cajun-fries":
       return cup("fries-cajun");
+    default:
+      return [{ part: mainPart(art), width: 0.9 }];
   }
 }
 
 const dip = (art: string): Extra["parts"] => [{ part: art.startsWith("sauce-") ? art : "sauce-ranch", y: 0.06, width: 0.95 }];
+
+/** The approved photo of a choice, or its drawing. */
+function picture(option: Choice, drawing: Extra["parts"]): Extra["parts"] {
+  return option.photo ? [{ part: mainPart(option.art), photo: option.photo, width: 0.95 }] : drawing;
+}
 
 /** What the description says comes with the item without a choice. */
 function includedExtras(description: string, isMeal: boolean): Extra[] {
@@ -239,10 +265,14 @@ const TOPPING_PLACES = [[34, 14], [67, 12], [50, 20]] as const;
 
 export function composeDish(input: LiveDishInput): LiveDish {
   const dish = getDish(input.art);
-  const asIs = (): MainPart[] => dish.parts.map((part, index) => ({ ...part, key: `${input.art}-${index}` }));
+  const asIs = (): MainPart[] =>
+    dish.parts.map((part, index) => {
+      const known = part.label && !part.slot ? recipeFor(part.part, input.recipe) : undefined;
+      return { ...part, key: `${input.art}-${index}`, label: known?.label ?? part.label };
+    });
 
   // No size yet: the finished dish from the menu.
-  if (input.needsVariant && !input.variantName) return place(asIs(), [], dish.zoom);
+  if (input.needsVariant && !input.variantName) return withPhotos(place(asIs(), [], dish.zoom), input.recipe);
 
   const sauces: { group: DishChoiceGroup; chosen: Choice[] }[] = [];
   const proteins: typeof sauces = [];
@@ -267,8 +297,9 @@ export function composeDish(input: LiveDishInput): LiveDish {
   if (input.art === "family-meal") {
     const protein = proteins.shift();
     const chosen = protein?.chosen[0];
-    const kind = chosen && chosen.art in PIECES ? chosen.art : "whole-wings";
-    main = pile(kind, count ?? 8, chosen || !protein ? undefined : openLabel(protein.group.heading), !chosen);
+    const chosenKind = chosen ? (PIECES_OF[chosen.art] ?? chosen.art) : "";
+    const kind = chosenKind in PIECES ? chosenKind : "whole-wings";
+    main = pile(kind, count ?? 8, chosen || !protein ? undefined : openLabel(protein.group.heading), !chosen, chosen?.photo);
   } else if (piecesKind in PIECES && count) {
     main = pile(piecesKind, count);
     // Its own sauce, which is not a choice.
@@ -292,12 +323,12 @@ export function composeDish(input: LiveDishInput): LiveDish {
         const label = shortLabel(option.label);
         return part.slot === "sauce"
           ? [{ ...part, key, part: sauceLayer(label), label }]
-          : [{ ...part, key, part: option.art.replace("soda", part.part), label }];
+          : [{ ...part, key, part: option.art.replace("soda", part.part), photo: option.photo, label }];
       });
   }
   toppings.slice(0, TOPPING_PLACES.length).forEach((option, index) => {
     const at = [50 + (index % 2 ? 8 : -6), 44] as const;
-    main.push({ key: `topping-${option.id}`, part: option.art, label: option.label, at, open: TOPPING_PLACES[index], width: 34 });
+    main.push({ key: `topping-${option.id}`, part: mainPart(option.art), photo: option.photo, label: option.label, at, open: TOPPING_PLACES[index], width: 34 });
   });
 
   const add = (entries: typeof sauces, parts: (option: Choice) => Extra["parts"]) => {
@@ -310,12 +341,29 @@ export function composeDish(input: LiveDishInput): LiveDish {
       }
     }
   };
-  add(sauces, (option) => dip(option.art));
-  add(sides, (option) => sideParts(option.art));
-  add(drinks, (option) => [{ part: option.art, width: 0.5 }]);
+  add(sauces, (option) => picture(option, dip(option.art)));
+  add(sides, (option) => picture(option, sideParts(option.art)));
+  add(drinks, (option) => picture(option, [{ part: mainPart(option.art), width: 0.5 }]));
   extras.push(...includedExtras(input.description, sides.length > 0));
 
-  return place(main, extras, dish.zoom);
+  return withPhotos(place(main, extras, dish.zoom), input.recipe);
+}
+
+function recipeFor(part: string, recipe: readonly RecipeArt[] = []): RecipeArt | undefined {
+  return recipe.find(({ drawing }) => partsOf(drawing).includes(part));
+}
+
+/** Puts approved photos in place of drawings. A tall photo keeps to the same space. */
+function withPhotos(dish: LiveDish, recipe?: readonly RecipeArt[]): LiveDish {
+  return {
+    ...dish,
+    parts: dish.parts.map((part) => {
+      const photo = part.photo ?? recipeFor(part.part, recipe)?.photo;
+      const largest = photo?.files.at(-1);
+      if (!largest) return part;
+      return { ...part, photo, width: part.width * Math.min(1, largest.width / largest.height) };
+    }),
+  };
 }
 
 /** Puts the main item and the extras into a tall and a wide frame. */
@@ -342,6 +390,7 @@ function place(main: MainPart[], extras: Extra[], zoom = 1): LiveDish {
     return {
       key: part.key,
       part: part.part,
+      photo: part.photo,
       width: part.width,
       rotate: part.rotate ?? 0,
       opacity: part.opacity,
@@ -377,6 +426,7 @@ function place(main: MainPart[], extras: Extra[], zoom = 1): LiveDish {
       parts.push({
         key: `${extra.key}/${layer}`,
         part: part.part,
+        photo: part.photo,
         width: part.width * 100,
         rotate: 0,
         label: layer === extra.parts.length - 1 ? extra.label : undefined,

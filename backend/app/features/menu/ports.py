@@ -2,8 +2,10 @@ from typing import Protocol
 
 from app.features.menu.models import (
     ActiveCatalogRecord,
+    IngredientRecord,
     MenuEntryRecord,
     ProductRecord,
+    RecipePartRecord,
     ReleaseRecord,
 )
 
@@ -42,3 +44,9 @@ class MenuRepository(Protocol):
     ) -> list[MenuEntryRecord]:
         """Prices of the whole menu, or of `product_ids` only."""
         ...
+
+    async def option_ingredients(self, option_names: list[str]) -> dict[str, IngredientRecord]:
+        """Ingredients linked to these choices, by `option_key`."""
+        ...
+
+    async def get_recipe(self, product_id: str) -> list[RecipePartRecord]: ...

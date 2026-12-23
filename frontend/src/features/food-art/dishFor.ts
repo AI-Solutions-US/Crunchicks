@@ -1,4 +1,5 @@
 import { dishes, type Dish, type DishId } from "./dishes";
+import { partDrawings } from "./ingredientArt";
 
 /** First match wins, so specific names come before general ones. */
 const rules: readonly (readonly [RegExp, DishId])[] = [
@@ -102,6 +103,10 @@ const aliases: Record<string, DishId> = {
 export const DEFAULT_DISH: DishId = "tenders";
 
 export function getDish(art: string): Dish {
+  // A drawing of one ingredient, chosen in the Food Studio.
+  if (!(art in dishes) && !(art in aliases) && art in partDrawings) {
+    return { parts: [{ part: art, at: [50, 50], open: [50, 50], width: 74 }] };
+  }
   const id = art in dishes ? (art as DishId) : (aliases[art] ?? DEFAULT_DISH);
   return dishes[id];
 }

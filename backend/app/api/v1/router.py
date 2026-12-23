@@ -4,6 +4,7 @@ from app.features.activity.router import router as activity_router
 from app.features.catalog_admin.router import router as catalog_admin_router
 from app.features.catalog_import.router import router as catalog_import_router
 from app.features.customers.router import router as customers_router
+from app.features.ingredients.router import router as ingredients_router
 from app.features.menu.router import router as menu_router
 from app.features.menu_history.router import router as menu_history_router
 from app.features.orders.cms_router import router as cms_orders_router
@@ -29,3 +30,4 @@ api_router.include_router(activity_router)
 api_router.include_router(menu_history_router)
 api_router.include_router(photos_router)
 api_router.include_router(media_router)
+api_router.include_router(ingredients_router)

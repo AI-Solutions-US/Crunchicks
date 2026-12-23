@@ -8,6 +8,8 @@ import { catalogPath, cmsRestaurantsPath } from "../services/catalogAdminService
 import { findPhoto, photosPath } from "../services/photoService";
 import { requireStaff, staffRequest } from "../services/staffSession.server";
 import type { Catalog, CmsRestaurant } from "../types/catalogAdmin.types";
+import { foodStudioPath } from "../services/foodStudioService";
+import type { FoodStudio } from "../types/foodStudio.types";
 import type { CmsPhotos } from "../types/photos.types";
 import { BackLink } from "./BackLink";
 import { CmsCatalog } from "./CmsCatalog";
@@ -15,6 +17,7 @@ import { PhotoEditor } from "./PhotoEditor";
 import { ProductForm } from "./ProductForm";
 import { ProductList } from "./ProductList";
 import { ProductOptionsEditor } from "./ProductOptionsEditor";
+import { RecipeEditor } from "./RecipeEditor";
 import type { RestaurantSelection } from "./RestaurantPicker";
 
 /** The current menu, or null when nothing has been imported yet. */
@@ -79,7 +82,11 @@ export async function CmsNewProduct() {
 export async function CmsEditProduct({ productId, created }: { productId: string; created: boolean }) {
   const staff = await requireStaff();
   if (staff.role !== "admin") notFound();
-  const [catalog, photos] = await Promise.all([loadCatalog(), staffRequest<CmsPhotos>(photosPath)]);
+  const [catalog, photos, studio] = await Promise.all([
+    loadCatalog(),
+    staffRequest<CmsPhotos>(photosPath),
+    staffRequest<FoodStudio>(foodStudioPath),
+  ]);
   if (!catalog) return <NoMenu />;
   const product = catalog.products.find((item) => item.productId === productId);
   if (!product) notFound();
@@ -109,6 +116,12 @@ export async function CmsEditProduct({ productId, created }: { productId: string
           placeholder={<FoodIllustration variant={dishFor(product.name) ?? DEFAULT_DISH} className="h-full w-full" />}
         />
       </Card>
+      <RecipeEditor
+        key={`recipe ${product.productId}`}
+        productId={product.productId}
+        recipe={studio.recipes.find((recipe) => recipe.productId === product.productId)}
+        ingredients={studio.ingredients}
+      />
       <ProductOptionsEditor
         releaseId={catalog.releaseId}
         product={product}

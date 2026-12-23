@@ -66,7 +66,7 @@ function OptionCard({
           <Icon name="check" className="h-3 w-3" />
         </span>
       ) : null}
-      <DishPicture photo={option.photo} sizes="14rem" variant={option.art} className="h-20 w-full rounded" />
+      <DishPicture photo={option.photo} fit={option.kind ? "contain" : "cover"} sizes="14rem" variant={option.art} className="h-20 w-full rounded" />
       <span className="mt-1 text-xs font-bold leading-4 text-primary">
         {option.label}
       </span>
@@ -120,7 +120,7 @@ function ModifierSection({
                   selected ? "border-brand bg-cream" : "border-border bg-white hover:border-brand"
                 }`}
               >
-                <DishPicture photo={option.photo} sizes="5rem" variant={option.art} className="h-11 w-11 shrink-0 rounded" />
+                <DishPicture photo={option.photo} fit={option.kind ? "contain" : "cover"} sizes="5rem" variant={option.art} className="h-11 w-11 shrink-0 rounded" />
                 <span className="min-w-0 flex-1 leading-5">
                   {option.label}
                   {delta ? <span className="ml-1.5 whitespace-nowrap text-brand-dark">{delta}</span> : null}
@@ -179,7 +179,7 @@ export function ProductCustomizationPresenter({
   const okayRef = useRef<HTMLButtonElement>(null);
   const [exploded, setExploded] = useState(false);
   const [note, setNote] = useState("");
-  const { product, groups } = customization;
+  const { product, groups, recipe } = customization;
 
   const dish = useMemo(() => {
     const sizes = groups.find((group) => group.id === VARIANT_GROUP_ID);
@@ -192,8 +192,9 @@ export function ProductCustomizationPresenter({
       variantName: sizes?.options.find((option) => option.id === chosenSize)?.label,
       groups: groups.filter((group) => group !== sizes),
       selections: draft.selections,
+      recipe,
     });
-  }, [product.art, product.name, product.description, groups, draft.selections]);
+  }, [product.art, product.name, product.description, groups, recipe, draft.selections]);
   const explodable = dish.comesApart;
   const { photo } = product;
 

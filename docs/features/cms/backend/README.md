@@ -10,7 +10,8 @@ availability, and edit product options, from forms; see
 They can manage staff, see the activity log, and restore an earlier menu; see
 [`operations.md`](./operations.md). They can also replace restaurants, menu, and prices from CSV files; see
 [`catalog-import.md`](./catalog-import.md). They upload product and category photos; see
-[`photos.md`](./photos.md). Drafts and promotions do not exist yet. With mock data, `/cms` is a demo whose actions do not persist.
+[`photos.md`](./photos.md), and keep ingredients, their photos, and recipes in the Food Studio; see
+[`food-studio.md`](./food-studio.md). Drafts and promotions do not exist yet. With mock data, `/cms` is a demo whose actions do not persist.
 
 ## Single items and bulk import
 

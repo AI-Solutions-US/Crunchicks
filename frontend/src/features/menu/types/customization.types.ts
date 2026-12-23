@@ -1,3 +1,4 @@
+import type { IngredientKind, RecipeArt } from "@/src/features/food-art/ingredientArt";
 import type { Photo } from "@/src/lib/photo";
 import type { MenuItem } from "./menu.types";
 
@@ -18,6 +19,8 @@ export type ModifierOption = {
   priceDelta?: number;
   art: string;
   photo?: Photo;
+  /** Set when staff linked an ingredient; its photo is a cut-out. */
+  kind?: IngredientKind;
   variant?: ProductVariant;
 };
 
@@ -43,6 +46,8 @@ export type ProductCustomization = {
   /** Empty when nutrition data is unavailable (API mode). */
   caloriesLabel: string;
   groups: ModifierGroup[];
+  /** What staff say is in the product, for its picture. */
+  recipe?: RecipeArt[];
   recommendedAddOns: RecommendedAddOn[];
   /** Initial selections for a new (not edited) item, e.g. API defaults. */
   defaultSelections?: Record<string, string[]>;

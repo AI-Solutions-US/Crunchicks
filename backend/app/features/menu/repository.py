@@ -4,10 +4,13 @@ import json
 from typing import Any
 
 from app.db.d1 import D1Database, Row, SqlValue
+from app.features.ingredients.models import option_key
 from app.features.menu.models import (
     ActiveCatalogRecord,
+    IngredientRecord,
     MenuEntryRecord,
     ProductRecord,
+    RecipePartRecord,
     ReleaseRecord,
 )
 from app.features.photos.models import media_ref
@@ -23,6 +26,15 @@ _CATEGORY_PHOTOS = (
     "(SELECT json_group_object(target_id, json_object('photo_id', photo_id, "
     "'alt_text', alt_text, 'files', json(files_json))) "
     "FROM catalog_photos WHERE target_type = 'category') AS category_photos_json"
+)
+
+# Customers never see a draft.
+_INGREDIENT_SELECT = (
+    "SELECT food_ingredients.id, food_ingredients.name, kind, drawing, photo_id, files_json, "
+)
+_INGREDIENT_PHOTO = (
+    "LEFT JOIN food_ingredient_photos ON food_ingredient_photos.ingredient_id = "
+    "food_ingredients.id AND state = 'approved' "
 )
 
 
@@ -123,11 +135,51 @@ class D1MenuRepository:
         rows = await self._database.fetch_all(sql, *params)
         return [_to_entry(row) for row in rows]
 
+    async def option_ingredients(self, option_names: list[str]) -> dict[str, IngredientRecord]:
+        if not option_names:
+            return {}
+        rows = await self._database.fetch_all(
+            f"{_INGREDIENT_SELECT} option_key FROM option_ingredients "
+            "JOIN food_ingredients ON food_ingredients.id = option_ingredients.ingredient_id "
+            f"{_INGREDIENT_PHOTO}"
+            "WHERE option_key IN (SELECT value FROM json_each(?))",
+            json.dumps(sorted({option_key(name) for name in option_names})),
+        )
+        return {row["option_key"]: _to_ingredient(row) for row in rows}
+
+    async def get_recipe(self, product_id: str) -> list[RecipePartRecord]:
+        rows = await self._database.fetch_all(
+            f"{_INGREDIENT_SELECT} json_extract(part.value, '$.label') AS label, "
+            "json_extract(part.value, '$.place') AS place "
+            "FROM product_recipes, json_each(parts_json) AS part JOIN food_ingredients "
+            "ON food_ingredients.id = json_extract(part.value, '$.ingredientId') "
+            f"{_INGREDIENT_PHOTO}"
+            "WHERE product_id = ? ORDER BY part.key",
+            product_id,
+        )
+        return [
+            RecipePartRecord(
+                ingredient=_to_ingredient(row), label=row["label"], place=row["place"]
+            )
+            for row in rows
+        ]
+
 
 def _json(value: Any, default: Any) -> Any:
     if value is None or value == "":
         return default
     return json.loads(value)
+
+
+def _to_ingredient(row: Row) -> IngredientRecord:
+    files = _json(row["files_json"], [])
+    return IngredientRecord(
+        id=row["id"],
+        name=row["name"],
+        kind=row["kind"],
+        drawing=row["drawing"],
+        files=media_ref(row["photo_id"], row["name"], files)["files"],
+    )
 
 
 def _product_media(row: Row) -> list[Any]:
