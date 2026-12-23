@@ -28,11 +28,22 @@ export function PriceEditor({ sheet }: { sheet: RestaurantPrices }) {
   const [applyToAll, setApplyToAll] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [pending, setPending] = useState(false);
+  const [query, setQuery] = useState("");
+  const [onlySoldOut, setOnlySoldOut] = useState(false);
 
   const changed = items.filter((row) => {
     const draft = drafts[row.variantId];
     return draft.price !== (row.price ?? "") || (draft.price !== "" && draft.available !== row.available);
   });
+
+  const term = query.trim().toLowerCase();
+  // Changed rows always stay visible, so nothing unseen is saved.
+  const visible = items.filter(
+    (row) =>
+      changed.includes(row) ||
+      ((!term || `${row.productName} ${row.variantName}`.toLowerCase().includes(term)) &&
+        (!onlySoldOut || (row.price !== null && !row.available))),
+  );
 
   function update(variantId: string, change: Partial<Draft>) {
     setDrafts((all) => ({ ...all, [variantId]: { ...all[variantId], ...change } }));
@@ -95,6 +106,25 @@ export function PriceEditor({ sheet }: { sheet: RestaurantPrices }) {
             {message.text}
           </p>
         ) : null}
+        <div className="flex flex-wrap items-center gap-4 border-b border-border p-5">
+          <label className="grow">
+            <span className="sr-only">Search prices</span>
+            <Input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              // Enter would submit the price form.
+              onKeyDown={(event) => {
+                if (event.key === "Enter") event.preventDefault();
+              }}
+              placeholder="Search products"
+            />
+          </label>
+          <label className="flex items-center gap-2 text-sm text-primary">
+            <input type="checkbox" checked={onlySoldOut} onChange={(event) => setOnlySoldOut(event.target.checked)} className="h-5 w-5" />
+            Only unavailable items
+          </label>
+        </div>
         <fieldset disabled={pending} className="overflow-x-auto">
           <table className="w-full min-w-[560px] text-left text-sm">
             <thead className="bg-surface text-secondary">
@@ -106,7 +136,7 @@ export function PriceEditor({ sheet }: { sheet: RestaurantPrices }) {
               </tr>
             </thead>
             <tbody>
-              {items.map((row) => {
+              {visible.map((row) => {
                 const draft = drafts[row.variantId];
                 return (
                   <tr key={row.variantId} className="border-t border-border">
@@ -146,7 +176,7 @@ export function PriceEditor({ sheet }: { sheet: RestaurantPrices }) {
               })}
             </tbody>
           </table>
-          {items.length === 0 ? <p className="p-5 text-sm text-secondary">The menu has no products yet.</p> : null}
+          {visible.length === 0 ? <p className="p-5 text-sm text-secondary">{items.length === 0 ? "The menu has no products yet." : "No products match."}</p> : null}
         </fieldset>
       </form>
     </Card>

@@ -87,8 +87,9 @@ combination of files.
 
 ## Limits and open points
 
-- There is no undo in the CMS. To go back, import the previous files, so keep
-  them. Restaurant changes overwrite the old values.
+- An earlier menu can be restored under **Import** (see
+  [`operations.md`](./operations.md#earlier-menus)). Restaurant changes overwrite
+  the old values and cannot be restored.
 - Images are not part of the files.
 - The Workers Free plan allows 10 ms of CPU time per request. Locally an import
   of 6,600 prices took about 190 ms in total, so large imports may need the

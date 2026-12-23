@@ -1,13 +1,11 @@
-import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { LoadingState } from "@/src/components/ui/LoadingState";
+import { CmsNav, type CmsNavLink } from "@/src/features/cms/components/CmsNav";
 import { SignOutButton } from "@/src/features/cms/components/SignOutButton";
 import { requireStaff } from "@/src/features/cms/services/staffSession.server";
 import { getDataSource } from "@/src/lib/api/dataSource";
 
-type NavLink = { href: string; label: string };
-
-const demoLinks: NavLink[] = [
+const demoLinks: CmsNavLink[] = [
   { href: "/cms", label: "Overview" },
   { href: "/cms/products", label: "Products" },
   { href: "/cms/combinations", label: "Combinations" },
@@ -16,13 +14,15 @@ const demoLinks: NavLink[] = [
   { href: "/cms/promotions", label: "Promotions" },
 ];
 
-const links: NavLink[] = [
+const links: (CmsNavLink & { adminOnly?: boolean })[] = [
   { href: "/cms", label: "Overview" },
   { href: "/cms/orders", label: "Orders" },
   { href: "/cms/restaurants", label: "Restaurants" },
   { href: "/cms/products", label: "Products" },
-  { href: "/cms/pricing", label: "Pricing" },
-  { href: "/cms/import", label: "Import" },
+  { href: "/cms/pricing", label: "Pricing", adminOnly: true },
+  { href: "/cms/import", label: "Import", adminOnly: true },
+  { href: "/cms/staff", label: "Staff", adminOnly: true },
+  { href: "/cms/activity", label: "Activity", adminOnly: true },
   { href: "/cms/account", label: "Account" },
 ];
 
@@ -33,24 +33,22 @@ function CmsShell({
   children,
 }: {
   description: string;
-  navigation: NavLink[];
+  navigation: CmsNavLink[];
   actions?: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <div className="min-h-[calc(100vh-4.5rem)] bg-surface">
+    <div className="min-h-screen bg-surface">
       <div className="mx-auto max-w-7xl px-5 py-8">
         <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.12em] text-brand">Operations</p>
-            <h1 className="mt-2 text-3xl font-bold text-primary">Content management</h1>
+            <p className="text-sm font-bold uppercase tracking-[0.12em] text-brand">Crunchicks</p>
+            <h1 className="mt-2 text-3xl font-bold text-primary">Restaurant management</h1>
             <p className="mt-2 max-w-2xl text-sm text-secondary">{description}</p>
           </div>
           {actions}
         </div>
-        <nav className="mb-6 flex gap-2 overflow-x-auto pb-2" aria-label="CMS navigation">
-          {navigation.map((link) => <Link key={link.href} href={link.href} className="whitespace-nowrap rounded-full border border-border bg-white px-4 py-2 text-sm font-bold text-primary hover:border-brand hover:text-brand">{link.label}</Link>)}
-        </nav>
+        <CmsNav links={navigation} />
         {children}
       </div>
     </div>
@@ -63,7 +61,7 @@ async function StaffShell({ children }: { children: ReactNode }) {
   return (
     <CmsShell
       description={`Signed in as ${staff.displayName} (${staff.role})`}
-      navigation={links}
+      navigation={links.filter((link) => !link.adminOnly || staff.role === "admin")}
       actions={<SignOutButton />}
     >
       {children}

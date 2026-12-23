@@ -7,6 +7,7 @@ import { isApiError } from "@/src/lib/api/errors";
 import { formatAmount, formatDateTime, orderStatusLabels } from "../orderFormat";
 import { changeOrderStatus, getRestaurantOrders } from "../services/staffOrderService";
 import type { OrderStatus, StaffOrder } from "../types/order.types";
+import { useNewOrderAlert } from "../hooks/useNewOrderAlert";
 import { OrderItems } from "./OrderItems";
 
 const POLL_MS = 15_000;
@@ -39,6 +40,10 @@ export function StaffOrderBoard({ restaurantId }: { restaurantId: string }) {
       };
     }
   }, [restaurantId, active]);
+
+  // Finished orders hide new ones, so the alert only runs on the open list.
+  const waiting = active ? (orders?.filter((order) => order.status === "received").length ?? 0) : 0;
+  const alert = useNewOrderAlert(waiting);
 
   useEffect(() => {
     let current = true;
@@ -76,7 +81,7 @@ export function StaffOrderBoard({ restaurantId }: { restaurantId: string }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         {[true, false].map((value) => (
           <Button
             key={String(value)}
@@ -90,7 +95,16 @@ export function StaffOrderBoard({ restaurantId }: { restaurantId: string }) {
             {value ? "Open orders" : "Finished"}
           </Button>
         ))}
+        <Button variant={alert.enabled ? "secondary" : "primary"} aria-pressed={alert.enabled} onClick={alert.toggle} className="ml-auto">
+          {alert.enabled ? "Sound on" : "Turn on sound for new orders"}
+        </Button>
       </div>
+      {!active ? <p className="text-sm text-secondary">New orders do not sound while you look at finished ones.</p> : null}
+      {waiting > 0 ? (
+        <p role="status" className="rounded-lg bg-brand px-4 py-3 text-sm font-bold text-white">
+          {waiting === 1 ? "1 new order is waiting." : `${waiting} new orders are waiting.`} Start preparing to stop the sound.
+        </p>
+      ) : null}
       {error ? <p role="alert" className="text-sm font-bold text-error">{error}</p> : null}
       {orders?.length === 0 ? (
         <Card className="p-6 text-sm text-secondary">{active ? "No open orders." : "No finished orders."}</Card>

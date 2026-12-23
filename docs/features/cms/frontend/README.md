@@ -41,6 +41,20 @@ prices and availability. Contract:
   Without it, switching restaurants by client navigation left the previous
   restaurant's details form on the page.
 
+## Operations
+
+Staff (`StaffManager`), Activity (`ActivityLog`), and the earlier menus on the
+Import page (`MenuVersions`) are admin-only. Contract:
+[`../backend/operations.md`](../backend/operations.md).
+
+- `/cms` has its own shell without the customer header, footer, or bag
+  (`AppShell`). Navigation shows only what the role may use.
+- The order board chimes every 5 seconds while an order is waiting, after staff
+  turn the sound on (`useNewOrderAlert`). Browsers allow sound only after a
+  click, so it is turned on per visit.
+- Pricing can be searched. Changed rows stay visible while searching, so nothing
+  unseen is saved.
+
 ## CSV import
 
 `/cms/import` checks files before importing and sends exactly the content that
