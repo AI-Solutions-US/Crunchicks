@@ -1,0 +1,2 @@
+id,name,address,city,state,postal_code,country,latitude,longitude,hours,status,pickup,delivery,timezone
+child-st,Crunchicks Child St,355 Child St,Rochester,NY,14611,US,43.1592,-77.6389,,open,yes,no,America/New_York

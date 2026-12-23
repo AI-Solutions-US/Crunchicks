@@ -2,7 +2,11 @@
 
 from pathlib import Path
 
-from app.features.catalog_import.parser import parse_menu, parse_modifiers
+from app.features.catalog_import.parser import (
+    parse_menu,
+    parse_modifiers,
+    parse_restaurants,
+)
 from app.features.catalog_import.models import Issues
 
 CATALOG = Path(__file__).resolve().parents[1] / "catalog"
@@ -35,3 +39,13 @@ def test_items_sold_alone_do_not_ask_for_a_side():
             if "Only" in variant.name:
                 titles = {group["title"] for group in variant.modifier_groups}
                 assert not titles & {"Choose a Small Side", "Choose a Drink"}
+
+
+def test_restaurants_file_is_valid():
+    issues = Issues()
+    restaurants = parse_restaurants(
+        (CATALOG / "crunchicks-restaurants.csv").read_text(), issues
+    )
+    assert not issues.errors
+    assert [restaurant.id for restaurant in restaurants] == ["child-st"]
+    assert restaurants[0].service_modes == ["pickup"]

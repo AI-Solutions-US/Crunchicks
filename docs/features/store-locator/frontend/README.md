@@ -143,7 +143,8 @@ behavior.
     suggestions, Near me control, mock-location status, responsive list toggle,
     and results panel.
   - `MapSurface` is a neutral CSS map with typed pin positions derived from
-    store coordinates; no map provider or geolocation API is used.
+    store coordinates, fitted to the listed stores in any city; no map provider
+    or geolocation API is used.
   - `RestaurantResultCard` renders store name, address, status, hours, distance,
     health-rating link, and pickup selection button.
 - Hook: `useLocationSelection` owns query debounce, suggestions, results,

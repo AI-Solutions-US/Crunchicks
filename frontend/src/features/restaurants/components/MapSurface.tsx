@@ -1,5 +1,5 @@
 import { Icon } from "@/src/components/shared/Icon";
-import type { StoreSummary } from "../types/restaurant.types";
+import type { LatLng, StoreSummary } from "../types/restaurant.types";
 
 type MapSurfaceProps = {
   stores: StoreSummary[];
@@ -7,17 +7,30 @@ type MapSurfaceProps = {
   onSelect: (store: StoreSummary) => void;
 };
 
-function pinPosition(store: StoreSummary & { latitude: number; longitude: number }) {
-  const x = ((store.longitude + 74.02) / 0.24) * 100;
-  const y = ((40.83 - store.latitude) / 0.13) * 100;
+type PinnedStore = StoreSummary & LatLng;
 
-  return {
-    left: `${Math.min(92, Math.max(8, x))}%`,
-    top: `${Math.min(90, Math.max(10, y))}%`,
-  };
+/** Restaurants without coordinates are listed but not pinned. */
+function isPinned(store: StoreSummary): store is PinnedStore {
+  return store.latitude !== null && store.longitude !== null;
+}
+
+/** Degrees the map covers at least, about a mile, so shops in one city spread out. */
+const MIN_SPAN = 0.02;
+
+/** Fits the values around their middle, between `from` and `to` percent. */
+function scale(values: number[], from: number, to: number) {
+  const low = Math.min(...values);
+  const high = Math.max(...values);
+  const span = Math.max(high - low, MIN_SPAN);
+  return (value: number) => (from + to) / 2 + ((value - (low + high) / 2) / span) * (to - from);
 }
 
 export function MapSurface({ stores, selectedId, onSelect }: MapSurfaceProps) {
+  const pinned = stores.filter(isPinned);
+  const x = scale(pinned.map((store) => store.longitude), 20, 80);
+  // Below the search field, and north is up.
+  const y = scale(pinned.map((store) => -store.latitude), 25, 75);
+
   return (
     <div
       className="absolute inset-0 overflow-hidden bg-surface"
@@ -30,20 +43,13 @@ export function MapSurface({ stores, selectedId, onSelect }: MapSurfaceProps) {
       <div className="absolute left-[68%] top-[-10%] h-[120%] w-3 -rotate-6 bg-white/90" />
       <div className="absolute bottom-[12%] left-[10%] h-[16%] w-[26%] rounded-lg bg-border" />
 
-      {stores.map((store) => {
-        // Restaurants without API coordinates are listed but not pinned.
-        if (store.latitude === null || store.longitude === null) return null;
-        const pinnedStore = {
-          ...store,
-          latitude: store.latitude,
-          longitude: store.longitude,
-        };
+      {pinned.map((store) => {
         const isSelected = selectedId === store.id;
         return (
           <button
             key={store.id}
             type="button"
-            style={pinPosition(pinnedStore)}
+            style={{ left: `${x(store.longitude)}%`, top: `${y(-store.latitude)}%` }}
             onClick={() => onSelect(store)}
             aria-label={`Select ${store.name} on map`}
             aria-pressed={isSelected}
