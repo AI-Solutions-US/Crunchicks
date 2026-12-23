@@ -32,3 +32,25 @@ again would undo those changes.
   as "Wings Only".
 
 Not included: Fountain Drink and sauces sold alone, because no price is shown.
+
+## Restaurants
+
+`crunchicks-restaurants.csv` replaces the three demo New York City restaurants.
+Under **Import**, choose it as the restaurants file and tick *Remove restaurants
+that are not in the restaurants file*.
+
+- If prices or products were never edited in the CMS, choose the menu and
+  options files in the same import.
+- If they were, keep those edits: first add the shop under **Restaurants** with
+  ID `child-st` and the menu of a demo restaurant, then import the restaurants
+  file alone.
+
+| Field | Source, checked 2026-12-23 |
+|---|---|
+| 355 Child St, Rochester, NY 14611 | Apple Maps; street also on Zabihah; matched by the US Census geocoder, which gave the coordinates |
+| Hours | Left empty. Apple Maps, Zabihah, and search excerpts of the official site disagree, so the owner must confirm them |
+| Pickup only | Delivery is not built yet |
+
+Waiting for the owner: hours, sales tax and preparation time (set under
+**Restaurants**, Online ordering), and the address of the second shop. No public
+source names one.

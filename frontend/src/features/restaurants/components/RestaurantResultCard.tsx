@@ -23,9 +23,16 @@ export function RestaurantResultCard({
             <br />
             {store.city}, {store.state} {store.postalCode}
           </p>
-          <p className="mt-2 text-xs font-bold uppercase tracking-wide text-secondary">
-            {store.status === "closed" ? "Currently Closed" : "Currently Open"} • Order Ahead {store.orderAheadHours}
-          </p>
+          {store.orderAheadHours || store.status === "closed" ? (
+            <p className="mt-2 text-xs font-bold uppercase tracking-wide text-secondary">
+              {[
+                store.status === "closed" ? "Currently Closed" : "Currently Open",
+                store.orderAheadHours && `Order Ahead ${store.orderAheadHours}`,
+              ]
+                .filter(Boolean)
+                .join(" • ")}
+            </p>
+          ) : null}
           {typeof store.distanceMiles === "number" ? (
             <p className="mt-1 text-xs text-secondary">
               {store.distanceMiles.toFixed(1)} miles away
