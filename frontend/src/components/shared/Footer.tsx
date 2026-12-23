@@ -85,7 +85,13 @@ export function Footer() {
               </Link>
             </div>
             <p className="text-xs text-secondary">
-              © 2026 Crunchicks
+              © 2026 Crunchicks. Powered by{" "}
+              <a
+                href="https://ai-solutionsusa.com/"
+                className="font-bold text-primary underline underline-offset-2 hover:text-brand"
+              >
+                AI Solutions USA
+              </a>
             </p>
           </div>
           <p className="mt-5 max-w-5xl text-[11px] leading-5 text-secondary">
