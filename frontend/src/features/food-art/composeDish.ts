@@ -94,6 +94,8 @@ const PIECES: Record<string, { parts: string[]; label: string; aspect: number; w
   falafel: { parts: ["falafel"], label: "falafel", aspect: 0.87, width: 28 },
   "flat-bread": { parts: ["flatbread"], label: "flat breads", aspect: 0.45, width: 64 },
   "pita-bread": { parts: ["pita"], label: "pita breads", aspect: 0.48, width: 62 },
+  shrimp: { parts: ["shrimp"], label: "shrimp", aspect: 0.32, width: 46 },
+  haddock: { parts: ["haddock"], label: "haddock pieces", aspect: 0.32, width: 66 },
   beignets: { parts: ["beignet"], label: "beignets", aspect: 0.69, width: 38 },
 };
 const PIECES_OF: Record<string, string> = {
@@ -103,10 +105,17 @@ const PIECES_OF: Record<string, string> = {
   "one-tender": "tenders",
 };
 const MAX_PIECES = 24;
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
 
+/** From the size, the name, or a description such as "Eight crispy shrimp". */
 function countPieces(input: LiveDishInput): number | undefined {
-  const match = /(\d+)\s*pc/i.exec(input.variantName ?? "") ?? /(\d+)\s*(?:pc|tender|nugget|wing)/i.exec(input.name);
-  const count = Number(match?.[1]);
+  const match =
+    /(\d+)\s*pc/i.exec(input.variantName ?? "") ??
+    /(\d+)\s*(?:pc|tender|nugget|wing)/i.exec(input.name) ??
+    (/combo/i.test(input.variantName ?? "") ? /combo has (\w+)/i.exec(input.description) : null) ??
+    /^(\w+)/.exec(input.description);
+  const word = match?.[1].toLowerCase() ?? "";
+  const count = /^\d+$/.test(word) ? Number(word) : NUMBER_WORDS.indexOf(word);
   return count > 0 && count <= MAX_PIECES ? count : undefined;
 }
 
@@ -253,6 +262,7 @@ export function composeDish(input: LiveDishInput): LiveDish {
 
   const piecesKind = PIECES_OF[input.art] ?? input.art;
   const count = countPieces(input);
+  const extras: Extra[] = [];
   let main: MainPart[];
   if (input.art === "family-meal") {
     const protein = proteins.shift();
@@ -261,6 +271,12 @@ export function composeDish(input: LiveDishInput): LiveDish {
     main = pile(kind, count ?? 8, chosen || !protein ? undefined : openLabel(protein.group.heading), !chosen);
   } else if (piecesKind in PIECES && count) {
     main = pile(piecesKind, count);
+    // Its own sauce, which is not a choice.
+    for (const { part, label } of dish.parts) {
+      if (label && label !== "Your sauce" && part.startsWith("sauce-")) {
+        extras.push({ key: part, label, parts: dip(part) });
+      }
+    }
   } else {
     main = asIs()
       // A faded sauce cup next to the main item takes the place of this one.
@@ -284,7 +300,6 @@ export function composeDish(input: LiveDishInput): LiveDish {
     main.push({ key: `topping-${option.id}`, part: option.art, label: option.label, at, open: TOPPING_PLACES[index], width: 34 });
   });
 
-  const extras: Extra[] = [];
   const add = (entries: typeof sauces, parts: (option: Choice) => Extra["parts"]) => {
     for (const { group, chosen } of entries) {
       for (const option of chosen) {

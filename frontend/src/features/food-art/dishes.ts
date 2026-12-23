@@ -152,20 +152,22 @@ export const dishes = {
   shrimp: {
     zoom: 1.2,
     parts: [
-      p("shrimp", undefined, [42, 37], [28, 16], 42, { rotate: -16 }),
-      p("shrimp", "Shrimp", [60, 43], [68, 24], 42, { rotate: 12 }),
-      p("shrimp", undefined, [35, 53], [24, 42], 44, { rotate: -6 }),
-      p("shrimp", undefined, [56, 57], [64, 52], 44, { rotate: 8 }),
-      p("shrimp", undefined, [38, 68], [30, 72], 44, { rotate: -2 }),
-      p("sauce-hot", "Cocktail sauce", [72, 70], [70, 80], 27),
+      p("shrimp", undefined, [38, 32], [27, 13], 38, { rotate: -14 }),
+      p("shrimp", "Shrimp", [60, 34], [70, 15], 38, { rotate: 12 }),
+      p("shrimp", undefined, [32, 43], [25, 32], 38, { rotate: -8 }),
+      p("shrimp", undefined, [58, 45], [69, 34], 38, { rotate: 8 }),
+      p("shrimp", undefined, [36, 55], [27, 51], 38, { rotate: -12 }),
+      p("shrimp", undefined, [60, 56], [70, 53], 38, { rotate: 10 }),
+      p("shrimp", undefined, [30, 66], [25, 70], 38, { rotate: -4 }),
+      p("shrimp", undefined, [48, 71], [32, 88], 38, { rotate: 6 }),
+      p("sauce-hot", "Cocktail sauce", [72, 72], [70, 79], 27),
     ],
   },
   haddock: {
     zoom: 1.15,
     parts: [
-      p("haddock", undefined, [48, 40], [46, 20], 68, { rotate: -10 }),
-      p("haddock", "Haddock", [50, 54], [50, 48], 72, { rotate: 5 }),
-      p("sauce-ranch", "Tartar sauce", [68, 68], [60, 79], 29),
+      p("haddock", "Haddock", [50, 47], [50, 34], 74, { rotate: -6 }),
+      p("sauce-ranch", "Tartar sauce", [66, 62], [58, 70], 29),
     ],
   },
   shawarma: {
