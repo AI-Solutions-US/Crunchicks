@@ -47,5 +47,5 @@ def test_restaurants_file_is_valid():
         (CATALOG / "crunchicks-restaurants.csv").read_text(), issues
     )
     assert not issues.errors
-    assert [restaurant.id for restaurant in restaurants] == ["child-st"]
-    assert restaurants[0].service_modes == ["pickup"]
+    assert [restaurant.id for restaurant in restaurants] == ["child-st", "dewey-ave"]
+    assert all(restaurant.service_modes == ["pickup"] for restaurant in restaurants)

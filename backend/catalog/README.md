@@ -48,9 +48,10 @@ that are not in the restaurants file*.
 | Field | Source, checked 2026-12-23 |
 |---|---|
 | 355 Child St, Rochester, NY 14611 | Apple Maps; street also on Zabihah; matched by the US Census geocoder, which gave the coordinates |
+| 3759 Dewey Ave, Rochester, NY 14616 | Given by the owner on 2026-12-23; matched by the US Census geocoder, which gave the coordinates. Added in the live CMS the same day with the menu of Child St |
 | Hours | Left empty. Apple Maps, Zabihah, and search excerpts of the official site disagree, so the owner must confirm them |
 | Pickup only | Delivery is not built yet |
 
-Waiting for the owner: hours, sales tax and preparation time (set under
-**Restaurants**, Online ordering), and the address of the second shop. No public
-source names one.
+Both shops use 8% sales tax and 30 minutes preparation time, set in the CMS under
+**Restaurants**, Online ordering. Waiting for the owner: opening hours of both
+shops.
