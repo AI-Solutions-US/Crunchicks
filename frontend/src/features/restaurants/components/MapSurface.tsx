@@ -20,7 +20,7 @@ function pinPosition(store: StoreSummary & { latitude: number; longitude: number
 export function MapSurface({ stores, selectedId, onSelect }: MapSurfaceProps) {
   return (
     <div
-      className="absolute inset-0 overflow-hidden bg-[#eef1ec]"
+      className="absolute inset-0 overflow-hidden bg-surface"
       aria-label="Map of restaurants"
     >
       <div className="absolute inset-0 opacity-60 [background-image:linear-gradient(90deg,rgba(255,255,255,.95)_1px,transparent_1px),linear-gradient(rgba(255,255,255,.95)_1px,transparent_1px)] [background-size:58px_48px]" />
@@ -28,7 +28,7 @@ export function MapSurface({ stores, selectedId, onSelect }: MapSurfaceProps) {
       <div className="absolute left-[-8%] top-[58%] h-3 w-[120%] rotate-3 bg-white/90" />
       <div className="absolute left-[28%] top-[-10%] h-[120%] w-3 rotate-12 bg-white/90" />
       <div className="absolute left-[68%] top-[-10%] h-[120%] w-3 -rotate-6 bg-white/90" />
-      <div className="absolute bottom-[12%] left-[10%] h-[16%] w-[26%] rounded-lg bg-[#dbe7d5]" />
+      <div className="absolute bottom-[12%] left-[10%] h-[16%] w-[26%] rounded-lg bg-border" />
 
       {stores.map((store) => {
         // Restaurants without API coordinates are listed but not pinned.

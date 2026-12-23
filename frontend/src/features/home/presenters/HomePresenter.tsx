@@ -71,7 +71,7 @@ export function HomePresenter({
             <article
               key={promotion.id}
               className={`overflow-hidden rounded-2xl ${
-                index === 0 ? "bg-[#fff2df]" : index === 1 ? "bg-white" : "bg-[#e8f2f0]"
+                index === 0 ? "bg-cream" : index === 1 ? "bg-white" : "bg-surface-soft"
               }`}
             >
               <FoodIllustration

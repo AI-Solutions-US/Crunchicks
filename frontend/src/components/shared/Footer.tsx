@@ -38,7 +38,7 @@ const footerGroups = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-[#f5f3f0] pb-24 md:pb-0">
+    <footer className="border-t border-border bg-surface pb-24 md:pb-0">
       <div className="mx-auto max-w-[1440px] px-5 pb-8 pt-10 md:px-8 md:pt-14">
         <div className="grid gap-10 lg:grid-cols-[minmax(220px,0.8fr)_2.8fr]">
           <div>

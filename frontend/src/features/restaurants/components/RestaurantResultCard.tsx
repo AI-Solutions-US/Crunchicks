@@ -46,7 +46,7 @@ export function RestaurantResultCard({
           aria-pressed={isSelected}
           className={`inline-flex h-9 w-[120px] shrink-0 items-center justify-center gap-1 rounded-full text-xs font-bold transition-colors ${
             isSelected
-              ? "bg-teal/10 text-teal"
+              ? "bg-success/10 text-success"
               : "bg-brand text-white hover:bg-brand-dark"
           }`}
         >

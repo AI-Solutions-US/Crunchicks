@@ -126,7 +126,7 @@ export function BagPresenter({
 
         <section className="mt-8">
           <h2 className="text-2xl font-bold text-primary">Pick Up Details</h2>
-          <div className="mt-3 flex items-start gap-3 rounded-lg bg-[#fff8e6] p-4">
+          <div className="mt-3 flex items-start gap-3 rounded-lg bg-surface-soft p-4">
             <Icon name="location" className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
             <div>
               <p className="font-bold text-primary">
@@ -282,7 +282,7 @@ export function BagPresenter({
               type="checkbox"
               checked={includeUtensils}
               onChange={(event) => onIncludeUtensilsChange(event.target.checked)}
-              className="h-5 w-5 accent-[#006b5b]"
+              className="h-5 w-5"
             />
             <span>
               <span className="block font-bold text-primary">Include Utensils?</span>

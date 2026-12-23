@@ -11,7 +11,7 @@ export function PrivacyNotice() {
 
   return (
     <aside
-      className="fixed inset-x-0 bottom-16 z-40 border-t border-[#1f1f1f] bg-white shadow-[0_-8px_30px_rgba(0,0,0,.18)] md:bottom-5 md:left-1/2 md:right-auto md:w-[min(880px,calc(100vw-32px))] md:-translate-x-1/2 md:rounded-md md:border"
+      className="fixed inset-x-0 bottom-16 z-40 border-t border-primary bg-white shadow-[0_-8px_30px_rgba(0,0,0,.18)] md:bottom-5 md:left-1/2 md:right-auto md:w-[min(880px,calc(100vw-32px))] md:-translate-x-1/2 md:rounded-md md:border"
       role="dialog"
       aria-label="Privacy notice"
       aria-modal="false"
