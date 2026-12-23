@@ -6,6 +6,9 @@ import {
 } from "./errors";
 
 const DEFAULT_TIMEOUT_MS = 10_000;
+/** A read that hangs is given up early, because it gets a second try. */
+const FIRST_READ_TIMEOUT_MS = 5_000;
+const RETRY_DELAY_MS = 300;
 
 export type ApiQueryValue = string | number | boolean | null | undefined;
 
@@ -138,13 +141,48 @@ function isAbortError(error: unknown): boolean {
   return error instanceof Error && error.name === "AbortError";
 }
 
+/** Failures that often pass by themselves: no answer, or a server-side error. */
+function isTemporary(error: unknown): boolean {
+  return (
+    error instanceof ApiError &&
+    (error.code === "network_error" ||
+      error.code === "request_timeout" ||
+      (error.status ?? 0) >= 500)
+  );
+}
+
 /**
  * Shared typed API adapter. Feature services call this function; presenters and
  * UI components must not construct endpoint requests directly.
+ *
+ * A read (GET) that fails for a temporary reason is tried once more. Anything
+ * that changes data is sent once only: it may have worked even though the
+ * answer was lost, and an order must never be placed twice.
  */
 export async function apiRequest<T>(
   path: string,
   options: ApiRequestOptions = {},
+): Promise<T> {
+  if ((options.method ?? "GET") !== "GET") {
+    return requestOnce<T>(path, options);
+  }
+
+  try {
+    return await requestOnce<T>(path, {
+      ...options,
+      timeoutMs: options.timeoutMs ?? FIRST_READ_TIMEOUT_MS,
+    });
+  } catch (error) {
+    if (!isTemporary(error) || options.signal?.aborted) throw error;
+  }
+
+  await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
+  return requestOnce<T>(path, options);
+}
+
+async function requestOnce<T>(
+  path: string,
+  options: ApiRequestOptions,
 ): Promise<T> {
   const url = buildRequestUrl(path, options.query);
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
@@ -161,6 +199,7 @@ export async function apiRequest<T>(
   externalSignal?.addEventListener("abort", abortFromExternalSignal, {
     once: true,
   });
+  if (externalSignal?.aborted) controller.abort();
 
   const headers: Record<string, string> = {
     Accept: "application/json",
