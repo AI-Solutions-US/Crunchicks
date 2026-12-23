@@ -104,6 +104,7 @@ function ModifierSection({
         >
           {group.options.map((option) => {
             const selected = selection.includes(option.id);
+            const delta = formatDelta(option.priceDelta);
             return (
               <button
                 key={option.id}
@@ -118,6 +119,9 @@ function ModifierSection({
                 }`}
               >
                 {option.label}
+                {delta ? (
+                  <span className={`ml-1.5 ${selected ? "" : "text-brand"}`}>{delta}</span>
+                ) : null}
               </button>
             );
           })}

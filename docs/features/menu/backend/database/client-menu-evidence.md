@@ -41,6 +41,9 @@ Image placeholders and food photography are not catalog media assets. Asset
 ownership, licensing, source files, and upload permission remain to be
 confirmed before CMS media records are created.
 
+The import-ready menu built from these boards, with the prices chosen and the
+assumptions made, is in [`backend/catalog/`](../../../../../backend/catalog/README.md).
+
 ## Transcription conventions
 
 - Amounts are stored as decimal strings in the JSON draft to avoid binary
@@ -122,7 +125,7 @@ defaults, and substitutions are not shown.
 |---|---|---:|
 | Cajun Fries | Small / Large | $4.49 / $7.99 |
 | Plain Fries | Small / Large | $4.49 / $7.99 |
-| Cheesy Fries | Small / Large | $6.99 / $9.99 |
+| Cheesy Fries | Small / Large | $6.99 / $9.99 (`client-image-1` shows Small $5.89) |
 | Beans and Rice | Small / Large | $4.99 / $8.99 |
 | Mash Potato | Small / Large | $4.99 / $8.99 |
 | Classic Rice | Small / Large | $4.49 / $7.99 |

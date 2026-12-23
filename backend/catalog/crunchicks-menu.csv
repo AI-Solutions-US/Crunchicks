@@ -1,0 +1,76 @@
+category,product_id,product,description,variant,price
+Combo Meals,classic-tender,Classic Tender,"Breaded, crunchy, and juicy tenders with your choice of dipping sauce on the side. Combo adds a small side, buttermilk biscuit, and drink.",3 Pc Combo,9.89
+Combo Meals,classic-tender,Classic Tender,,Tender Only - 3 Pc,3.89
+Combo Meals,classic-tender,Classic Tender,,5 Pc Combo,11.89
+Combo Meals,classic-tender,Classic Tender,,Tender Only - 5 Pc,5.89
+Combo Meals,classic-whole-wing,Classic Whole Wing,"Breaded, crunchy whole wings with your choice of dipping sauce on the side. Combo adds a small side, buttermilk biscuit, and drink.",3 Pc Combo,9.89
+Combo Meals,classic-whole-wing,Classic Whole Wing,,Wings Only - 3 Pc,3.89
+Combo Meals,classic-whole-wing,Classic Whole Wing,,5 Pc Combo,11.89
+Combo Meals,classic-whole-wing,Classic Whole Wing,,Wings Only - 5 Pc,5.89
+Combo Meals,classic-party-wing,Classic Party Wing,"Breaded, crunchy jumbo party wings with your choice of dipping sauce on the side. Combo adds a small side, buttermilk biscuit, and drink.",6 Pc Combo,11.89
+Combo Meals,classic-party-wing,Classic Party Wing,,Wings Only - 6 Pc,5.89
+Combo Meals,classic-party-wing,Classic Party Wing,,12 Pc Combo,17.89
+Combo Meals,classic-party-wing,Classic Party Wing,,Wings Only - 12 Pc,11.89
+Combo Meals,classic-party-wing,Classic Party Wing,,Wings Only - 24 Pc,23.89
+Combo Meals,shawarma-classic-or-spicy,Shawarma (Classic or Spicy),"Your choice of protein with fries, pickle, roasted onion, garlic or spicy garlic sauce, and pomegranate molasses. White and creamy chipotle sauce on the side. Combo adds a small side, buttermilk biscuit, and drink.",Combo,16.89
+Combo Meals,shawarma-classic-or-spicy,Shawarma (Classic or Spicy),,Shawarma Only,10.89
+Combo Meals,classic-rice-platter,Classic Rice Platter,"Premium rice, your choice of protein, mixed salad (lettuce, tomato, onion, cucumber), feta cheese, chickpeas, half gyro bread, and white and creamy chipotle sauce. Combo adds a small side, half flat bread, and drink.",Combo,16.89
+Combo Meals,classic-rice-platter,Classic Rice Platter,,Platter Only,10.89
+Combo Meals,crunchicks-rice-platter,Crunchicks Rice Platter,"Premium rice, your choice of protein, mixed salad (lettuce, tomato, onion, cucumber), feta cheese, red beans with gravy, and half flat bread. White and creamy chipotle sauce on the side. Combo adds a small side, half flat bread, and drink.",Combo,16.89
+Combo Meals,crunchicks-rice-platter,Crunchicks Rice Platter,,Platter Only,10.89
+Combo Meals,loaded-fries,Loaded Fries,"Cajun fries, your choice of protein, lettuce, pickle, tomato, roasted onion, whole jalapeño, melted cheese, and any two dipping sauces. Combo adds a small side, buttermilk biscuit, and drink.",Combo,16.89
+Combo Meals,loaded-fries,Loaded Fries,,Loaded Fries Only,10.89
+Combo Meals,classic-nuggets,Classic Nuggets,"Crispy classic nuggets with your choice of sauce. Combo adds a small side, buttermilk biscuit, and drink.",6 Pc Combo,9.89
+Combo Meals,classic-nuggets,Classic Nuggets,,Nuggets Only - 6 Pc,4.39
+Combo Meals,classic-nuggets,Classic Nuggets,,10 Pc Combo,11.89
+Combo Meals,classic-nuggets,Classic Nuggets,,Nuggets Only - 10 Pc,6.39
+Combo Meals,crispy-chicken-sandwich,Crispy Chicken Sandwich,"Crispy, juicy chicken fillet on a 4.5-inch toasted buttered bun with sauce, lettuce, and pickle. Combo adds a small side, buttermilk biscuit, and drink.",Combo,11.89
+Combo Meals,crispy-chicken-sandwich,Crispy Chicken Sandwich,,Sandwich Only,5.89
+Combo Meals,cajun-butterfly-shrimp,Cajun Butterfly Shrimp,"Eight crispy Cajun jumbo butterfly shrimp with cocktail sauce on the side. Combo adds a small side, buttermilk biscuit, and drink.",Combo,11.89
+Combo Meals,cajun-butterfly-shrimp,Cajun Butterfly Shrimp,,Shrimps Only,7.89
+Combo Meals,haddock-fish,Haddock Fish,"Crispy haddock with tartar sauce. The combo has two 8 oz pieces, a small side, buttermilk biscuit, and drink.",Combo,17.89
+Combo Meals,haddock-fish,Haddock Fish,,8 Oz Fish Only,12.89
+Combo Meals,fish-sandwich,Fish Sandwich,"Crispy fish fillet on a 4.5-inch toasted buttered bun with sauce, lettuce, and pickle. Combo adds a small side, buttermilk biscuit, and drink.",Combo,14.89
+Combo Meals,fish-sandwich,Fish Sandwich,,Sandwich Only,8.89
+Family Meal,family-meal-8pc,8 Pc Family Meal,"Whole wings or tenders. The meal adds 1 large side, 3 biscuits, and 3 sauces.",Meal,22.99
+Family Meal,family-meal-8pc,8 Pc Family Meal,,Chicken Only,9.99
+Family Meal,family-meal-12pc,12 Pc Family Meal,"Whole wings or tenders. The meal adds 2 large sides, 4 biscuits, and 4 sauces.",Meal,35.99
+Family Meal,family-meal-12pc,12 Pc Family Meal,,Chicken Only,13.99
+Family Meal,family-meal-16pc,16 Pc Family Meal,"Whole wings or tenders. The meal adds 3 large sides, 5 biscuits, and 5 sauces.",Meal,49.99
+Family Meal,family-meal-16pc,16 Pc Family Meal,,Chicken Only,17.99
+Kid's Meal,kids-2-tender-meal,2 Tender Meal,Includes a small side and a small drink or apple juice.,Meal,7.99
+Kid's Meal,kids-4-nuggets-meal,4 Nuggets Meal,Includes a small side and a small drink or apple juice.,Meal,7.99
+Kid's Meal,kids-2-wings-meal,2 Wings Meal,Includes a small side and a small drink or apple juice.,Meal,7.99
+Sides,cajun-fries,Cajun Fries,,Small,4.49
+Sides,cajun-fries,Cajun Fries,,Large,7.99
+Sides,plain-fries,Plain Fries,,Small,4.49
+Sides,plain-fries,Plain Fries,,Large,7.99
+Sides,cheesy-fries,Cheesy Fries,,Small,6.99
+Sides,cheesy-fries,Cheesy Fries,,Large,9.99
+Sides,beans-and-rice,Beans and Rice,,Small,4.99
+Sides,beans-and-rice,Beans and Rice,,Large,8.99
+Sides,mash-potato,Mash Potato,,Small,4.99
+Sides,mash-potato,Mash Potato,,Large,8.99
+Sides,classic-rice,Classic Rice,,Small,4.49
+Sides,classic-rice,Classic Rice,,Large,7.99
+Sides,flat-bread,Flat Bread,,2 Pc,2.99
+Sides,flat-bread,Flat Bread,,4 Pc,5.99
+Sides,pita-bread,Pita Bread,,2 Pc,2.99
+Sides,pita-bread,Pita Bread,,4 Pc,5.99
+Sides,falafel-side,Falafel,,6 Pc,5.99
+Sides,falafel-side,Falafel,,12 Pc,10.99
+Desserts,classic-cheese-cake,Classic Cheese Cake,,Each,4.99
+Desserts,funnel-cake-fries,Funnel Cake Fries,,Small,4.99
+Desserts,dubai-chocolate-strawberry-cup,Dubai Chocolate Strawberry Cup,,Small - 8 Oz,7.99
+Desserts,dubai-chocolate-strawberry-cup,Dubai Chocolate Strawberry Cup,,Large - 16 Oz,15.99
+Desserts,beignets,Beignets,,3 Pc,5.99
+Desserts,beignets,Beignets,,6 Pc,11.49
+Beverages,can-drink,Can Drink,,Can,3.99
+Beverages,bottle-water,Bottle Water,,Regular,1.99
+Fresh & Fruity Smoothies,mango-smoothie,Mango Smoothie,,Regular,5.99
+Fresh & Fruity Smoothies,strawberry-smoothie,Strawberry Smoothie,,Regular,5.99
+Fresh & Fruity Smoothies,orange-smoothie,Orange Smoothie,,Regular,5.99
+Sweet & Creamy Shake it Up!,vanilla-milkshake,Vanilla Milkshake,,Regular,5.99
+Sweet & Creamy Shake it Up!,chocolate-milkshake,Chocolate Milkshake,,Regular,5.99
+Sweet & Creamy Shake it Up!,strawberry-milkshake,Strawberry Milkshake,,Regular,5.99
+Sweet & Creamy Shake it Up!,cookies-and-cream-milkshake,Cookies & Cream Milkshake,,Regular,5.99
