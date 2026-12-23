@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { environment } from "@/src/lib/config/environment";
 import type { PhotoFile } from "@/src/lib/photo";
 
@@ -11,6 +11,9 @@ type PhotoImageProps = {
   /** How wide the photo is shown, so the browser loads no more than it needs. */
   sizes: string;
   className?: string;
+  style?: CSSProperties;
+  /** Cut-outs are shown whole; other photos fill their box. */
+  fit?: "cover" | "contain";
   /** For photos visible as soon as the page opens. */
   eager?: boolean;
   /** Shown instead when the photo cannot be loaded. */
@@ -18,7 +21,7 @@ type PhotoImageProps = {
 };
 
 /** An uploaded photo in the size the browser needs, never as a broken image. */
-export function PhotoImage({ files, alt = "", sizes, className = "", eager = false, fallback }: PhotoImageProps) {
+export function PhotoImage({ files, alt = "", sizes, className = "", style, fit = "cover", eager = false, fallback }: PhotoImageProps) {
   const smallest = files[0]?.url;
   const [failed, setFailed] = useState<string>();
   if (!smallest || failed === smallest) return fallback;
@@ -43,7 +46,8 @@ export function PhotoImage({ files, alt = "", sizes, className = "", eager = fal
       loading={eager ? "eager" : "lazy"}
       decoding="async"
       draggable={false}
-      className={`object-cover ${className}`}
+      className={`${fit === "cover" ? "object-cover" : "object-contain"} ${className}`}
+      style={style}
     />
   );
 }

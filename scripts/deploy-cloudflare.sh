@@ -40,7 +40,7 @@ config=wrangler.jsonc
 if ! for_api npx wrangler r2 bucket info crunchicks-media >/dev/null 2>&1 &&
   ! for_api npx wrangler r2 bucket create crunchicks-media; then
   photos="$(for_api npx wrangler d1 execute crunchicks_binding --remote --json \
-    --command "SELECT COUNT(*) AS n FROM catalog_photos" |
+    --command "SELECT (SELECT COUNT(*) FROM catalog_photos) + (SELECT COUNT(*) FROM food_ingredient_photos) AS n" |
     node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s.slice(s.indexOf("[")))[0].results[0].n))')"
   if [ "$photos" != "0" ]; then
     # Deploying without the bucket now would make every photo disappear.

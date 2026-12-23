@@ -1,4 +1,5 @@
 import { DEFAULT_DISH, dishFor } from "@/src/features/food-art/dishFor";
+import type { RecipeArt } from "@/src/features/food-art/ingredientArt";
 import type { Photo } from "@/src/lib/photo";
 import type {
   CustomizationLayout,
@@ -7,6 +8,7 @@ import type {
   ProductCustomization,
 } from "../types/customization.types";
 import type {
+  ApiIngredient,
   ApiMediaRef,
   ApiMenuCategory,
   ApiMenuProductSummary,
@@ -16,6 +18,7 @@ import type {
   ApiMoney,
   ApiProductDetailResponse,
   ApiProductVariant,
+  ApiRecipePart,
 } from "../types/menuApi.types";
 import type { MenuCategory, MenuItem, MenuSection } from "../types/menu.types";
 
@@ -31,6 +34,20 @@ function artFor(name: string, fallback: string = DEFAULT_DISH): string {
 function photoFrom(refs: ApiMediaRef[] | undefined): Photo | undefined {
   const ref = refs?.[0];
   return ref && ref.files.length > 0 ? { alt: ref.alt, files: ref.files } : undefined;
+}
+
+/** The approved photo of an ingredient. Its name is always beside it. */
+function ingredientPhoto(ingredient: ApiIngredient): Photo | undefined {
+  return ingredient.files.length > 0 ? { alt: "", files: ingredient.files } : undefined;
+}
+
+/** A part without a drawing has no place in the picture yet. */
+function mapRecipe(parts: ApiRecipePart[] = []): RecipeArt[] {
+  return parts.flatMap(({ ingredient, label }) =>
+    ingredient.drawing
+      ? [{ drawing: ingredient.drawing, label: label || ingredient.name, photo: ingredientPhoto(ingredient) }]
+      : [],
+  );
 }
 
 /** Group ID the customization hook treats as the variant selector. */
@@ -136,11 +153,15 @@ export function groupHelperText(
 
 function mapApiOption(option: ApiModifierOption, productArt?: string): ModifierOption {
   const priceDelta = moneyToDisplayNumber(option.priceAdjustment);
+  const { ingredient } = option;
+  const photo = ingredient ? ingredientPhoto(ingredient) : undefined;
 
   return {
     id: option.id,
     label: option.name,
-    art: artFor(option.name, productArt),
+    art: ingredient?.drawing ?? artFor(option.name, productArt),
+    // Without a picture of its own, its place is still chosen by its name.
+    ...(ingredient && (photo || ingredient.drawing) ? { kind: ingredient.kind, photo } : {}),
     ...(priceDelta ? { priceDelta } : {}),
   };
 }
@@ -209,6 +230,7 @@ export function mapApiProductCustomization(
   const base: Omit<ProductCustomization, "product" | "groups" | "defaultSelections"> = {
     caloriesLabel: "",
     recommendedAddOns: [],
+    recipe: mapRecipe(detail.recipe),
     applyOptionPriceDeltas: true,
   };
 

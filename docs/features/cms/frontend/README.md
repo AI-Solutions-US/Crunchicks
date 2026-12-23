@@ -69,6 +69,14 @@ edits category photos. A product's photo is edited on its own page. Both use
 `PhotoEditor.tsx`; `preparePhoto.ts` makes the sizes in the browser. Contract:
 [`../backend/photos.md`](../backend/photos.md).
 
+## Food Studio
+
+`/cms/ingredients` (admins only) lists every ingredient, what each product still
+needs, and which ingredient each choice shows. An ingredient's page compares a
+draft photo with what customers see and approves it. `RecipeEditor.tsx` on a
+product's page lists what is always in it. `foodStudio.ts` works out what is
+missing. Contract: [`../backend/food-studio.md`](../backend/food-studio.md).
+
 ## Operations
 
 Staff (`StaffManager`), Activity (`ActivityLog`), and the earlier menus on the

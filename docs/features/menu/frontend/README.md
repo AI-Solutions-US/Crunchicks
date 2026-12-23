@@ -109,7 +109,9 @@ call the store-scoped endpoints through `apiRequest`; wire types are in
   and bag. A category without its own photo shows its first product. A photo
   that is missing or cannot be loaded is replaced by the illustration. The
   product window opens with the photo and changes to the exploded view when the
-  customer makes a choice; "See the photo" goes back.
+  customer makes a choice; "See the photo" goes back. Approved ingredient photos replace
+  drawings in the exploded view and on choices; see the
+  [Food Studio](../../cms/backend/food-studio.md).
 - Illustrations: `dishFor()` in `src/features/food-art`
   picks a rendered dish by product or option name, and falls back to tenders.
   A dish is a set of transparent parts from `public/food` with a place in the

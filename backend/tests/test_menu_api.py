@@ -95,6 +95,12 @@ class FakeMenuRepository:
     ) -> list[MenuEntryRecord]:
         return self._entries
 
+    async def option_ingredients(self, option_names: list[str]) -> dict:
+        return {}
+
+    async def get_recipe(self, product_id: str) -> list:
+        return []
+
 
 def _money(amount: str) -> MoneyRecord:
     return MoneyRecord(amount=Decimal(amount), currency="USD")

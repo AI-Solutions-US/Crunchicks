@@ -6,8 +6,10 @@ from datetime import datetime, timezone
 from decimal import Decimal
 
 from app.core.errors import ApplicationError
+from app.features.ingredients.models import option_key
 from app.features.menu.models import (
     CategoryRecord,
+    IngredientRecord,
     MenuEntryRecord,
     ModifierGroupRecord,
     OptionRecord,
@@ -21,6 +23,7 @@ from app.features.menu.schemas import (
     ConfigurationCheckRequest,
     ConfigurationCheckResponse,
     ConfigurationIssue,
+    Ingredient,
     MenuCategory,
     MenuProductSummary,
     MenuResponse,
@@ -30,6 +33,7 @@ from app.features.menu.schemas import (
     Money,
     ProductDetailResponse,
     ProductVariant,
+    RecipePart,
     Recommendation,
 )
 from app.features.restaurants.service import RestaurantNotFoundError
@@ -153,6 +157,17 @@ class MenuService:
         now = datetime.now(timezone.utc)
         currency = _resolve_currency(entries)
 
+        variants = [variant for variant in product.variants if variant.status == "active"]
+        ingredients = await self._repository.option_ingredients(
+            [
+                option.name
+                for variant in variants
+                for group in variant.modifier_groups
+                for option in group.options
+            ]
+        )
+        recipe = await self._repository.get_recipe(product_id)
+
         return ProductDetailResponse(
             restaurant_id=restaurant_id,
             release_id=release.id,
@@ -163,9 +178,15 @@ class MenuService:
                     variant,
                     entry_map.get((product.product_id, variant.variant_id)),
                     now,
+                    ingredients,
                 )
-                for variant in product.variants
-                if variant.status == "active"
+                for variant in variants
+            ],
+            recipe=[
+                RecipePart(
+                    ingredient=_to_ingredient(part.ingredient), label=part.label, place=part.place
+                )
+                for part in recipe
             ],
         )
 
@@ -493,6 +514,7 @@ def _to_variant(
     variant: VariantRecord,
     entry: MenuEntryRecord | None,
     now: datetime,
+    ingredients: dict[str, IngredientRecord],
 ) -> ProductVariant:
     return ProductVariant(
         id=variant.variant_id,
@@ -506,7 +528,7 @@ def _to_variant(
         available=_entry_available(entry, now),
         fulfillment_modes=entry.fulfillment_modes if entry is not None else [],
         modifier_groups=[
-            _to_modifier_group(group) for group in variant.modifier_groups
+            _to_modifier_group(group, ingredients) for group in variant.modifier_groups
         ],
         recommendations=[
             _to_recommendation(recommendation)
@@ -525,7 +547,9 @@ def _to_category(category: CategoryRecord) -> MenuCategory:
     )
 
 
-def _to_modifier_group(group: ModifierGroupRecord) -> ModifierGroup:
+def _to_modifier_group(
+    group: ModifierGroupRecord, ingredients: dict[str, IngredientRecord]
+) -> ModifierGroup:
     return ModifierGroup(
         id=group.group_id,
         slot_key=group.slot_key,
@@ -535,11 +559,18 @@ def _to_modifier_group(group: ModifierGroupRecord) -> ModifierGroup:
         min_select=group.min_select,
         max_select=group.max_select,
         display_order=group.display_order,
-        options=[_to_option(option) for option in group.options],
+        options=[_to_option(option, ingredients) for option in group.options],
     )
 
 
-def _to_option(option: OptionRecord) -> ModifierOption:
+def _to_ingredient(ingredient: IngredientRecord) -> Ingredient:
+    return Ingredient(**ingredient.model_dump())
+
+
+def _to_option(
+    option: OptionRecord, ingredients: dict[str, IngredientRecord]
+) -> ModifierOption:
+    ingredient = ingredients.get(option_key(option.name))
     return ModifierOption(
         id=option.option_id,
         name=option.name,
@@ -555,6 +586,7 @@ def _to_option(option: OptionRecord) -> ModifierOption:
         min_quantity=option.min_quantity,
         max_quantity=option.max_quantity,
         display_order=option.display_order,
+        ingredient=_to_ingredient(ingredient) if ingredient is not None else None,
     )
 
 

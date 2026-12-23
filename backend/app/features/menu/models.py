@@ -33,6 +33,23 @@ class PriceAdjustmentRecord(BaseModel):
     type: str
 
 
+class IngredientRecord(BaseModel):
+    """What a choice or a part of a product looks like (Food Studio)."""
+
+    id: str
+    name: str
+    kind: str
+    drawing: str | None = None
+    # The approved photo; drafts are never read here.
+    files: list[dict[str, Any]] = Field(default_factory=list)
+
+
+class RecipePartRecord(BaseModel):
+    ingredient: IngredientRecord
+    label: str
+    place: str
+
+
 class OptionRecord(BaseModel):
     model_config = ConfigDict(extra="ignore", populate_by_name=True)
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
+import { PhotoImage } from "@/src/components/shared/PhotoImage";
 import type { LivePart } from "./composeDish";
 
 const LEAVE_MS = 300;
@@ -79,20 +80,20 @@ function Part({ part, exploded, motion, wait = 0 }: { part: LivePart; exploded: 
   } as CSSProperties;
   const beside = `calc(50% + ${width / 2} * var(--s) * 1% + 1%)`;
   const isExtra = labelAt === "below";
+  const picture = {
+    className: "absolute left-1/2 top-1/2 h-auto max-w-none select-none",
+    style: { width: `${width}%`, opacity: part.ghost ? 0.28 : part.opacity, filter: part.ghost ? "grayscale(1)" : undefined },
+  };
+  const drawing = (
+    // Small files made for this size; there is nothing left to optimize.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={`/food/${part.part}.webp`} alt="" draggable={false} decoding="async" {...picture} />
+  );
 
   return (
     <div className="live-dish-part absolute inset-0" style={style}>
       <div className={`absolute inset-0 ${motion}`}>
-        {/* Small files made for this size; there is nothing left to optimize. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={`/food/${part.part}.webp`}
-          alt=""
-          draggable={false}
-          decoding="async"
-          className="absolute left-1/2 top-1/2 h-auto max-w-none select-none"
-          style={{ width: `${width}%`, opacity: part.ghost ? 0.28 : part.opacity, filter: part.ghost ? "grayscale(1)" : undefined }}
-        />
+        {part.photo ? <PhotoImage files={part.photo.files} sizes="20rem" eager fallback={drawing} {...picture} /> : drawing}
         {part.label ? (
           <span
             className={`live-dish-label absolute text-xs font-bold leading-tight ${part.ghost ? "text-secondary" : "text-primary"} ${

@@ -77,7 +77,7 @@ class PhotoService:
         actor_id: str,
     ) -> Photo:
         storage = self._require_storage()
-        images = _read_images(encoded_files)
+        images = read_images(encoded_files)
         if not await self._repository.target_exists(target_type, target_id):
             raise PhotoTargetNotFoundError
         previous = await self._repository.get_photo(target_type, target_id)
@@ -164,7 +164,7 @@ class PhotoService:
             logger.warning("Could not delete the files of photo %s", photo.photo_id)
 
 
-def _read_images(encoded_files: list[str]) -> list[tuple[ImageInfo, bytes]]:
+def read_images(encoded_files: list[str]) -> list[tuple[ImageInfo, bytes]]:
     # Checked before decoding, so an oversized upload costs little.
     if sum(len(encoded) for encoded in encoded_files) * 3 // 4 > MAX_TOTAL_BYTES:
         raise PhotoTooLargeError

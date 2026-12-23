@@ -15,6 +15,8 @@ export type PreparedPhoto = {
   files: Blob[];
   width: number;
   height: number;
+  /** Has see-through parts, as a cut-out does. */
+  transparent: boolean;
 };
 
 /** A problem to show as it is. */
@@ -40,7 +42,7 @@ export async function preparePhoto(file: File): Promise<PreparedPhoto> {
     const transparent = isTransparent(source);
     const files: Blob[] = [];
     for (const edge of edges) files.push(await encode(source, edge / longest, transparent));
-    return { files, width, height };
+    return { files, width, height, transparent };
   } finally {
     source.close();
   }
