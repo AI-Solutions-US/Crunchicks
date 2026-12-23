@@ -3,14 +3,9 @@ import { Suspense } from "react";
 import { LoadingState } from "@/src/components/ui/LoadingState";
 import { MenuPickerModal } from "@/src/features/menu/components/MenuPickerModal";
 import { ProductCustomizationContainer } from "@/src/features/menu/containers/ProductCustomizationContainer";
-import { menuItems } from "@/src/features/menu/data/mockMenu";
 import { ChooseRestaurantState } from "@/src/features/menu/components/MenuStoreStates";
 import { getProductCustomization } from "@/src/features/menu/services/customizationService";
-import {
-  API_MODE_STATIC_PARAM,
-  loadForSelectedRestaurant,
-} from "@/src/features/menu/services/storeContext";
-import { getDataSource } from "@/src/lib/api/dataSource";
+import { loadForSelectedRestaurant } from "@/src/features/menu/services/storeContext";
 
 type PickerSearchParams = {
   callbackUrl?: string | string[];
@@ -18,18 +13,6 @@ type PickerSearchParams = {
   isFromCart?: string | string[];
   cartLineId?: string | string[];
 };
-
-export function generateStaticParams() {
-  // API product IDs are store-specific and unknown at build time; the route
-  // renders dynamically for any ID. Cache Components needs one sample param.
-  if (getDataSource() === "api") {
-    return [{ productId: API_MODE_STATIC_PARAM }];
-  }
-
-  return menuItems.map((item) => ({
-    productId: item.id,
-  }));
-}
 
 function firstValue(value?: string | string[]) {
   return Array.isArray(value) ? value[0] : value;

@@ -6,7 +6,7 @@ The frontend is a fresh Next.js 16 App Router project located in `frontend/`.
 
 ### Current configuration
 
-- Next.js: 16.4.6
+- Next.js: 16.5.3
 - React: 19.3.0
 - React DOM: 19.3.0
 - TypeScript: strict mode

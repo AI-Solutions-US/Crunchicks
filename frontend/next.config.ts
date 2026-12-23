@@ -29,12 +29,11 @@ const nextConfig: NextConfig = {
       headers: [{ key: "X-Robots-Tag", value: "noindex" }],
     },
   ],
-  /* config options here */
+  // Keep `cacheComponents` off: on Cloudflare Workers it made pages hang and
+  // answer HTTP 500 (see "Known limits" in README.md).
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
