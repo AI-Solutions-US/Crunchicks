@@ -108,7 +108,7 @@ export function StaffManager({ initial, ownId }: { initial: StaffAccount[]; ownI
   return (
     <div className="space-y-6">
       <Card className="p-6">
-        <h2 className="text-xl font-bold text-primary">Add a person</h2>
+        <h2 className="text-lg font-bold text-primary">Add a person</h2>
         <form method="post" onSubmit={handleAdd} className="mt-4">
           <fieldset disabled={pending} className="grid items-end gap-4 md:grid-cols-[1fr_1fr_1fr_auto]">
             <label className="text-sm font-bold text-primary">
@@ -143,15 +143,15 @@ export function StaffManager({ initial, ownId }: { initial: StaffAccount[]; ownI
         ) : null}
       </div>
 
-      <Card className="overflow-x-auto">
-        <table className="w-full min-w-[820px] text-left text-sm">
+      <Card className="relative overflow-x-auto">
+        <table className="w-full min-w-[900px] text-left text-sm">
           <thead className="bg-surface text-secondary">
             <tr>
-              <th className="px-5 py-3 font-bold">Person</th>
-              <th className="px-5 py-3 font-bold">Role</th>
-              <th className="px-5 py-3 font-bold">Last sign-in</th>
-              <th className="px-5 py-3 font-bold">Status</th>
-              <th className="px-5 py-3"><span className="sr-only">Actions</span></th>
+              <th className="px-3 py-3 first:pl-5 last:pr-5 font-bold">Person</th>
+              <th className="px-3 py-3 first:pl-5 last:pr-5 font-bold">Role</th>
+              <th className="px-3 py-3 first:pl-5 last:pr-5 font-bold">Last sign-in</th>
+              <th className="px-3 py-3 first:pl-5 last:pr-5 font-bold">Status</th>
+              <th className="px-3 py-3 first:pl-5 last:pr-5"><span className="sr-only">Actions</span></th>
             </tr>
           </thead>
           <tbody>
@@ -159,11 +159,11 @@ export function StaffManager({ initial, ownId }: { initial: StaffAccount[]; ownI
               const own = account.id === ownId;
               return (
                 <tr key={account.id} className="border-t border-border">
-                  <td className="px-5 py-3">
+                  <td className="px-3 py-3 first:pl-5 last:pr-5">
                     <p className="font-bold text-primary">{account.displayName}{own ? " (you)" : ""}</p>
-                    <p className="text-secondary">{account.email}</p>
+                    <p className="break-all text-secondary">{account.email}</p>
                   </td>
-                  <td className="px-5 py-3">
+                  <td className="min-w-64 px-3 py-3 first:pl-5 last:pr-5">
                     <RoleSelect
                       label={`Role of ${account.displayName}`}
                       value={account.role}
@@ -171,11 +171,11 @@ export function StaffManager({ initial, ownId }: { initial: StaffAccount[]; ownI
                       onChange={(role) => change(account, { role }, `Role of ${account.displayName} changed.`)}
                     />
                   </td>
-                  <td className="px-5 py-3 text-primary">{account.lastSignedInAt ? <LocalTime iso={account.lastSignedInAt} /> : "Never"}</td>
-                  <td className={`px-5 py-3 ${account.status === "active" ? "text-primary" : "text-secondary"}`}>{account.status === "active" ? "Active" : "Disabled"}</td>
-                  <td className="px-5 py-3">
+                  <td className="whitespace-nowrap px-3 py-3 first:pl-5 last:pr-5 text-primary">{account.lastSignedInAt ? <LocalTime iso={account.lastSignedInAt} /> : "Never"}</td>
+                  <td className={`px-3 py-3 first:pl-5 last:pr-5 ${account.status === "active" ? "text-primary" : "text-secondary"}`}>{account.status === "active" ? "Active" : "Disabled"}</td>
+                  <td className="px-3 py-3 first:pl-5 last:pr-5">
                     {own ? null : (
-                      <div className="flex justify-end gap-2">
+                      <div className="flex justify-end gap-2 whitespace-nowrap">
                         <Button variant="secondary" disabled={pending} onClick={() => reset(account)}>New password</Button>
                         <Button variant="secondary" disabled={pending} onClick={() => toggleStatus(account)}>
                           {account.status === "active" ? "Disable" : "Enable"}

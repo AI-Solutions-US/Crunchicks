@@ -82,12 +82,13 @@ export function PriceEditor({ sheet }: { sheet: RestaurantPrices }) {
   }
 
   return (
-    <Card className="overflow-hidden">
+    <Card className="overflow-clip">
       <form method="post" onSubmit={handleSubmit}>
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border p-5">
+        {/* Saving stays in reach while the long list scrolls. */}
+        <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-4 border-b border-border bg-white px-5 py-4">
           <div>
-            <h2 className="text-2xl font-bold text-primary">{sheet.restaurantName}</h2>
-            <p className="mt-2 text-sm text-secondary">
+            <h2 className="text-lg font-bold text-primary">{sheet.restaurantName}</h2>
+            <p className="mt-1 hidden text-sm text-secondary sm:block">
               Changes go live when saved. An empty price means this restaurant does not sell it.
             </p>
           </div>
@@ -102,7 +103,7 @@ export function PriceEditor({ sheet }: { sheet: RestaurantPrices }) {
           </div>
         </div>
         {message ? (
-          <p role={message.ok ? "status" : "alert"} className={`border-b border-border px-5 py-3 text-sm ${message.ok ? "text-primary" : "text-error"}`}>
+          <p role={message.ok ? "status" : "alert"} className={`border-b border-border px-5 py-2 text-sm ${message.ok ? "text-primary" : "text-error"}`}>
             {message.text}
           </p>
         ) : null}
@@ -126,26 +127,30 @@ export function PriceEditor({ sheet }: { sheet: RestaurantPrices }) {
           </label>
         </div>
         <fieldset disabled={pending} className="overflow-x-auto">
-          <table className="w-full min-w-[560px] text-left text-sm">
+          <table className="w-full text-left text-sm">
             <thead className="bg-surface text-secondary">
               <tr>
-                <th className="px-5 py-3 font-bold">Product</th>
-                <th className="px-5 py-3 font-bold">Variant</th>
-                <th className="px-5 py-3 font-bold">Price ($)</th>
-                <th className="px-5 py-3 font-bold">Available</th>
+                <th className="px-5 py-2 font-bold">Product</th>
+                <th className="hidden px-5 py-2 font-bold sm:table-cell">Variant</th>
+                <th className="px-2 py-2 font-bold sm:px-5">Price ($)</th>
+                <th className="px-5 py-2 font-bold">Available</th>
               </tr>
             </thead>
             <tbody>
-              {visible.map((row) => {
+              {visible.map((row, index) => {
+                const first = visible[index - 1]?.productId !== row.productId;
                 const draft = drafts[row.variantId];
                 return (
-                  <tr key={row.variantId} className="border-t border-border">
-                    <td className={`px-5 py-3 ${row.productStatus === "hidden" ? "text-secondary" : "text-primary"}`}>
-                      {row.productName}
-                      {row.productStatus === "hidden" ? " (hidden)" : ""}
+                  <tr key={row.variantId} className={first ? "border-t border-border" : ""}>
+                    <td className={`px-5 py-2 ${row.productStatus === "hidden" ? "text-secondary" : "text-primary"}`}>
+                      <span className={first ? "font-bold" : "sr-only"}>
+                        {row.productName}
+                        {row.productStatus === "hidden" ? " (hidden)" : ""}
+                      </span>
+                      <span className="block text-secondary sm:hidden">{row.variantName}</span>
                     </td>
-                    <td className="px-5 py-3 text-primary">{row.variantName}</td>
-                    <td className="px-5 py-3">
+                    <td className="hidden px-5 py-2 text-primary sm:table-cell">{row.variantName}</td>
+                    <td className="w-40 px-2 py-2 sm:px-5">
                       <Input
                         value={draft.price}
                         onChange={(event) => {
@@ -158,10 +163,10 @@ export function PriceEditor({ sheet }: { sheet: RestaurantPrices }) {
                         title="A price such as 5.99"
                         placeholder="Not sold"
                         aria-label={`Price of ${row.productName}, ${row.variantName}`}
-                        className="min-h-10 w-28"
+                        className="tabular-nums"
                       />
                     </td>
-                    <td className="px-5 py-3">
+                    <td className="px-5 py-2">
                       <input
                         type="checkbox"
                         checked={draft.available}

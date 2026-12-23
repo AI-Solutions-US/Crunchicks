@@ -24,7 +24,7 @@ function PathAwareAppShell({ children }: { children: ReactNode }) {
 
   // Staff tools: no customer navigation, bag, or sign-up.
   if (pathname === "/cms" || pathname.startsWith("/cms/")) {
-    return <main className="min-h-screen bg-surface">{children}</main>;
+    return <main className="min-h-screen">{children}</main>;
   }
 
   return <StorefrontShell>{children}</StorefrontShell>;

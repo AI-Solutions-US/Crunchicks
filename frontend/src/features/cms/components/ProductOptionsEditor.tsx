@@ -175,7 +175,7 @@ export function ProductOptionsEditor({
     <Card className="p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-primary">Options</h2>
+          <h2 className="text-lg font-bold text-primary">Options</h2>
           <p className="mt-1 max-w-2xl text-sm text-secondary">
             Questions customers answer when they add this product, such as a sauce or spice level. Extra prices are the
             same at every restaurant.

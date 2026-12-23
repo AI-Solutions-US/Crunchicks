@@ -3,8 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/src/components/ui/Button";
+import { FoodIllustration } from "@/src/components/shared/FoodIllustration";
 import { Card } from "@/src/components/ui/Card";
 import { Input } from "@/src/components/ui/Input";
+import { DEFAULT_DISH, dishFor } from "@/src/features/food-art/dishFor";
 import { createProduct, setProductStatus, updateProduct } from "../services/catalogAdminService";
 import type { CatalogCategory, CatalogProduct, CmsRestaurant } from "../types/catalogAdmin.types";
 import { cmsErrorText } from "./cmsErrorText";
@@ -142,16 +144,19 @@ export function ProductForm({
   return (
     <Card className="p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h2 className="text-xl font-bold text-primary">{current ? current.name : "Add a product"}</h2>
-          <p className="mt-1 text-sm text-secondary">
-            {current
-              ? current.status === "hidden"
-                ? "Hidden: customers do not see this product."
-                : "Shown on the storefront."
-              : "It goes live as soon as it is saved. Set prices per restaurant later under Pricing."}
-          </p>
-        </div>
+        {current ? (
+          <div className="flex items-center gap-4">
+            <FoodIllustration variant={dishFor(current.name) ?? DEFAULT_DISH} eager className="h-20 w-20 shrink-0 rounded-lg bg-surface" />
+            <div>
+              <h2 className="text-lg font-bold text-primary">{current.name}</h2>
+              <p className="mt-1 text-sm text-secondary">
+                {current.status === "hidden" ? "Hidden: customers do not see this product." : "Shown on the storefront."}
+              </p>
+            </div>
+          </div>
+        ) : (
+          <p className="text-sm text-secondary">Set prices per restaurant later under Pricing.</p>
+        )}
         {current ? (
           <Button variant="secondary" onClick={toggleVisibility} disabled={pending}>
             {current.status === "hidden" ? "Show on storefront" : "Hide from storefront"}

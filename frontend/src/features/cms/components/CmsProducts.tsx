@@ -5,6 +5,7 @@ import { isApiError } from "@/src/lib/api/errors";
 import { catalogPath, cmsRestaurantsPath } from "../services/catalogAdminService";
 import { requireStaff, staffRequest } from "../services/staffSession.server";
 import type { Catalog, CmsRestaurant } from "../types/catalogAdmin.types";
+import { BackLink } from "./BackLink";
 import { CmsCatalog } from "./CmsCatalog";
 import { ProductForm } from "./ProductForm";
 import { ProductList } from "./ProductList";
@@ -31,11 +32,7 @@ function NoMenu() {
 }
 
 function BackToProducts() {
-  return (
-    <Link href="/cms/products" className="text-sm font-bold text-brand">
-      ← All products
-    </Link>
-  );
+  return <BackLink href="/cms/products">All products</BackLink>;
 }
 
 /** Admins edit the menu; editors see what the storefront serves. */

@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { FoodIllustration } from "@/src/components/shared/FoodIllustration";
 import { Card } from "@/src/components/ui/Card";
 import { Input } from "@/src/components/ui/Input";
+import { DEFAULT_DISH, dishFor } from "@/src/features/food-art/dishFor";
 import type { Catalog } from "../types/catalogAdmin.types";
 
 /** Every product on the current menu, hidden ones on request. */
@@ -24,61 +26,61 @@ export function ProductList({ catalog }: { catalog: Catalog }) {
         (categories.get(product.categoryId) ?? "").toLowerCase().includes(term)),
   );
 
+  const sections = catalog.categories
+    .map((category) => ({ category, items: products.filter((product) => product.categoryId === category.id) }))
+    .filter((section) => section.items.length > 0);
+
   return (
-    <Card className="overflow-hidden">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border p-5">
-        <div>
-          <h2 className="text-2xl font-bold text-primary">Products</h2>
-          <p className="mt-2 text-sm text-secondary">
-            Changes go live immediately. A menu import replaces everything here.
-          </p>
-        </div>
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+        <label className="min-w-56 grow sm:max-w-sm">
+          <span className="sr-only">Search products</span>
+          <Input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name or category" />
+        </label>
+        <label className="flex min-h-11 items-center gap-2 text-sm text-primary">
+          <input type="checkbox" checked={showHidden} onChange={(event) => setShowHidden(event.target.checked)} className="h-5 w-5" />
+          Show hidden ({hiddenCount})
+        </label>
         <Link
           href="/cms/products/new"
-          className="inline-flex min-h-11 items-center rounded-full bg-brand px-5 text-sm font-bold text-white hover:bg-brand-dark"
+          className="inline-flex min-h-11 items-center rounded-[var(--control-radius)] bg-brand px-5 text-sm font-bold text-white hover:bg-brand-dark sm:ml-auto"
         >
           Add product
         </Link>
       </div>
-      <div className="flex flex-wrap items-center gap-4 border-b border-border p-5">
-        <label className="grow text-sm font-bold text-primary">
-          <span className="sr-only">Search products</span>
-          <Input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name or category" />
-        </label>
-        <label className="flex items-center gap-2 text-sm text-primary">
-          <input type="checkbox" checked={showHidden} onChange={(event) => setShowHidden(event.target.checked)} className="h-5 w-5" />
-          Show hidden ({hiddenCount})
-        </label>
-      </div>
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[560px] text-left text-sm">
-          <thead className="bg-surface text-secondary">
-            <tr>
-              <th className="px-5 py-3 font-bold">Product</th>
-              <th className="px-5 py-3 font-bold">Category</th>
-              <th className="px-5 py-3 font-bold">Variants</th>
-              <th className="px-5 py-3 font-bold">Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {products.map((product) => (
-              <tr key={product.productId} className="border-t border-border">
-                <td className="px-5 py-4">
-                  <Link href={`/cms/products/${encodeURIComponent(product.productId)}`} className="font-bold text-primary hover:text-brand">
-                    {product.name}
+      <Card className="overflow-hidden">
+        {sections.map(({ category, items }) => (
+          <section key={category.id} aria-labelledby={`category-${category.id}`} className="border-t border-border first:border-t-0">
+            <h2 id={`category-${category.id}`} className="flex justify-between bg-surface px-5 py-2 text-sm font-bold text-primary">
+              {category.name}
+              <span className="font-normal tabular-nums text-secondary">{items.length}</span>
+            </h2>
+            <ul className="divide-y divide-border">
+              {items.map((product) => (
+                <li key={product.productId}>
+                  <Link
+                    href={`/cms/products/${encodeURIComponent(product.productId)}`}
+                    className="flex min-h-16 items-center gap-4 px-5 py-2 hover:bg-surface"
+                  >
+                    <FoodIllustration
+                      variant={dishFor(product.name) ?? DEFAULT_DISH}
+                      className={`h-12 w-12 shrink-0 ${product.status === "hidden" ? "opacity-50 grayscale" : ""}`}
+                    />
+                    <span className="min-w-0 grow sm:grid sm:grid-cols-2 sm:gap-4">
+                      <span className="block text-sm font-bold text-primary">{product.name}</span>
+                      <span className="block truncate text-sm text-secondary">
+                        {product.variants.map((variant) => variant.name).join(", ")}
+                      </span>
+                    </span>
+                    {product.status === "hidden" ? <span className="text-sm text-secondary">Hidden</span> : null}
                   </Link>
-                </td>
-                <td className="px-5 py-4 text-primary">{categories.get(product.categoryId) ?? "—"}</td>
-                <td className="px-5 py-4 text-primary">{product.variants.map((variant) => variant.name).join(", ")}</td>
-                <td className={`px-5 py-4 ${product.status === "hidden" ? "text-secondary" : "text-primary"}`}>
-                  {product.status === "hidden" ? "Hidden" : "Shown"}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
         {products.length === 0 ? <p className="p-5 text-sm text-secondary">No products match.</p> : null}
-      </div>
-    </Card>
+      </Card>
+    </div>
   );
 }

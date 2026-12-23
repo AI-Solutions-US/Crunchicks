@@ -8,5 +8,5 @@ const combinations = [
 ];
 
 export default function CmsCombinationsPage() {
-  return <CmsDemoOnly title="Combinations"><CmsTable title="Combinations" description="Configure the item relationships used by bundles and meal combinations." actionLabel="Add combination" headers={["Combination", "Contents", "Status"]} rows={combinations} /></CmsDemoOnly>;
+  return <CmsDemoOnly title="Combinations"><CmsTable description="Configure the item relationships used by bundles and meal combinations." actionLabel="Add combination" headers={["Combination", "Contents", "Status"]} rows={combinations} /></CmsDemoOnly>;
 }

@@ -58,7 +58,7 @@ export function OrderingSettingsForm({
 
   return (
     <Card className="p-6">
-      <h2 className="text-xl font-bold text-primary">{ordering.restaurantName}</h2>
+      <h2 className="text-lg font-bold text-primary">Online ordering</h2>
       <p className="mt-1 text-sm text-secondary">
         {settings ? `Times are local (${ordering.timezone}).` : "Not set up yet. Customers cannot order here until this is saved."}
       </p>
@@ -87,12 +87,12 @@ export function OrderingSettingsForm({
                 return (
                   <li key={name} className="flex flex-wrap items-center gap-3 text-sm text-primary">
                     <label className="flex w-32 items-center gap-2">
-                      <input type="checkbox" name={`day-${day}`} defaultChecked={settings ? period !== undefined : true} />
+                      <input type="checkbox" name={`day-${day}`} defaultChecked={settings ? period !== undefined : true} className="h-5 w-5" />
                       {name}
                     </label>
-                    <input type="time" name={`open-${day}`} aria-label={`${name} opens`} defaultValue={period?.open ?? "10:30"} required className="rounded-lg border border-border px-3 py-2" />
+                    <input type="time" name={`open-${day}`} aria-label={`${name} opens`} defaultValue={period?.open ?? "10:30"} required className="min-h-11 rounded-lg border border-border bg-white px-3" />
                     <span>to</span>
-                    <input type="time" name={`close-${day}`} aria-label={`${name} closes`} defaultValue={period?.close ?? "22:00"} required className="rounded-lg border border-border px-3 py-2" />
+                    <input type="time" name={`close-${day}`} aria-label={`${name} closes`} defaultValue={period?.close ?? "22:00"} required className="min-h-11 rounded-lg border border-border bg-white px-3" />
                   </li>
                 );
               })}

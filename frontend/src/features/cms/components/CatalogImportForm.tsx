@@ -108,7 +108,7 @@ function Report({ result }: { result: CatalogImportResult }) {
 
   return (
     <>
-      <h2 className="text-xl font-bold text-primary">
+      <h2 className="text-lg font-bold text-primary">
         {result.applied
           ? "Import complete"
           : result.valid
@@ -202,7 +202,7 @@ export function CatalogImportForm() {
   return (
     <div className="space-y-6">
       <Card className="p-6">
-        <h2 className="text-xl font-bold text-primary">Import from CSV</h2>
+        <h2 className="text-lg font-bold text-primary">Import from CSV</h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-secondary">
           Files are checked first. Nothing changes until you confirm the import.
         </p>
@@ -225,7 +225,7 @@ export function CatalogImportForm() {
                   accept=".csv,text/csv"
                   aria-describedby={`import-${input.name}-help`}
                   onChange={(event) => handleFile(input.name, event)}
-                  className="mt-2 block w-full text-sm text-primary file:mr-4 file:min-h-11 file:cursor-pointer file:rounded-full file:border file:border-border file:bg-white file:px-5 file:text-sm file:font-bold file:text-primary"
+                  className="mt-2 block w-full text-sm text-primary file:mr-4 file:min-h-11 file:cursor-pointer file:rounded-lg file:border file:border-border file:bg-white file:px-5 file:text-sm file:font-bold file:text-primary"
                 />
               </div>
             ))}

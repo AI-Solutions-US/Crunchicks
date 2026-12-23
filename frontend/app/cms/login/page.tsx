@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 
 export default function CmsLoginPage() {
   return (
-    <div className="flex min-h-[70vh] items-center justify-center bg-surface px-5 py-12">
-      <Card className="w-full max-w-md p-8">
+    <div className="flex min-h-screen items-center justify-center bg-surface px-5 py-12">
+      <Card className="w-full max-w-sm p-6 sm:p-8">
         <h1 className="text-2xl font-bold text-primary">Staff sign in</h1>
         {getDataSource() === "mock" ? (
           <p className="mt-3 text-sm leading-6 text-secondary">
