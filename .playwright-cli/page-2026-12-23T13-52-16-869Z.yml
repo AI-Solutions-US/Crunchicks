@@ -1,0 +1,73 @@
+- generic [active] [ref=f23e1]:
+  - banner [ref=f23e2]:
+    - generic [ref=f23e3]:
+      - button "Open navigation menu" [ref=f23e5]
+      - link "Crunchicks Home" [ref=f23e9] [cursor=pointer]:
+        - /url: /
+        - generic "Crunchicks" [ref=f23e10]
+      - button "Sign Up" [ref=f23e13]
+  - main [ref=f23e14]:
+    - status [ref=f23e15]:
+      - paragraph [ref=f23e18]: Loading locations
+  - contentinfo [ref=f23e19]:
+    - generic [ref=f23e20]:
+      - generic [ref=f23e21]:
+        - generic [ref=f23e22]:
+          - link "Crunchicks Home" [ref=f23e23] [cursor=pointer]:
+            - /url: /
+            - generic "Crunchicks" [ref=f23e24]
+          - paragraph [ref=f23e26]: Love that chicken from Crunchicks. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f23e27]:
+            - img "Facebook" [ref=f23e28]: f
+            - img "Instagram" [ref=f23e29]: ◎
+            - img "YouTube" [ref=f23e30]: ▶
+            - img "X" [ref=f23e31]: 𝕏
+        - navigation "Footer navigation" [ref=f23e32]:
+          - generic [ref=f23e33]:
+            - heading "Order" [level=2] [ref=f23e34]
+            - generic [ref=f23e35]:
+              - link "Menu" [ref=f23e36] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f23e37] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f23e38] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f23e39] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f23e40] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f23e41]:
+            - heading "Company" [level=2] [ref=f23e42]
+            - generic [ref=f23e43]:
+              - link "Our Story" [ref=f23e44] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f23e45] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f23e46] [cursor=pointer]:
+                - /url: /foundation
+          - generic [ref=f23e47]:
+            - heading "Support" [level=2] [ref=f23e48]
+            - generic [ref=f23e49]:
+              - link "FAQs" [ref=f23e50] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f23e51] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f23e52] [cursor=pointer]:
+                - /url: /nutritional-information
+          - generic [ref=f23e53]:
+            - heading "Legal" [level=2] [ref=f23e54]
+            - generic [ref=f23e55]:
+              - link "Terms of Service" [ref=f23e56] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f23e57] [cursor=pointer]:
+                - /url: /privacy-policy
+      - generic [ref=f23e58]:
+        - generic [ref=f23e59]:
+          - generic [ref=f23e60]:
+            - link "Terms of Service" [ref=f23e61] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f23e62] [cursor=pointer]:
+              - /url: /privacy-policy
+          - paragraph [ref=f23e63]: © 2026 Crunchicks Restaurant Platform Reconstruction
+        - paragraph [ref=f23e64]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - button "Open Next.js Dev Tools" [ref=f23e70] [cursor=pointer]

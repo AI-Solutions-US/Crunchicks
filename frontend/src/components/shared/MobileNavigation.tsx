@@ -29,8 +29,8 @@ export function MobileNavigation() {
             key={tab.href}
             href={tab.href}
             aria-current={isActive ? "page" : undefined}
-            className={`flex flex-col items-center justify-center gap-1 text-[10px] font-bold transition-colors ${
-              isActive ? "text-brand" : "text-primary"
+            className={`flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition-colors hover:text-brand-action ${
+              isActive ? "text-brand-action" : "text-primary"
             }`}
           >
             <Icon name={tab.icon} className="h-5 w-5" strokeWidth={isActive ? 2.3 : 1.9} />

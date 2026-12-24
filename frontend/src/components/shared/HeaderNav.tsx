@@ -25,14 +25,14 @@ export function HeaderNav() {
           <Link
             key={link.href}
             href={link.href}
-            className={`relative flex h-full items-center text-[15px] font-bold text-primary transition-colors hover:text-brand ${
-              isActive ? "text-brand" : ""
+            className={`relative flex h-full items-center text-[15px] font-bold text-primary transition-colors hover:text-brand-action ${
+              isActive ? "text-brand-action" : ""
             }`}
           >
             {link.label}
             {isActive && (
               <span
-                className="absolute inset-x-0 bottom-3 h-[3px] rounded-full bg-brand md:bottom-4"
+                className="absolute inset-x-0 bottom-3 h-[3px] rounded-full bg-brand-action md:bottom-4"
                 aria-hidden="true"
               />
             )}

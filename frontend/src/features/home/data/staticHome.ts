@@ -10,7 +10,6 @@ import type { HomePromotion, HomeSlide } from "../types/home.types";
 export const staticHomeSlides: HomeSlide[] = [
   {
     id: "choose-restaurant",
-    eyebrow: "Crunchicks",
     title: "Order Ahead",
     description:
       "Choose a restaurant to see its menu, prices, and availability.",
@@ -21,7 +20,6 @@ export const staticHomeSlides: HomeSlide[] = [
   },
   {
     id: "browse-menu",
-    eyebrow: "Crunchicks",
     title: "Explore the Menu",
     description: "Browse the menu for your selected restaurant.",
     href: "/menu",
@@ -40,5 +38,6 @@ export const staticHomePromotions: HomePromotion[] = [
     href: "/foundation",
     art: "foundation",
     eyebrow: "Community",
+    tone: "teal",
   },
 ];

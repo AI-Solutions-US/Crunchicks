@@ -46,24 +46,23 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-[#f5f3f0] pb-24 md:pb-0">
+    <footer className="border-t border-border bg-surface pb-24 md:pb-0">
       <div className="mx-auto max-w-[1440px] px-5 pb-8 pt-10 md:px-8 md:pt-14">
         <div className="grid gap-10 lg:grid-cols-[minmax(220px,0.8fr)_2.8fr]">
           <div>
             <Link href="/" aria-label="Crunchicks Home">
               <BrandMark />
             </Link>
-            <p className="mt-4 max-w-xs text-sm leading-6 text-secondary">
-              Love that chicken from Crunchicks. Find a restaurant, order your
-              favorites, and earn rewards along the way.
+            <p className="mt-4 max-w-xs text-pretty text-sm leading-6 text-secondary">
+              Find a restaurant, browse its menu, and start an order.
             </p>
-            <div className="mt-5 flex gap-2" aria-label="Social links">
+            <div className="mt-5 flex gap-4" aria-label="Social links">
               {socialLinks.map((social) => (
                 <span
                   key={social.label}
                   aria-label={social.label}
                   role="img"
-                  className="grid h-9 w-9 place-items-center rounded-full border border-border bg-white text-sm font-bold text-primary"
+                  className="text-sm font-bold text-secondary"
                 >
                   {social.short}
                 </span>
@@ -83,7 +82,7 @@ export function Footer() {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className="text-sm text-secondary transition-colors hover:text-brand"
+                      className="text-sm text-secondary transition-colors hover:text-brand-action"
                     >
                       {link.label}
                     </Link>
@@ -97,10 +96,10 @@ export function Footer() {
         <div className="mt-10 border-t border-border pt-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-bold text-primary">
-              <Link href="/terms-of-service" className="hover:text-brand">
+              <Link href="/terms-of-service" className="hover:text-brand-action">
                 Terms of Service
               </Link>
-              <Link href="/privacy-policy" className="hover:text-brand">
+              <Link href="/privacy-policy" className="hover:text-brand-action">
                 Privacy Policy
               </Link>
             </div>

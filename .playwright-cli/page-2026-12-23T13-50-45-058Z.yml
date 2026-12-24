@@ -1,0 +1,89 @@
+- generic [active] [ref=f9e1]:
+  - banner [ref=f9e2]:
+    - generic [ref=f9e3]:
+      - generic [ref=f9e4]:
+        - button "Open navigation menu" [ref=f9e5]
+        - navigation "Main navigation" [ref=f9e9]:
+          - link "Menu" [ref=f9e10] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=f9e11] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=f9e12] [cursor=pointer]:
+            - /url: /offers
+      - link "Crunchicks Home" [ref=f9e14] [cursor=pointer]:
+        - /url: /
+        - generic "Crunchicks" [ref=f9e15]
+      - generic [ref=f9e17]:
+        - link "Rewards" [ref=f9e18] [cursor=pointer]:
+          - /url: /rewards
+        - button "Sign Up" [ref=f9e19]
+        - link "View shopping bag" [ref=f9e20] [cursor=pointer]:
+          - /url: /bag
+          - text: Bag
+  - main [ref=f9e23]:
+    - status [ref=f9e24]:
+      - generic [ref=f9e26]:
+        - paragraph [ref=f9e27]: Loading Crunchicks
+        - paragraph [ref=f9e28]: Fetching the latest storefront content.
+  - contentinfo [ref=f9e29]:
+    - generic [ref=f9e30]:
+      - generic [ref=f9e31]:
+        - generic [ref=f9e32]:
+          - link "Crunchicks Home" [ref=f9e33] [cursor=pointer]:
+            - /url: /
+            - generic "Crunchicks" [ref=f9e34]
+          - paragraph [ref=f9e36]: Love that chicken from Crunchicks. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f9e37]:
+            - img "Facebook" [ref=f9e38]: f
+            - img "Instagram" [ref=f9e39]: ◎
+            - img "YouTube" [ref=f9e40]: ▶
+            - img "X" [ref=f9e41]: 𝕏
+        - navigation "Footer navigation" [ref=f9e42]:
+          - generic [ref=f9e43]:
+            - heading "Order" [level=2] [ref=f9e44]
+            - generic [ref=f9e45]:
+              - link "Menu" [ref=f9e46] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f9e47] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f9e48] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f9e49] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f9e50] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f9e51]:
+            - heading "Company" [level=2] [ref=f9e52]
+            - generic [ref=f9e53]:
+              - link "Our Story" [ref=f9e54] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f9e55] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f9e56] [cursor=pointer]:
+                - /url: /foundation
+          - generic [ref=f9e57]:
+            - heading "Support" [level=2] [ref=f9e58]
+            - generic [ref=f9e59]:
+              - link "FAQs" [ref=f9e60] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f9e61] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f9e62] [cursor=pointer]:
+                - /url: /nutritional-information
+          - generic [ref=f9e63]:
+            - heading "Legal" [level=2] [ref=f9e64]
+            - generic [ref=f9e65]:
+              - link "Terms of Service" [ref=f9e66] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f9e67] [cursor=pointer]:
+                - /url: /privacy-policy
+      - generic [ref=f9e68]:
+        - generic [ref=f9e69]:
+          - generic [ref=f9e70]:
+            - link "Terms of Service" [ref=f9e71] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f9e72] [cursor=pointer]:
+              - /url: /privacy-policy
+          - paragraph [ref=f9e73]: © 2026 Crunchicks Restaurant Platform Reconstruction
+        - paragraph [ref=f9e74]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - button "Open Next.js Dev Tools" [ref=f9e80] [cursor=pointer]

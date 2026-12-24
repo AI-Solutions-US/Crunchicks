@@ -39,3 +39,7 @@ backend/python_modules/
 backend/pylock.toml
 backend/uv.lock
 .venv-workers/
+
+# Agent tooling: personal settings and caches
+.claude/settings.local.json
+.impeccable/hook.cache.json

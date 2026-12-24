@@ -1,0 +1,86 @@
+- generic [active] [ref=f24e1]:
+  - banner [ref=f24e2]:
+    - generic [ref=f24e3]:
+      - button "Open navigation menu" [ref=f24e5]
+      - link "Crunchicks Home" [ref=f24e9] [cursor=pointer]:
+        - /url: /
+        - generic "Crunchicks" [ref=f24e10]
+      - button "Sign Up" [ref=f24e13]
+  - main [ref=f24e14]:
+    - status [ref=f24e15]:
+      - generic [ref=f24e17]:
+        - paragraph [ref=f24e18]: Loading Crunchicks
+        - paragraph [ref=f24e19]: Fetching the latest storefront content.
+  - contentinfo [ref=f24e20]:
+    - generic [ref=f24e21]:
+      - generic [ref=f24e22]:
+        - generic [ref=f24e23]:
+          - link "Crunchicks Home" [ref=f24e24] [cursor=pointer]:
+            - /url: /
+            - generic "Crunchicks" [ref=f24e25]
+          - paragraph [ref=f24e27]: Love that chicken from Crunchicks. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f24e28]:
+            - img "Facebook" [ref=f24e29]: f
+            - img "Instagram" [ref=f24e30]: ◎
+            - img "YouTube" [ref=f24e31]: ▶
+            - img "X" [ref=f24e32]: 𝕏
+        - navigation "Footer navigation" [ref=f24e33]:
+          - generic [ref=f24e34]:
+            - heading "Order" [level=2] [ref=f24e35]
+            - generic [ref=f24e36]:
+              - link "Menu" [ref=f24e37] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f24e38] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f24e39] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f24e40] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f24e41] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f24e42]:
+            - heading "Company" [level=2] [ref=f24e43]
+            - generic [ref=f24e44]:
+              - link "Our Story" [ref=f24e45] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f24e46] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f24e47] [cursor=pointer]:
+                - /url: /foundation
+          - generic [ref=f24e48]:
+            - heading "Support" [level=2] [ref=f24e49]
+            - generic [ref=f24e50]:
+              - link "FAQs" [ref=f24e51] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f24e52] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f24e53] [cursor=pointer]:
+                - /url: /nutritional-information
+          - generic [ref=f24e54]:
+            - heading "Legal" [level=2] [ref=f24e55]
+            - generic [ref=f24e56]:
+              - link "Terms of Service" [ref=f24e57] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f24e58] [cursor=pointer]:
+                - /url: /privacy-policy
+      - generic [ref=f24e59]:
+        - generic [ref=f24e60]:
+          - generic [ref=f24e61]:
+            - link "Terms of Service" [ref=f24e62] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f24e63] [cursor=pointer]:
+              - /url: /privacy-policy
+          - paragraph [ref=f24e64]: © 2026 Crunchicks Restaurant Platform Reconstruction
+        - paragraph [ref=f24e65]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - navigation "Mobile navigation" [ref=f24e66]:
+    - link "Home" [ref=f24e67] [cursor=pointer]:
+      - /url: /
+    - link "Offers" [ref=f24e71] [cursor=pointer]:
+      - /url: /offers
+    - link "Menu" [ref=f24e75] [cursor=pointer]:
+      - /url: /menu
+    - link "Rewards" [ref=f24e79] [cursor=pointer]:
+      - /url: /rewards
+    - link "Bag" [ref=f24e83] [cursor=pointer]:
+      - /url: /bag
+  - button "Open Next.js Dev Tools" [ref=f24e92] [cursor=pointer]

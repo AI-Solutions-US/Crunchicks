@@ -1,0 +1,104 @@
+- generic [active] [ref=f13e1]:
+  - banner [ref=f13e2]:
+    - generic [ref=f13e3]:
+      - generic [ref=f13e4]:
+        - button "Open navigation menu" [ref=f13e5]
+        - navigation "Main navigation" [ref=f13e9]:
+          - link "Menu" [ref=f13e10] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=f13e11] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=f13e12] [cursor=pointer]:
+            - /url: /offers
+      - link "Crunchicks Home" [ref=f13e13] [cursor=pointer]:
+        - /url: /
+        - generic "Crunchicks" [ref=f13e14]
+      - generic [ref=f13e16]:
+        - link "Rewards" [ref=f13e17] [cursor=pointer]:
+          - /url: /rewards
+        - button "Sign Up" [ref=f13e18]
+        - link "View shopping bag" [ref=f13e19] [cursor=pointer]:
+          - /url: /bag
+          - text: Bag
+  - main [ref=f13e22]:
+    - generic [ref=f13e23]:
+      - generic [ref=f13e24]:
+        - paragraph [ref=f13e25]: Help center
+        - heading "Frequently asked questions" [level=1] [ref=f13e26]
+        - paragraph [ref=f13e27]: Find quick answers about ordering, restaurants, menu information, and this frontend preview.
+      - generic [ref=f13e28]:
+        - generic [ref=f13e29]:
+          - heading "How do I place an order?" [level=2] [ref=f13e30]
+          - paragraph [ref=f13e31]: Browse the menu, open an item to review it, and add items to your bag. Checkout is represented as a frontend-only preview.
+        - generic [ref=f13e32]:
+          - heading "How do I find a restaurant?" [level=2] [ref=f13e33]
+          - paragraph [ref=f13e34]: Use the Restaurants link to search the mock locations and choose pickup or delivery as your preferred mode.
+        - generic [ref=f13e35]:
+          - heading "Can I change my order?" [level=2] [ref=f13e36]
+          - paragraph [ref=f13e37]: The bag supports local quantity changes before checkout. No order is submitted or persisted.
+        - generic [ref=f13e38]:
+          - heading "Where can I find nutrition information?" [level=2] [ref=f13e39]
+          - paragraph [ref=f13e40]: Visit Nutrition & Allergen for the available informational content. Product nutrition values remain outside this mock data set.
+  - contentinfo [ref=f13e41]:
+    - generic [ref=f13e42]:
+      - generic [ref=f13e43]:
+        - generic [ref=f13e44]:
+          - link "Crunchicks Home" [ref=f13e45] [cursor=pointer]:
+            - /url: /
+            - generic "Crunchicks" [ref=f13e46]
+          - paragraph [ref=f13e48]: Love that chicken from Crunchicks. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f13e49]:
+            - img "Facebook" [ref=f13e50]: f
+            - img "Instagram" [ref=f13e51]: ◎
+            - img "YouTube" [ref=f13e52]: ▶
+            - img "X" [ref=f13e53]: 𝕏
+        - navigation "Footer navigation" [ref=f13e54]:
+          - generic [ref=f13e55]:
+            - heading "Order" [level=2] [ref=f13e56]
+            - generic [ref=f13e57]:
+              - link "Menu" [ref=f13e58] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f13e59] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f13e60] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f13e61] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f13e62] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f13e63]:
+            - heading "Company" [level=2] [ref=f13e64]
+            - generic [ref=f13e65]:
+              - link "Our Story" [ref=f13e66] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f13e67] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f13e68] [cursor=pointer]:
+                - /url: /foundation
+          - generic [ref=f13e69]:
+            - heading "Support" [level=2] [ref=f13e70]
+            - generic [ref=f13e71]:
+              - link "FAQs" [ref=f13e72] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f13e73] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f13e74] [cursor=pointer]:
+                - /url: /nutritional-information
+          - generic [ref=f13e75]:
+            - heading "Legal" [level=2] [ref=f13e76]
+            - generic [ref=f13e77]:
+              - link "Terms of Service" [ref=f13e78] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f13e79] [cursor=pointer]:
+                - /url: /privacy-policy
+      - generic [ref=f13e80]:
+        - generic [ref=f13e81]:
+          - generic [ref=f13e82]:
+            - link "Terms of Service" [ref=f13e83] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f13e84] [cursor=pointer]:
+              - /url: /privacy-policy
+          - paragraph [ref=f13e85]: © 2026 Crunchicks Restaurant Platform Reconstruction
+        - paragraph [ref=f13e86]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - button "Open Next.js Dev Tools" [ref=f13e92] [cursor=pointer]
+  - alert [ref=f13e96]

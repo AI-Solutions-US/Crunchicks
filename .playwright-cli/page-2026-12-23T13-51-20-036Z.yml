@@ -1,0 +1,101 @@
+- generic [active] [ref=f14e1]:
+  - banner [ref=f14e2]:
+    - generic [ref=f14e3]:
+      - generic [ref=f14e4]:
+        - button "Open navigation menu" [ref=f14e5]
+        - navigation "Main navigation" [ref=f14e9]:
+          - link "Menu" [ref=f14e10] [cursor=pointer]:
+            - /url: /menu
+          - link "Restaurants" [ref=f14e11] [cursor=pointer]:
+            - /url: /store-locator
+          - link "Offers" [ref=f14e12] [cursor=pointer]:
+            - /url: /offers
+      - link "Crunchicks Home" [ref=f14e13] [cursor=pointer]:
+        - /url: /
+        - generic "Crunchicks" [ref=f14e14]
+      - generic [ref=f14e16]:
+        - link "Rewards" [ref=f14e17] [cursor=pointer]:
+          - /url: /rewards
+        - button "Sign Up" [ref=f14e18]
+        - link "View shopping bag" [ref=f14e19] [cursor=pointer]:
+          - /url: /bag
+          - text: Bag
+  - main [ref=f14e22]:
+    - generic [ref=f14e23]:
+      - generic [ref=f14e24]:
+        - paragraph [ref=f14e25]: Our story
+        - heading "Made for flavor" [level=1] [ref=f14e26]
+        - paragraph [ref=f14e27]: A short brand-story page keeps the customer-facing experience complete while backend content management remains out of scope.
+      - generic [ref=f14e28]:
+        - generic [ref=f14e29]:
+          - heading "Bold beginnings" [level=2] [ref=f14e30]
+          - paragraph [ref=f14e31]: The Crunchicks experience is centered on distinctive flavor, hospitality, and food worth coming back for.
+        - generic [ref=f14e32]:
+          - heading "Made to share" [level=2] [ref=f14e33]
+          - paragraph [ref=f14e34]: From individual favorites to family-style meals, the menu supports different ways to gather around great food.
+        - generic [ref=f14e35]:
+          - heading "What comes next" [level=2] [ref=f14e36]
+          - paragraph [ref=f14e37]: Published company content can be supplied through a future content service without changing this page shell.
+  - contentinfo [ref=f14e38]:
+    - generic [ref=f14e39]:
+      - generic [ref=f14e40]:
+        - generic [ref=f14e41]:
+          - link "Crunchicks Home" [ref=f14e42] [cursor=pointer]:
+            - /url: /
+            - generic "Crunchicks" [ref=f14e43]
+          - paragraph [ref=f14e45]: Love that chicken from Crunchicks. Find a restaurant, order your favorites, and earn rewards along the way.
+          - generic "Social links" [ref=f14e46]:
+            - img "Facebook" [ref=f14e47]: f
+            - img "Instagram" [ref=f14e48]: ◎
+            - img "YouTube" [ref=f14e49]: ▶
+            - img "X" [ref=f14e50]: 𝕏
+        - navigation "Footer navigation" [ref=f14e51]:
+          - generic [ref=f14e52]:
+            - heading "Order" [level=2] [ref=f14e53]
+            - generic [ref=f14e54]:
+              - link "Menu" [ref=f14e55] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f14e56] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f14e57] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f14e58] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f14e59] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f14e60]:
+            - heading "Company" [level=2] [ref=f14e61]
+            - generic [ref=f14e62]:
+              - link "Our Story" [ref=f14e63] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f14e64] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f14e65] [cursor=pointer]:
+                - /url: /foundation
+          - generic [ref=f14e66]:
+            - heading "Support" [level=2] [ref=f14e67]
+            - generic [ref=f14e68]:
+              - link "FAQs" [ref=f14e69] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f14e70] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f14e71] [cursor=pointer]:
+                - /url: /nutritional-information
+          - generic [ref=f14e72]:
+            - heading "Legal" [level=2] [ref=f14e73]
+            - generic [ref=f14e74]:
+              - link "Terms of Service" [ref=f14e75] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f14e76] [cursor=pointer]:
+                - /url: /privacy-policy
+      - generic [ref=f14e77]:
+        - generic [ref=f14e78]:
+          - generic [ref=f14e79]:
+            - link "Terms of Service" [ref=f14e80] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f14e81] [cursor=pointer]:
+              - /url: /privacy-policy
+          - paragraph [ref=f14e82]: © 2026 Crunchicks Restaurant Platform Reconstruction
+        - paragraph [ref=f14e83]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - button "Open Next.js Dev Tools" [ref=f14e89] [cursor=pointer]
+  - alert [ref=f14e93]

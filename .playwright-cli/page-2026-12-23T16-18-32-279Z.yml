@@ -1,0 +1,169 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - button "Open navigation menu" [ref=f1e5]
+      - link "Crunchicks Home" [ref=f1e9] [cursor=pointer]:
+        - /url: /
+        - generic "Crunchicks" [ref=f1e10]
+      - button "Sign Up" [ref=f1e13]
+  - main [ref=f1e14]:
+    - generic [ref=f1e15]:
+      - heading "Crunchicks" [level=1] [ref=f1e16]
+      - generic [ref=f1e17]:
+        - region "Featured promotions" [ref=f1e18]:
+          - generic [ref=f1e19]:
+            - button [aria-hidden] [ref=f1e20]
+            - generic [ref=f1e44]:
+              - generic [ref=f1e45]:
+                - heading "Crispy Chicken Sandwich" [level=2] [ref=f1e46]
+                - link "Order Now" [ref=f1e47] [cursor=pointer]:
+                  - /url: /menu/section/sandwiches
+              - generic [aria-hidden] [ref=f1e48]:
+                - generic [ref=f1e59]: Bottom bun
+                - generic [ref=f1e64]: Fillet
+                - generic [ref=f1e81]: Pickles
+                - generic [ref=f1e89]: Top bun
+            - button [aria-hidden] [ref=f1e104]
+            - button "Previous slide" [ref=f1e138]
+            - button "Next slide" [ref=f1e141]
+          - generic [ref=f1e144]:
+            - button "Pause automatic slideshow" [ref=f1e145]
+            - generic [ref=f1e148]:
+              - button "Go to slide 1 of 3" [ref=f1e149]
+              - button "Go to slide 2 of 3" [ref=f1e151]
+              - button "Go to slide 3 of 3" [ref=f1e153]
+        - generic [ref=f1e155]:
+          - link "Order Pickup" [ref=f1e156] [cursor=pointer]:
+            - /url: /store-locator?mode=pickup
+          - link "Order Delivery" [ref=f1e159] [cursor=pointer]:
+            - /url: /store-locator?mode=delivery
+      - generic [ref=f1e163]:
+        - heading "Try out our crowd favorites" [level=2] [ref=f1e164]
+        - generic [ref=f1e165]:
+          - link [ref=f1e166] [cursor=pointer]:
+            - /url: /menu/section/tenders
+            - heading "Classic Tender" [level=3] [ref=f1e187]
+          - link [ref=f1e188] [cursor=pointer]:
+            - /url: /menu/section/wings
+            - heading "Classic Whole Wing" [level=3] [ref=f1e208]
+          - link [ref=f1e209] [cursor=pointer]:
+            - /url: /menu/section/kids
+            - heading "2 Tender Meal" [level=3] [ref=f1e243]
+          - link [ref=f1e244] [cursor=pointer]:
+            - /url: /menu/section/sides
+            - heading "Loaded Fries" [level=3] [ref=f1e277]
+      - generic [ref=f1e279]:
+        - article [ref=f1e280]:
+          - generic [ref=f1e313]:
+            - paragraph [ref=f1e314]: Limited time
+            - heading "All Flavor, No Hassle" [level=2] [ref=f1e315]
+            - paragraph [ref=f1e316]: Seasonal favorites are available for a limited time.
+            - link "Learn More" [ref=f1e317] [cursor=pointer]:
+              - /url: /menu/section/limited
+        - article [ref=f1e318]:
+          - generic [ref=f1e330]:
+            - paragraph [ref=f1e331]: New
+            - heading "Fresh & Fruity Smoothies" [level=2] [ref=f1e332]
+            - paragraph [ref=f1e333]: Mango, Strawberry, and Orange smoothies.
+            - link "View Drinks" [ref=f1e334] [cursor=pointer]:
+              - /url: /menu/section/drinks
+        - article [ref=f1e335]:
+          - generic [ref=f1e342]:
+            - paragraph [ref=f1e343]: Community
+            - heading "Serving with Love" [level=2] [ref=f1e344]
+            - paragraph [ref=f1e345]: Learn how the brand-supported community initiative works.
+            - link "Learn More" [ref=f1e346] [cursor=pointer]:
+              - /url: /foundation
+      - dialog "Privacy notice" [ref=f1e347]:
+        - generic [ref=f1e348]:
+          - button "Close privacy notice" [ref=f1e349]
+          - paragraph [ref=f1e352]:
+            - text: We use cookies and similar technologies to facilitate administration and navigation of our App and website, to better understand and improve our services, to determine and improve the advertising shown to you on our App and website or elsewhere, and to provide you with a customized online experience, including by providing you with personalized content and ads that are more relevant to you. Learn more about this in our
+            - link "Privacy Policy" [ref=f1e353] [cursor=pointer]:
+              - /url: /privacy-policy
+            - text: . Cookie settings are not available yet. Click “Accept All” or exit the banner to consent to the use of all cookies and similar technologies for these purposes.
+          - paragraph [ref=f1e354]:
+            - text: By accessing or continuing to use our site, you agree to our
+            - link "Terms of Service" [ref=f1e355] [cursor=pointer]:
+              - /url: /terms-of-service
+            - text: and our
+            - link "Privacy Policy" [ref=f1e356] [cursor=pointer]:
+              - /url: /privacy-policy
+            - text: ", which may impact certain important rights."
+          - generic [ref=f1e357]:
+            - link "Cookies Settings" [ref=f1e358] [cursor=pointer]:
+              - /url: /privacy-policy
+            - button "Accept All" [ref=f1e359]
+  - contentinfo [ref=f1e360]:
+    - generic [ref=f1e361]:
+      - generic [ref=f1e362]:
+        - generic [ref=f1e363]:
+          - link "Crunchicks Home" [ref=f1e364] [cursor=pointer]:
+            - /url: /
+            - generic "Crunchicks" [ref=f1e365]
+          - paragraph [ref=f1e367]: Find a restaurant, browse its menu, and start an order.
+          - generic "Social links" [ref=f1e368]:
+            - img "Facebook" [ref=f1e369]: f
+            - img "Instagram" [ref=f1e370]: ◎
+            - img "YouTube" [ref=f1e371]: ▶
+            - img "X" [ref=f1e372]: 𝕏
+        - navigation "Footer navigation" [ref=f1e373]:
+          - generic [ref=f1e374]:
+            - heading "Order" [level=2] [ref=f1e375]
+            - generic [ref=f1e376]:
+              - link "Menu" [ref=f1e377] [cursor=pointer]:
+                - /url: /menu
+              - link "Offers" [ref=f1e378] [cursor=pointer]:
+                - /url: /offers
+              - link "Rewards" [ref=f1e379] [cursor=pointer]:
+                - /url: /rewards
+              - link "Gift Cards" [ref=f1e380] [cursor=pointer]:
+                - /url: /gift-cards
+              - link "Find a Restaurant" [ref=f1e381] [cursor=pointer]:
+                - /url: /store-locator
+          - generic [ref=f1e382]:
+            - heading "Company" [level=2] [ref=f1e383]
+            - generic [ref=f1e384]:
+              - link "Our Story" [ref=f1e385] [cursor=pointer]:
+                - /url: /our-story
+              - link "Company" [ref=f1e386] [cursor=pointer]:
+                - /url: /company
+              - link "Foundation" [ref=f1e387] [cursor=pointer]:
+                - /url: /foundation
+          - generic [ref=f1e388]:
+            - heading "Support" [level=2] [ref=f1e389]
+            - generic [ref=f1e390]:
+              - link "FAQs" [ref=f1e391] [cursor=pointer]:
+                - /url: /faq
+              - link "Support" [ref=f1e392] [cursor=pointer]:
+                - /url: /support
+              - link "Nutrition & Allergen" [ref=f1e393] [cursor=pointer]:
+                - /url: /nutritional-information
+          - generic [ref=f1e394]:
+            - heading "Legal" [level=2] [ref=f1e395]
+            - generic [ref=f1e396]:
+              - link "Terms of Service" [ref=f1e397] [cursor=pointer]:
+                - /url: /terms-of-service
+              - link "Privacy Policy" [ref=f1e398] [cursor=pointer]:
+                - /url: /privacy-policy
+      - generic [ref=f1e399]:
+        - generic [ref=f1e400]:
+          - generic [ref=f1e401]:
+            - link "Terms of Service" [ref=f1e402] [cursor=pointer]:
+              - /url: /terms-of-service
+            - link "Privacy Policy" [ref=f1e403] [cursor=pointer]:
+              - /url: /privacy-policy
+          - paragraph [ref=f1e404]: © 2026 Crunchicks Restaurant Platform Reconstruction
+        - paragraph [ref=f1e405]: Product availability, prices, participation, delivery areas and charges may vary by restaurant. Offers and rewards are subject to applicable terms. This is a frontend reconstruction and does not process payments or real orders.
+  - navigation "Mobile navigation" [ref=f1e406]:
+    - link "Home" [ref=f1e407] [cursor=pointer]:
+      - /url: /
+    - link "Offers" [ref=f1e411] [cursor=pointer]:
+      - /url: /offers
+    - link "Menu" [ref=f1e415] [cursor=pointer]:
+      - /url: /menu
+    - link "Rewards" [ref=f1e419] [cursor=pointer]:
+      - /url: /rewards
+    - link "Bag" [ref=f1e423] [cursor=pointer]:
+      - /url: /bag
+  - button "Open Next.js Dev Tools" [ref=f1e432] [cursor=pointer]

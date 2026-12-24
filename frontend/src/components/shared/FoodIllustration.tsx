@@ -416,7 +416,7 @@ function Meal() {
           />
         ))}
       </g>
-      <g transform="translate(190 300) scale(.56)">
+      <g transform="translate(190 252) scale(.56)">
         <path d="M208 306 Q198 264 238 240 Q272 218 320 222 Q370 216 402 240 Q442 266 428 306 Q394 332 320 334 Q246 332 208 306 Z" fill="url(#bun-top)" stroke="#b46b2c" strokeWidth="3" />
       </g>
       <g transform="translate(430 160) scale(.5)">
