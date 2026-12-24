@@ -17,6 +17,7 @@ export const staticHomeSlides: HomeSlide[] = [
     actionLabel: "Find a Restaurant",
     theme: "orange",
     art: "chicken-sandwich",
+    exploded: true,
   },
   {
     id: "browse-menu",

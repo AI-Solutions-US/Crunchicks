@@ -19,7 +19,6 @@ export function MenuCategoryGrid({
             photo={category.photo}
             sizes="(min-width: 768px) 20rem, 10rem"
             variant={category.art}
-            explodeOnHover
             className="h-16 w-24 shrink-0 md:h-40 md:w-full md:bg-surface-soft md:p-2"
           />
           <span className="flex-1 text-center text-base font-bold text-primary md:flex-none md:py-4 md:text-[17px]">

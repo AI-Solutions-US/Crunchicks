@@ -1,4 +1,5 @@
 import type { Photo } from "@/src/lib/photo";
+import type { LayerSize } from "./arrange";
 import { dishes, type DishId } from "./dishes";
 
 /**
@@ -21,6 +22,18 @@ export type IngredientKind = keyof typeof ingredientKinds;
 
 /** An ingredient of a product, as the picture needs it. */
 export type RecipeArt = { drawing: string; label: string; photo?: Photo };
+
+/** How a dish comes apart: layers on top of each other, things in a bowl, or not at all. */
+export type DishStyle = "stack" | "bowl" | "none";
+
+/** One layer of a dish that staff arranged: an ingredient, or what is chosen in a question. */
+export type DishLayer = { label: string; place: "stack" | "side"; size: LayerSize } & (
+  | { optionGroup: string }
+  | { optionGroup?: undefined; drawing: string | null; photo?: Photo }
+);
+
+/** From the bottom to the top. */
+export type Arrangement = { style: DishStyle; layers: readonly DishLayer[] };
 
 /** Drawings of one ingredient that staff can choose, with a name to start from. */
 export const partDrawings: Record<string, { name: string; kind: IngredientKind }> = {
@@ -88,6 +101,11 @@ export const partDrawings: Record<string, { name: string; kind: IngredientKind }
   "cheesecake-crust": { name: "Cheesecake crust", kind: "other" },
   beignet: { name: "Beignet", kind: "other" },
   funnel: { name: "Funnel cake fries", kind: "other" },
+};
+
+/** What food is served in. Kept apart, so it never stands for the food inside. */
+export const vesselDrawings: Record<string, { name: string; kind: IngredientKind }> = {
+  bowl: { name: "Empty bowl", kind: "other" },
 };
 
 /**

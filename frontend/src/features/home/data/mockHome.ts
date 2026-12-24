@@ -14,6 +14,7 @@ export const homeSlides: HomeSlide[] = [
     actionLabel: "Order Now",
     theme: "orange",
     art: "sandwich",
+    exploded: true,
   },
   {
     id: "family-meals",

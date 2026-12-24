@@ -72,7 +72,6 @@ export function HomePresenter({
               >
                 <FoodIllustration
                   variant={item.art}
-                  explodeOnHover
                   className="aspect-[4/3] w-full bg-surface-soft p-3"
                 />
                 <div className="px-3 py-4 text-center">

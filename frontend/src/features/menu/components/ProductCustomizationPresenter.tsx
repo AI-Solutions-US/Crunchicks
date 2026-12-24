@@ -5,7 +5,7 @@ import { FoodIllustration } from "@/src/components/shared/FoodIllustration";
 import { PhotoImage } from "@/src/components/shared/PhotoImage";
 import { Icon } from "@/src/components/shared/Icon";
 import { QuantityStepper } from "@/src/components/ui/QuantityStepper";
-import { composeDish } from "@/src/features/food-art/composeDish";
+import { canOpen, composeDish } from "@/src/features/food-art/composeDish";
 import { LiveDish } from "@/src/features/food-art/LiveDish";
 import type {
   CustomizationDraft,
@@ -15,8 +15,6 @@ import type {
   ProductCustomization,
 } from "../types/customization.types";
 import { VARIANT_GROUP_ID } from "../services/menuApiMappers";
-
-const OPEN_DELAY_MS = 450;
 
 type ProductCustomizationPresenterProps = {
   customization: ProductCustomization;
@@ -40,11 +38,14 @@ function OptionCard({
   option,
   group,
   selected,
+  short = false,
   onSelect,
 }: {
   option: ModifierOption;
   group: ModifierGroup;
   selected: boolean;
+  /** No choice of this question has a picture. */
+  short?: boolean;
   onSelect: () => void;
 }) {
   const delta = formatDelta(option.priceDelta);
@@ -57,7 +58,7 @@ function OptionCard({
       aria-label={`${option.label}${option.description ? `, ${option.description}` : ""}${option.calories ? `, ${option.calories} calories` : ""}${delta ? `, ${delta}` : ""}`}
       className={`relative flex shrink-0 flex-col items-center rounded-lg border p-2 text-center transition-colors ${
         group.layout === "cards"
-          ? "min-h-[118px] w-full justify-between"
+          ? `${short ? "min-h-14" : "min-h-[118px]"} w-full justify-between`
           : "w-[150px] justify-between"
       } ${selected ? "border-brand bg-cream" : "border-border bg-white hover:border-brand hover:bg-surface-soft"}`}
     >
@@ -66,8 +67,10 @@ function OptionCard({
           <Icon name="check" className="h-3 w-3" />
         </span>
       ) : null}
-      <DishPicture photo={option.photo} fit={option.kind ? "contain" : "cover"} sizes="14rem" variant={option.art} className="h-20 w-full rounded" />
-      <span className="mt-1 text-xs font-bold leading-4 text-primary">
+      {option.plain ? null : (
+        <DishPicture photo={option.photo} fit={option.kind ? "contain" : "cover"} sizes="14rem" variant={option.art} className="h-20 w-full rounded" />
+      )}
+      <span className={`${option.plain ? "my-auto" : "mt-1"} text-xs font-bold leading-4 text-primary`}>
         {option.label}
       </span>
       {option.description ? (
@@ -116,11 +119,13 @@ function ModifierSection({
                 role="radio"
                 aria-checked={selected}
                 onClick={() => onSelectOption(group.id, option.id, group.max)}
-                className={`flex min-h-14 items-center gap-2 rounded-lg border px-2 text-left text-sm font-bold text-primary transition-colors ${
+                className={`flex min-h-14 items-center gap-2 rounded-lg border px-3 text-left text-sm font-bold text-primary transition-colors ${
                   selected ? "border-brand bg-cream" : "border-border bg-white hover:border-brand"
                 }`}
               >
-                <DishPicture photo={option.photo} fit={option.kind ? "contain" : "cover"} sizes="5rem" variant={option.art} className="h-11 w-11 shrink-0 rounded" />
+                {option.plain ? null : (
+                  <DishPicture photo={option.photo} fit={option.kind ? "contain" : "cover"} sizes="5rem" variant={option.art} className="h-11 w-11 shrink-0 rounded" />
+                )}
                 <span className="min-w-0 flex-1 leading-5">
                   {option.label}
                   {delta ? <span className="ml-1.5 whitespace-nowrap text-brand-dark">{delta}</span> : null}
@@ -142,6 +147,7 @@ function ModifierSection({
               option={option}
               group={group}
               selected={selection.includes(option.id)}
+              short={group.options.every((item) => item.plain)}
               onSelect={() => onSelectOption(group.id, option.id, group.max)}
             />
           ))}
@@ -179,7 +185,7 @@ export function ProductCustomizationPresenter({
   const okayRef = useRef<HTMLButtonElement>(null);
   const [exploded, setExploded] = useState(false);
   const [note, setNote] = useState("");
-  const { product, groups, recipe } = customization;
+  const { product, groups, recipe, arrangement } = customization;
 
   const dish = useMemo(() => {
     const sizes = groups.find((group) => group.id === VARIANT_GROUP_ID);
@@ -193,12 +199,15 @@ export function ProductCustomizationPresenter({
       groups: groups.filter((group) => group !== sizes),
       selections: draft.selections,
       recipe,
+      arrangement,
     });
-  }, [product.art, product.name, product.description, groups, recipe, draft.selections]);
-  const explodable = dish.comesApart;
+  }, [product.art, product.name, product.description, groups, recipe, arrangement, draft.selections]);
   const { photo } = product;
+  const explodable = canOpen(dish, photo !== undefined);
+  // It opens only on request, then stays open and follows the choices.
+  const open = exploded && explodable;
 
-  /** Shows and says what a choice does to the dish. */
+  /** Says what a choice does to the dish. */
   function choose(groupId: string, optionId: string, max: number) {
     const group = groups.find((item) => item.id === groupId);
     const option = group?.options.find((item) => item.id === optionId);
@@ -209,18 +218,9 @@ export function ProductCustomizationPresenter({
       } else if (max > 1) {
         setNote(`Removed ${option.label}`);
       }
-      setExploded(true);
     }
     onSelectOption(groupId, optionId, max);
   }
-
-  // Opens as a finished dish, then comes apart once. A real photo stays until
-  // the customer makes a choice or asks to see what is inside.
-  useEffect(() => {
-    if (!explodable || photo) return;
-    const timer = setTimeout(() => setExploded(true), OPEN_DELAY_MS);
-    return () => clearTimeout(timer);
-  }, [explodable, photo, product.art]);
 
   useEffect(() => {
     if (missingGroups.length > 0) okayRef.current?.focus();
@@ -249,33 +249,41 @@ export function ProductCustomizationPresenter({
           className="pointer-events-auto relative border-b border-border bg-cream"
           style={{ height: "max(var(--picture-min), calc(350px - var(--scrolled, 0px)))" } as CSSProperties}
         >
-          <LiveDish parts={dish.parts} exploded={explodable && exploded} note={note} className="h-full w-full" />
-          {photo ? (
-            <div
-              aria-hidden={exploded}
-              className={`absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none ${exploded ? "opacity-0" : "bg-cream"}`}
-            >
-              <PhotoImage
-                files={photo.files}
-                alt={photo.alt === product.name ? "" : photo.alt}
-                sizes="(min-width: 768px) 48rem, 100vw"
-                eager
-                className="h-full w-full"
-                fallback={<FoodIllustration variant={product.art} className="h-full w-full" />}
-              />
-            </div>
-          ) : null}
+          <LiveDish
+            parts={dish.parts}
+            exploded={open}
+            note={note}
+            className="h-full w-full"
+            cover={
+              photo ? (
+                <div
+                  aria-hidden={open}
+                  className={`absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none ${open ? "opacity-0" : "bg-cream"}`}
+                >
+                  <PhotoImage
+                    files={photo.files}
+                    alt={photo.alt === product.name ? "" : photo.alt}
+                    sizes="(min-width: 768px) 48rem, 100vw"
+                    eager
+                    className="h-full w-full"
+                    fallback={<FoodIllustration variant={product.art} className="h-full w-full" />}
+                  />
+                </div>
+              ) : null
+            }
+          />
         </div>
         </div>
 
         <div className="px-5 pt-4 md:px-8">
-          {explodable || (photo && exploded) ? (
+          {explodable ? (
             <button
               type="button"
-              onClick={() => setExploded((value) => !value)}
+              aria-expanded={open}
+              onClick={() => setExploded(!open)}
               className="mx-auto mb-4 block min-h-11 rounded-full border border-border bg-white px-5 text-sm font-bold text-primary transition-colors hover:border-brand hover:text-brand-dark"
             >
-              {!exploded ? "See what’s inside" : photo ? "See the photo" : "Put it together"}
+              {!open ? "See what’s inside" : photo ? "See the photo" : "Put it together"}
             </button>
           ) : null}
         <h1

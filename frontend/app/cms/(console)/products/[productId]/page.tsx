@@ -8,8 +8,14 @@ import { getDataSource } from "@/src/lib/api/dataSource";
 type Params = Promise<{ productId: string }>;
 
 async function EditProduct({ params, searchParams }: { params: Params; searchParams: CmsSearchParams }) {
-  const [{ productId }, { created }] = await Promise.all([params, searchParams]);
-  return <CmsEditProduct productId={decodeURIComponent(productId)} created={created === "1"} />;
+  const [{ productId }, { created, photo }] = await Promise.all([params, searchParams]);
+  return (
+    <CmsEditProduct
+      productId={decodeURIComponent(productId)}
+      created={created === "1"}
+      photoFailed={photo === "failed"}
+    />
+  );
 }
 
 export default function CmsEditProductPage({ params, searchParams }: { params: Params; searchParams: CmsSearchParams }) {

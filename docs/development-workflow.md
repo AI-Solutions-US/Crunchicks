@@ -85,7 +85,7 @@ npm run dev                                   # open http://localhost:3000
   CORS list (`CRUNCHICKS_CORS_ORIGINS`) allows `localhost:3000` only.
 - After pulling changes, run `python -m scripts.d1.migrate` again.
 - Before committing, run `python -m pytest` in `backend/`, and
-  `npm run lint` and `npm run build` in `frontend/`.
+  `npm test`, `npm run lint`, and `npm run build` in `frontend/`.
 
 Reset the local database at any time:
 

@@ -1,6 +1,7 @@
 /** Wire types for `backend/app/features/ingredients/schemas.py`. */
 
-import type { IngredientKind } from "@/src/features/food-art/ingredientArt";
+import type { LayerSize } from "@/src/features/food-art/arrange";
+import type { DishStyle, IngredientKind } from "@/src/features/food-art/ingredientArt";
 import type { PhotoFile } from "@/src/lib/photo";
 
 export type IngredientPhoto = {
@@ -23,15 +24,21 @@ export type Ingredient = {
 export type IngredientInput = Pick<Ingredient, "name" | "kind" | "drawing">;
 
 export type RecipePart = {
-  ingredientId: string;
+  /** Null when the part is what the customer chooses in `optionGroup`. */
+  ingredientId: string | null;
+  /** Title of one of the product's questions. */
+  optionGroup: string | null;
   /** Shown in the picture; empty uses the ingredient's name. */
   label: string;
   /** In the dish, or served beside it. */
   place: "stack" | "side";
+  size: LayerSize;
 };
 
 export type Recipe = {
   productId: string;
+  /** How the dish comes apart; null keeps the built-in drawing. */
+  style: DishStyle | null;
   /** From the bottom to the top. */
   parts: RecipePart[];
   updatedAt: string;
@@ -50,6 +57,6 @@ export type FoodStudio = {
 
 export type StudioSetup = {
   ingredients: (IngredientInput & { id: string })[];
-  recipes: Omit<Recipe, "updatedAt">[];
+  recipes: Pick<Recipe, "productId" | "parts">[];
   links: OptionLink[];
 };

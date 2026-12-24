@@ -2,8 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Card } from "@/src/components/ui/Card";
 import { isApiError } from "@/src/lib/api/errors";
-import { DEFAULT_DISH, dishFor } from "@/src/features/food-art/dishFor";
-import { FoodIllustration } from "@/src/components/shared/FoodIllustration";
 import { catalogPath, cmsRestaurantsPath } from "../services/catalogAdminService";
 import { findPhoto, photosPath } from "../services/photoService";
 import { requireStaff, staffRequest } from "../services/staffSession.server";
@@ -17,6 +15,7 @@ import { PhotoEditor } from "./PhotoEditor";
 import { ProductForm } from "./ProductForm";
 import { ProductList } from "./ProductList";
 import { ProductOptionsEditor } from "./ProductOptionsEditor";
+import { ProductPicture } from "./ProductPicture";
 import { RecipeEditor } from "./RecipeEditor";
 import type { RestaurantSelection } from "./RestaurantPicker";
 
@@ -54,16 +53,17 @@ export async function CmsProducts(selection: RestaurantSelection) {
       </div>
     );
   }
-  const catalog = await loadCatalog();
-  return catalog ? <ProductList catalog={catalog} /> : <NoMenu />;
+  const [catalog, photos] = await Promise.all([loadCatalog(), staffRequest<CmsPhotos>(photosPath)]);
+  return catalog ? <ProductList catalog={catalog} photos={photos.items} /> : <NoMenu />;
 }
 
 export async function CmsNewProduct() {
   const staff = await requireStaff();
   if (staff.role !== "admin") notFound();
-  const [catalog, restaurants] = await Promise.all([
+  const [catalog, restaurants, photos] = await Promise.all([
     loadCatalog(),
     staffRequest<{ items: CmsRestaurant[] }>(cmsRestaurantsPath),
+    staffRequest<CmsPhotos>(photosPath),
   ]);
   if (!catalog) return <NoMenu />;
 
@@ -74,12 +74,22 @@ export async function CmsNewProduct() {
         releaseId={catalog.releaseId}
         categories={catalog.categories}
         restaurants={restaurants.items.filter((restaurant) => restaurant.hasMenu)}
+        storageReady={photos.storageReady}
       />
     </div>
   );
 }
 
-export async function CmsEditProduct({ productId, created }: { productId: string; created: boolean }) {
+export async function CmsEditProduct({
+  productId,
+  created,
+  photoFailed,
+}: {
+  productId: string;
+  created: boolean;
+  /** The product was added, but its photo was not saved. */
+  photoFailed: boolean;
+}) {
   const staff = await requireStaff();
   if (staff.role !== "admin") notFound();
   const [catalog, photos, studio] = await Promise.all([
@@ -100,7 +110,18 @@ export async function CmsEditProduct({ productId, created }: { productId: string
           Added. Adjust prices per restaurant under <Link href="/cms/pricing" className="font-bold text-brand">Pricing</Link>.
         </p>
       ) : null}
-      <ProductForm key={product.updatedAt} releaseId={catalog.releaseId} categories={catalog.categories} product={product} />
+      {photoFailed && !photo ? (
+        <p role="alert" className="text-sm text-error">
+          The product was added, but its photo was not saved. <a href="#photo" className="font-bold underline">Try again below.</a>
+        </p>
+      ) : null}
+      <ProductForm
+        key={product.updatedAt}
+        releaseId={catalog.releaseId}
+        categories={catalog.categories}
+        product={product}
+        photo={photo}
+      />
       <Card className="p-6">
         <h2 id="photo" className="scroll-mt-6 text-lg font-bold text-primary">Photo</h2>
         <p className="mb-4 mt-1 text-sm text-secondary">
@@ -113,19 +134,21 @@ export async function CmsEditProduct({ productId, created }: { productId: string
           name={product.name}
           photo={photo}
           storageReady={photos.storageReady}
-          placeholder={<FoodIllustration variant={dishFor(product.name) ?? DEFAULT_DISH} className="h-full w-full" />}
+          placeholder={<ProductPicture name={product.name} photo={null} className="h-full w-full" />}
         />
       </Card>
       <RecipeEditor
         key={`recipe ${product.productId}`}
-        productId={product.productId}
+        product={product}
         recipe={studio.recipes.find((recipe) => recipe.productId === product.productId)}
-        ingredients={studio.ingredients}
+        studio={studio}
+        photo={photo?.files}
       />
       <ProductOptionsEditor
         releaseId={catalog.releaseId}
         product={product}
         otherProducts={catalog.products.filter((item) => item.productId !== product.productId)}
+        studio={studio}
       />
     </div>
   );

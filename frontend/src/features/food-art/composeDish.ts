@@ -1,14 +1,17 @@
 import type { Photo } from "@/src/lib/photo";
+import { arrangeBowl, arrangeStack } from "./arrange";
 import { getDish } from "./dishFor";
 import type { DishPart } from "./dishes";
-import { mainPart, partsOf, type IngredientKind, type RecipeArt } from "./ingredientArt";
+import { drawingAspect } from "./drawingSizes";
+import { mainPart, partsOf, vesselDrawings, type Arrangement, type DishLayer, type IngredientKind, type RecipeArt } from "./ingredientArt";
 
 /**
  * The picture in the product window, built from what the customer has chosen:
  * the main item with its number of pieces, and next to it the sauces, sides,
  * and drink. A choice still to be made is shown faded, so the picture also says
  * what is missing. Everything shown comes from the menu's names, options, and
- * description. Approved ingredient photos take the place of the drawings.
+ * description. A dish is shown in photos once everything that is always in it
+ * has an approved one; until then it is drawn. The two are never mixed.
  */
 
 type Choice = {
@@ -18,6 +21,10 @@ type Choice = {
   /** Both come from the ingredient staff linked to this choice, if any. */
   photo?: Photo;
   kind?: IngredientKind;
+  /** Nothing shows this choice, such as "No ice". */
+  plain?: true;
+  /** `art` is a stand-in, so without the photo there is no picture of it. */
+  drawn?: false;
 };
 
 export type DishChoiceGroup = {
@@ -39,6 +46,8 @@ export type LiveDishInput = {
   selections: Readonly<Record<string, readonly string[]>>;
   /** What staff say is in the product. */
   recipe?: readonly RecipeArt[];
+  /** How staff arranged the dish; without it, the built-in drawing is used. */
+  arrangement?: Arrangement;
 };
 
 type Place = { x: number; y: number; scale: number };
@@ -48,6 +57,8 @@ export type LivePart = {
   part: string;
   /** Shown in place of the drawing `part`. */
   photo?: Photo;
+  /** `width` already fits the shape of the photo. */
+  fitted?: boolean;
   width: number;
   rotate: number;
   opacity?: number;
@@ -64,7 +75,12 @@ export type LivePart = {
   wideOpen: Place;
 };
 
-export type LiveDish = { parts: LivePart[]; comesApart: boolean };
+export type LiveDish = { parts: LivePart[]; comesApart: boolean; look: "photos" | "drawings" };
+
+/** A product with a photo never turns into a drawing. */
+export function canOpen(dish: LiveDish, productHasPhoto: boolean): boolean {
+  return dish.comesApart && (!productHasPhoto || dish.look === "photos");
+}
 
 type Kind = "sauce" | "protein" | "topping" | "side" | "drink";
 
@@ -89,7 +105,7 @@ function shortLabel(label: string): string {
 
 /** "Choose a Small Side" becomes "Small side", short enough for the picture. */
 function openLabel(heading: string): string {
-  const rest = heading.replace(/^choose (?:an? |your |up to )?/i, "").replace(/dipping /i, "").toLowerCase();
+  const rest = heading.trim().replace(/\s+/g, " ").replace(/^choose (?:an? |your |up to )?/i, "").replace(/dipping /i, "").toLowerCase();
   return rest.charAt(0).toUpperCase() + rest.slice(1);
 }
 
@@ -137,7 +153,7 @@ function countPieces(input: LiveDishInput): number | undefined {
   return count > 0 && count <= MAX_PIECES ? count : undefined;
 }
 
-type MainPart = DishPart & { key: string; ghost?: boolean; photo?: Photo };
+type MainPart = DishPart & { key: string; ghost?: boolean; photo?: Photo; fitted?: boolean };
 
 /** `count` pieces in rows when apart, and in a pile when served. */
 function pile(kind: string, count: number, label?: string, ghost = false, photo?: Photo): MainPart[] {
@@ -260,6 +276,63 @@ function includedExtras(description: string, isMeal: boolean): Extra[] {
   return extras;
 }
 
+/** The answer to one question; `chosen` holds only what can be shown. */
+type Answer = { group: DishChoiceGroup; chosen: Choice[]; answered: boolean };
+type FixedLayer = Extract<DishLayer, { drawing: string | null }>;
+
+const isFixed = (layer: DishLayer): layer is FixedLayer => layer.optionGroup === undefined;
+
+/** Titles are compared like the names of choices in the CMS. */
+const titleKey = (title: string) => title.trim().split(/\s+/).join(" ").toLowerCase();
+
+const MAX_CHOSEN_LAYERS = 3;
+
+/** The layers staff put in order, with what the customer chose in its place. */
+function arrangedParts(
+  { style, layers }: Arrangement,
+  answers: ReadonlyMap<string, Answer>,
+  photographed: boolean,
+  shown: (option: Choice) => Choice[],
+): { main: MainPart[]; zoom: number } {
+  const spreads = style === "stack" && !photographed;
+  const look = (option: Choice, heading: string) =>
+    spreads && kindOf(option, heading) === "sauce" ? sauceLayer(shortLabel(option.label)) : mainPart(option.art);
+
+  const parts = layers.flatMap((layer, index): (Pick<MainPart, "key" | "part" | "photo" | "label" | "ghost"> & Pick<DishLayer, "size">)[] => {
+    const { size, label } = layer;
+    if (layer.place === "side") return [];
+    if (isFixed(layer)) {
+      const drawing = layer.drawing ?? "";
+      const part = spreads && drawing.startsWith("sauce-") ? sauceLayer(label) : mainPart(drawing);
+      return [{ key: `layer-${index}`, part, photo: photographed ? layer.photo : undefined, label: drawing in vesselDrawings ? undefined : label, size }];
+    }
+    const answer = answers.get(titleKey(layer.optionGroup));
+    if (!answer) return [];
+    const { group, chosen, answered } = answer;
+    const [example] = group.options.flatMap(shown);
+    if (!answered) {
+      if (!group.required || !example) return [];
+      return [{ key: `layer-${index}-open`, part: look(example, group.heading), label: label || openLabel(group.heading), ghost: true, size }];
+    }
+    return chosen.slice(0, MAX_CHOSEN_LAYERS).map((option) => ({
+      key: `layer-${index}-${option.id}`,
+      part: look(option, group.heading),
+      photo: option.photo,
+      label: shortLabel(option.label),
+      size,
+    }));
+  });
+  // Only what is shown takes up room.
+  const present = photographed ? parts.filter((part) => part.photo) : parts;
+  const { zoom, placed } = (style === "bowl" ? arrangeBowl : arrangeStack)(
+    present.map(({ part, photo, size }) => {
+      const largest = photo?.files.at(-1);
+      return { size, aspect: largest ? largest.height / largest.width : (drawingAspect[part] ?? 0.5) };
+    }),
+  );
+  return { zoom, main: present.map((part, index) => ({ ...part, ...placed[index], fitted: true })) };
+}
+
 /** Free places above a wrap or bowl for added toppings. */
 const TOPPING_PLACES = [[34, 14], [67, 12], [50, 20]] as const;
 
@@ -271,36 +344,81 @@ export function composeDish(input: LiveDishInput): LiveDish {
       return { ...part, key: `${input.art}-${index}`, label: known?.label ?? part.label };
     });
 
-  // No size yet: the finished dish from the menu.
-  if (input.needsVariant && !input.variantName) return withPhotos(place(asIs(), [], dish.zoom), input.recipe);
+  const piecesKind = PIECES_OF[input.art] ?? input.art;
+  const count = countPieces(input);
+  const inPieces = input.art !== "family-meal" && piecesKind in PIECES && count !== undefined;
+  const { arrangement } = input;
+  const fixedLayers = arrangement?.layers.filter(isFixed) ?? [];
+  const allPhotos = fixedLayers.every((layer) => layer.photo);
+  // With a layer nobody can see yet, the dish is shown finished, as it was drawn before.
+  const arranged =
+    arrangement && arrangement.style !== "none" && (allPhotos || fixedLayers.every((layer) => layer.drawing))
+      ? arrangement
+      : undefined;
+  const always = inPieces
+    ? PIECES[piecesKind].parts
+    : dish.parts.filter((part) => !part.slot && part.label !== "Your sauce").map((part) => part.part);
+  const photographed = arranged
+    ? fixedLayers.length > 0 && allPhotos
+    : always.length > 0 && always.every((part) => recipeFor(part, input.recipe)?.photo);
+  const finish = (placed: Placement): LiveDish => {
+    const comesApart = placed.comesApart && (!arrangement || arranged !== undefined);
+    if (!photographed) return { ...placed, comesApart, look: "drawings" };
+    return { ...inPhotos(placed, arranged ? undefined : input.recipe), comesApart };
+  };
 
-  const sauces: { group: DishChoiceGroup; chosen: Choice[] }[] = [];
+  // No size yet: the finished dish from the menu.
+  if (!arranged && input.needsVariant && !input.variantName) return finish(place(asIs(), [], dish.zoom));
+
+  /** A choice that can be shown in the same way as the dish. */
+  const shown = (option: Choice): Choice[] => {
+    if (photographed) return option.photo ? [option] : [];
+    return option.plain || option.drawn === false ? [] : [{ ...option, photo: undefined }];
+  };
+
+  const sauces: Answer[] = [];
   const proteins: typeof sauces = [];
   const sides: typeof sauces = [];
   const drinks: typeof sauces = [];
   const toppings: Choice[] = [];
+  /** Answers with a place in an arranged dish, and those served next to it. */
+  const inside = new Map<string, Answer>();
+  const beside: Answer[] = [];
+  const slots = new Set(arranged?.layers.flatMap((layer) => (isFixed(layer) || layer.place === "side" ? [] : [titleKey(layer.optionGroup)])));
   for (const group of input.groups) {
     const kind = group.options.map((option) => kindOf(option, group.heading)).find(Boolean);
     const ids = input.selections[group.id] ?? [];
-    const entry = { group, chosen: group.options.filter((option) => ids.includes(option.id)) };
-    if (kind === "sauce") sauces.push(entry);
+    const chosen = group.options.filter((option) => ids.includes(option.id));
+    // What cannot be shown is left out, but the question has been answered.
+    const entry = { group, chosen: chosen.flatMap(shown), answered: chosen.length > 0 };
+    // A sauce is spread only inside a drawn stack; otherwise its cup is beside the dish.
+    const spread = kind !== "sauce" || (arranged?.style === "stack" && !photographed);
+    if (spread && slots.has(titleKey(group.heading))) inside.set(titleKey(group.heading), entry);
+    else if (kind === "sauce") sauces.push(entry);
+    else if (arranged && (kind === "protein" || kind === "topping")) beside.push(entry);
     else if (kind === "protein") proteins.push(entry);
     else if (kind === "side") sides.push(entry);
     else if (kind === "drink") drinks.push(entry);
     else if (kind === "topping") toppings.push(...entry.chosen);
   }
 
-  const piecesKind = PIECES_OF[input.art] ?? input.art;
-  const count = countPieces(input);
   const extras: Extra[] = [];
   let main: MainPart[];
-  if (input.art === "family-meal") {
+  let { zoom } = dish;
+  if (arranged) {
+    ({ main, zoom } = arrangedParts(arranged, inside, photographed, shown));
+    arranged.layers.forEach((layer, index) => {
+      if (layer.place !== "side" || !isFixed(layer)) return;
+      const parts = layer.photo && photographed ? [{ part: "", photo: layer.photo, width: 0.95 }] : sideParts(layer.drawing ?? "");
+      extras.push({ key: `side-${index}`, label: layer.label, parts });
+    });
+  } else if (input.art === "family-meal") {
     const protein = proteins.shift();
     const chosen = protein?.chosen[0];
     const chosenKind = chosen ? (PIECES_OF[chosen.art] ?? chosen.art) : "";
     const kind = chosenKind in PIECES ? chosenKind : "whole-wings";
     main = pile(kind, count ?? 8, chosen || !protein ? undefined : openLabel(protein.group.heading), !chosen, chosen?.photo);
-  } else if (piecesKind in PIECES && count) {
+  } else if (inPieces) {
     main = pile(piecesKind, count);
     // Its own sauce, which is not a choice.
     for (const { part, label } of dish.parts) {
@@ -313,11 +431,14 @@ export function composeDish(input: LiveDishInput): LiveDish {
       // A faded sauce cup next to the main item takes the place of this one.
       .filter((part) => part.label !== "Your sauce")
       .flatMap((part): MainPart[] => {
+        // A photo of a sauce shows its cup, which belongs beside the dish.
+        if (photographed && part.slot === "sauce") return [];
         const filled = part.slot === "sauce" ? sauces : part.slot === "protein" ? proteins : part.slot === "drink" ? drinks : undefined;
         const entry = filled?.shift();
         if (!entry) return [part];
         const [option] = entry.chosen;
         const key = `${entry.group.id}-${option?.id ?? "open"}`;
+        if (!option && entry.answered) return [];
         if (!option) return [{ ...part, key, label: openLabel(entry.group.heading), ghost: true }];
         if (part.slot === "protein") return proteinParts(part, option, key);
         const label = shortLabel(option.label);
@@ -332,42 +453,49 @@ export function composeDish(input: LiveDishInput): LiveDish {
   });
 
   const add = (entries: typeof sauces, parts: (option: Choice) => Extra["parts"]) => {
-    for (const { group, chosen } of entries) {
+    for (const { group, chosen, answered } of entries) {
       for (const option of chosen) {
         extras.push({ key: `${group.id}-${option.id}`, label: shortLabel(option.label), parts: parts(option) });
       }
-      if (chosen.length === 0 && group.required) {
-        extras.push({ key: `${group.id}-open`, label: openLabel(group.heading), ghost: true, parts: parts(group.options[0]) });
+      const example = group.options.flatMap(shown)[0];
+      if (!answered && group.required && example) {
+        extras.push({ key: `${group.id}-open`, label: openLabel(group.heading), ghost: true, parts: parts(example) });
       }
     }
   };
   add(sauces, (option) => picture(option, dip(option.art)));
   add(sides, (option) => picture(option, sideParts(option.art)));
   add(drinks, (option) => picture(option, [{ part: mainPart(option.art), width: 0.5 }]));
-  extras.push(...includedExtras(input.description, sides.length > 0));
+  add(beside, (option) => picture(option, [{ part: mainPart(option.art), width: 0.95 }]));
+  // In an arranged dish, staff say themselves what comes with it.
+  if (!arranged) extras.push(...includedExtras(input.description, sides.length > 0));
 
-  return withPhotos(place(main, extras, dish.zoom), input.recipe);
+  return finish(place(main, extras, zoom));
 }
 
 function recipeFor(part: string, recipe: readonly RecipeArt[] = []): RecipeArt | undefined {
   return recipe.find(({ drawing }) => partsOf(drawing).includes(part));
 }
 
-/** Puts approved photos in place of drawings. A tall photo keeps to the same space. */
-function withPhotos(dish: LiveDish, recipe?: readonly RecipeArt[]): LiveDish {
+type Placement = Omit<LiveDish, "look">;
+
+/** Puts photos in place of drawings and leaves out what has none. A tall photo keeps to the same space. */
+function inPhotos(dish: Placement, recipe?: readonly RecipeArt[]): LiveDish {
   return {
     ...dish,
-    parts: dish.parts.map((part) => {
+    look: "photos",
+    parts: dish.parts.flatMap((part) => {
       const photo = part.photo ?? recipeFor(part.part, recipe)?.photo;
       const largest = photo?.files.at(-1);
-      if (!largest) return part;
-      return { ...part, photo, width: part.width * Math.min(1, largest.width / largest.height) };
+      if (!largest || part.ghost) return [];
+      const narrow = part.fitted ? 1 : Math.min(1, largest.width / largest.height);
+      return [{ ...part, photo, width: part.width * narrow }];
     }),
   };
 }
 
 /** Puts the main item and the extras into a tall and a wide frame. */
-function place(main: MainPart[], extras: Extra[], zoom = 1): LiveDish {
+function place(main: MainPart[], extras: Extra[], zoom = 1): Placement {
   const total = extras.length;
   const rows = total === 0 ? 0 : total <= 4 ? 1 : 2;
   const tall = [
@@ -391,6 +519,7 @@ function place(main: MainPart[], extras: Extra[], zoom = 1): LiveDish {
       key: part.key,
       part: part.part,
       photo: part.photo,
+      fitted: part.fitted,
       width: part.width,
       rotate: part.rotate ?? 0,
       opacity: part.opacity,

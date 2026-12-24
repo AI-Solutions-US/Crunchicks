@@ -2,6 +2,7 @@
 
 import pytest
 
+from app.db.d1 import Statement
 from tests.images import encoded, jpeg, webp
 from tests.test_catalog_admin_api import (  # noqa: F401  (admin is a fixture)
     MENU,
@@ -325,3 +326,85 @@ def test_without_storage_everything_but_photos_works(d1, make_client, admin) -> 
     assert admin.get(STUDIO).json()["storageReady"] is False
     assert error(upload(admin, ranch)) == (503, "media_storage_unavailable")
     assert save_recipe(admin, "wings", ranch).status_code == 200
+
+
+def part(ingredient=None, *, group=None, size="normal", place="stack"):
+    return {
+        "ingredientId": ingredient["id"] if ingredient else None,
+        "optionGroup": group,
+        "label": "",
+        "place": place,
+        "size": size,
+    }
+
+
+def save_dish(client, style, *parts, replaces=None):
+    body = {"style": style, "parts": list(parts), "replaces": replaces}
+    return client.put(f"{STUDIO}/recipes/wings", json=body)
+
+
+def test_a_recipe_keeps_its_style_sizes_and_choice(admin) -> None:  # noqa: F811
+    bun, lettuce = add(admin, "Bun", "bread", "bun-bottom"), add(admin, "Lettuce", "topping", None)
+    parts = [part(bun, size="large"), part(group="Choose a Sauce"), part(lettuce)]
+    saved = save_dish(admin, "stack", *parts)
+    assert saved.status_code == 200, saved.text
+    assert (saved.json()["style"], saved.json()["parts"]) == ("stack", parts)
+    assert admin.get(STUDIO).json()["recipes"][0]["parts"] == parts
+
+    seen = detail(admin)
+    assert seen["recipeStyle"] == "stack"
+    assert [(item["ingredient"] or {}).get("name") for item in seen["recipe"]] == ["Bun", None, "Lettuce"]
+    assert [item["optionGroup"] for item in seen["recipe"]] == [None, "Choose a Sauce", None]
+    assert [item["size"] for item in seen["recipe"]] == ["large", "normal", "normal"]
+    # A choice is not an ingredient, so it does not keep one from being removed.
+    unused = add(admin, "Unused", "topping", None)
+    url = f"{INGREDIENTS}/{unused['id']}"
+    assert admin.delete(url, params={"updatedAt": unused["updatedAt"]}).status_code == 204
+
+
+def test_changing_only_the_style_is_saved(admin) -> None:  # noqa: F811
+    bun, rice = add(admin, "Bun", "bread", None), add(admin, "Rice", "side", None)
+    first = save_dish(admin, "stack", part(bun), part(rice)).json()
+    second = save_dish(admin, "bowl", part(bun), part(rice), replaces=first["updatedAt"]).json()
+    assert second["style"] == "bowl"
+    assert detail(admin)["recipeStyle"] == "bowl"
+
+
+def test_recipes_from_before_have_no_style(admin, d1) -> None:  # noqa: F811
+    assert detail(admin)["recipeStyle"] is None
+    add(admin, "Bun", "bread", None)
+    old = Statement(
+        "INSERT INTO product_recipes (product_id, parts_json, updated_at) VALUES ('wings', ?, 'x')",
+        ('[{"ingredientId":"bun","label":"","place":"stack"}]',),
+    )
+    d1.run(lambda database: database.run_batch([old]))
+    assert admin.get(STUDIO).json()["recipes"][0]["style"] is None
+    seen = detail(admin)
+    assert (seen["recipeStyle"], seen["recipe"][0]["size"]) == (None, "normal")
+    assert seen["recipe"][0]["optionGroup"] is None
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"ingredientId": "bun", "optionGroup": "Choose a Sauce"},
+        {"ingredientId": None, "optionGroup": None},
+        {"optionGroup": " ", "ingredientId": None},
+        {"size": "huge"},
+    ],
+)
+def test_bad_recipe_parts_are_refused(admin, change) -> None:  # noqa: F811
+    bun = add(admin, "Bun", "bread", None)
+    assert save_dish(admin, None, {**part(bun), **change}).status_code == 422
+
+
+def test_a_dish_that_opens_needs_two_layers(admin) -> None:  # noqa: F811
+    bun = add(admin, "Bun", "bread", None)
+    assert save_dish(admin, "stack", part(bun), part(bun, place="side")).status_code == 422
+    assert save_dish(admin, "none", part(bun)).status_code == 200
+
+
+def test_a_style_counts_without_any_parts(admin) -> None:  # noqa: F811
+    assert save_dish(admin, "none").status_code == 200
+    seen = detail(admin)
+    assert (seen["recipeStyle"], seen["recipe"]) == ("none", [])

@@ -12,6 +12,8 @@ export type HomeSlide = {
   badge?: string;
   legal?: string;
   theme?: HomeSlideTheme;
+  /** Shows the dish taken apart. For one layered dish only. */
+  exploded?: boolean;
 };
 
 export type CrowdFavorite = {

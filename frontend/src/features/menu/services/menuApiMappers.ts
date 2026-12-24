@@ -1,5 +1,5 @@
-import { DEFAULT_DISH, dishFor } from "@/src/features/food-art/dishFor";
-import type { RecipeArt } from "@/src/features/food-art/ingredientArt";
+import { choiceDrawing, DEFAULT_DISH, dishFor } from "@/src/features/food-art/dishFor";
+import type { Arrangement, DishLayer, RecipeArt } from "@/src/features/food-art/ingredientArt";
 import type { Photo } from "@/src/lib/photo";
 import type {
   CustomizationLayout,
@@ -41,13 +41,32 @@ function ingredientPhoto(ingredient: ApiIngredient): Photo | undefined {
   return ingredient.files.length > 0 ? { alt: "", files: ingredient.files } : undefined;
 }
 
-/** A part without a drawing has no place in the picture yet. */
-function mapRecipe(parts: ApiRecipePart[] = []): RecipeArt[] {
+type RecipeParts = Pick<ApiProductDetailResponse, "recipe" | "recipeStyle">;
+
+/** A part without a drawing has no place in the built-in picture. */
+function mapRecipe(parts: ApiRecipePart[]): RecipeArt[] {
   return parts.flatMap(({ ingredient, label }) =>
-    ingredient.drawing
+    ingredient?.drawing
       ? [{ drawing: ingredient.drawing, label: label || ingredient.name, photo: ingredientPhoto(ingredient) }]
       : [],
   );
+}
+
+function mapArrangement({ recipeStyle, recipe }: RecipeParts): Arrangement | undefined {
+  if (!recipeStyle) return undefined;
+  const layers = recipe.flatMap(({ ingredient, optionGroup, label, place, size }): DishLayer[] => {
+    if (ingredient) {
+      const photo = ingredientPhoto(ingredient);
+      return [{ label: label || ingredient.name, place, size, drawing: ingredient.drawing, photo }];
+    }
+    return optionGroup ? [{ label, place, size, optionGroup }] : [];
+  });
+  return { style: recipeStyle, layers };
+}
+
+/** What is inside a product; also previewed in the CMS. */
+export function mapDish({ recipe = [], recipeStyle }: RecipeParts): Pick<ProductCustomization, "recipe" | "arrangement"> {
+  return { recipe: mapRecipe(recipe), arrangement: mapArrangement({ recipe, recipeStyle }) };
 }
 
 /** Group ID the customization hook treats as the variant selector. */
@@ -155,6 +174,7 @@ function mapApiOption(option: ApiModifierOption, productArt?: string): ModifierO
   const priceDelta = moneyToDisplayNumber(option.priceAdjustment);
   const { ingredient } = option;
   const photo = ingredient ? ingredientPhoto(ingredient) : undefined;
+  const drawn = Boolean(ingredient?.drawing || choiceDrawing(option.name));
 
   return {
     id: option.id,
@@ -162,6 +182,8 @@ function mapApiOption(option: ApiModifierOption, productArt?: string): ModifierO
     art: ingredient?.drawing ?? artFor(option.name, productArt),
     // Without a picture of its own, its place is still chosen by its name.
     ...(ingredient && (photo || ingredient.drawing) ? { kind: ingredient.kind, photo } : {}),
+    ...(drawn ? {} : { drawn: false as const }),
+    ...(drawn || photo ? {} : { plain: true as const }),
     ...(priceDelta ? { priceDelta } : {}),
   };
 }
@@ -230,7 +252,7 @@ export function mapApiProductCustomization(
   const base: Omit<ProductCustomization, "product" | "groups" | "defaultSelections"> = {
     caloriesLabel: "",
     recommendedAddOns: [],
-    recipe: mapRecipe(detail.recipe),
+    ...mapDish(detail),
     applyOptionPriceDeltas: true,
   };
 

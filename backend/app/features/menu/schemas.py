@@ -65,9 +65,14 @@ class Ingredient(ApiModel):
 
 
 class RecipePart(ApiModel):
-    ingredient: Ingredient
+    ingredient: Ingredient | None
+    option_group: str | None = Field(
+        serialization_alias="optionGroup",
+        description="Title of a question; what is chosen there is the part.",
+    )
     label: str
     place: str
+    size: str
 
 
 class ModifierOption(ApiModel):
@@ -152,6 +157,11 @@ class ProductDetailResponse(ApiModel):
     currency: str
     product: MenuProductSummary
     variants: list[ProductVariant]
+    recipe_style: str | None = Field(
+        default=None,
+        serialization_alias="recipeStyle",
+        description="How the dish comes apart; null keeps the built-in drawing.",
+    )
     recipe: list[RecipePart] = Field(
         default_factory=list, description="What is in the product, from the bottom to the top."
     )

@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/src/components/ui/Button";
 import { Input } from "@/src/components/ui/Input";
-import { dishDrawings, ingredientKinds, partDrawings, type IngredientKind } from "@/src/features/food-art/ingredientArt";
+import { dishDrawings, ingredientKinds, partDrawings, vesselDrawings, type IngredientKind } from "@/src/features/food-art/ingredientArt";
 import { addIngredient, removeIngredient, saveIngredient } from "../services/foodStudioService";
 import type { Ingredient } from "../types/foodStudio.types";
 import { IngredientPicture } from "./IngredientPicture";
@@ -12,7 +12,7 @@ import { SaveMessage } from "./SaveMessage";
 import { useSave } from "./useSave";
 
 const kinds = Object.entries(ingredientKinds) as [IngredientKind, string][];
-const drawings = Object.entries({ ...partDrawings, ...dishDrawings }).map(([id, drawing]) => ({ id, ...drawing }));
+const drawings = Object.entries({ ...partDrawings, ...dishDrawings, ...vesselDrawings }).map(([id, drawing]) => ({ id, ...drawing }));
 const labelClass = "block text-sm font-bold text-primary";
 export const selectClass =
   "block min-h-12 w-full min-w-0 rounded-lg border border-border bg-white px-4 text-base font-normal text-primary";

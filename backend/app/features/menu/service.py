@@ -182,11 +182,16 @@ class MenuService:
                 )
                 for variant in variants
             ],
+            recipe_style=recipe.style if recipe else None,
             recipe=[
                 RecipePart(
-                    ingredient=_to_ingredient(part.ingredient), label=part.label, place=part.place
+                    ingredient=_to_ingredient(part.ingredient) if part.ingredient else None,
+                    option_group=part.option_group,
+                    label=part.label,
+                    place=part.place,
+                    size=part.size,
                 )
-                for part in recipe
+                for part in (recipe.parts if recipe else [])
             ],
         )
 

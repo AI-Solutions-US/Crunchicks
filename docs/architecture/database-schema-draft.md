@@ -17,6 +17,7 @@ candidates for later build steps.
 | **Applied** | `0005_schema_fixes.sql` | No new tables. Triggers check money and tax rates on `orders` and `restaurant_ordering`; `audit_events` gains `subject_customer_id`, `outcome`, and three lookup indexes |
 | **Applied on deploy** | `0006_catalog_photos.sql` | `catalog_photos`: one photo per product or category, keyed by `(target_type, target_id)` with a unique `photo_id`, alternative text, and `files_json`. No foreign key: IDs outlive menu releases |
 | **Applied on deploy** | `0007_food_ingredients.sql` | `food_ingredients`; `food_ingredient_photos` (one `draft` and one `approved` each, deleted with the ingredient); `product_recipes` keyed by product ID; `option_ingredients` keyed by the name of a choice, with a foreign key to its ingredient. No foreign key to the catalog, so imports keep them |
+| **Applied on deploy** | `0008_recipe_style.sql` | `product_recipes.style`: `stack`, `bowl`, `none`, or `NULL` for the built-in drawing. Parts in `parts_json` may have a `size`, and an `optionGroup` in place of an ingredient |
 | **Candidate** (each needs an approved feature contract and its own numbered migration) | — | `payment_attempts`, `payment_provider_events`, `offers`, `offer_redemptions`, `reward_accounts`, `reward_ledger_entries`, `saved_addresses` |
 | **Not planned** | — | `carts` and `cart_lines` (the bag lives in the browser); a shared `users`/`roles` model (staff and customers are separate tables) |
 

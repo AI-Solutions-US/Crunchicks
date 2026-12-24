@@ -35,7 +35,8 @@ Catering content is intentionally excluded.
   Delivery is the white outlined secondary pill in the adjacent slot. Promotion
   cards carry their own eyebrow and tone (`cream`, `paper`, or `soft`), and a
   single promotion is centered at a narrower width instead of leaving empty
-  grid columns. Dish cards take their picture apart on hover or keyboard focus.
+  grid columns. Dish cards always show the finished dish. One carousel slide
+  (`exploded: true`), a sandwich, is shown taken apart.
   Order Delivery opens the restaurant finder in pickup mode, because the finder
   offers only pickup until delivery works.
 - `PrivacyNotice`: client-side dismissible notice with a short cookie text, an

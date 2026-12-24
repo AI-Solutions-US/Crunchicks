@@ -1,14 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FoodIllustration } from "@/src/components/shared/FoodIllustration";
-import { PhotoImage } from "@/src/components/shared/PhotoImage";
 import { Card } from "@/src/components/ui/Card";
-import { DEFAULT_DISH, dishFor } from "@/src/features/food-art/dishFor";
 import { findPhoto, photosPath } from "../services/photoService";
 import { requireStaff, staffRequest } from "../services/staffSession.server";
 import type { CmsPhotos as Photos } from "../types/photos.types";
 import { loadCatalog, NoMenu } from "./CmsProducts";
 import { PhotoEditor } from "./PhotoEditor";
+import { ProductPicture } from "./ProductPicture";
 
 /** Which products still need a photo, and the photos of the categories. */
 export async function CmsPhotos() {
@@ -50,16 +48,11 @@ export async function CmsPhotos() {
                 className="block rounded-lg text-sm hover:text-brand"
               >
                 <span className="block aspect-square overflow-hidden rounded-lg bg-surface">
-                  {product.photo ? (
-                    <PhotoImage
-                      files={product.photo.files}
-                      sizes="(min-width: 1024px) 14rem, 50vw"
-                      className="h-full w-full"
-                      fallback={<FoodIllustration variant={dishFor(product.name) ?? DEFAULT_DISH} className="h-full w-full" />}
-                    />
-                  ) : (
-                    <FoodIllustration variant={dishFor(product.name) ?? DEFAULT_DISH} className="h-full w-full opacity-40 grayscale" />
-                  )}
+                  <ProductPicture
+                    name={product.name}
+                    photo={product.photo}
+                    className={`h-full w-full ${product.photo ? "" : "opacity-40 grayscale"}`}
+                  />
                 </span>
                 <span className="mt-2 block font-bold">{product.name}</span>
                 <span className="block text-secondary">{product.photo ? "Has a photo" : "No photo"}</span>

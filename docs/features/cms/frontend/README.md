@@ -64,18 +64,50 @@ prices and availability. Contract:
 
 ## Photos
 
+A photo can be chosen while adding a product. It is uploaded after the product is
+saved (`addProduct.ts`), because a photo needs a product ID. If only the upload
+fails, the product stays, and its page offers the same photo again.
+
 `/cms/images` (Photos, admins only) shows which products still need a photo and
-edits category photos. A product's photo is edited on its own page. Both use
-`PhotoEditor.tsx`; `preparePhoto.ts` makes the sizes in the browser. Contract:
+edits category photos. The product list can also be filtered to products without
+one. A saved product's photo is edited on its own page with `PhotoEditor.tsx`.
+Choosing and previewing is `PhotoField.tsx`; `preparePhoto.ts` makes the sizes in
+the browser. Contract:
 [`../backend/photos.md`](../backend/photos.md).
 
 ## Food Studio
 
 `/cms/ingredients` (admins only) lists every ingredient, what each product still
 needs, and which ingredient each choice shows. An ingredient's page compares a
-draft photo with what customers see and approves it. `RecipeEditor.tsx` on a
-product's page lists what is always in it. `foodStudio.ts` works out what is
-missing. Contract: [`../backend/food-studio.md`](../backend/food-studio.md).
+draft photo with what customers see and approves it. `foodStudio.ts` works out
+what is missing. Contract: [`../backend/food-studio.md`](../backend/food-studio.md).
+
+Each choice in the options editor has its picture beside it, chosen from the same
+library or uploaded there (`PicturePicker.tsx`). `optionPictures.ts` holds the
+rules: a name that has a picture shows it by itself, a renamed choice takes its
+picture along, and an existing picture is never replaced by a rename. A new
+picture is live after its preview. Replacing one that is in use first says how
+many products it changes.
+
+### What's inside
+
+`RecipeEditor.tsx` on a product's page sets how its picture comes apart: a style,
+and the layers in order. Layers are moved by dragging (`LayerList.tsx`, with
+`@dnd-kit/react`, by mouse, touch, or keyboard) or with buttons. The site works
+out the positions. A layer can also be the customer's choice in one of the
+product's questions.
+
+`DishPreview.tsx` draws the same component, from the same mapping, as the product
+window, with the first pictured answer to each question chosen. `dishPreview.ts`
+builds that input and lists what keeps the dish closed. The preview can still be
+taken apart then, with a warning that customers cannot. Label sizes follow the
+staff member's screen, so on a wide one the phone preview shows larger labels. Its rules must match
+`composeDish.ts`; a test compares the two.
+
+Design of product photos, option pictures, and the exploded view:
+[`../pictures-and-exploded-view-plan.md`](../pictures-and-exploded-view-plan.md).
+How it was built:
+[`../pictures-and-exploded-view-implementation.md`](../pictures-and-exploded-view-implementation.md).
 
 ## Operations
 

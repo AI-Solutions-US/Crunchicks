@@ -21,7 +21,6 @@ export function MenuItemCard({
         photo={item.photo}
         sizes="(min-width: 1024px) 20rem, 50vw"
         variant={item.art}
-        explodeOnHover
         className={`aspect-[4/3] w-full bg-surface-soft p-3 ${item.available === false ? "opacity-50 grayscale" : ""}`}
       />
       <div className="flex flex-1 flex-col p-3 sm:p-4">

@@ -45,7 +45,7 @@ export function productNeeds(product: CatalogProduct, studio: FoodStudio): Produ
   const byId = new Map(studio.ingredients.map((ingredient) => [ingredient.id, ingredient]));
   const linked = new Map(studio.links.map((link) => [optionKey(link.optionName), link.ingredientId]));
   const recipe = studio.recipes.find((item) => item.productId === product.productId);
-  const ids = new Set(recipe?.parts.map((part) => part.ingredientId));
+  const ids = new Set(recipe?.parts.flatMap((part) => part.ingredientId ?? []));
   const unlinked: string[] = [];
   for (const { name } of menuChoices([product])) {
     const id = linked.get(optionKey(name));
@@ -150,7 +150,7 @@ export function studioSetup(products: CatalogProduct[], studio: FoodStudio): Stu
       const { name: partName, kind } = partDrawings[drawing];
       // A sauce in the drawing is one of the sauces on the menu: "Cocktail sauce" is "Cocktail".
       const names = kind === "sauce" && label ? [label, label.replace(/ sauce$/i, "")] : [partName];
-      return { ingredientId: use(names, drawing, kind), label, place };
+      return { ingredientId: use(names, drawing, kind), optionGroup: null, label, place, size: "normal" };
     });
     return parts.length > 0 ? [{ productId, parts }] : [];
   });

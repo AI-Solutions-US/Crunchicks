@@ -1,4 +1,4 @@
-import type { IngredientKind, RecipeArt } from "@/src/features/food-art/ingredientArt";
+import type { Arrangement, IngredientKind, RecipeArt } from "@/src/features/food-art/ingredientArt";
 import type { Photo } from "@/src/lib/photo";
 import type { MenuItem } from "./menu.types";
 
@@ -19,6 +19,13 @@ export type ModifierOption = {
   priceDelta?: number;
   art: string;
   photo?: Photo;
+  /**
+   * Nothing shows this choice, such as "No ice": only its name appears. `art`
+   * is then a stand-in that says what it belongs to, never a picture of it.
+   */
+  plain?: true;
+  /** `art` is a stand-in, so without the photo there is no picture of it. */
+  drawn?: false;
   /** Set when staff linked an ingredient; its photo is a cut-out. */
   kind?: IngredientKind;
   variant?: ProductVariant;
@@ -48,6 +55,8 @@ export type ProductCustomization = {
   groups: ModifierGroup[];
   /** What staff say is in the product, for its picture. */
   recipe?: RecipeArt[];
+  /** How staff arranged it; without this the built-in drawing is used. */
+  arrangement?: Arrangement;
   recommendedAddOns: RecommendedAddOn[];
   /** Initial selections for a new (not edited) item, e.g. API defaults. */
   defaultSelections?: Record<string, string[]>;

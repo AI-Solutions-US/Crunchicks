@@ -7,8 +7,6 @@ type FoodIllustrationProps = {
   className?: string;
   /** Shows the parts of the dish apart from each other. */
   exploded?: boolean;
-  /** Takes the dish apart while the surrounding `group` is hovered or focused. */
-  explodeOnHover?: boolean;
   /** For pictures visible as soon as the page opens. */
   eager?: boolean;
 };
@@ -25,14 +23,11 @@ export function FoodIllustration({
   variant = "chicken",
   className = "",
   exploded = false,
-  explodeOnHover = false,
   eager = false,
 }: FoodIllustrationProps) {
   const dish = getDish(variant);
-  // Both places are CSS variables, so hovering needs no script.
-  const place = exploded
-    ? "[transform:var(--open)]"
-    : `[transform:var(--at)] ${explodeOnHover ? "group-hover:[transform:var(--open)] group-focus-visible:[transform:var(--open)]" : ""}`;
+  // Slides change between the two, so both places are CSS variables.
+  const place = exploded ? "[transform:var(--open)]" : "[transform:var(--at)]";
 
   return (
     <div className={`overflow-hidden ${className}`} aria-hidden="true">

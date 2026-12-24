@@ -136,7 +136,7 @@ export function HomeCarousel({ slides }: HomeCarouselProps) {
           <SlideCopy slide={slide} />
           <FoodIllustration
             variant={slide.art}
-            exploded
+            exploded={slide.exploded}
             eager
             className="absolute bottom-0 right-0 h-[94%] w-[58%] sm:w-[56%] md:h-full md:w-[56%] lg:w-[58%]"
           />

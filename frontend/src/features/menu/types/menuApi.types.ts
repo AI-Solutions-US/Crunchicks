@@ -1,4 +1,5 @@
-import type { IngredientKind } from "@/src/features/food-art/ingredientArt";
+import type { LayerSize } from "@/src/features/food-art/arrange";
+import type { DishStyle, IngredientKind } from "@/src/features/food-art/ingredientArt";
 
 /**
  * Wire types for the Phase 1 menu API
@@ -65,9 +66,13 @@ export type ApiIngredient = {
 };
 
 export type ApiRecipePart = {
-  ingredient: ApiIngredient;
+  /** Null when the part is what the customer chooses in `optionGroup`. */
+  ingredient: ApiIngredient | null;
+  /** Title of a question. */
+  optionGroup: string | null;
   label: string;
   place: "stack" | "side";
+  size: LayerSize;
 };
 
 export type ApiModifierOption = {
@@ -116,6 +121,8 @@ export type ApiProductDetailResponse = {
   currency: string;
   product: ApiMenuProductSummary;
   variants: ApiProductVariant[];
+  /** How the dish comes apart; null keeps the built-in drawing. */
+  recipeStyle: DishStyle | null;
   /** From the bottom to the top. */
   recipe: ApiRecipePart[];
 };

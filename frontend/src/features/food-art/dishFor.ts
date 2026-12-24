@@ -1,5 +1,5 @@
 import { dishes, type Dish, type DishId } from "./dishes";
-import { partDrawings } from "./ingredientArt";
+import { partDrawings, vesselDrawings } from "./ingredientArt";
 
 /** First match wins, so specific names come before general ones. */
 const rules: readonly (readonly [RegExp, DishId])[] = [
@@ -80,6 +80,11 @@ export function dishFor(name: string): DishId | undefined {
   return rules.find(([pattern]) => pattern.test(text))?.[1];
 }
 
+/** The drawing of a choice. "No ranch" and "Without cheese" show nothing. */
+export function choiceDrawing(name: string): DishId | undefined {
+  return /^\s*(no|without)\b/i.test(name) ? undefined : dishFor(name);
+}
+
 /** Names used by demo data and by bags saved before dishes existed. */
 const aliases: Record<string, DishId> = {
   sandwich: "chicken-sandwich",
@@ -104,7 +109,7 @@ export const DEFAULT_DISH: DishId = "tenders";
 
 export function getDish(art: string): Dish {
   // A drawing of one ingredient, chosen in the Food Studio.
-  if (!(art in dishes) && !(art in aliases) && art in partDrawings) {
+  if (!(art in dishes) && !(art in aliases) && (art in partDrawings || art in vesselDrawings)) {
     return { parts: [{ part: art, at: [50, 50], open: [50, 50], width: 74 }] };
   }
   const id = art in dishes ? (art as DishId) : (aliases[art] ?? DEFAULT_DISH);

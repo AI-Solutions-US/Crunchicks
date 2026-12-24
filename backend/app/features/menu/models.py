@@ -45,9 +45,18 @@ class IngredientRecord(BaseModel):
 
 
 class RecipePartRecord(BaseModel):
-    ingredient: IngredientRecord
+    """An ingredient, or what the customer chooses in the question `option_group`."""
+
+    ingredient: IngredientRecord | None
+    option_group: str | None
     label: str
     place: str
+    size: str
+
+
+class RecipeRecord(BaseModel):
+    style: str | None
+    parts: list[RecipePartRecord]
 
 
 class OptionRecord(BaseModel):

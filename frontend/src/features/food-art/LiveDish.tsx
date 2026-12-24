@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { PhotoImage } from "@/src/components/shared/PhotoImage";
 import type { LivePart } from "./composeDish";
 
@@ -12,6 +12,8 @@ type LiveDishProps = {
   exploded: boolean;
   /** The last change, such as "Added Buffalo". */
   note: string;
+  /** Covers the dish, but not the note. */
+  cover?: ReactNode;
   className?: string;
 };
 
@@ -19,7 +21,7 @@ type LiveDishProps = {
  * The dish as it is being ordered. A part that is chosen drops in, one that is
  * swapped or removed lifts off, and the others make room.
  */
-export function LiveDish({ parts, exploded, note, className = "" }: LiveDishProps) {
+export function LiveDish({ parts, exploded, note, cover, className = "" }: LiveDishProps) {
   const [shown, setShown] = useState(parts);
   const [fresh, setFresh] = useState<ReadonlySet<string>>(new Set());
   const [leaving, setLeaving] = useState<LivePart[]>([]);
@@ -57,6 +59,7 @@ export function LiveDish({ parts, exploded, note, className = "" }: LiveDishProp
           ))}
         </div>
       </div>
+      {cover}
       <p role="status" className="live-dish-note absolute bottom-2 right-3 text-xs font-bold text-white">
         {note ? (
           <span key={note} className="live-dish-note-text block rounded-full bg-primary px-3 py-1.5">

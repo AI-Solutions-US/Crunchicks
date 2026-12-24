@@ -15,6 +15,7 @@ from app.features.ingredients.models import (
     OptionLink,
     Recipe,
     RecipePart,
+    Style,
     option_key,
 )
 from app.features.ingredients.repository import D1IngredientRepository, now_text
@@ -189,24 +190,33 @@ class IngredientService:
     # --- Recipes and links -------------------------------------------------
 
     async def save_recipe(
-        self, product_id: str, parts: list[RecipePart], replaces: str | None, *, actor_id: str
+        self,
+        product_id: str,
+        parts: list[RecipePart],
+        replaces: str | None,
+        *,
+        style: Style | None,
+        actor_id: str,
     ) -> Recipe:
         if product_id not in await self._repository.menu_product_ids():
             raise RecipeProductNotFoundError
         library = await self._repository.library()
         names = {item.id: item.name for item in library.ingredients}
-        if any(part.ingredient_id not in names for part in parts):
+        if any(part.ingredient_id not in names for part in parts if part.ingredient_id):
             raise UnknownIngredientError
         current = next((item for item in library.recipes if item.product_id == product_id), None)
         if (current.updated_at if current else None) != replaces:
             raise IngredientConflictError
-        if current is not None and current.parts == parts:
+        if current is not None and (current.parts, current.style) == (parts, style):
             return current
-        recipe = Recipe(product_id, parts, now_text())
+        recipe = Recipe(product_id, parts, now_text(), style)
         if not await self._repository.save_recipe(
             recipe,
             replaces=replaces,
-            names=[names[part.ingredient_id] for part in parts],
+            names=[
+                names[part.ingredient_id] if part.ingredient_id else f"Choice: {part.option_group}"
+                for part in parts
+            ],
             actor_id=actor_id,
         ):
             raise IngredientConflictError
@@ -255,7 +265,9 @@ class IngredientService:
                 added.append(item)
                 ids.add(item.id)
                 names.add(item.name.lower())
-        used = {part.ingredient_id for recipe in recipes for part in recipe.parts}
+        used = {
+            part.ingredient_id for recipe in recipes for part in recipe.parts if part.ingredient_id
+        }
         if not (used | {link.ingredient_id for link in links}) <= ids:
             raise UnknownIngredientError
 

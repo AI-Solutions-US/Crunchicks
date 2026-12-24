@@ -3,13 +3,16 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/src/components/ui/Button";
-import { FoodIllustration } from "@/src/components/shared/FoodIllustration";
 import { Card } from "@/src/components/ui/Card";
 import { Input } from "@/src/components/ui/Input";
-import { DEFAULT_DISH, dishFor } from "@/src/features/food-art/dishFor";
-import { createProduct, setProductStatus, updateProduct } from "../services/catalogAdminService";
+import { addProduct } from "../addProduct";
+import type { PreparedPhoto } from "../preparePhoto";
+import { setProductStatus, updateProduct } from "../services/catalogAdminService";
 import type { CatalogCategory, CatalogProduct, CmsRestaurant } from "../types/catalogAdmin.types";
+import type { CmsPhoto } from "../types/photos.types";
 import { cmsErrorText } from "./cmsErrorText";
+import { PhotoField, PhotoStorageOff } from "./PhotoField";
+import { ProductPicture } from "./ProductPicture";
 
 const PRICE_PATTERN = "\\d{1,5}\\.\\d{2}";
 
@@ -43,12 +46,18 @@ export function ProductForm({
   categories,
   restaurants = [],
   product,
+  photo = null,
+  storageReady = false,
 }: {
   releaseId: string;
   categories: CatalogCategory[];
   /** Restaurants on the menu; only used when adding a product. */
   restaurants?: CmsRestaurant[];
   product?: CatalogProduct;
+  /** The saved photo; it is edited in `PhotoEditor`. */
+  photo?: CmsPhoto | null;
+  /** Whether a new product can have a photo. */
+  storageReady?: boolean;
 }) {
   const router = useRouter();
   const [current, setCurrent] = useState(product);
@@ -67,21 +76,24 @@ export function ProductForm({
   const [selected, setSelected] = useState<Set<string>>(() => new Set(restaurants.map((r) => r.id)));
   const [message, setMessage] = useState<Message>(null);
   const [pending, setPending] = useState(false);
+  const [newName, setNewName] = useState("");
+  const [newPhoto, setNewPhoto] = useState<PreparedPhoto | null>(null);
+  const [readingPhoto, setReadingPhoto] = useState(false);
 
   function updateRow(key: string, change: Partial<VariantRow>) {
     setRows((all) => all.map((row) => (row.key === key ? { ...row, ...change } : row)));
   }
 
-  async function run(action: () => Promise<void>) {
+  /** An action that leaves the page answers "leaving", so the form stays locked until then. */
+  async function run(action: () => Promise<void | "leaving">) {
     setMessage(null);
     setPending(true);
     try {
-      await action();
+      if ((await action()) === "leaving") return;
     } catch (cause) {
       setMessage({ ok: false, text: cmsErrorText(cause) });
-    } finally {
-      setPending(false);
     }
+    setPending(false);
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -96,13 +108,17 @@ export function ProductForm({
     await run(async () => {
       if (!current) {
         const allSelected = selected.size === restaurants.length;
-        const created = await createProduct({
-          ...details,
-          variants: rows.map(({ name, price, available }) => ({ name: name.trim(), price, available })),
-          restaurantIds: allSelected ? undefined : [...selected],
-        });
-        router.push(`/cms/products/${encodeURIComponent(created.productId)}?created=1`);
-        return;
+        const added = await addProduct(
+          {
+            ...details,
+            variants: rows.map(({ name, price, available }) => ({ name: name.trim(), price, available })),
+            restaurantIds: allSelected ? undefined : [...selected],
+          },
+          newPhoto,
+        );
+        const failed = added.photo === "failed" ? "&photo=failed" : "";
+        router.push(`/cms/products/${encodeURIComponent(added.productId)}?created=1${failed}`);
+        return "leaving";
       }
       const saved = await updateProduct(current.productId, {
         ...details,
@@ -146,7 +162,7 @@ export function ProductForm({
       <div className="flex flex-wrap items-start justify-between gap-4">
         {current ? (
           <div className="flex items-center gap-4">
-            <FoodIllustration variant={dishFor(current.name) ?? DEFAULT_DISH} eager className="h-20 w-20 shrink-0 rounded-lg bg-surface" />
+            <ProductPicture name={current.name} photo={photo} className="h-20 w-20 shrink-0 rounded-lg bg-surface" />
             <div>
               <h2 className="text-lg font-bold text-primary">{current.name}</h2>
               <p className="mt-1 text-sm text-secondary">
@@ -166,10 +182,33 @@ export function ProductForm({
 
       <form method="post" onSubmit={handleSubmit} className="mt-6">
         <fieldset disabled={pending} className="space-y-6">
+          {current ? null : (
+            <section aria-label="Photo">
+              {storageReady ? (
+                <PhotoField
+                  name={newName.trim() || "the new product"}
+                  chosen={newPhoto}
+                  onChange={setNewPhoto}
+                  onReading={setReadingPhoto}
+                  placeholder={<ProductPicture name={newName} photo={null} className="h-full w-full opacity-40 grayscale" />}
+                  hint="Optional. Customers see a drawing without one. Use a sharp photo, at least 800 pixels wide, with the food in the middle."
+                />
+              ) : (
+                <PhotoStorageOff />
+              )}
+            </section>
+          )}
           <div className="grid gap-4 md:grid-cols-2">
             <label className="text-sm font-bold text-primary">
               Name
-              <Input name="name" required maxLength={120} defaultValue={current?.name} className="mt-1.5 font-normal" />
+              <Input
+                name="name"
+                required
+                maxLength={120}
+                defaultValue={current?.name}
+                onChange={(event) => setNewName(event.target.value)}
+                className="mt-1.5 font-normal"
+              />
             </label>
             <label className="text-sm font-bold text-primary">
               Category
@@ -299,7 +338,7 @@ export function ProductForm({
               {message.text}
             </p>
           ) : null}
-          <Button type="submit" disabled={!current && restaurants.length > 0 && selected.size === 0}>
+          <Button type="submit" disabled={readingPhoto || (!current && restaurants.length > 0 && selected.size === 0)}>
             {pending ? "Saving…" : current ? "Save" : "Add product"}
           </Button>
         </fieldset>
