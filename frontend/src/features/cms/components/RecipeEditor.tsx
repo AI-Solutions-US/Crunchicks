@@ -109,7 +109,13 @@ export function RecipeEditor({ product, recipe: initial, studio, photo }: Recipe
             ) : (
               <p className="text-sm text-primary">Nothing here yet.</p>
             )}
-            {rows.length < MAX_PARTS ? (
+            {studio.ingredients.length === 0 ? (
+              <p className="mt-2 max-w-prose text-sm text-primary">
+                There are no ingredients to choose from yet. Open the{" "}
+                <Link href="/cms/ingredients" className="font-bold text-brand">Food Studio</Link> and add them, then come back here.
+              </p>
+            ) : null}
+            {rows.length < MAX_PARTS && (studio.ingredients.length > 0 || (arranged && questions.length > 0)) ? (
               <select value="" aria-label="Add a layer" onChange={(event) => add(event.target.value)} className={`mt-4 ${selectClass} sm:w-72`}>
                 <option value="">Add a layer…</option>
                 {arranged && questions.length > 0 ? (
@@ -157,9 +163,11 @@ export function RecipeEditor({ product, recipe: initial, studio, photo }: Recipe
           <SaveMessage message={message} />
         </div>
       </fieldset>
-      <p className="mt-4 text-sm text-secondary">
-        Missing an ingredient? Add it in the <Link href="/cms/ingredients" className="font-bold text-brand">Food Studio</Link> first.
-      </p>
+      {studio.ingredients.length > 0 ? (
+        <p className="mt-4 text-sm text-secondary">
+          Missing an ingredient? Add it in the <Link href="/cms/ingredients" className="font-bold text-brand">Food Studio</Link> first.
+        </p>
+      ) : null}
     </Card>
   );
 }
