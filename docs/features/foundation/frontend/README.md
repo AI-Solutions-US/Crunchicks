@@ -67,6 +67,9 @@ not import mock fixtures or call `fetch` directly.
 - Joins the configured base URL and request path, with optional query values.
 - Sends `Accept: application/json` and JSON bodies with
   `Content-Type: application/json`.
+- Tries a read (`GET`) once more after a network failure, a timeout, or an
+  HTTP 5xx answer. The first try is given up after 5 seconds. Requests that
+  change data are never repeated.
 - Uses a 10-second default timeout and supports caller-provided `AbortSignal`,
   timeout, `cache`, and `credentials` options.
 - Defaults to `cache: "no-store"`; callers must opt into caching when a
@@ -107,7 +110,7 @@ session/cookie topology remains an open decision in
   support, utility, and legal links.
 - `MobileNavigation`: fixed mobile navigation for Home, Offers, Menu,
   Rewards, and Bag, with active-route styling.
-- `LocationBanner`: reusable teal location prompt with a restaurant link.
+- `LocationBanner`: reusable dark wood location prompt with a restaurant link.
 - `Footer`: shared supporting and legal navigation.
 - `Icon`: shared inline SVG icon set using filled Google Material Symbols
   paths. The original API (`name`, `className`, `strokeWidth`) is unchanged;
@@ -123,10 +126,20 @@ session/cookie topology remains an open decision in
 
 ## Styling
 
-Tailwind CSS 4 uses semantic CSS variables for brand, teal, cream, surface,
-text, border, success, and error colors. Current values approximate colors
-observed in the reference captures and remain provisional. The offers work also
-added `--offer-teal` (`#01847E`) for stacked offer tags.
+Tailwind CSS 4 uses semantic CSS variables for brand, wood, sun, cream, surface,
+text, border, success, and error colors in `app/globals.css`. Components use
+these names and no hex values. The palette is a proposal until the owner
+approves it (issue #18).
+
+| Token | Value | Use |
+|---|---|---|
+| `brand` | `#c2410c` | Buttons, links, wordmark. White on it is 5.2:1; it is at least 4.6:1 on white, cream, and surface |
+| `brand-dark` | `#9a3412` | Hover |
+| `wood`, `wood-dark` | `#3a2318`, `#2a1810` | Location bar, focus ring; from the menu boards |
+| `sun` | `#ffc629` | Tags, with dark text only; from the menu boards |
+
+Text on `brand` and `wood` is solid white, because faded white fails WCAG AA on
+the orange. The staff pages share the brand color and use neutral grays.
 
 The shell uses `Trebuchet MS` for body copy and `Segoe Script` for the
 "Rewards" script accent. Licensed brand fonts are not used.

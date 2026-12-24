@@ -1,5 +1,5 @@
 export type HomeSlideTheme = "orange" | "cream";
-export type HomePromotionTone = "cream" | "paper" | "teal";
+export type HomePromotionTone = "cream" | "paper" | "soft";
 
 export type HomeSlide = {
   id: string;

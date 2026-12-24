@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DishPicture } from "@/src/components/shared/DishPicture";
 import { FoodIllustration } from "@/src/components/shared/FoodIllustration";
 import { Icon } from "@/src/components/shared/Icon";
 import { Input } from "@/src/components/ui/Input";
@@ -126,7 +127,7 @@ export function BagPresenter({
 
         <section className="mt-8">
           <h2 className="text-2xl font-bold text-primary">Pick Up Details</h2>
-          <div className="mt-3 flex items-start gap-3 rounded-lg bg-[#fff8e6] p-4">
+          <div className="mt-3 flex items-start gap-3 rounded-lg bg-surface-soft p-4">
             <Icon name="location" className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
             <div>
               <p className="font-bold text-primary">
@@ -235,7 +236,9 @@ export function BagPresenter({
             <div className="mt-4 divide-y divide-border border-y border-border">
               {lines.map((line) => (
                 <article key={line.id} className="flex gap-3 py-4">
-                  <FoodIllustration
+                  <DishPicture
+                    photo={line.photo}
+                    sizes="6rem"
                     variant={line.art}
                     className="h-[48px] w-[64px] shrink-0 overflow-hidden rounded bg-white"
                   />
@@ -282,7 +285,7 @@ export function BagPresenter({
               type="checkbox"
               checked={includeUtensils}
               onChange={(event) => onIncludeUtensilsChange(event.target.checked)}
-              className="h-5 w-5 accent-[#006b5b]"
+              className="h-5 w-5"
             />
             <span>
               <span className="block font-bold text-primary">Include Utensils?</span>

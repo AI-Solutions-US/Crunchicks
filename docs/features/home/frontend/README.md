@@ -33,14 +33,15 @@ Catering content is intentionally excluded.
   button still toggles autoplay.
 - `HomePresenter`: Order Pickup is the primary Action Orange pill; Order
   Delivery is the white outlined secondary pill in the adjacent slot. Promotion
-  cards carry their own eyebrow and tone (`cream`, `paper`, or `teal`), and a
+  cards carry their own eyebrow and tone (`cream`, `paper`, or `soft`), and a
   single promotion is centered at a narrower width instead of leaving empty
-  grid columns. Crowd-favorite hover lifts and art scaling are motion-safe.
-- `PrivacyNotice`: client-side dismissible privacy dialog with "Cookies
-  Settings" (links to the privacy policy), "Accept All", and close controls.
-  Cookie settings are not available yet, so no choice is saved; "Accept All"
-  and close only dismiss the notice. While visible, it reserves bottom scroll
-  padding and scrolls focused content clear of the notice on mobile.
+  grid columns. Dish cards take their picture apart on hover or keyboard focus.
+  Order Delivery opens the restaurant finder in pickup mode, because the finder
+  offers only pickup until delivery works.
+- `PrivacyNotice`: client-side dismissible notice with a short cookie text, an
+  "OK" button and a close control. Both only dismiss it; no choice is saved.
+  While visible, it reserves bottom scroll padding and scrolls focused content
+  clear of the notice on mobile.
 
 ## Hooks
 
@@ -64,15 +65,11 @@ replaced by the typed published-content service for production.
 
 The backend has no homepage-content contract. With
 `NEXT_PUBLIC_DATA_SOURCE=api`, `getHomeContent()` returns explicitly
-frontend-owned static content from `src/features/home/data/staticHome.ts`
-instead of throwing: two slides ("Order Ahead" → store locator, "Explore the
-Menu" → `/menu`) and the community promotion. This content has no product
-names, prices, badges, or product links, because menus and prices are
-restaurant-specific. Crowd favorites use mock menu-section paths tied to mock
-content, so they are omitted and the section is hidden. `HomePromotion.eyebrow`
-and `HomePromotion.tone` are authored on each record; the static community
-promotion uses the teal tone and centers when it is the only card. Mock mode is
-unchanged.
+frontend-owned static content from `src/features/home/data/staticHome.ts`: two
+slides ("Order Ahead" → store locator, "Explore the Menu" → `/menu`) and the
+kinds of food under "On the menu". It has no prices or product links, because
+menus and prices are restaurant-specific. There are no static promotions, so
+that section is hidden.
 
 ## State and Interactions
 
@@ -85,13 +82,12 @@ No purchase or external transaction is performed.
 The homepage uses original responsive food illustrations, peeking carousel
 slides, stronger campaign composition, image-led crowd-favorite/promotion
 cards, and improved desktop/mobile spacing. `HOME-03` remains open because the
-privacy notice still uses simulated consent copy and controls rather than a
-production consent integration; "Cookies Settings" links to the privacy policy
-and states that cookie settings are not available yet.
+privacy notice does not save that it was dismissed and is not a production
+consent integration.
 
 ## Assets
 
-The homepage uses original vector food illustrations instead of copied Crunchicks
+The homepage uses original rendered food pictures instead of copied Crunchicks
 brand photography or artwork. A licensed asset manifest can replace these
 illustrations later without changing the card contracts.
 

@@ -1,3 +1,5 @@
+import type { IngredientKind } from "@/src/features/food-art/ingredientArt";
+
 /**
  * Wire types for the Phase 1 menu API
  * (`backend/app/features/menu/schemas.py`). They mirror the camelCase JSON;
@@ -10,18 +12,26 @@ export type ApiMoney = {
   currency: string;
 };
 
+/** An uploaded photo (`backend/app/features/photos/models.py`). */
+export type ApiMediaRef = {
+  photoId: string;
+  alt: string;
+  files: { url: string; width: number; height: number }[];
+};
+
 export type ApiMenuCategory = {
   id: string;
   name: string;
   displayOrder: number;
   parentId: string | null;
+  mediaRefs: ApiMediaRef[];
 };
 
 export type ApiMenuProductSummary = {
   id: string;
   name: string;
   description: string;
-  mediaRefs: unknown[];
+  mediaRefs: ApiMediaRef[];
   categoryIds: string[];
   displayOrder: number;
   status: string;
@@ -44,6 +54,22 @@ export type ApiMenuResponse = {
   sections: ApiMenuSection[];
 };
 
+/** From the Food Studio (`backend/app/features/ingredients/`). */
+export type ApiIngredient = {
+  id: string;
+  name: string;
+  kind: IngredientKind;
+  /** Shown while there is no approved photo. */
+  drawing: string | null;
+  files: ApiMediaRef["files"];
+};
+
+export type ApiRecipePart = {
+  ingredient: ApiIngredient;
+  label: string;
+  place: "stack" | "side";
+};
+
 export type ApiModifierOption = {
   id: string;
   name: string;
@@ -52,6 +78,7 @@ export type ApiModifierOption = {
   minQuantity: number;
   maxQuantity: number;
   displayOrder: number;
+  ingredient: ApiIngredient | null;
 };
 
 export type ApiModifierGroup = {
@@ -89,4 +116,6 @@ export type ApiProductDetailResponse = {
   currency: string;
   product: ApiMenuProductSummary;
   variants: ApiProductVariant[];
+  /** From the bottom to the top. */
+  recipe: ApiRecipePart[];
 };

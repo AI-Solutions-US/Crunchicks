@@ -23,7 +23,7 @@ export function SignOutButton() {
   }
 
   return (
-    <Button variant="secondary" onClick={handleClick} disabled={pending}>
+    <Button variant="ghost" className="px-3 font-medium text-secondary" onClick={handleClick} disabled={pending}>
       Sign out
     </Button>
   );

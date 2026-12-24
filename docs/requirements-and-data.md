@@ -162,8 +162,8 @@ incomplete. Details: [catalog research](./features/menu/frontend/catalog-researc
 
 Observed Popeyes layout, components, interactions, animations and responsive
 behavior are in [`reference/`](./reference/). The Crunchicks brand colors in
-use are orange `#f47b20`, teal `#007a76` and cream `#fff4e3`; exact brand hex
-values are not confirmed.
+use are orange `#c2410c`, dark wood `#3a2318`, yellow `#ffc629` and cream
+`#fff4e3`; exact brand hex values are not confirmed.
 
 ## 5. Needed from the client
 

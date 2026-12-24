@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Card } from "@/src/components/ui/Card";
 
 type CmsTableProps = {
-  title: string;
+  title?: string;
   description: string;
   actionLabel?: string;
   headers: string[];
@@ -14,10 +14,10 @@ export function CmsTable({ title, description, actionLabel, headers, rows }: Cms
     <Card className="overflow-hidden">
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border p-5">
         <div>
-          <h1 className="text-2xl font-bold text-primary">{title}</h1>
-          <p className="mt-2 text-sm text-secondary">{description}</p>
+          {title ? <h2 className="text-lg font-bold text-primary">{title}</h2> : null}
+          <p className="mt-1 text-sm text-secondary">{description}</p>
         </div>
-        {actionLabel ? <button type="button" className="inline-flex min-h-11 items-center rounded-full bg-brand px-5 text-sm font-bold text-white">{actionLabel}</button> : null}
+        {actionLabel ? <button type="button" className="inline-flex min-h-11 items-center rounded-[var(--control-radius)] bg-brand px-5 text-sm font-bold text-white">{actionLabel}</button> : null}
       </div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[560px] text-left text-sm">

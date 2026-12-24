@@ -24,7 +24,7 @@ export function MenuSectionBlock({ section }: { section: MenuSection }) {
         >
           <FoodIllustration
             variant="meal"
-            className="h-28 w-36 shrink-0 bg-white [&_svg]:scale-[1.35]"
+            className="h-28 w-36 shrink-0 bg-white"
           />
           <div>
             <h3 className="text-lg font-bold text-primary">
@@ -36,7 +36,7 @@ export function MenuSectionBlock({ section }: { section: MenuSection }) {
           </div>
         </Link>
       ) : items.length > 0 ? (
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           {items.map((item) => (
             <MenuItemCard key={item.id} item={item} sectionId={category.id} />
           ))}
@@ -44,7 +44,7 @@ export function MenuSectionBlock({ section }: { section: MenuSection }) {
       ) : (
         <div className="mt-4 rounded-lg bg-white p-6 shadow-sm">
           <p className="text-sm text-secondary">
-            This menu section does not contain mock items yet.
+            Nothing in this section yet.
           </p>
         </div>
       )}

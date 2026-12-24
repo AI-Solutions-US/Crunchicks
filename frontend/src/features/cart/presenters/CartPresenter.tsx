@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { offeredFulfillmentModes } from "@/src/features/restaurants/types/restaurant.types";
 import { FoodIllustration } from "@/src/components/shared/FoodIllustration";
 import { Icon } from "@/src/components/shared/Icon";
 import { Button } from "@/src/components/ui/Button";
@@ -86,7 +87,7 @@ export function CartPresenter({
                   role="group"
                   aria-label="Fulfillment mode"
                 >
-                  {(["pickup", "delivery"] as const).map((mode) => (
+                  {offeredFulfillmentModes.map((mode) => (
                     <button
                       key={mode}
                       type="button"
@@ -145,7 +146,7 @@ export function CartPresenter({
                 Continue to checkout
               </Button>
               <p className="mt-3 text-center text-xs leading-5 text-secondary">
-                Checkout is a frontend preview. No payment will be processed.
+                Online ordering is not open yet.
               </p>
             </aside>
           </div>

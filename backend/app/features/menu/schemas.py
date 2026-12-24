@@ -24,6 +24,7 @@ class MenuCategory(ApiModel):
     name: str
     display_order: int = Field(serialization_alias="displayOrder")
     parent_id: str | None = Field(default=None, serialization_alias="parentId")
+    media_refs: list[Any] = Field(default_factory=list, serialization_alias="mediaRefs")
 
 
 class MenuProductSummary(ApiModel):
@@ -53,6 +54,22 @@ class MenuResponse(ApiModel):
     sections: list[MenuSection]
 
 
+class Ingredient(ApiModel):
+    """What a choice or a part of a product looks like."""
+
+    id: str
+    name: str
+    kind: str
+    drawing: str | None = Field(description="Shown while there is no approved photo.")
+    files: list[Any] = Field(description="The approved photo, smallest first; may be empty.")
+
+
+class RecipePart(ApiModel):
+    ingredient: Ingredient
+    label: str
+    place: str
+
+
 class ModifierOption(ApiModel):
     id: str
     name: str
@@ -64,6 +81,9 @@ class ModifierOption(ApiModel):
     min_quantity: int = Field(serialization_alias="minQuantity")
     max_quantity: int = Field(serialization_alias="maxQuantity")
     display_order: int = Field(serialization_alias="displayOrder")
+    ingredient: Ingredient | None = Field(
+        default=None, description="The ingredient staff linked to this choice."
+    )
 
 
 class ModifierGroup(ApiModel):
@@ -132,3 +152,6 @@ class ProductDetailResponse(ApiModel):
     currency: str
     product: MenuProductSummary
     variants: list[ProductVariant]
+    recipe: list[RecipePart] = Field(
+        default_factory=list, description="What is in the product, from the bottom to the top."
+    )

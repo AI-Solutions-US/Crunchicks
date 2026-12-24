@@ -4,7 +4,7 @@ import {
   homePromotions,
   homeSlides,
 } from "../data/mockHome";
-import { staticHomePromotions, staticHomeSlides } from "../data/staticHome";
+import { staticHomeDishes, staticHomePromotions, staticHomeSlides } from "../data/staticHome";
 import type { CrowdFavorite, HomePromotion, HomeSlide } from "../types/home.types";
 
 export type HomeContent = {
@@ -16,11 +16,10 @@ export type HomeContent = {
 export async function getHomeContent(): Promise<HomeContent> {
   if (getDataSource() === "api") {
     // No homepage-content API exists. Use explicitly frontend-owned static
-    // copy with no prices or product links; crowd favorites reference mock
-    // product IDs, so they are omitted until a contract exists.
+    // copy with no prices or product links.
     return {
       slides: staticHomeSlides,
-      crowdFavorites: [],
+      crowdFavorites: staticHomeDishes,
       promotions: staticHomePromotions,
     };
   }

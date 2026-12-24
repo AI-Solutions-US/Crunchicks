@@ -70,7 +70,7 @@ export const homePromotions: HomePromotion[] = [
   {
     id: "foundation",
     eyebrow: "Community",
-    tone: "teal",
+    tone: "soft",
     title: "Serving with Love",
     description: "Learn how the brand-supported community initiative works.",
     actionLabel: "Learn More",

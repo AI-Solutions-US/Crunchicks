@@ -17,7 +17,6 @@ const footerGroups = [
     links: [
       { href: "/our-story", label: "Our Story" },
       { href: "/company", label: "Company" },
-      { href: "/foundation", label: "Foundation" },
     ],
   },
   {
@@ -37,13 +36,6 @@ const footerGroups = [
   },
 ];
 
-const socialLinks = [
-  { label: "Facebook", short: "f" },
-  { label: "Instagram", short: "◎" },
-  { label: "YouTube", short: "▶" },
-  { label: "X", short: "𝕏" },
-];
-
 export function Footer() {
   return (
     <footer className="border-t border-border bg-surface pb-24 md:pb-0">
@@ -53,21 +45,10 @@ export function Footer() {
             <Link href="/" aria-label="Crunchicks Home">
               <BrandMark />
             </Link>
-            <p className="mt-4 max-w-xs text-pretty text-sm leading-6 text-secondary">
-              Find a restaurant, browse its menu, and start an order.
+            <p className="mt-4 max-w-xs text-sm leading-6 text-secondary">
+              Crispy chicken, shawarma, and rice platters in Rochester, New
+              York.
             </p>
-            <div className="mt-5 flex gap-4" aria-label="Social links">
-              {socialLinks.map((social) => (
-                <span
-                  key={social.label}
-                  aria-label={social.label}
-                  role="img"
-                  className="text-sm font-bold text-secondary"
-                >
-                  {social.short}
-                </span>
-              ))}
-            </div>
           </div>
 
           <nav
@@ -82,7 +63,7 @@ export function Footer() {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className="text-sm text-secondary transition-colors hover:text-brand-action"
+                      className="text-sm text-secondary transition-colors hover:text-brand"
                     >
                       {link.label}
                     </Link>
@@ -96,22 +77,26 @@ export function Footer() {
         <div className="mt-10 border-t border-border pt-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-bold text-primary">
-              <Link href="/terms-of-service" className="hover:text-brand-action">
+              <Link href="/terms-of-service" className="hover:text-brand">
                 Terms of Service
               </Link>
-              <Link href="/privacy-policy" className="hover:text-brand-action">
+              <Link href="/privacy-policy" className="hover:text-brand">
                 Privacy Policy
               </Link>
             </div>
             <p className="text-xs text-secondary">
-              © 2026 Crunchicks Restaurant Platform Reconstruction
+              © 2026 Crunchicks. Powered by{" "}
+              <a
+                href="https://ai-solutionsusa.com/"
+                className="font-bold text-primary underline underline-offset-2 hover:text-brand"
+              >
+                AI Solutions USA
+              </a>
             </p>
           </div>
           <p className="mt-5 max-w-5xl text-[11px] leading-5 text-secondary">
-            Product availability, prices, participation, delivery areas and
-            charges may vary by restaurant. Offers and rewards are subject to
-            applicable terms. This is a frontend reconstruction and does not
-            process payments or real orders.
+            Prices and availability can differ between restaurants. Pictures
+            are illustrations.
           </p>
         </div>
       </div>

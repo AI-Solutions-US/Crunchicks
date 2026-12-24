@@ -8,10 +8,7 @@ export function CmsDemoOnly({ title, children }: { title: string; children: Reac
 
   return (
     <Card className="p-6">
-      <h2 className="text-xl font-bold text-primary">{title}</h2>
-      <p className="mt-2 text-sm leading-6 text-secondary">
-        This section is not available yet.
-      </p>
+      <p className="text-sm text-secondary">{title} are not available yet.</p>
     </Card>
   );
 }

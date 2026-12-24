@@ -143,7 +143,8 @@ behavior.
     suggestions, Near me control, mock-location status, responsive list toggle,
     and results panel.
   - `MapSurface` is a neutral CSS map with typed pin positions derived from
-    store coordinates; no map provider or geolocation API is used.
+    store coordinates, fitted to the listed stores in any city; no map provider
+    or geolocation API is used.
   - `RestaurantResultCard` renders store name, address, status, hours, distance,
     health-rating link, and pickup selection button.
 - Hook: `useLocationSelection` owns query debounce, suggestions, results,
@@ -160,6 +161,8 @@ behavior.
   provider is approved, so the search field becomes a restaurant text search
   (backend `query` matches name, address, city, state, and ZIP) for the selected
   pickup/delivery `mode`, debounced 250 ms; no geocoder suggestions are shown.
+  All restaurants are listed as soon as the finder opens, and an empty search
+  shows them all again. Phones start on the list, where a restaurant is picked.
   The target ("Near me") button is relabelled "Show all restaurants" and lists
   restaurants for the mode without distances, announcing that no device
   location is used. `MANHATTAN_CENTER` is never sent or presented as the

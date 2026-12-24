@@ -139,7 +139,7 @@ export function SignupModalPresenter({
                 onClick={onShowEmailForm}
                 className="flex items-center justify-center gap-2 rounded-full border border-border px-4 py-3 text-sm font-bold text-primary transition-colors hover:bg-surface"
               >
-                <Icon name="check" className="h-4 w-4 text-teal" />
+                <Icon name="check" className="h-4 w-4 text-success" />
                 Sign up with email
               </button>
             </div>

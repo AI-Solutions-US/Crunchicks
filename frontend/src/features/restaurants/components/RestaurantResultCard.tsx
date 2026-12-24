@@ -23,9 +23,16 @@ export function RestaurantResultCard({
             <br />
             {store.city}, {store.state} {store.postalCode}
           </p>
-          <p className="mt-2 text-xs font-bold uppercase tracking-wide text-secondary">
-            {store.status === "closed" ? "Currently Closed" : "Currently Open"} • Order Ahead {store.orderAheadHours}
-          </p>
+          {store.orderAheadHours || store.status === "closed" ? (
+            <p className="mt-2 text-xs font-bold uppercase tracking-wide text-secondary">
+              {[
+                store.status === "closed" ? "Currently Closed" : "Currently Open",
+                store.orderAheadHours && `Order Ahead ${store.orderAheadHours}`,
+              ]
+                .filter(Boolean)
+                .join(" • ")}
+            </p>
+          ) : null}
           {typeof store.distanceMiles === "number" ? (
             <p className="mt-1 text-xs text-secondary">
               {store.distanceMiles.toFixed(1)} miles away
@@ -46,7 +53,7 @@ export function RestaurantResultCard({
           aria-pressed={isSelected}
           className={`inline-flex h-9 w-[120px] shrink-0 items-center justify-center gap-1 rounded-full text-xs font-bold transition-colors ${
             isSelected
-              ? "bg-teal/10 text-teal"
+              ? "bg-success/10 text-success"
               : "bg-brand text-white hover:bg-brand-dark"
           }`}
         >

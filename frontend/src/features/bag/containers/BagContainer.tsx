@@ -29,7 +29,7 @@ export function BagContainer() {
         bag.addAddOn(addOnId);
         showToast("Added to your bag!");
       }}
-      onCondiments={() => showToast("Condiments are not available in this preview.")}
+      onCondiments={() => showToast("Condiments cannot be added online yet.")}
       onSignIn={() => openModal("login")}
     />
   );

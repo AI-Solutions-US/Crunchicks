@@ -25,12 +25,12 @@ export function useLocationSelection(initialMode: FulfillmentMode = "pickup") {
   const [results, setResults] = useState<StoreSummary[]>([]);
   const [selected, setSelected] = useState<StoreSummary | null>(null);
   const [usedMockLocation, setUsedMockLocation] = useState(false);
-  const [listView, setListView] = useState(false);
+  // On phones: the list first, because a restaurant is picked there.
+  const [listView, setListView] = useState(isApiMode);
   const [activeCenter, setActiveCenter] = useState<LatLng>(MANHATTAN_CENTER);
   // API mode only: restaurant text search state.
-  const [listAllRestaurants, setListAllRestaurants] = useState(false);
   const [searchToken, setSearchToken] = useState(0);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(isApiMode);
   const [error, setError] = useState<string | null>(null);
 
   // Mock mode: geocoder-style suggestions from fixtures.
@@ -52,18 +52,13 @@ export function useLocationSelection(initialMode: FulfillmentMode = "pickup") {
 
   // API mode: no geocoder is approved, so the query searches restaurants by
   // name, address, city, state, or ZIP for the selected fulfillment mode.
+  // Without a query it lists every restaurant.
   useEffect(() => {
     if (!isApiMode) return;
 
     let cancelled = false;
     const normalized = query.trim();
     const timeout = window.setTimeout(() => {
-      if (!normalized && !listAllRestaurants) {
-        setResults([]);
-        setError(null);
-        return;
-      }
-
       setLoading(true);
       getRestaurants(normalized, undefined, mode)
         .then((stores) => {
@@ -79,13 +74,13 @@ export function useLocationSelection(initialMode: FulfillmentMode = "pickup") {
         .finally(() => {
           if (!cancelled) setLoading(false);
         });
-    }, API_SEARCH_DEBOUNCE_MS);
+    }, normalized ? API_SEARCH_DEBOUNCE_MS : 0);
 
     return () => {
       cancelled = true;
       window.clearTimeout(timeout);
     };
-  }, [isApiMode, listAllRestaurants, mode, query, searchToken]);
+  }, [isApiMode, mode, query, searchToken]);
 
   const chooseSuggestion = useCallback(async (suggestion: GeocodeSuggestion) => {
     setQuery(suggestion.label);
@@ -104,7 +99,6 @@ export function useLocationSelection(initialMode: FulfillmentMode = "pickup") {
       // No device location is requested and no coordinates are fabricated:
       // list restaurants for the mode without distances.
       setQuery("");
-      setListAllRestaurants(true);
       setSearchToken((token) => token + 1);
       return;
     }
@@ -117,9 +111,8 @@ export function useLocationSelection(initialMode: FulfillmentMode = "pickup") {
 
   /** API mode: run (or re-run) the restaurant search immediately. */
   const searchNow = useCallback(() => {
-    if (!query.trim()) setListAllRestaurants(true);
     setSearchToken((token) => token + 1);
-  }, [query]);
+  }, []);
 
   const visibleResults = useMemo(
     () => results.filter((store) => store.fulfillment.includes(mode)),

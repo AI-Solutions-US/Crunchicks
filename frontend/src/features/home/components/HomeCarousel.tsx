@@ -21,7 +21,7 @@ const slideThemes: Record<NonNullable<HomeSlide["theme"]>, {
 }> = {
   orange: {
     shell:
-      "bg-[linear-gradient(105deg,var(--brand-action-dark)_0%,var(--brand-action)_68%,var(--brand-dark)_88%,var(--brand)_100%)] text-white",
+      "bg-[linear-gradient(105deg,var(--brand-dark)_0%,var(--brand)_100%)] text-white",
     eyebrow: "text-white",
     copy: "text-white",
     legal: "text-white",
@@ -31,11 +31,11 @@ const slideThemes: Record<NonNullable<HomeSlide["theme"]>, {
   cream: {
     shell:
       "bg-[linear-gradient(105deg,var(--cream)_0%,var(--cream-deep)_100%)] text-primary",
-    eyebrow: "text-teal-dark",
+    eyebrow: "text-wood",
     copy: "text-primary",
     legal: "text-secondary",
-    button: "bg-brand-action text-white hover:bg-brand-action-dark",
-    badge: "text-brand-action",
+    button: "bg-brand text-white hover:bg-brand-dark",
+    badge: "text-brand",
   },
 };
 
@@ -136,6 +136,8 @@ export function HomeCarousel({ slides }: HomeCarouselProps) {
           <SlideCopy slide={slide} />
           <FoodIllustration
             variant={slide.art}
+            exploded
+            eager
             className="absolute bottom-0 right-0 h-[94%] w-[58%] sm:w-[56%] md:h-full md:w-[56%] lg:w-[58%]"
           />
           {slide.badge && (
@@ -160,7 +162,7 @@ export function HomeCarousel({ slides }: HomeCarouselProps) {
         <button
           type="button"
           onClick={carousel.previous}
-          className="absolute left-2 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white text-primary shadow-md transition-colors hover:bg-cream hover:text-brand-action md:left-[7%] md:h-11 md:w-11 lg:left-[11%]"
+          className="absolute left-2 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white text-primary shadow-md transition-colors hover:bg-cream hover:text-brand md:left-[7%] md:h-11 md:w-11 lg:left-[11%]"
           aria-label="Previous slide"
         >
           <Icon name="chevron-left" className="h-5 w-5" strokeWidth={2.4} />
@@ -168,7 +170,7 @@ export function HomeCarousel({ slides }: HomeCarouselProps) {
         <button
           type="button"
           onClick={carousel.next}
-          className="absolute right-2 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white text-primary shadow-md transition-colors hover:bg-cream hover:text-brand-action md:right-[7%] md:h-11 md:w-11 lg:right-[11%]"
+          className="absolute right-2 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white text-primary shadow-md transition-colors hover:bg-cream hover:text-brand md:right-[7%] md:h-11 md:w-11 lg:right-[11%]"
           aria-label="Next slide"
         >
           <Icon name="chevron-right" className="h-5 w-5" strokeWidth={2.4} />
@@ -179,7 +181,7 @@ export function HomeCarousel({ slides }: HomeCarouselProps) {
         <button
           type="button"
           onClick={carousel.togglePaused}
-          className="grid h-10 w-10 place-items-center rounded-full bg-white text-primary shadow-sm transition-colors hover:bg-cream hover:text-brand-action"
+          className="grid h-10 w-10 place-items-center rounded-full bg-white text-primary shadow-sm transition-colors hover:bg-cream hover:text-brand"
           aria-label={carousel.paused ? "Play automatic slideshow" : "Pause automatic slideshow"}
         >
           <Icon name={carousel.paused ? "play" : "pause"} className="h-4 w-4" />

@@ -6,5 +6,5 @@ import { getCmsPromotions } from "@/src/features/cms/services/cmsService";
 export default async function CmsPromotionsPage() {
   if (getDataSource() === "api") return <CmsDemoOnly title="Promotions">{null}</CmsDemoOnly>;
   const promotions = await getCmsPromotions();
-  return <CmsTable title="Promotions" description="Review mock promotional placements and availability state." actionLabel="Add promotion" headers={["Promotion", "Placement", "Status"]} rows={promotions.map((promotion) => [promotion.name, promotion.placement, promotion.status])} />;
+  return <CmsTable description="Review mock promotional placements and availability state." actionLabel="Add promotion" headers={["Promotion", "Placement", "Status"]} rows={promotions.map((promotion) => [promotion.name, promotion.placement, promotion.status])} />;
 }

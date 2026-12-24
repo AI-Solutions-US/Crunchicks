@@ -17,6 +17,8 @@ D1 is SQLite-based. Four migrations are applied:
 | `0003_customer_accounts.sql` | Customer accounts | `customers`, `customer_sessions`, `customer_auth_attempts` |
 | `0004_orders.sql` | Pickup orders | `restaurant_ordering`, `orders`, `order_events` |
 | `0005_schema_fixes.sql` | Checks and audit lookups | No new tables; see [Schema fixes](#schema-fixes-0005_schema_fixessql) |
+| `0006_catalog_photos.sql` | Product and category photos | `catalog_photos`; see [photos](../../../cms/backend/photos.md) |
+| `0007_food_ingredients.sql` | Food Studio | `food_ingredients`, `food_ingredient_photos`, `product_recipes`, `option_ingredients`; see [Food Studio](../../../cms/backend/food-studio.md) |
 
 Later steps add their own numbered migrations when their feature contracts are
 approved. The applied ER diagram, the candidate tables, and the known gaps in

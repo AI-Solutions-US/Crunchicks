@@ -4,12 +4,11 @@ export default function NutritionalInformationPage() {
   return (
     <InformationalPage
       eyebrow="Menu information"
-      title="Nutrition & allergen information"
-      introduction="Use this page as the entry point for approved nutrition, ingredient, and allergen guidance."
+      title="Nutrition and allergens"
+      introduction="Nutrition and allergen details are not on the site yet."
       sections={[
-        { title: "Nutrition facts", body: "Detailed nutrition values should be supplied from a verified product data source before publication." },
-        { title: "Allergen guidance", body: "Allergen information can vary by preparation and restaurant. Consult approved source data before making dietary decisions." },
-        { title: "Menu changes", body: "Limited-time products and recipe updates should be reflected through the future menu content service." },
+        { title: "If you have an allergy", body: "Ask at the restaurant before you order. Do not assume an item is free of an allergen because it is not mentioned." },
+        { title: "What the menu shows", body: "Item descriptions name the main ingredients only. They are not a full ingredient or allergen statement." },
       ]}
     />
   );

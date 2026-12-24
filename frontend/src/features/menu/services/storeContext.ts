@@ -2,14 +2,6 @@ import { getDataSource } from "@/src/lib/api/dataSource";
 import { isApiError } from "@/src/lib/api/errors";
 import { readSelectedRestaurantId } from "@/src/features/restaurants/services/selectedRestaurant.server";
 
-/**
- * Value used for `generateStaticParams` in API mode. Cache Components requires
- * at least one param; API IDs are store-specific and unknown at build time, so
- * routes render dynamically for any ID and this placeholder only exercises the
- * static shell.
- */
-export const API_MODE_STATIC_PARAM = "_";
-
 export type StoreScopedResult<T> =
   | { status: "ready"; data: T; restaurantId: string | null }
   | { status: "restaurant-required"; reason: "not-selected" | "not-found" };

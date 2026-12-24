@@ -28,7 +28,8 @@ owner.
 | View orders and ordering settings; move an order to its next status | Yes | Yes |
 | Change ordering settings | No | Yes |
 | Add, edit, and hide restaurants and products; change prices ([`catalog-editing.md`](./catalog-editing.md)) | No | Yes |
-| Replace restaurant or menu data by CSV import | No | Yes |
+| Replace restaurant or menu data by CSV import, restore an earlier menu | No | Yes |
+| Manage staff accounts, see the activity log | No | Yes |
 
 For now only `admin` is designed for. The `editor` role keeps read-only access
 until its rules are decided.
@@ -54,6 +55,10 @@ until its rules are decided.
 
 ## Creating accounts
 
+Admins add people, change roles, disable accounts, and issue new passwords under
+**Staff** in the CMS; see [`operations.md`](./operations.md#staff-accounts). The
+command below is for the first admin, or when no admin can sign in.
+
 From `backend/`:
 
 ```bash
@@ -76,5 +81,4 @@ Schema: `backend/migrations/0002_staff_auth.sql`.
 
 ## Not included
 
-Self-service password reset (needs an email provider), two-factor sign-in, an
-account management page, and an audit viewer.
+Self-service password reset (needs an email provider) and two-factor sign-in.

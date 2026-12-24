@@ -22,6 +22,11 @@ function PathAwareAppShell({ children }: { children: ReactNode }) {
     return <CheckoutShell>{children}</CheckoutShell>;
   }
 
+  // Staff tools: no customer navigation, bag, or sign-up.
+  if (pathname === "/cms" || pathname.startsWith("/cms/")) {
+    return <main className="min-h-screen">{children}</main>;
+  }
+
   return <StorefrontShell>{children}</StorefrontShell>;
 }
 
@@ -29,7 +34,7 @@ function StorefrontShell({ children }: { children: ReactNode }) {
   return (
     <>
       <Header />
-      <main className="min-h-[calc(100vh-4.5rem)]">{children}</main>
+      <main className="min-h-screen">{children}</main>
       <Footer />
       <Suspense fallback={null}>
         <MobileNavigation />

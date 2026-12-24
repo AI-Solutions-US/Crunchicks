@@ -29,6 +29,9 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Uploaded photos. While R2 is off for the account, the deploy script leaves
+  // this block out (scripts/without_media.mjs) and the CMS says so.
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "crunchicks-media" }],
   "vars": {
     // Master switch for placing orders. Keep "false" until online payment works.
     "CRUNCHICKS_ORDERING_ENABLED": "false"

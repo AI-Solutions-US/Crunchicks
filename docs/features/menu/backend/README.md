@@ -265,6 +265,8 @@ See the cross-site evidence boundary in
 - Menu-level promotions, category art, product art, nutrition, and allergens
   are not served. The frontend continues to use mock promotion/art data until
   those contracts are approved.
+- `mediaRefs` lists the uploaded photo of a product or category; see
+  [CMS photos](../../cms/backend/photos.md).
 - Product/variant media ownership and licensing remain unresolved; `mediaRefs`
   are empty in the demo seed.
 - API money is a string. The existing frontend TypeScript mock types use

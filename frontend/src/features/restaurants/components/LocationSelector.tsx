@@ -10,9 +10,10 @@ import { RestaurantResultCard } from "./RestaurantResultCard";
 import { useLocationSelection } from "../hooks/useLocationSelection";
 import { useSelectedLocation } from "../hooks/useSelectedLocation";
 import { persistSelectedRestaurantId } from "../services/selectedRestaurantCookie";
-import type {
-  FulfillmentMode,
-  StoreSummary,
+import {
+  offeredFulfillmentModes,
+  type FulfillmentMode,
+  type StoreSummary,
 } from "../types/restaurant.types";
 
 type LocationSelectorProps = {
@@ -118,7 +119,7 @@ export function LocationSelector({
             Find a Location
           </h1>
           <p className="mt-1 text-xs text-secondary">
-            Restaurant changes may affect prices or availability.
+            Pickup only for now. Prices can differ between restaurants.
           </p>
           <button
             ref={closeButtonRef}
@@ -129,12 +130,13 @@ export function LocationSelector({
           >
             <Icon name="close" className="h-5 w-5" />
           </button>
+          {offeredFulfillmentModes.length > 1 ? (
           <div
             className="mx-auto mt-3 grid w-full max-w-[420px] grid-cols-2 rounded-full bg-surface p-1"
             role="group"
             aria-label="Fulfillment mode"
           >
-            {(["pickup", "delivery"] as const).map((mode) => (
+            {offeredFulfillmentModes.map((mode) => (
               <button
                 key={mode}
                 type="button"
@@ -150,6 +152,7 @@ export function LocationSelector({
               </button>
             ))}
           </div>
+          ) : null}
         </div>
 
         <div className="grid min-h-0 flex-1 md:grid-cols-[minmax(0,1fr)_376px]">
@@ -233,21 +236,21 @@ export function LocationSelector({
               <Icon name="target" className="h-5 w-5" />
             </button>
 
-            {location.usedMockLocation ? (
+            {location.usedMockLocation && !(location.isApiMode && location.query.trim()) ? (
               <p
                 role="status"
-                className="absolute bottom-4 left-4 z-20 max-w-[240px] rounded-md bg-white/95 px-3 py-2 text-xs text-secondary shadow"
+                className="absolute inset-x-4 bottom-20 z-20 rounded-md bg-white/95 px-3 py-2 text-xs text-secondary shadow md:bottom-4 md:right-auto md:max-w-[240px]"
               >
                 {location.isApiMode
-                  ? "Showing all restaurants. No device location is requested, so distances are not shown."
-                  : "Using a mock location nearby. No device location is requested."}
+                  ? "Showing all restaurants. Your location is not used, so distances are not shown."
+                  : "Showing restaurants near the city center. Your location is not used."}
               </p>
             ) : null}
 
             <button
               type="button"
               onClick={() => location.setListView(true)}
-              className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-primary shadow md:hidden"
+              className="absolute bottom-4 left-1/2 z-20 min-h-11 -translate-x-1/2 rounded-full bg-white px-5 text-sm font-bold text-primary shadow md:hidden"
             >
               List View
             </button>
@@ -300,15 +303,15 @@ export function LocationSelector({
               <div className="rounded-lg border border-border bg-white px-5 py-10 text-center">
                 <Icon name="location" className="mx-auto h-7 w-7 text-brand" />
                 <h3 className="mt-3 font-bold text-primary">
-                  {location.query.trim() || location.usedMockLocation
-                    ? "No Restaurants Found"
-                    : "Find a Restaurant"}
+                  {location.loading ? "Finding Restaurants…" : "No Restaurants Found"}
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-secondary">
-                  {location.query.trim() || location.usedMockLocation
-                    ? `No restaurants offering ${location.mode === "pickup" ? "pick up" : "delivery"} matched your search. Try a different name, city, or ZIP code.`
-                    : "Search by restaurant name, street, city, or ZIP code, or tap the target button to list all restaurants."}
-                </p>
+                {location.loading ? null : (
+                  <p className="mt-2 text-sm leading-6 text-secondary">
+                    {location.query.trim()
+                      ? "No restaurants matched your search. Try a different name, city, or ZIP code."
+                      : "There are no restaurants to show right now. Please check again later."}
+                  </p>
+                )}
               </div>
             ) : location.results.length === 0 ? (
               <div className="rounded-lg border border-border bg-white px-5 py-10 text-center">

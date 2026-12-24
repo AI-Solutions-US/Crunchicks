@@ -1,19 +1,11 @@
 import Link from "next/link";
-import { Suspense } from "react";
 import { Card } from "@/src/components/ui/Card";
-import { LoadingState } from "@/src/components/ui/LoadingState";
 
 export function generateStaticParams() {
   return [{ bundleId: "bundle-1" }];
 }
 
-async function BundleContent({
-  params,
-}: {
-  params: Promise<{ bundleId: string }>;
-}) {
-  const { bundleId } = await params;
-
+export default function BundlePage() {
   return (
     <div className="mx-auto max-w-5xl px-5 py-10">
       <Link href="/menu" className="text-sm font-bold text-brand">
@@ -27,10 +19,9 @@ async function BundleContent({
           Build Your Own Bundle
         </h1>
         <p className="mt-4 max-w-xl text-secondary">
-          Choose items and combinations from the mock menu. Detailed
-          combination rules require the supplied business data.
+          Build-your-own bundles are coming soon. Until then, the menu has
+          family meals for 8, 12, and 16 pieces.
         </p>
-        <p className="mt-6 text-xs text-secondary">Bundle ID: {bundleId}</p>
         <Link
           href="/menu"
           className="mt-6 inline-flex min-h-12 items-center rounded-full bg-brand px-6 text-sm font-bold text-white"
@@ -39,17 +30,5 @@ async function BundleContent({
         </Link>
       </Card>
     </div>
-  );
-}
-
-export default function BundlePage({
-  params,
-}: {
-  params: Promise<{ bundleId: string }>;
-}) {
-  return (
-    <Suspense fallback={<LoadingState label="Loading bundle" size="inline" />}>
-      <BundleContent params={params} />
-    </Suspense>
   );
 }

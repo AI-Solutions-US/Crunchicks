@@ -2,14 +2,11 @@
 name: Crunchicks
 description: Pickup ordering storefront and staff CMS, built on the Popeyes ordering layout with the Crunchicks brand
 colors:
-  brand: "#f47b20"
-  brand-dark: "#d9600c"
-  brand-deep: "#e8501f"
-  brand-action: "#c2410c"
-  brand-action-dark: "#9a3412"
-  teal: "#007a76"
-  teal-dark: "#005f5c"
-  offer-teal: "#01847e"
+  brand: "#c2410c"
+  brand-dark: "#9a3412"
+  wood: "#3a2318"
+  wood-dark: "#2a1810"
+  sun: "#ffc629"
   cream: "#fff4e3"
   cream-deep: "#ffe8c8"
   surface: "#f5f3f0"
@@ -68,14 +65,14 @@ spacing:
   10: "40px"
 components:
   button-primary:
-    backgroundColor: "{colors.brand-action}"
+    backgroundColor: "{colors.brand}"
     textColor: "{colors.background}"
     typography: "{typography.label}"
     rounded: "{rounded.full}"
     padding: "0 20px"
     height: "44px"
   button-primary-hover:
-    backgroundColor: "{colors.brand-action-dark}"
+    backgroundColor: "{colors.brand-dark}"
   button-primary-disabled:
     backgroundColor: "{colors.border}"
     textColor: "{colors.text-secondary}"
@@ -87,7 +84,7 @@ components:
     padding: "0 20px"
     height: "44px"
   button-secondary-hover:
-    textColor: "{colors.brand-action}"
+    textColor: "{colors.brand}"
   button-ghost:
     textColor: "{colors.text-primary}"
     typography: "{typography.label}"
@@ -133,27 +130,24 @@ read first.
 
 **Key Characteristics:**
 - Heavy 700-weight headings and labels; regular 400 body text
-- Action Orange for actions and orange text, Fryer Orange for the wordmark, hero and art, teal for offers and secondary accents
+- Action Orange for actions, orange text, the wordmark and the hero; dark wood and yellow from the menu boards for bands and tags
 - Warm off-white surfaces (cream, surface) separate sections instead of shadows
 - Pill-shaped buttons, softly rounded cards
 - Layout locked to the reference; refinement only
 
 ## Colors
 
-A warm palette: one energetic orange, a cool teal counterweight, and
+A warm palette: one readable orange, dark wood and yellow from the menu boards, and
 cream-tinted neutrals so white space never feels clinical.
 
 ### Primary
-- **Fryer Orange** (#f47b20): the wordmark, hero backgrounds and brand art. Brand moments only; never button fills or orange text.
-- **Fryer Orange Dark** (#d9600c): brand gradients and art shading; not an action color.
-- **Ember** (#e8501f): deeper orange for gradients and hero art.
-- **Action Orange** (#c2410c): primary buttons, orange text, links and active states; 5.1:1 with white and on white.
+- **Action Orange** (#c2410c): primary buttons, orange text, links and active states; about 5.2:1 with white and on white.
 - **Action Orange Dark** (#9a3412): hover and pressed state of primary buttons and action text; about 7.3:1 with white.
 
 ### Secondary
-- **Counter Teal** (#007a76): secondary accents and links on light surfaces.
-- **Counter Teal Dark** (#005f5c): hover state of teal elements.
-- **Offer Teal** (#01847e): offer card tags, as observed on the reference.
+- **Menu Board Wood** (#3a2318): dark bands such as the location banner, the focus ring, and small labels on Cream.
+- **Menu Board Wood Dark** (#2a1810): hover state of wood surfaces.
+- **Sun** (#ffc629): tags and badges, always with dark text.
 
 ### Neutral
 - **Ink** (#212121): primary text.
@@ -168,16 +162,14 @@ cream-tinted neutrals so white space never feels clinical.
 
 ### Named Rules
 
-**The Orange Contrast Rule.** Action Orange (#c2410c) measures about 5.1:1
-with white and on white, clearing WCAG 2.2 AA (4.5:1) for button-size text;
-use it for every primary button fill and for orange text, links and active
-states. Action Orange Dark (#9a3412) reaches about 7.3:1 for hover and pressed
-states. Fryer Orange (#f47b20, about 2.7:1 with white) and Fryer Orange Dark
-(#d9600c, about 3.7:1) stay for the wordmark, hero backgrounds and art only;
-never set white-on-orange labels or small orange text in them.
+**The Orange Contrast Rule.** Action Orange (#c2410c) measures about 5.2:1
+with white, clearing WCAG 2.2 AA (4.5:1) for button-size text; it is the only
+orange, used for button fills, orange text, links, active states and the hero.
+Action Orange Dark (#9a3412) reaches about 7.3:1 for hover and pressed states.
+Check the contrast before changing either value.
 
 **The One Orange Rule.** Orange marks the action or the brand moment on a
-screen. Status, decoration and secondary emphasis use teal, ink or the
+screen. Status, decoration and secondary emphasis use wood, sun, ink or the
 neutrals.
 
 ## Typography
@@ -233,7 +225,7 @@ Crumb shadow.
 - **Softly rounded cards** (16px): content cards and panels; 12px on smaller tiles.
 - **Inputs and option tiles** (8px).
 - **Offer cards** (8px card, 4px CTA), as observed on the reference.
-- Focus ring: a 3px Ink outline with a 2px Paper halo, offset 2px, on every focusable element; the two tones keep it at 3:1 or better on Paper, Flour, and orange surfaces.
+- Focus ring: a 3px Wood outline with a 3px Paper halo, offset 3px, on every focusable element; the two tones keep it at 3:1 or better on Paper, Flour, and orange surfaces.
 
 ## Components
 
@@ -246,17 +238,17 @@ Confident pills that always look pressable.
 
 ### Cards
 Flat white panels with a Crumb Line border and 16px corners. Promotional
-cards switch to Cream or teal-tinted fills with art on top, then label, title,
+cards switch to Cream or Butter fills with art on top, then label, title,
 one sentence and a pill button.
 
 ### Inputs
 48px tall, 8px corners, Crumb Line border, 16px side padding, 16px text;
-border turns Fryer Orange on focus. Placeholder text in Smoked Brown.
+border turns Action Orange on focus. Placeholder text in Smoked Brown.
 
 ### Navigation
 - **Header:** white bar with a hamburger, three text links (Menu, Restaurants, Offers), the centred wordmark, and on the right the script Rewards link, an ink Sign Up outline pill and an Action Orange Bag pill.
 - **Mobile bottom bar:** five icon-and-label tabs (Home, Offers, Menu, Rewards, Bag); the active tab is orange.
-- **Footer:** Flour background, wordmark and short description, four link columns, social icons, legal line and disclaimer.
+- **Footer:** Flour background, wordmark and short description, link columns, legal line and disclaimer.
 
 ### Product picker (signature component)
 A route-backed modal over the menu: dimmed and blurred backdrop, product art
@@ -280,7 +272,7 @@ Round minus and plus buttons around the count; minus disables at the minimum.
 ### Don't:
 - **Don't** use Popeyes logos, photography, copy, product names or fonts.
 - **Don't** add, remove or reorder reference sections as part of a visual revamp.
-- **Don't** use Fryer Orange for button fills, links, labels or white-on-orange text; use Action Orange for actions and orange text.
+- **Don't** bring back the old bright orange (#f47b20, about 2.7:1 with white) or the reference teal.
 - **Don't** use `transition-all`, or animate `width`, `height`, `top` or `left`.
 - **Don't** put shadows on grid cards beyond the Crumb shadow.
 - **Don't** invent ratings, customer counts, testimonials or prices.

@@ -12,7 +12,7 @@ import { SignupModalProvider } from "@/src/features/signup/hooks/useSignupModal"
 
 export const metadata: Metadata = {
   title: "Crunchicks Restaurant",
-  description: "Restaurant menu, ordering, rewards, and location discovery.",
+  description: "Crispy chicken, shawarma, and rice platters in Rochester, New York.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

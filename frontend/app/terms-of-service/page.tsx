@@ -5,11 +5,10 @@ export default function TermsOfServicePage() {
     <InformationalPage
       eyebrow="Legal"
       title="Terms of service"
-      introduction="These placeholder sections establish the legal-page composition for the frontend reconstruction."
+      introduction="Draft. The final terms are not published yet."
       sections={[
-        { title: "Using this site", body: "Use of the production service is governed by the organization’s approved terms. This reconstruction has no production account or ordering effect." },
-        { title: "Orders and availability", body: "Menu, pricing, restaurant availability, and fulfillment details can vary by location and time." },
-        { title: "Updates", body: "Approved legal copy should replace this preview content before production use." },
+        { title: "Prices and availability", body: "The menu, prices, and availability can differ between restaurants and can change." },
+        { title: "Orders", body: "Orders are for pickup at the restaurant you choose." },
       ]}
     />
   );

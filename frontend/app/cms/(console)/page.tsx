@@ -1,20 +1,35 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { Card } from "@/src/components/ui/Card";
+import { LoadingState } from "@/src/components/ui/LoadingState";
+import { CmsOverview } from "@/src/features/cms/components/CmsOverview";
 import { getDataSource } from "@/src/lib/api/dataSource";
 
+const demoAreas = [
+  { title: "Products", description: "Menu item names, categories, and publishing state.", href: "/cms/products" },
+  { title: "Combinations", description: "Items sold together.", href: "/cms/combinations" },
+  { title: "Pricing", description: "Base prices and restaurant prices.", href: "/cms/pricing" },
+  { title: "Images", description: "Product and promotion pictures.", href: "/cms/images" },
+  { title: "Promotions", description: "Where offers appear, and when.", href: "/cms/promotions" },
+];
+
 export default function CmsPage() {
-  const areas = getDataSource() === "api" ? [
-    ["Orders", "See open orders and move them along.", "/cms/orders"],
-    ["Restaurants", "Set sales tax, preparation time, and pickup hours.", "/cms/restaurants"],
-    ["Products", "See the menu and prices each restaurant shows.", "/cms/products"],
-    ["Import", "Replace restaurants, menu, and prices from CSV files.", "/cms/import"],
-    ["Account", "Change your password.", "/cms/account"],
-  ] : [
-    ["Products", "Manage menu item names, categories, and publishing state.", "/cms/products"],
-    ["Combinations", "Configure bundle and combination relationships.", "/cms/combinations"],
-    ["Pricing", "Review mock base prices and location overrides.", "/cms/pricing"],
-    ["Images", "Review product and promotional media assets.", "/cms/images"],
-    ["Promotions", "Manage placements and availability windows.", "/cms/promotions"],
-  ];
-  return <div className="grid gap-5 md:grid-cols-2">{areas.map(([title, description, href]) => <Link key={href} href={href}><Card className="h-full p-6 hover:border-brand"><h2 className="text-xl font-bold text-primary">{title}</h2><p className="mt-2 text-sm leading-6 text-secondary">{description}</p><span className="mt-5 inline-block text-sm font-bold text-brand">Open section →</span></Card></Link>)}</div>;
+  if (getDataSource() === "mock") {
+    return (
+      <Card className="divide-y divide-border">
+        {demoAreas.map(({ title, description, href }) => (
+          <Link key={href} href={href} className="block px-5 py-4 hover:bg-surface">
+            <span className="block font-bold text-primary">{title}</span>
+            <span className="mt-0.5 block text-sm text-secondary">{description}</span>
+          </Link>
+        ))}
+      </Card>
+    );
+  }
+
+  return (
+    <Suspense fallback={<LoadingState label="Loading" />}>
+      <CmsOverview />
+    </Suspense>
+  );
 }

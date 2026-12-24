@@ -13,6 +13,7 @@ from workers import WorkerEntrypoint, asgi
 from app.core.config import Settings
 from app.db.d1 import D1Database
 from app.main import create_app
+from app.storage.media import R2MediaStorage
 
 _app: FastAPI | None = None
 
@@ -31,6 +32,9 @@ def _get_app(env: Any) -> FastAPI:
             database=database,
         )
         application.state.database = database
+        # Missing until R2 is switched on; see scripts/deploy-cloudflare.sh.
+        bucket = getattr(env, "MEDIA", None)
+        application.state.media_storage = R2MediaStorage(bucket) if bucket else None
         _app = application
     return _app
 

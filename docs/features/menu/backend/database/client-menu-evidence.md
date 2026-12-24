@@ -8,6 +8,12 @@ client menu material. This document and
 visible item names, descriptions, choices, and prices to support menu/CMS
 planning.
 
+**Approval:** the owner confirmed the menu prices on 2026-12-23. Later changes are
+made in the CMS, so the live menu is the current price list, not this document.
+Questions about sauces, sides, and drinks are still open; see
+[`crunchicks-options-research.md`](./crunchicks-options-research.md). The rest of
+this document describes the evidence as it was received, before that approval.
+
 This is the strongest client-specific menu evidence currently in the
 repository, but it is **not an approved production catalog or production seed**.
 The Phase 1 demo seed at `backend/scripts/d1/seed_phase1.py` can build
@@ -40,6 +46,9 @@ by the JSON file refer to these attachments in the order received:
 Image placeholders and food photography are not catalog media assets. Asset
 ownership, licensing, source files, and upload permission remain to be
 confirmed before CMS media records are created.
+
+The import-ready menu built from these boards, with the prices chosen and the
+assumptions made, is in [`backend/catalog/`](../../../../../backend/catalog/README.md).
 
 ## Transcription conventions
 
@@ -122,7 +131,7 @@ defaults, and substitutions are not shown.
 |---|---|---:|
 | Cajun Fries | Small / Large | $4.49 / $7.99 |
 | Plain Fries | Small / Large | $4.49 / $7.99 |
-| Cheesy Fries | Small / Large | $6.99 / $9.99 |
+| Cheesy Fries | Small / Large | $6.99 / $9.99 (`client-image-1` shows Small $5.89) |
 | Beans and Rice | Small / Large | $4.99 / $8.99 |
 | Mash Potato | Small / Large | $4.99 / $8.99 |
 | Classic Rice | Small / Large | $4.49 / $7.99 |

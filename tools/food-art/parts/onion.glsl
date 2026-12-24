@@ -1,0 +1,2 @@
+float map(vec3 p){ float d=9.; gid=0; for(int i=0;i<8;i++){ float f=float(i); vec3 h=h3(vec3(f,2.,9.)); vec3 q=p-vec3((h.x-.5)*1.15,(h.y-.3)*.22,(h.z-.5)*.95); q.xy*=rot((h.y-.5)*.7); q.zy*=rot((h.x-.5)*.6); float R0=.20+.20*h.z; float e=length(max(abs(vec2(length(q.xz)-R0,q.y))-vec2(.018,.050),0.))-.016; if(e<d){d=e;gid=i;} } return d*.9; }
+M mat(int id,vec3 p,vec3 n){ float k=h1(vec3(float(id),4.,4.)); return M(mix(vec3(.93,.84,.84),vec3(.46,.12,.25),smoothstep(.35,.75,k*.6+fbm(p*5.)*.6)),.18,.06,.35); }

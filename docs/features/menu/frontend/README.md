@@ -102,11 +102,27 @@ call the store-scoped endpoints through `apiRequest`; wire types are in
 - Product mapping: `price` is a display-only number parsed from the decimal
   `fromPrice` string (`priceIsFrom` adds a "From" label when
   `variantCount > 1`). A product that is unavailable, not `active`, or has no
-  `fromPrice` is mapped with `available: false`; its card shows "Currently
-  unavailable" instead of a price and its picker cannot add to bag.
-- Art: `mediaRefs` are empty and no Crunchicks imagery is approved, so all
-  API categories/products/options use the generic `FoodIllustration`
-  `chicken` art (`API_PLACEHOLDER_ART`). Never substitute Popeyes assets.
+  `fromPrice` is mapped with `available: false`; its card shows "Sold
+  out" instead of a price and its picker cannot add to bag.
+- Photos: `mediaRefs` of a product or category become `photo`, shown by
+  `DishPicture` in the menu grid, side navigation, product cards, option cards,
+  and bag. A category without its own photo shows its first product. A photo
+  that is missing or cannot be loaded is replaced by the illustration. The
+  product window opens with the photo and changes to the exploded view when the
+  customer makes a choice; "See the photo" goes back. Approved ingredient photos replace
+  drawings in the exploded view and on choices; see the
+  [Food Studio](../../cms/backend/food-studio.md).
+- Illustrations: `dishFor()` in `src/features/food-art`
+  picks a rendered dish by product or option name, and falls back to tenders.
+  A dish is a set of transparent parts from `public/food` with a place in the
+  finished dish and one in the exploded view. Cards come apart on hover. In
+  the product window the picture follows the order: `composeDish.ts` builds it
+  from the chosen size, options, and description, and `LiveDish.tsx` moves the
+  parts. A chosen part drops in, a removed one lifts off, and a required choice
+  still to be made is faded. New options need no code when their names match a
+  rule in `dishFor.ts`; others are left out of the picture. The pictures are
+  original renders ([`tools/food-art`](../../../../tools/food-art/README.md))
+  and the product window says they are illustrations. Never substitute Popeyes assets.
 
 **Store context.** Menu server components call
 `loadForSelectedRestaurant()` (`services/storeContext.ts`). In mock mode it
@@ -119,13 +135,11 @@ release (`releaseId: null`, empty sections) renders `EmptyMenuState`. Any
 other `ApiError` (e.g. `service_unavailable`, `network_error`) propagates to
 `app/error.tsx`.
 
-**Static params.** `generateStaticParams` in `menu/section/[sectionId]`,
-`menu/picker/[productId]`, and the `@modal` intercept returns mock IDs in mock
-mode. In API mode it returns the single placeholder `_`
-(`API_MODE_STATIC_PARAM`) because Cache Components requires at least one
-param; the routes render dynamically for any ID and the build performs no API
-requests. `app/menu/page.tsx` wraps `MenuContainer` in `Suspense` for the
-request-time cookie read.
+**Rendering.** `menu/section/[sectionId]`, `menu/picker/[productId]`, and the
+`@modal` intercept have no `generateStaticParams`: IDs belong to a restaurant
+and are unknown at build time, so these routes render on request and the build
+performs no API requests. `app/menu/page.tsx` wraps `MenuContainer` in
+`Suspense` so the page shell shows while the menu loads.
 
 ## State and Interactions
 

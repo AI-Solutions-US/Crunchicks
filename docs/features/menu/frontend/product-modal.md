@@ -16,9 +16,8 @@ option groups and bag edit mode are not yet implemented.
   from a menu card and renders `MenuPickerModal` with `mode="intercepted"`.
 - `app/menu/picker/[productId]/page.tsx` is the direct-visit fallback. It renders
   the same modal with `mode="standalone"` over a `bg-surface` background.
-- Both slot and fallback pages wrap their async content in `Suspense`. This is
-  required by `cacheComponents: true`: `params`/`searchParams` access outside
-  `Suspense` caused a blocking-prerender build error.
+- Both slot and fallback pages wrap their async content in `Suspense`, so a
+  loading state shows while the product is read.
 - `MenuPickerModal` owns dialog semantics, body scroll lock, focus trap, Escape
   handling, and close behavior. Intercepted close calls `router.back()`;
   standalone close calls `router.push(callbackUrl ?? "/menu")`.
@@ -169,9 +168,9 @@ The implemented Next.js App Router approach:
 - `app/menu/picker/[productId]/page.tsx` is the direct-visit fallback with a
   neutral `bg-surface` background.
 
-The bundled Next.js 16 docs were checked before implementation. With
-`cacheComponents: true`, both async pages need a `Suspense` boundary around
-`params`/`searchParams` access or the production build fails. No alternative
+The bundled Next.js 16 docs were checked before implementation. Both async
+pages keep a `Suspense` boundary around `params`/`searchParams` access so a
+loading state shows while the product is read. No alternative
 client-only modal was needed.
 
 ### 2. Preserve the background

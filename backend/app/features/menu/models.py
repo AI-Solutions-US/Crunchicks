@@ -22,6 +22,7 @@ class CategoryRecord(BaseModel):
     name: str
     display_order: int = Field(alias="displayOrder")
     parent_id: Identifier | None = Field(default=None, alias="parentId")
+    media_refs: list[Any] = Field(default_factory=list, alias="mediaRefs")
 
 
 class PriceAdjustmentRecord(BaseModel):
@@ -30,6 +31,23 @@ class PriceAdjustmentRecord(BaseModel):
     amount: DecimalAmount
     currency: str
     type: str
+
+
+class IngredientRecord(BaseModel):
+    """What a choice or a part of a product looks like (Food Studio)."""
+
+    id: str
+    name: str
+    kind: str
+    drawing: str | None = None
+    # The approved photo; drafts are never read here.
+    files: list[dict[str, Any]] = Field(default_factory=list)
+
+
+class RecipePartRecord(BaseModel):
+    ingredient: IngredientRecord
+    label: str
+    place: str
 
 
 class OptionRecord(BaseModel):

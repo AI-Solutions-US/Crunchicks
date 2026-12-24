@@ -29,13 +29,14 @@ The current frontend is a demo, not a production integration:
 - With API data, `/cms` has staff sign-in, an order list, ordering settings
   per restaurant, admin forms to add, edit, and hide single restaurants and
   products, to change prices and availability, and to edit product options,
-  and CSV import of
+  to upload product and category photos, a Food Studio for ingredients and
+  their photos, and CSV import of
   restaurants, menu, and prices; see
   [`docs/features/cms/backend/`](./docs/features/cms/backend/). Its other
   sections are mock-only.
 - The FastAPI backend exists with Cloudflare D1 persistence, versioned SQL
-  migrations (`0001`–`0005`: catalog, staff and audit, customer accounts,
-  orders, schema fixes), and the APIs listed above. See
+  migrations (`0001`–`0007`: catalog, staff and audit, customer accounts,
+  orders, schema fixes, photos, Food Studio), and the APIs listed above. See
   [`backend/README.md`](./backend/README.md), the
   [D1 persistence README](./docs/features/foundation/backend/database/README.md),
   and the applied ER diagram in

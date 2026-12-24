@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { DishPicture } from "@/src/components/shared/DishPicture";
 import { Icon } from "@/src/components/shared/Icon";
 import { Button } from "@/src/components/ui/Button";
 import { LoadingState } from "@/src/components/ui/LoadingState";
@@ -163,36 +164,44 @@ export function BagCheckout() {
               {items.map((item, index) => {
                 const line = quote?.lines[index];
                 return (
-                  <li key={item.id} className="py-4">
-                    <div className="flex justify-between gap-4">
-                      <div>
-                        <p className="font-bold">{item.name}</p>
-                        {item.customizationLines?.length ? (
-                          <p className="text-sm text-secondary">{item.customizationLines.join(", ")}</p>
-                        ) : null}
+                  <li key={item.id} className="flex gap-4 py-4">
+                    <DishPicture
+                      photo={item.photo}
+                      sizes="7rem"
+                      variant={item.art}
+                      className="h-16 w-16 shrink-0 rounded-lg bg-cream sm:h-20 sm:w-20"
+                    />
+                    <div className="min-w-0 grow">
+                      <div className="flex justify-between gap-4">
+                        <div>
+                          <p className="font-bold">{item.name}</p>
+                          {item.customizationLines?.length ? (
+                            <p className="text-sm text-secondary">{item.customizationLines.join(", ")}</p>
+                          ) : null}
+                        </div>
+                        <p className="font-bold">
+                          {line?.lineTotal ? formatAmount(line.lineTotal, quote?.currency) : "—"}
+                        </p>
                       </div>
-                      <p className="font-bold">
-                        {line?.lineTotal ? formatAmount(line.lineTotal, quote?.currency) : "—"}
-                      </p>
-                    </div>
-                    {line?.issues.length ? (
-                      <p role="alert" className="mt-2 text-sm text-error">
-                        {line.issues[0].message} Change or remove this item to continue.
-                      </p>
-                    ) : null}
-                    <div className="mt-3 flex items-center justify-between gap-3">
-                      <div className="flex gap-4 text-sm font-bold text-brand">
-                        <Link
-                          href={`/menu/picker/${encodeURIComponent(item.menuItemId)}?isEdit=true&isFromCart=true&cartLineId=${encodeURIComponent(item.id)}&callbackUrl=%2Fbag`}
-                          className="underline"
-                        >
-                          Edit
-                        </Link>
-                        <button type="button" className="underline" onClick={() => removeItem(item.id)}>
-                          Remove
-                        </button>
+                      {line?.issues.length ? (
+                        <p role="alert" className="mt-2 text-sm text-error">
+                          {line.issues[0].message} Change or remove this item to continue.
+                        </p>
+                      ) : null}
+                      <div className="mt-3 flex items-center justify-between gap-3">
+                        <div className="flex gap-4 text-sm font-bold text-brand">
+                          <Link
+                            href={`/menu/picker/${encodeURIComponent(item.menuItemId)}?isEdit=true&isFromCart=true&cartLineId=${encodeURIComponent(item.id)}&callbackUrl=%2Fbag`}
+                            className="underline"
+                          >
+                            Edit
+                          </Link>
+                          <button type="button" className="underline" onClick={() => removeItem(item.id)}>
+                            Remove
+                          </button>
+                        </div>
+                        <QuantityStepper compact value={item.quantity} onChange={(quantity) => setQuantity(item.id, quantity)} label={`Quantity for ${item.name}`} />
                       </div>
-                      <QuantityStepper compact value={item.quantity} onChange={(quantity) => setQuantity(item.id, quantity)} label={`Quantity for ${item.name}`} />
                     </div>
                   </li>
                 );

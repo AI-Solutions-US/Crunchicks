@@ -175,21 +175,21 @@ export function ProductOptionsEditor({
     <Card className="p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-primary">Options</h2>
+          <h2 className="text-lg font-bold text-primary">Options</h2>
           <p className="mt-1 max-w-2xl text-sm text-secondary">
             Questions customers answer when they add this product, such as a sauce or spice level. Extra prices are the
             same at every restaurant.
           </p>
         </div>
         {copySources.length > 0 ? (
-          <div className="flex flex-wrap items-end gap-2">
-            <label className="text-sm font-bold text-primary">
+          <div className="flex min-w-0 max-w-full flex-wrap items-end gap-2">
+            <label className="min-w-0 max-w-full text-sm font-bold text-primary">
               Copy groups from
               <select
                 value={copyFrom}
                 onChange={(event) => setCopyFrom(event.target.value)}
                 disabled={pending}
-                className="mt-1.5 block min-h-11 rounded-lg border border-border bg-white px-3 text-sm font-normal text-primary"
+                className="mt-1.5 block max-w-full min-h-11 rounded-lg border border-border bg-white px-3 text-sm font-normal text-primary"
               >
                 <option value="">Choose a product</option>
                 {copySources.map((item) => (

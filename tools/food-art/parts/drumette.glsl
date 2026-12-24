@@ -1,0 +1,2 @@
+float map(vec3 p){ gid=0; float d=cap(p,vec3(-.42,0,0),vec3(.34,.06,0),.46,.20); float m=d>.3?d-.2:d-crust(p+2.,5.4)*.125; float b=cap(p,vec3(.2,.05,0),vec3(.86,.12,0),.085,.075); b=smin(b,min(length(p-vec3(.92,.17,.05))-.105,length(p-vec3(.93,.09,-.05))-.10),.06); if(b<m){gid=1;return b;} return m; }
+M mat(int id,vec3 p,vec3 n){ if(id==1) return M(mix(vec3(.90,.80,.62),vec3(.72,.48,.26),fbm(p*7.)*.6),.45,.05,.2); return M(crustCol(p+2.,5.4,0.),.42,.05,.05); }

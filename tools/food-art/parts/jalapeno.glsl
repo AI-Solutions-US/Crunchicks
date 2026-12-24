@@ -1,0 +1,2 @@
+float map(vec3 p){ gid=0; p.y-=.22*p.x*p.x-.1; p.z-=.12*sin(p.x*2.); float d=cap(p,vec3(-.72,0,0),vec3(.62,0,0),.10,.27); d=smin(d,length(p-vec3(.60,0,0))-.29,.15); d=smax(d,-(length(p-vec3(1.02,.0,0))-.16),.08); float s=cap(p,vec3(.78,.0,0),vec3(1.14,.16,.05),.07,.05); s=smin(s,ell(p-vec3(.84,0,0),vec3(.07,.17,.17)),.05); if(s<d){gid=1;return s;} return d; }
+M mat(int id,vec3 p,vec3 n){ if(id==1) return M(vec3(.40,.50,.14),.4,.045,.1); return M(mix(vec3(.10,.30,.03),vec3(.19,.42,.05),fbm(p*3.)),.10,.07,.12); }

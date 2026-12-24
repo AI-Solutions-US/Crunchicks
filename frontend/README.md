@@ -114,10 +114,13 @@ Settings (Worker `crunchicks` → Settings → Build):
   [`../backend/README.md`](../backend/README.md)); Wrangler connects them. The
   `cf:*` scripts need a POSIX shell, so use WSL on Windows.
 
-Known limits: OpenNext does not fully support Next.js Cache Components
-(`cacheComponents` in `next.config.ts`) yet, so retest with `cf:preview` when
-adding `use cache` or upgrading. The page cache is read-only; move to the R2
-cache before adding revalidation.
+Known limits: keep Next.js Cache Components (`cacheComponents` in
+`next.config.ts`) off. OpenNext does not fully support it: pages rendered on
+request could hang on Workers and answer HTTP 500
+([opennextjs-cloudflare#1518](https://github.com/opennextjs/opennextjs-cloudflare/issues/1518)).
+`next dev` and `next build` do not show this, so load the menu and product
+pages repeatedly with `cf:preview` after upgrading Next.js or OpenNext. The
+page cache is read-only; move to the R2 cache before adding revalidation.
 
 ## Architecture
 
