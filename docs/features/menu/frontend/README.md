@@ -117,6 +117,10 @@ call the store-scoped endpoints through `apiRequest`; wire types are in
   photo has the button only when its dish can be shown in photos (`canOpen`).
   When staff arranged the dish in the CMS (`arrangement`), their layers replace
   the built-in drawing.
+- Without an uploaded photo, a dish shows its picture from the owner's menu boards
+  (`dishPhotos.ts`), or a drawing when the boards do not show it. In the product
+  window that picture stays until the first choice; then the picture follows the
+  order.
 - A choice that nothing shows ("Extra crispy"), or that leaves something out ("No
   ranch"), appears as a name without a picture (`plain`).
 - Illustrations: `dishFor()` in `src/features/food-art`

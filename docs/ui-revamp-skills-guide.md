@@ -1,5 +1,8 @@
 # UI Revamp with Design Skills: A Learning Guide
 
+> The `impeccable` skill is not kept in this repository: it is third-party
+> code with hooks that run on every edit. Install it on your own computer.
+
 This guide explains the design skills installed on 2026-12-23 and how to use
 them to make the Crunchicks storefront look better and move better while it
 stays a reconstruction of the Popeyes reference layout.

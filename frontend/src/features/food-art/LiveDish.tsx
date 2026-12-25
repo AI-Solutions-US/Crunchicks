@@ -3,6 +3,7 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { PhotoImage } from "@/src/components/shared/PhotoImage";
 import type { LivePart } from "./composeDish";
+import { foodSrc } from "./foodFile";
 
 const LEAVE_MS = 300;
 
@@ -90,7 +91,7 @@ function Part({ part, exploded, motion, wait = 0 }: { part: LivePart; exploded: 
   const drawing = (
     // Small files made for this size; there is nothing left to optimize.
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={`/food/${part.part}.webp`} alt="" draggable={false} decoding="async" {...picture} />
+    <img src={foodSrc(part.part)} alt="" draggable={false} decoding="async" {...picture} />
   );
 
   return (
@@ -111,7 +112,7 @@ function Part({ part, exploded, motion, wait = 0 }: { part: LivePart; exploded: 
             }
           >
             {isExtra ? null : <span className="h-px w-2 shrink-0 bg-primary/40 min-[1280px]:w-6" />}
-            <span className={isExtra ? "" : "max-w-[min(21cqw,4.75rem)] min-[1280px]:max-w-none"}>{part.label}</span>
+            <span className={isExtra ? "" : "max-w-[min(21cqw,4.75rem)] min-[1280px]:max-w-[5.75rem]"}>{part.label}</span>
           </span>
         ) : null}
       </div>

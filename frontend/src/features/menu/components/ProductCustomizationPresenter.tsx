@@ -6,6 +6,8 @@ import { PhotoImage } from "@/src/components/shared/PhotoImage";
 import { Icon } from "@/src/components/shared/Icon";
 import { QuantityStepper } from "@/src/components/ui/QuantityStepper";
 import { canOpen, composeDish } from "@/src/features/food-art/composeDish";
+import { dishIdOf } from "@/src/features/food-art/dishFor";
+import { hasDishPhoto } from "@/src/features/food-art/dishPhotos";
 import { LiveDish } from "@/src/features/food-art/LiveDish";
 import type {
   CustomizationDraft,
@@ -203,6 +205,8 @@ export function ProductCustomizationPresenter({
     });
   }, [product.art, product.name, product.description, groups, recipe, arrangement, draft.selections]);
   const { photo } = product;
+  const dishId = dishIdOf(product.art);
+  const builtInPhoto = dishId !== undefined && hasDishPhoto(dishId);
   const explodable = canOpen(dish, photo !== undefined);
   // It opens only on request, then stays open and follows the choices.
   const open = exploded && explodable;
@@ -269,6 +273,9 @@ export function ProductCustomizationPresenter({
                     fallback={<FoodIllustration variant={product.art} className="h-full w-full" />}
                   />
                 </div>
+              ) : !open && !note && builtInPhoto ? (
+                // Until the first choice; from then on the picture follows the order.
+                <FoodIllustration variant={product.art} eager className="absolute inset-0 h-full w-full bg-cream p-4" />
               ) : null
             }
           />
@@ -377,7 +384,7 @@ export function ProductCustomizationPresenter({
           <p className="mt-2 text-sm leading-6 text-secondary">
             Prices and availability can differ between restaurants. {photo
               ? "Your order may look different from the pictures."
-              : "Pictures are illustrations, so your order may look different."}
+              : "Your order may look different from the pictures."}
           </p>
           <p className="mt-3 text-sm leading-6 text-secondary">
             For additional nutrition or allergen information,{" "}

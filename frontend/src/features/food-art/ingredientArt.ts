@@ -87,20 +87,11 @@ export const partDrawings: Record<string, { name: string; kind: IngredientKind }
   "soda-apple": { name: "Apple juice", kind: "drink" },
   can: { name: "Can", kind: "drink" },
   bottle: { name: "Water bottle", kind: "drink" },
-  mango: { name: "Mango", kind: "other" },
   strawberry: { name: "Strawberry", kind: "other" },
-  strawberries: { name: "Strawberries", kind: "other" },
-  orange: { name: "Orange", kind: "other" },
   "vanilla-scoop": { name: "Vanilla ice cream", kind: "other" },
-  "chocolate-scoop": { name: "Chocolate ice cream", kind: "other" },
   "pink-scoop": { name: "Strawberry ice cream", kind: "other" },
   "cookies-scoop": { name: "Cookies ice cream", kind: "other" },
-  "choc-sauce": { name: "Melted chocolate", kind: "other" },
-  kataifi: { name: "Pistachio topping", kind: "other" },
-  cheesecake: { name: "Cheesecake filling", kind: "other" },
-  "cheesecake-crust": { name: "Cheesecake crust", kind: "other" },
   beignet: { name: "Beignet", kind: "other" },
-  funnel: { name: "Funnel cake fries", kind: "other" },
 };
 
 /** What food is served in. Kept apart, so it never stands for the food inside. */

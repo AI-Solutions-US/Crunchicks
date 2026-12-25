@@ -42,5 +42,5 @@ export const staticHomeDishes: CrowdFavorite[] = [
   { id: "rice-platters", name: "Rice platters", href: "/menu", art: "rice-platter" },
   { id: "shawarma", name: "Shawarma", href: "/menu", art: "shawarma" },
   { id: "seafood", name: "Seafood", href: "/menu", art: "shrimp" },
-  { id: "shakes", name: "Shakes and smoothies", href: "/menu", art: "strawberry-shake" },
+  { id: "shakes", name: "Shakes and smoothies", href: "/menu", art: "chocolate-shake" },
 ];

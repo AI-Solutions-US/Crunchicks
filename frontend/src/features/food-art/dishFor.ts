@@ -107,11 +107,15 @@ const aliases: Record<string, DishId> = {
 
 export const DEFAULT_DISH: DishId = "tenders";
 
+/** The dish behind a dish ID or demo name; undefined for a single ingredient. */
+export function dishIdOf(art: string): DishId | undefined {
+  if (art in dishes) return art as DishId;
+  if (art in aliases) return aliases[art];
+  return art in partDrawings || art in vesselDrawings ? undefined : DEFAULT_DISH;
+}
+
 export function getDish(art: string): Dish {
+  const id = dishIdOf(art);
   // A drawing of one ingredient, chosen in the Food Studio.
-  if (!(art in dishes) && !(art in aliases) && (art in partDrawings || art in vesselDrawings)) {
-    return { parts: [{ part: art, at: [50, 50], open: [50, 50], width: 74 }] };
-  }
-  const id = art in dishes ? (art as DishId) : (aliases[art] ?? DEFAULT_DISH);
-  return dishes[id];
+  return id ? dishes[id] : { parts: [{ part: art, at: [50, 50], open: [50, 50], width: 74 }] };
 }

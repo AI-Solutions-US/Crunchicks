@@ -48,13 +48,6 @@ export function HomePresenter({
             <Icon name="bag" className="h-4 w-4" />
             Order Pickup
           </Link>
-          <Link
-            href="/store-locator?mode=delivery"
-            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-border bg-white px-6 text-sm font-bold text-primary shadow-sm transition-colors hover:border-brand hover:text-brand sm:max-w-[300px]"
-          >
-            <Icon name="delivery" className="h-5 w-5" />
-            Order Delivery
-          </Link>
         </div>
       </section>
 

@@ -117,15 +117,15 @@ function sauceLayer(label: string): string {
 
 /** Food sold by the piece: its parts, plural name, and height per width. */
 const PIECES: Record<string, { parts: string[]; label: string; aspect: number; width: number }> = {
-  tenders: { parts: ["tender"], label: "crispy tenders", aspect: 0.38, width: 54 },
-  "whole-wings": { parts: ["wing-whole"], label: "whole wings", aspect: 0.4, width: 54 },
-  "party-wings": { parts: ["drumette", "wing-flat"], label: "party wings", aspect: 0.46, width: 40 },
-  nuggets: { parts: ["nugget"], label: "crispy nuggets", aspect: 0.5, width: 34 },
+  tenders: { parts: ["tender"], label: "crispy tenders", aspect: 0.51, width: 50 },
+  "whole-wings": { parts: ["wing-whole"], label: "whole wings", aspect: 0.51, width: 48 },
+  "party-wings": { parts: ["drumette", "wing-flat"], label: "party wings", aspect: 0.55, width: 40 },
+  nuggets: { parts: ["nugget"], label: "crispy nuggets", aspect: 0.72, width: 32 },
   falafel: { parts: ["falafel"], label: "falafel", aspect: 0.87, width: 28 },
   "flat-bread": { parts: ["flatbread"], label: "flat breads", aspect: 0.45, width: 64 },
-  "pita-bread": { parts: ["pita"], label: "pita breads", aspect: 0.48, width: 62 },
-  shrimp: { parts: ["shrimp"], label: "shrimp", aspect: 0.32, width: 46 },
-  haddock: { parts: ["haddock"], label: "haddock pieces", aspect: 0.32, width: 66 },
+  "pita-bread": { parts: ["pita"], label: "pita breads", aspect: 0.96, width: 48 },
+  shrimp: { parts: ["shrimp"], label: "shrimp", aspect: 0.51, width: 42 },
+  haddock: { parts: ["haddock"], label: "haddock pieces", aspect: 0.5, width: 62 },
   beignets: { parts: ["beignet"], label: "beignets", aspect: 0.69, width: 38 },
 };
 const PIECES_OF: Record<string, string> = {
@@ -202,7 +202,7 @@ function proteinParts(slot: DishPart, option: Choice, key: string): MainPart[] {
     ...slot,
     key: `${key}-${index}`,
     part: pieces.parts[index % pieces.parts.length],
-    label: index === 1 ? option.label : undefined,
+    label: index === 1 ? shortLabel(option.label).replace(/^\d+ pcs? /i, "") : undefined,
     at: [slot.at[0] + dx * slot.width, slot.at[1] + dy * slot.width] as const,
     open: [slot.open[0] + dx * slot.width, slot.open[1] + dy * slot.width] as const,
     width: slot.width * size,
@@ -218,30 +218,15 @@ type Extra = {
   parts: { part: string; photo?: Photo; x?: number; y?: number; width: number }[];
 };
 
+/** Sides photographed in the bowl or basket they are served in. */
+const SIDE_PHOTOS: ReadonlySet<string> = new Set(["plain-fries", "cajun-fries", "beans-and-rice", "mash-potato", "classic-rice"]);
+
 function sideParts(art: string): Extra["parts"] {
-  const cup = (fries: string, ...top: Extra["parts"]) => [
-    { part: "cup-back", y: 0.2, width: 0.62 },
-    { part: fries, y: -0.14, width: 0.8 },
-    { part: "cup-front", y: 0.24, width: 0.62 },
-    ...top,
-  ];
-  const bowl = (...content: Extra["parts"]) => [{ part: "bowl", y: 0.16, width: 1.05 }, ...content];
-  switch (art) {
-    case "plain-fries":
-      return cup("fries-plain");
-    case "cheesy-fries":
-      return cup("fries-plain", { part: "cheese", y: -0.2, width: 0.6 });
-    case "beans-and-rice":
-      return bowl({ part: "rice", y: -0.02, width: 0.86 }, { part: "beans", y: -0.16, width: 0.56 });
-    case "mash-potato":
-      return bowl({ part: "mash", y: -0.04, width: 0.86 });
-    case "classic-rice":
-      return bowl({ part: "rice", y: -0.02, width: 0.86 });
-    case "cajun-fries":
-      return cup("fries-cajun");
-    default:
-      return [{ part: mainPart(art), width: 0.9 }];
+  if (art === "cheesy-fries") {
+    return [{ part: "fries-plain", y: 0.1, width: 1.05 }, { part: "cheese", y: -0.1, width: 0.6 }];
   }
+  if (SIDE_PHOTOS.has(art)) return [{ part: `dishes/${art}`, width: 1.15 }];
+  return [{ part: mainPart(art), width: 0.9 }];
 }
 
 const dip = (art: string): Extra["parts"] => [{ part: art.startsWith("sauce-") ? art : "sauce-ranch", y: 0.06, width: 0.95 }];

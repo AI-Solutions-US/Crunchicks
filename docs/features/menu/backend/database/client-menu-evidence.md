@@ -43,7 +43,12 @@ by the JSON file refer to these attachments in the order received:
 | `client-image-5` | Designed combo board, items #7–#12. |
 | `client-image-6` | Designed combo board, items #1–#6. |
 
-Image placeholders and food photography are not catalog media assets. Asset
+**Pictures:** on 2026-12-26 the owner asked for the food pictures of these boards
+to be used on the site; see
+[`tools/food-art/README.md`](../../../../../tools/food-art/README.md). Brand
+names and logos of drinks are visible in some of them.
+
+Image placeholders are not catalog media assets. Asset
 ownership, licensing, source files, and upload permission remain to be
 confirmed before CMS media records are created.
 

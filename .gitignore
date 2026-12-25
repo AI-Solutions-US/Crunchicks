@@ -44,3 +44,8 @@ backend/uv.lock
 # Agent tooling: personal settings and caches
 .claude/settings.local.json
 .impeccable/hook.cache.json
+
+# Agent tooling and browser snapshots stay on the computer that uses them
+.playwright-cli/
+.impeccable/
+**/skills/impeccable/
