@@ -98,8 +98,8 @@ class FakeMenuRepository:
     async def option_ingredients(self, option_names: list[str]) -> dict:
         return {}
 
-    async def get_recipe(self, product_id: str) -> list:
-        return []
+    async def get_recipe(self, product_id: str) -> None:
+        return None
 
 
 def _money(amount: str) -> MoneyRecord:

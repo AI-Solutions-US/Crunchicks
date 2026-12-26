@@ -40,8 +40,8 @@ export function Header() {
           >
             Rewards
           </Link>
-          <AccountLink className="inline-flex min-h-9 items-center rounded-full border border-brand px-3.5 text-[13px] font-bold text-brand transition-colors hover:bg-cream md:min-h-11 md:px-5 md:text-sm">
-            <SignupTrigger className="inline-flex min-h-9 items-center rounded-full border border-brand px-3.5 text-[13px] font-bold text-brand transition-colors hover:bg-cream md:min-h-11 md:px-5 md:text-sm">
+          <AccountLink className="inline-flex min-h-11 items-center rounded-full border border-border px-3.5 text-[13px] font-bold text-primary transition-colors hover:border-brand hover:text-brand md:px-5 md:text-sm">
+            <SignupTrigger className="inline-flex min-h-11 items-center rounded-full border border-border px-3.5 text-[13px] font-bold text-primary transition-colors hover:border-brand hover:text-brand md:px-5 md:text-sm">
               Sign Up
             </SignupTrigger>
           </AccountLink>

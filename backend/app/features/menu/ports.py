@@ -5,7 +5,7 @@ from app.features.menu.models import (
     IngredientRecord,
     MenuEntryRecord,
     ProductRecord,
-    RecipePartRecord,
+    RecipeRecord,
     ReleaseRecord,
 )
 
@@ -49,4 +49,4 @@ class MenuRepository(Protocol):
         """Ingredients linked to these choices, by `option_key`."""
         ...
 
-    async def get_recipe(self, product_id: str) -> list[RecipePartRecord]: ...
+    async def get_recipe(self, product_id: str) -> RecipeRecord | None: ...

@@ -1,60 +1,77 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useMemo, useState } from "react";
 import { Button } from "@/src/components/ui/Button";
 import { Card } from "@/src/components/ui/Card";
-import { Input } from "@/src/components/ui/Input";
-import Link from "next/link";
-import { ingredientKinds } from "@/src/features/food-art/ingredientArt";
-import { photoOf } from "../foodStudio";
+import { composeDish } from "@/src/features/food-art/composeDish";
+import { ingredientKinds, type DishStyle } from "@/src/features/food-art/ingredientArt";
+import type { PhotoFile } from "@/src/lib/photo";
+import { layerProblems, previewInput, staysClosed } from "../dishPreview";
+import { optionKey } from "../foodStudio";
 import { saveRecipe } from "../services/foodStudioService";
-import type { Ingredient, Recipe, RecipePart } from "../types/foodStudio.types";
+import type { CatalogProduct } from "../types/catalogAdmin.types";
+import type { FoodStudio, Recipe, RecipePart } from "../types/foodStudio.types";
+import { DishPreview, type PreviewScreen } from "./DishPreview";
 import { selectClass } from "./IngredientForm";
-import { IngredientPicture } from "./IngredientPicture";
+import { LayerList, type LayerRow } from "./LayerList";
 import { SaveMessage } from "./SaveMessage";
 import { useSave } from "./useSave";
 
 const MAX_PARTS = 30;
 
-type Row = RecipePart & { key: number };
+const STYLES: { style: DishStyle | null; name: string; text: string }[] = [
+  { style: null, name: "Built-in drawing", text: "The drawing chosen by the product’s name, with your approved photos." },
+  { style: "stack", name: "Stack", text: "Layers on top of each other, such as a sandwich or wrap." },
+  { style: "bowl", name: "Bowl", text: "The bottom layer is the bowl, the next one its base, such as rice. The rest lies on top." },
+  { style: "none", name: "Does not open", text: "Customers see only the finished dish." },
+];
 
 /** Rows are shown from the top of the dish down; recipes are stored from the bottom up. */
-function toRows(recipe: Recipe | undefined): Row[] {
-  return (recipe?.parts ?? []).map((part, index) => ({ ...part, key: index })).reverse();
+function toRows(recipe: Recipe | undefined): LayerRow[] {
+  return (recipe?.parts ?? []).map((part, index) => ({ ...part, id: index + 1 })).reverse();
 }
 
-/** What is always in a product. Its sauces, sides, and drinks are choices instead. */
-export function RecipeEditor({ productId, recipe: initial, ingredients }: { productId: string; recipe?: Recipe; ingredients: Ingredient[] }) {
+function toPart({ ingredientId, optionGroup, label, place, size }: RecipePart): RecipePart {
+  return { ingredientId, optionGroup, label: label.trim(), place, size };
+}
+
+type RecipeEditorProps = { product: CatalogProduct; recipe?: Recipe; studio: FoodStudio; photo?: PhotoFile[] };
+
+/** What is always in a product, and how its picture comes apart. */
+export function RecipeEditor({ product, recipe: initial, studio, photo }: RecipeEditorProps) {
   const [recipe, setRecipe] = useState(initial);
+  const [style, setStyle] = useState(initial?.style ?? null);
   const [rows, setRows] = useState(() => toRows(initial));
-  const [adding, setAdding] = useState("");
+  const [screen, setScreen] = useState<PreviewScreen>("phone");
   const { busy, message, save } = useSave();
-  const byId = new Map(ingredients.map((ingredient) => [ingredient.id, ingredient]));
-  const parts = rows.map(({ ingredientId, label, place }): RecipePart => ({ ingredientId, label: label.trim(), place })).reverse();
-  const changed = JSON.stringify(parts) !== JSON.stringify(recipe?.parts ?? []);
 
-  function change(key: number, part: Partial<RecipePart>) {
-    setRows((current) => current.map((row) => (row.key === key ? { ...row, ...part } : row)));
-  }
+  const ingredients = useMemo(() => new Map(studio.ingredients.map((ingredient) => [ingredient.id, ingredient])), [studio.ingredients]);
+  const questions = [...new Map(product.groups.map(({ title }) => [optionKey(title), title])).values()];
+  const parts = useMemo(() => rows.map(toPart).reverse(), [rows]);
+  const input = useMemo(() => previewInput(product, style, parts, studio), [product, style, parts, studio]);
 
-  function move(index: number, by: -1 | 1) {
-    setRows((current) => {
-      const next = [...current];
-      [next[index], next[index + by]] = [next[index + by], next[index]];
-      return next;
-    });
-  }
+  const savedStyle = recipe?.style ?? null;
+  const changed = style !== savedStyle || JSON.stringify(parts) !== JSON.stringify((recipe?.parts ?? []).map(toPart));
+  const arranged = style === "stack" || style === "bowl";
+  const tooFew = arranged && parts.filter((part) => part.place === "stack").length < 2;
+  const problems = arranged ? layerProblems(parts, studio, product, photo !== undefined) : [];
+  const problemOf = new Map(problems.map(({ index, text }) => [rows[rows.length - 1 - index].id, text]));
+  const closed = staysClosed(composeDish(input), style, photo !== undefined);
 
-  function add(ingredientId: string) {
-    if (!ingredientId) return;
-    const key = Math.max(-1, ...rows.map((row) => row.key)) + 1;
-    setRows((current) => [{ ingredientId, label: "", place: "stack", key }, ...current]);
-    setAdding("");
+  function add(value: string) {
+    if (!value) return;
+    const question = value.startsWith("question ") ? value.slice("question ".length) : null;
+    const id = Math.max(0, ...rows.map((row) => row.id)) + 1;
+    setRows((current) => [
+      { id, ingredientId: question === null ? value : null, optionGroup: question, label: "", place: "stack", size: "normal" },
+      ...current,
+    ]);
   }
 
   function submit() {
     void save(async () => {
-      const saved = await saveRecipe(productId, parts, recipe?.updatedAt ?? null);
+      const saved = await saveRecipe(product.productId, style, parts, recipe?.updatedAt ?? null);
       setRecipe(saved);
       setRows(toRows(saved));
       return "Saved.";
@@ -63,74 +80,94 @@ export function RecipeEditor({ productId, recipe: initial, ingredients }: { prod
 
   return (
     <Card className="p-6">
-      <h2 id="ingredients" className="scroll-mt-6 text-lg font-bold text-primary">Ingredients</h2>
-      <p className="mb-4 mt-1 max-w-prose text-sm text-secondary">
-        What is always in this product, from the top down. Approved photos take the place of the drawings in the product
-        window. A part that is not in the drawing yet, and the order, will show once views can be arranged.
+      <h2 id="ingredients" className="scroll-mt-6 text-lg font-bold text-primary">What’s inside</h2>
+      <p className="mb-5 mt-1 max-w-prose text-sm text-secondary">
+        What is always in this product, and how it comes apart when customers press “See what’s inside”.
       </p>
       <fieldset disabled={busy} className="min-w-0">
-        {rows.length > 0 ? (
-          <ol className="divide-y divide-border border-y border-border">
-            {rows.map((row, index) => {
-              const ingredient = byId.get(row.ingredientId);
-              const name = ingredient?.name ?? "Removed ingredient";
-              return (
-                <li key={row.key} className="grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-x-4 gap-y-2 py-3 lg:grid-cols-[3rem_minmax(0,1fr)_14rem_11rem_auto]">
-                  <IngredientPicture ingredient={ingredient ?? { drawing: null, photos: [] }} className="h-12 w-12" />
-                  <span className="min-w-0 text-sm">
-                    <Link href={`/cms/ingredients/${encodeURIComponent(row.ingredientId)}`} className="font-bold text-primary hover:text-brand">{name}</Link>
-                    <span className="block text-secondary">{ingredient && photoOf(ingredient, "approved") ? "Has a photo" : "Needs a photo"}</span>
-                  </span>
-                  <Input
-                    value={row.label}
-                    maxLength={60}
-                    placeholder={name}
-                    aria-label={`Label for ${name}`}
-                    onChange={(event) => change(row.key, { label: event.target.value })}
-                    className="col-span-2 lg:col-span-1"
-                  />
-                  <select
-                    value={row.place}
-                    aria-label={`Place of ${name}`}
-                    onChange={(event) => change(row.key, { place: event.target.value as RecipePart["place"] })}
-                    className={`col-span-2 lg:col-span-1 ${selectClass}`}
-                  >
-                    <option value="stack">In the dish</option>
-                    <option value="side">Beside it</option>
-                  </select>
-                  <span className="col-span-2 flex flex-wrap lg:col-span-1">
-                    <Button variant="ghost" className="px-3" disabled={index === 0} aria-label={`Move ${name} up`} onClick={() => move(index, -1)}>Up</Button>
-                    <Button variant="ghost" className="px-3" disabled={index === rows.length - 1} aria-label={`Move ${name} down`} onClick={() => move(index, 1)}>Down</Button>
-                    <Button variant="ghost" className="px-3" aria-label={`Take out ${name}`} onClick={() => setRows((current) => current.filter((item) => item !== row))}>Take out</Button>
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
-        ) : (
-          <p className="text-sm text-primary">No ingredients yet.</p>
-        )}
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          {rows.length < MAX_PARTS ? (
-            <select value={adding} aria-label="Add an ingredient" onChange={(event) => add(event.target.value)} className={`${selectClass} sm:w-64`}>
-              <option value="">Add an ingredient…</option>
-              {Object.entries(ingredientKinds).map(([kind, label]) => {
-                const items = ingredients.filter((ingredient) => ingredient.kind === kind);
-                return items.length > 0 ? (
-                  <optgroup key={kind} label={label}>
-                    {items.map((ingredient) => <option key={ingredient.id} value={ingredient.id}>{ingredient.name}</option>)}
+        <fieldset className="min-w-0">
+          <legend className="text-sm font-bold text-primary">Style</legend>
+          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+            {/* Once a style is saved, there is no way back to the drawing by name. */}
+            {STYLES.filter((item) => item.style !== null || savedStyle === null).map((item) => (
+              <label key={item.name} className={`flex cursor-pointer gap-3 rounded-lg border p-3 text-sm ${item.style === style ? "border-brand bg-cream" : "border-border"}`}>
+                <input type="radio" name="dish-style" checked={item.style === style} onChange={() => setStyle(item.style)} className="mt-0.5 h-4 w-4 shrink-0 accent-brand" />
+                <span>
+                  <span className="block font-bold text-primary">{item.name}</span>
+                  <span className="block text-secondary">{item.text}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div className={`mt-6 grid gap-6 ${screen === "phone" ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,24.5rem)]" : ""}`}>
+          <div className={`min-w-0 ${screen === "desktop" ? "order-2" : ""}`}>
+            <h3 className="mb-2 text-sm font-bold text-primary">{arranged ? "Layers, from the top down" : "Ingredients, from the top down"}</h3>
+            {rows.length > 0 ? (
+              <LayerList rows={rows} ingredients={ingredients} problems={problemOf} arranged={arranged} onChange={setRows} />
+            ) : (
+              <p className="text-sm text-primary">Nothing here yet.</p>
+            )}
+            {studio.ingredients.length === 0 ? (
+              <p className="mt-2 max-w-prose text-sm text-primary">
+                There are no ingredients to choose from yet. Open the{" "}
+                <Link href="/cms/ingredients" className="font-bold text-brand">Food Studio</Link> and add them, then come back here.
+              </p>
+            ) : null}
+            {rows.length < MAX_PARTS && (studio.ingredients.length > 0 || (arranged && questions.length > 0)) ? (
+              <select value="" aria-label="Add a layer" onChange={(event) => add(event.target.value)} className={`mt-4 ${selectClass} sm:w-72`}>
+                <option value="">Add a layer…</option>
+                {arranged && questions.length > 0 ? (
+                  <optgroup label="Customer’s choice">
+                    {questions.map((title) => <option key={title} value={`question ${title}`}>Customer’s choice: {title}</option>)}
                   </optgroup>
-                ) : null;
-              })}
-            </select>
-          ) : null}
-          <Button onClick={submit} disabled={!changed}>Save ingredients</Button>
+                ) : null}
+                {Object.entries(ingredientKinds).map(([kind, label]) => {
+                  const items = studio.ingredients.filter((ingredient) => ingredient.kind === kind);
+                  return items.length > 0 ? (
+                    <optgroup key={kind} label={label}>
+                      {items.map((ingredient) => <option key={ingredient.id} value={ingredient.id}>{ingredient.name}</option>)}
+                    </optgroup>
+                  ) : null;
+                })}
+              </select>
+            ) : null}
+          </div>
+
+          <div className="min-w-0 self-start lg:sticky lg:top-6">
+            <h3 className="mb-2 text-sm font-bold text-primary">Preview</h3>
+            <DishPreview input={input} photo={photo} screen={screen} onScreen={setScreen} />
+            {closed ? (
+              <div role="status" className="mt-3 text-sm text-primary">
+                <p className="font-bold">Customers cannot open this dish yet.</p>
+                {problems.length > 0 ? (
+                  <ul className="mt-1 list-disc pl-5">
+                    {problems.map(({ index, text }) => <li key={index}>{text}</li>)}
+                  </ul>
+                ) : (
+                  <p className="mt-1">
+                    {arranged
+                      ? "Add at least two layers that are always in it."
+                      : "The product has a photo, so everything in the drawing needs an approved photo too."}
+                  </p>
+                )}
+              </div>
+            ) : null}
+          </div>
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <Button onClick={submit} disabled={!changed || tooFew}>{busy ? "Saving…" : "Save what’s inside"}</Button>
+          {tooFew ? <p className="text-sm text-secondary">Add at least two layers that are in the dish.</p> : null}
           <SaveMessage message={message} />
         </div>
       </fieldset>
-      <p className="mt-4 text-sm text-secondary">
-        Missing one? Add it in the <Link href="/cms/ingredients" className="font-bold text-brand">Food Studio</Link> first.
-      </p>
+      {studio.ingredients.length > 0 ? (
+        <p className="mt-4 text-sm text-secondary">
+          Missing an ingredient? Add it in the <Link href="/cms/ingredients" className="font-bold text-brand">Food Studio</Link> first.
+        </p>
+      ) : null}
     </Card>
   );
 }

@@ -95,8 +95,8 @@ export function Footer() {
             </p>
           </div>
           <p className="mt-5 max-w-5xl text-[11px] leading-5 text-secondary">
-            Prices and availability can differ between restaurants. Pictures
-            are illustrations.
+            Prices and availability can differ between restaurants. Food may look
+            different from the pictures.
           </p>
         </div>
       </div>

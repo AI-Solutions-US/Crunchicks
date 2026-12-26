@@ -8,6 +8,9 @@ from app.features.photos.models import PhotoFile, storage_key
 Kind = Literal["bread", "protein", "topping", "sauce", "side", "drink", "other"]
 PhotoState = Literal["draft", "approved"]
 Place = Literal["stack", "side"]
+Size = Literal["small", "normal", "large"]
+# How a dish comes apart in the product window.
+Style = Literal["stack", "bowl", "none"]
 
 
 @dataclass(frozen=True)
@@ -36,9 +39,13 @@ class Ingredient:
 
 @dataclass(frozen=True)
 class RecipePart:
-    ingredient_id: str
+    """An ingredient, or what the customer chooses in the question `option_group`."""
+
+    ingredient_id: str | None
     label: str
     place: Place
+    option_group: str | None = None
+    size: Size = "normal"
 
 
 @dataclass(frozen=True)
@@ -46,6 +53,8 @@ class Recipe:
     product_id: str
     parts: list[RecipePart]
     updated_at: str
+    # None: not set up, so the built-in drawing is shown.
+    style: Style | None = None
 
 
 @dataclass(frozen=True)

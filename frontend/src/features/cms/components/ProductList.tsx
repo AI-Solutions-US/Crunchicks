@@ -2,25 +2,32 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { FoodIllustration } from "@/src/components/shared/FoodIllustration";
 import { Card } from "@/src/components/ui/Card";
 import { Input } from "@/src/components/ui/Input";
-import { DEFAULT_DISH, dishFor } from "@/src/features/food-art/dishFor";
 import type { Catalog } from "../types/catalogAdmin.types";
+import type { CmsPhoto } from "../types/photos.types";
+import { ProductPicture } from "./ProductPicture";
 
 /** Every product on the current menu, hidden ones on request. */
-export function ProductList({ catalog }: { catalog: Catalog }) {
+export function ProductList({ catalog, photos }: { catalog: Catalog; photos: CmsPhoto[] }) {
   const [query, setQuery] = useState("");
   const [showHidden, setShowHidden] = useState(false);
+  const [onlyWithoutPhoto, setOnlyWithoutPhoto] = useState(false);
   const categories = useMemo(
     () => new Map(catalog.categories.map((category) => [category.id, category.name])),
     [catalog.categories],
   );
+  const photoOf = useMemo(
+    () => new Map(photos.filter((photo) => photo.targetType === "product").map((photo) => [photo.targetId, photo])),
+    [photos],
+  );
   const hiddenCount = catalog.products.filter((product) => product.status === "hidden").length;
   const term = query.trim().toLowerCase();
-  const products = catalog.products.filter(
+  const listed = catalog.products.filter((product) => showHidden || product.status !== "hidden");
+  const withoutPhotoCount = listed.filter((product) => !photoOf.has(product.productId)).length;
+  const products = listed.filter(
     (product) =>
-      (showHidden || product.status !== "hidden") &&
+      (!onlyWithoutPhoto || !photoOf.has(product.productId)) &&
       (!term ||
         product.name.toLowerCase().includes(term) ||
         (categories.get(product.categoryId) ?? "").toLowerCase().includes(term)),
@@ -40,6 +47,10 @@ export function ProductList({ catalog }: { catalog: Catalog }) {
         <label className="flex min-h-11 items-center gap-2 text-sm text-primary">
           <input type="checkbox" checked={showHidden} onChange={(event) => setShowHidden(event.target.checked)} className="h-5 w-5" />
           Show hidden ({hiddenCount})
+        </label>
+        <label className="flex min-h-11 items-center gap-2 text-sm text-primary">
+          <input type="checkbox" checked={onlyWithoutPhoto} onChange={(event) => setOnlyWithoutPhoto(event.target.checked)} className="h-5 w-5" />
+          Without a photo ({withoutPhotoCount})
         </label>
         <Link
           href="/cms/products/new"
@@ -62,9 +73,10 @@ export function ProductList({ catalog }: { catalog: Catalog }) {
                     href={`/cms/products/${encodeURIComponent(product.productId)}`}
                     className="flex min-h-16 items-center gap-4 px-5 py-2 hover:bg-surface"
                   >
-                    <FoodIllustration
-                      variant={dishFor(product.name) ?? DEFAULT_DISH}
-                      className={`h-12 w-12 shrink-0 ${product.status === "hidden" ? "opacity-50 grayscale" : ""}`}
+                    <ProductPicture
+                      name={product.name}
+                      photo={photoOf.get(product.productId) ?? null}
+                      className={`h-12 w-12 shrink-0 rounded-lg ${product.status === "hidden" ? "opacity-50 grayscale" : ""}`}
                     />
                     <span className="min-w-0 grow sm:grid sm:grid-cols-2 sm:gap-4">
                       <span className="block text-sm font-bold text-primary">{product.name}</span>

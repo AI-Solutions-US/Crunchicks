@@ -1,19 +1,33 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { Button } from "@/src/components/ui/Button";
 import { Card } from "@/src/components/ui/Card";
 import { Input } from "@/src/components/ui/Input";
 import { groupHelperText } from "@/src/features/menu/services/menuApiMappers";
+import { optionKey } from "../foodStudio";
+import { linkChanges, linksOf, pictureOf, unsavedPicks, type Pick } from "../optionPictures";
 import { saveProductOptions } from "../services/catalogAdminService";
+import { linkOptions } from "../services/foodStudioService";
 import type { CatalogOptionGroup, CatalogProduct, OptionGroupInput } from "../types/catalogAdmin.types";
+import type { FoodStudio, Ingredient, OptionLink } from "../types/foodStudio.types";
+import { ChoicePicture, PicturePicker } from "./PicturePicker";
 import { cmsErrorText } from "./cmsErrorText";
 
 const PRICE_PATTERN = "\\d{1,5}\\.\\d{2}";
 const MAX_CHOICES = 50;
 
-type ChoiceRow = { key: string; optionId: string | null; name: string; price: string; preselected: boolean };
+type ChoiceRow = {
+  key: string;
+  optionId: string | null;
+  name: string;
+  savedName: string | null;
+  price: string;
+  preselected: boolean;
+  /** A picture chosen here and not saved yet. */
+  pick: Pick | null;
+};
 
 type GroupRow = {
   key: string;
@@ -34,7 +48,7 @@ function nextKey() {
 }
 
 function newChoice(): ChoiceRow {
-  return { key: nextKey(), optionId: null, name: "", price: "", preselected: false };
+  return { key: nextKey(), optionId: null, name: "", savedName: null, price: "", preselected: false, pick: null };
 }
 
 /** Form rows for stored groups; `copy` drops the IDs so they save as new groups. */
@@ -50,8 +64,10 @@ function toRows(groups: CatalogOptionGroup[], variantIds: string[] | null, copy 
       key: nextKey(),
       optionId: copy ? null : option.optionId,
       name: option.name,
+      savedName: copy ? null : option.name,
       price: option.priceAdjustment ?? "",
       preselected: option.defaultSelected,
+      pick: null,
     })),
   }));
 }
@@ -84,11 +100,14 @@ export function ProductOptionsEditor({
   releaseId,
   product,
   otherProducts,
+  studio: loadedStudio,
 }: {
   releaseId: string;
   product: CatalogProduct;
   /** Products whose groups can be copied in. */
   otherProducts: CatalogProduct[];
+  /** The picture library, and which choice shows which picture. */
+  studio: FoodStudio;
 }) {
   const router = useRouter();
   const allVariantIds = product.variants.map((variant) => variant.variantId);
@@ -104,6 +123,50 @@ export function ProductOptionsEditor({
   const [copyFrom, setCopyFrom] = useState("");
   const [message, setMessage] = useState<Message>(null);
   const [pending, setPending] = useState(false);
+  // What was changed here counts until the page has loaded the library again.
+  const [local, setLocal] = useState<{ after: FoodStudio; ingredients: Ingredient[]; links: OptionLink[] | null }>();
+  const [picking, setPicking] = useState<{ groupKey: string; choiceKey: string } | null>(null);
+  const studio = useMemo((): FoodStudio => {
+    if (local?.after !== loadedStudio) return loadedStudio;
+    const changed = new Map(local.ingredients.map((item) => [item.id, item]));
+    return {
+      ...loadedStudio,
+      ingredients: [...loadedStudio.ingredients.filter((item) => !changed.has(item.id)), ...local.ingredients],
+      links: local.links ?? loadedStudio.links,
+    };
+  }, [local, loadedStudio]);
+  const links = useMemo(() => linksOf(studio.links), [studio.links]);
+  const ingredientById = useMemo(() => new Map(studio.ingredients.map((item) => [item.id, item])), [studio.ingredients]);
+  const pickingGroup = groups.find((group) => group.key === picking?.groupKey);
+  const pickingChoice = pickingGroup?.choices.find((choice) => choice.key === picking?.choiceKey);
+
+  function changeStudio(change: { ingredient?: Ingredient; links?: OptionLink[] }) {
+    setLocal((current) => {
+      const base = current?.after === loadedStudio ? current : { after: loadedStudio, ingredients: [], links: null };
+      const { ingredient } = change;
+      return {
+        ...base,
+        ingredients: ingredient
+          ? [...base.ingredients.filter((item) => item.id !== ingredient.id), ingredient]
+          : base.ingredients,
+        links: change.links ?? base.links,
+      };
+    });
+  }
+
+  /** The same choice may be in several questions; it has one picture. */
+  function pickPicture(name: string, ingredientId: string | null) {
+    const forKey = optionKey(name);
+    setGroups((all) =>
+      all.map((group) => ({
+        ...group,
+        choices: group.choices.map((choice) =>
+          optionKey(choice.name) === forKey ? { ...choice, pick: { forKey, ingredientId } } : choice,
+        ),
+      })),
+    );
+    setPicking(null);
+  }
 
   function updateGroup(key: string, change: Partial<GroupRow>) {
     setGroups((all) => all.map((group) => (group.key === key ? { ...group, ...change } : group)));
@@ -157,9 +220,30 @@ export function ProductOptionsEditor({
     setMessage(null);
     setPending(true);
     try {
+      const changes = linkChanges(groups.flatMap((group) => group.choices), links);
+      const picks = unsavedPicks(changes);
       const saved = await saveProductOptions(product.productId, { releaseId, updatedAt: version, groups: body });
       setVersion(saved.updatedAt);
-      setGroups(toRows(saved.groups, null));
+      const savedRows = toRows(saved.groups, null).map((group) => ({
+        ...group,
+        choices: group.choices.map((choice) => ({ ...choice, pick: picks.get(optionKey(choice.name)) ?? null })),
+      }));
+      setGroups(savedRows);
+      if (changes.length > 0) {
+        try {
+          const linked = await linkOptions(changes);
+          changeStudio({ links: linked.links });
+          setGroups(toRows(saved.groups, null));
+        } catch (cause) {
+          setMessage({
+            ok: false,
+            text: `Options saved, but the pictures were not. Save again to retry. ${cmsErrorText(cause)}`,
+          });
+          // The options did change, and the rest of the page depends on them.
+          router.refresh();
+          return;
+        }
+      }
       setMessage({ ok: true, text: "Options saved. Customers see them now." });
       router.refresh();
     } catch (cause) {
@@ -304,6 +388,11 @@ export function ProductOptionsEditor({
                 <ul className="mt-2 space-y-2">
                   {group.choices.map((choice, choiceIndex) => (
                     <li key={choice.key} className="flex flex-wrap items-center gap-3">
+                      <ChoicePicture
+                        name={choice.name}
+                        ingredient={ingredientById.get(pictureOf(choice, links) ?? "")}
+                        onClick={() => setPicking({ groupKey: group.key, choiceKey: choice.key })}
+                      />
                       <label className="min-w-48 grow text-sm text-primary">
                         <span className="sr-only">Choice name</span>
                         <Input
@@ -389,6 +478,20 @@ export function ProductOptionsEditor({
           </div>
         </fieldset>
       </form>
+      {pickingGroup && pickingChoice ? (
+        <PicturePicker
+          key={pickingChoice.key}
+          optionName={pickingChoice.name.trim()}
+          heading={pickingGroup.title}
+          current={pictureOf(pickingChoice, links)}
+          studio={studio}
+          product={product}
+          otherProducts={otherProducts}
+          onPick={(ingredientId) => pickPicture(pickingChoice.name, ingredientId)}
+          onIngredient={(ingredient) => changeStudio({ ingredient })}
+          onClose={() => setPicking(null)}
+        />
+      ) : null}
     </Card>
   );
 }

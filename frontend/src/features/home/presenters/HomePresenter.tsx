@@ -6,6 +6,7 @@ import { PrivacyNotice } from "../components/PrivacyNotice";
 import type {
   CrowdFavorite,
   HomePromotion,
+  HomePromotionTone,
   HomeSlide,
 } from "../types/home.types";
 
@@ -15,6 +16,18 @@ type HomePresenterProps = {
   promotions: HomePromotion[];
 };
 
+const promotionTones: Record<HomePromotionTone, string> = {
+  cream: "bg-cream",
+  paper: "bg-white",
+  soft: "bg-surface-soft",
+};
+
+function promotionGridClass(count: number) {
+  if (count <= 1) return "mx-auto grid max-w-md gap-4";
+  if (count === 2) return "mx-auto grid max-w-4xl gap-4 md:grid-cols-2 md:gap-5";
+  return "grid gap-4 md:grid-cols-3 md:gap-5";
+}
+
 export function HomePresenter({
   slides,
   crowdFavorites,
@@ -22,6 +35,8 @@ export function HomePresenter({
 }: HomePresenterProps) {
   return (
     <div className="bg-surface pb-12 md:pb-16">
+      <h1 className="sr-only">Crunchicks</h1>
+
       <section className="pt-0 md:pt-5">
         <HomeCarousel slides={slides} />
 
@@ -37,69 +52,69 @@ export function HomePresenter({
       </section>
 
       {crowdFavorites.length > 0 ? (
-      <section className="mx-auto mt-8 max-w-[1440px] px-4 md:mt-10 md:px-6">
-        <h2 className="text-[21px] font-bold text-primary md:text-[26px]">
-          On the menu
-        </h2>
-        <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
-          {crowdFavorites.map((item) => (
-            <Link
-              key={item.id}
-              href={item.href}
-              className="group overflow-hidden rounded-2xl bg-white transition-shadow hover:shadow-[0_6px_20px_rgba(32,22,14,.12)]"
-            >
-              <FoodIllustration
-                variant={item.art}
-                explodeOnHover
-                className="aspect-[4/3] w-full bg-surface-soft p-3"
-              />
-              <div className="px-3 py-4 text-center">
-                <h3 className="text-sm font-bold text-primary md:text-base">
-                  {item.name}
-                </h3>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+        <section className="mx-auto mt-8 max-w-[1440px] px-4 md:mt-10 md:px-6">
+          <h2 className="text-balance text-[21px] font-bold text-primary md:text-[26px]">
+            On the menu
+          </h2>
+          <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+            {crowdFavorites.map((item) => (
+              <Link
+                key={item.id}
+                href={item.href}
+                className="group overflow-hidden rounded-2xl bg-white shadow-[0_1px_4px_rgba(32,22,14,.08)] transition-shadow hover:shadow-[0_6px_20px_rgba(32,22,14,.12)]"
+              >
+                <FoodIllustration
+                  variant={item.art}
+                  className="aspect-[4/3] w-full bg-surface-soft p-3"
+                />
+                <div className="px-3 py-4 text-center">
+                  <h3 className="text-sm font-bold text-primary md:text-base">
+                    {item.name}
+                  </h3>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
       ) : null}
 
       {promotions.length > 0 ? (
-      <section className="mx-auto mt-10 max-w-[1440px] px-4 md:mt-14 md:px-6">
-        <div className="grid gap-4 md:grid-cols-3 md:gap-5">
-          {promotions.map((promotion, index) => (
-            <article
-              key={promotion.id}
-              className={`overflow-hidden rounded-2xl ${
-                index === 0 ? "bg-cream" : index === 1 ? "bg-white" : "bg-surface-soft"
-              }`}
-            >
-              <FoodIllustration
-                variant={promotion.art}
-                className="h-44 w-full md:h-52"
-              />
-              <div className="p-5 md:p-6">
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand">
-                  {promotion.eyebrow ??
-                    (index === 0 ? "Limited time" : index === 1 ? "New" : "Community")}
-                </p>
-                <h2 className="mt-2 text-xl font-bold text-primary">
-                  {promotion.title}
-                </h2>
-                <p className="mt-2 text-sm leading-6 text-secondary">
-                  {promotion.description}
-                </p>
-                <Link
-                  href={promotion.href}
-                  className="mt-5 inline-flex min-h-10 items-center justify-center rounded-full bg-brand px-5 text-sm font-bold text-white transition-colors hover:bg-brand-dark"
-                >
-                  {promotion.actionLabel}
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+        <section className="mx-auto mt-10 max-w-[1440px] px-4 md:mt-14 md:px-6">
+          <div className={promotionGridClass(promotions.length)}>
+            {promotions.map((promotion) => (
+              <article
+                key={promotion.id}
+                className={`overflow-hidden rounded-2xl ${
+                  promotionTones[promotion.tone ?? "paper"]
+                }`}
+              >
+                <FoodIllustration
+                  variant={promotion.art}
+                  className="h-44 w-full md:h-52"
+                />
+                <div className="p-5 md:p-6">
+                  {promotion.eyebrow ? (
+                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand">
+                      {promotion.eyebrow}
+                    </p>
+                  ) : null}
+                  <h2 className="mt-2 text-balance text-xl font-bold text-primary">
+                    {promotion.title}
+                  </h2>
+                  <p className="mt-2 text-pretty text-sm leading-6 text-secondary">
+                    {promotion.description}
+                  </p>
+                  <Link
+                    href={promotion.href}
+                    className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-brand px-5 text-sm font-bold text-white transition-colors hover:bg-brand-dark"
+                  >
+                    {promotion.actionLabel}
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
       ) : null}
 
       <PrivacyNotice />

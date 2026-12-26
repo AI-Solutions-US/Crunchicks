@@ -213,12 +213,12 @@ class D1IngredientRepository:
     async def save_recipe(
         self, recipe: Recipe, *, replaces: str | None, names: Sequence[str], actor_id: str
     ) -> bool:
-        ids = json.dumps([part.ingredient_id for part in recipe.parts])
+        ids = json.dumps([part.ingredient_id for part in recipe.parts if part.ingredient_id])
         return await self._commit(
             "recipe.updated",
             ("product", recipe.product_id),
             actor_id,
-            {"ingredients": list(names)},
+            {"ingredients": list(names), "style": recipe.style},
             Statement(
                 "(SELECT updated_at FROM product_recipes WHERE product_id = ?) IS ? "
                 f"AND {_ALL_KNOWN}",
@@ -343,11 +343,19 @@ def _insert_ingredients(ingredients: Sequence[Ingredient], now: str) -> Statemen
 
 def _insert_recipes(recipes: Sequence[Recipe], now: str) -> Statement:
     rows = json.dumps(
-        [{"productId": recipe.product_id, "parts": _parts_document(recipe)} for recipe in recipes]
+        [
+            {
+                "productId": recipe.product_id,
+                "parts": _parts_document(recipe),
+                "style": recipe.style,
+            }
+            for recipe in recipes
+        ]
     )
     return Statement(
-        "INSERT OR IGNORE INTO product_recipes (product_id, parts_json, updated_at) "
-        "SELECT json_extract(value, '$.productId'), json_extract(value, '$.parts'), ? "
+        "INSERT OR IGNORE INTO product_recipes (product_id, parts_json, style, updated_at) "
+        "SELECT json_extract(value, '$.productId'), json_extract(value, '$.parts'), "
+        "json_extract(value, '$.style'), ? "
         "FROM json_each(?) WHERE 1 = 1",
         (now, rows),
     )
@@ -377,9 +385,15 @@ def _describe(ingredient: Ingredient) -> dict[str, Any]:
     return {"name": ingredient.name, "kind": ingredient.kind, "drawing": ingredient.drawing}
 
 
-def _parts_document(recipe: Recipe) -> list[dict[str, str]]:
+def _parts_document(recipe: Recipe) -> list[dict[str, str | None]]:
     return [
-        {"ingredientId": part.ingredient_id, "label": part.label, "place": part.place}
+        {
+            "ingredientId": part.ingredient_id,
+            "optionGroup": part.option_group,
+            "label": part.label,
+            "place": part.place,
+            "size": part.size,
+        }
         for part in recipe.parts
     ]
 
@@ -407,8 +421,16 @@ def _to_recipe(row: Row) -> Recipe:
     return Recipe(
         product_id=row["product_id"],
         parts=[
-            RecipePart(part["ingredientId"], part["label"], part["place"])
+            RecipePart(
+                ingredient_id=part.get("ingredientId"),
+                label=part["label"],
+                place=part["place"],
+                # Missing in recipes saved before dishes could be arranged.
+                option_group=part.get("optionGroup"),
+                size=part.get("size") or "normal",
+            )
             for part in json.loads(row["parts_json"])
         ],
         updated_at=row["updated_at"],
+        style=row["style"],
     )

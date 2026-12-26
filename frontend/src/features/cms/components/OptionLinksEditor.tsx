@@ -45,6 +45,7 @@ export function OptionLinksEditor({
 
   return (
     <fieldset disabled={busy} className="min-w-0">
+      <p className="mb-2 text-sm text-secondary">You can also choose these while editing a product.</p>
       <ul className="grid gap-x-8 sm:grid-cols-2">
         {choices.map(({ name, heading }) => {
           const key = optionKey(name);

@@ -11,6 +11,7 @@ from app.features.menu.models import (
     MenuEntryRecord,
     ProductRecord,
     RecipePartRecord,
+    RecipeRecord,
     ReleaseRecord,
 )
 from app.features.photos.models import media_ref
@@ -147,22 +148,34 @@ class D1MenuRepository:
         )
         return {row["option_key"]: _to_ingredient(row) for row in rows}
 
-    async def get_recipe(self, product_id: str) -> list[RecipePartRecord]:
+    async def get_recipe(self, product_id: str) -> RecipeRecord | None:
         rows = await self._database.fetch_all(
             f"{_INGREDIENT_SELECT} json_extract(part.value, '$.label') AS label, "
-            "json_extract(part.value, '$.place') AS place "
-            "FROM product_recipes, json_each(parts_json) AS part JOIN food_ingredients "
+            "json_extract(part.value, '$.place') AS place, "
+            "json_extract(part.value, '$.optionGroup') AS option_group, "
+            "COALESCE(json_extract(part.value, '$.size'), 'normal') AS size, style "
+            "FROM product_recipes LEFT JOIN json_each(parts_json) AS part LEFT JOIN food_ingredients "
             "ON food_ingredients.id = json_extract(part.value, '$.ingredientId') "
             f"{_INGREDIENT_PHOTO}"
             "WHERE product_id = ? ORDER BY part.key",
             product_id,
         )
-        return [
-            RecipePartRecord(
-                ingredient=_to_ingredient(row), label=row["label"], place=row["place"]
-            )
-            for row in rows
-        ]
+        if not rows:
+            return None
+        return RecipeRecord(
+            style=rows[0]["style"],
+            parts=[
+                RecipePartRecord(
+                    ingredient=_to_ingredient(row) if row["id"] is not None else None,
+                    option_group=row["option_group"],
+                    label=row["label"],
+                    place=row["place"],
+                    size=row["size"],
+                )
+                for row in rows
+                if row["id"] is not None or row["option_group"] is not None
+            ],
+        )
 
 
 def _json(value: Any, default: Any) -> Any:

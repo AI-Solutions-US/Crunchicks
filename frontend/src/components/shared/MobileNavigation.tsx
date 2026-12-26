@@ -29,7 +29,7 @@ export function MobileNavigation() {
             key={tab.href}
             href={tab.href}
             aria-current={isActive ? "page" : undefined}
-            className={`flex flex-col items-center justify-center gap-1 text-[10px] font-bold transition-colors ${
+            className={`flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition-colors hover:text-brand ${
               isActive ? "text-brand" : "text-primary"
             }`}
           >

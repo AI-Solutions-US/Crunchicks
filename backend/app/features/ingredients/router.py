@@ -173,7 +173,9 @@ async def save_recipe(
     product_id: str, body: RecipeSaveRequest, user: Admin, service: Service
 ) -> RecipeResponse:
     return RecipeResponse.from_recipe(
-        await service.save_recipe(product_id, _parts(body.parts), body.replaces, actor_id=user.id)
+        await service.save_recipe(
+            product_id, _parts(body.parts), body.replaces, style=body.style, actor_id=user.id
+        )
     )
 
 
@@ -195,4 +197,4 @@ async def link_options(
 
 
 def _parts(parts: list[RecipePartModel]) -> list[RecipePart]:
-    return [RecipePart(part.ingredient_id, part.label, part.place) for part in parts]
+    return [RecipePart(**part.model_dump()) for part in parts]

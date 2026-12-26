@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
-import { getDish } from "@/src/features/food-art/dishFor";
+import { dishIdOf, getDish } from "@/src/features/food-art/dishFor";
+import { hasDishPhoto } from "@/src/features/food-art/dishPhotos";
+import { foodSrc } from "@/src/features/food-art/foodFile";
 
 type FoodIllustrationProps = {
   /** A dish ID, or a demo name such as "sandwich". */
@@ -7,8 +9,6 @@ type FoodIllustrationProps = {
   className?: string;
   /** Shows the parts of the dish apart from each other. */
   exploded?: boolean;
-  /** Takes the dish apart while the surrounding `group` is hovered or focused. */
-  explodeOnHover?: boolean;
   /** For pictures visible as soon as the page opens. */
   eager?: boolean;
 };
@@ -20,19 +20,34 @@ function shift([x, y]: readonly [number, number]) {
   return `translate(${x - 50}%, ${y - 50}%)`;
 }
 
-/** A menu picture. Decorative: the name of the dish is always beside it. */
+/** A menu picture: a photo from the menu boards where there is one. Decorative: the name of the dish is always beside it. */
 export function FoodIllustration({
   variant = "chicken",
   className = "",
   exploded = false,
-  explodeOnHover = false,
   eager = false,
 }: FoodIllustrationProps) {
+  const id = dishIdOf(variant);
+  if (id && !exploded && hasDishPhoto(id)) {
+    return (
+      <div className={`overflow-hidden ${className}`} aria-hidden="true">
+        {/* Small files made for this size; there is nothing left to optimize. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={foodSrc(`dishes/${id}`)}
+          alt=""
+          draggable={false}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+          className="h-full w-full select-none object-contain"
+        />
+      </div>
+    );
+  }
+
   const dish = getDish(variant);
-  // Both places are CSS variables, so hovering needs no script.
-  const place = exploded
-    ? "[transform:var(--open)]"
-    : `[transform:var(--at)] ${explodeOnHover ? "group-hover:[transform:var(--open)] group-focus-visible:[transform:var(--open)]" : ""}`;
+  // Slides change between the two, so both places are CSS variables.
+  const place = exploded ? "[transform:var(--open)]" : "[transform:var(--at)]";
 
   return (
     <div className={`overflow-hidden ${className}`} aria-hidden="true">
@@ -51,7 +66,7 @@ export function FoodIllustration({
                 {/* Small files made for this size; there is nothing left to optimize. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={`/food/${part}.webp`}
+                  src={foodSrc(part)}
                   alt=""
                   draggable={false}
                   loading={eager ? "eager" : "lazy"}

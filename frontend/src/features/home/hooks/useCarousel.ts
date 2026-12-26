@@ -1,20 +1,43 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
-export function useCarousel(length: number) {
+const AUTOPLAY_INTERVAL_MS = 6000;
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(onChange: () => void) {
+  const mediaQuery = window.matchMedia(REDUCED_MOTION_QUERY);
+  mediaQuery.addEventListener("change", onChange);
+  return () => mediaQuery.removeEventListener("change", onChange);
+}
+
+function getReducedMotion() {
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+function getServerReducedMotion() {
+  return false;
+}
+
+export function useCarousel(length: number, hold = false) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [manualPause, setManualPause] = useState<boolean | null>(null);
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotion,
+    getServerReducedMotion,
+  );
+  const paused = manualPause ?? reducedMotion;
 
   useEffect(() => {
-    if (paused || length < 2) return;
+    if (paused || hold || length < 2) return;
 
     const timer = window.setInterval(() => {
       setActiveIndex((current) => (current + 1) % length);
-    }, 6000);
+    }, AUTOPLAY_INTERVAL_MS);
 
     return () => window.clearInterval(timer);
-  }, [length, paused]);
+  }, [length, paused, hold]);
 
   function previous() {
     setActiveIndex((current) => (current - 1 + length) % length);
@@ -29,7 +52,7 @@ export function useCarousel(length: number) {
   }
 
   function togglePaused() {
-    setPaused((current) => !current);
+    setManualPause((current) => !(current ?? reducedMotion));
   }
 
   return {

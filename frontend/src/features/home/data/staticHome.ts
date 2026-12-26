@@ -10,7 +10,6 @@ import type { CrowdFavorite, HomePromotion, HomeSlide } from "../types/home.type
 export const staticHomeSlides: HomeSlide[] = [
   {
     id: "choose-restaurant",
-    eyebrow: "Crunchicks",
     title: "Order Ahead",
     description:
       "Choose a restaurant to see its menu, prices, and availability.",
@@ -18,10 +17,10 @@ export const staticHomeSlides: HomeSlide[] = [
     actionLabel: "Find a Restaurant",
     theme: "orange",
     art: "chicken-sandwich",
+    exploded: true,
   },
   {
     id: "browse-menu",
-    eyebrow: "Crunchicks",
     title: "Explore the Menu",
     description: "Browse the menu for your selected restaurant.",
     href: "/menu",
@@ -43,5 +42,5 @@ export const staticHomeDishes: CrowdFavorite[] = [
   { id: "rice-platters", name: "Rice platters", href: "/menu", art: "rice-platter" },
   { id: "shawarma", name: "Shawarma", href: "/menu", art: "shawarma" },
   { id: "seafood", name: "Seafood", href: "/menu", art: "shrimp" },
-  { id: "shakes", name: "Shakes and smoothies", href: "/menu", art: "strawberry-shake" },
+  { id: "shakes", name: "Shakes and smoothies", href: "/menu", art: "chocolate-shake" },
 ];

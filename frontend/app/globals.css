@@ -60,7 +60,12 @@
 
 html {
   scroll-padding-top: 120px;
-  scroll-padding-bottom: 100px;
+  scroll-padding-bottom: calc(100px + var(--privacy-notice-offset, 0px));
+}
+
+body.privacy-notice-open {
+  padding-bottom: var(--privacy-notice-offset, 0px);
+  background: var(--surface);
 }
 
 body {

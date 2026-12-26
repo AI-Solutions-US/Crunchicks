@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { PhotoImage } from "@/src/components/shared/PhotoImage";
 import type { LivePart } from "./composeDish";
+import { foodSrc } from "./foodFile";
 
 const LEAVE_MS = 300;
 
@@ -12,6 +13,8 @@ type LiveDishProps = {
   exploded: boolean;
   /** The last change, such as "Added Buffalo". */
   note: string;
+  /** Covers the dish, but not the note. */
+  cover?: ReactNode;
   className?: string;
 };
 
@@ -19,7 +22,7 @@ type LiveDishProps = {
  * The dish as it is being ordered. A part that is chosen drops in, one that is
  * swapped or removed lifts off, and the others make room.
  */
-export function LiveDish({ parts, exploded, note, className = "" }: LiveDishProps) {
+export function LiveDish({ parts, exploded, note, cover, className = "" }: LiveDishProps) {
   const [shown, setShown] = useState(parts);
   const [fresh, setFresh] = useState<ReadonlySet<string>>(new Set());
   const [leaving, setLeaving] = useState<LivePart[]>([]);
@@ -57,6 +60,7 @@ export function LiveDish({ parts, exploded, note, className = "" }: LiveDishProp
           ))}
         </div>
       </div>
+      {cover}
       <p role="status" className="live-dish-note absolute bottom-2 right-3 text-xs font-bold text-white">
         {note ? (
           <span key={note} className="live-dish-note-text block rounded-full bg-primary px-3 py-1.5">
@@ -87,7 +91,7 @@ function Part({ part, exploded, motion, wait = 0 }: { part: LivePart; exploded: 
   const drawing = (
     // Small files made for this size; there is nothing left to optimize.
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={`/food/${part.part}.webp`} alt="" draggable={false} decoding="async" {...picture} />
+    <img src={foodSrc(part.part)} alt="" draggable={false} decoding="async" {...picture} />
   );
 
   return (
@@ -108,7 +112,7 @@ function Part({ part, exploded, motion, wait = 0 }: { part: LivePart; exploded: 
             }
           >
             {isExtra ? null : <span className="h-px w-2 shrink-0 bg-primary/40 min-[1280px]:w-6" />}
-            <span className={isExtra ? "" : "max-w-[min(21cqw,4.75rem)] min-[1280px]:max-w-none"}>{part.label}</span>
+            <span className={isExtra ? "" : "max-w-[min(21cqw,4.75rem)] min-[1280px]:max-w-[5.75rem]"}>{part.label}</span>
           </span>
         ) : null}
       </div>

@@ -107,15 +107,26 @@ call the store-scoped endpoints through `apiRequest`; wire types are in
 - Photos: `mediaRefs` of a product or category become `photo`, shown by
   `DishPicture` in the menu grid, side navigation, product cards, option cards,
   and bag. A category without its own photo shows its first product. A photo
-  that is missing or cannot be loaded is replaced by the illustration. The
-  product window opens with the photo and changes to the exploded view when the
-  customer makes a choice; "See the photo" goes back. Approved ingredient photos replace
-  drawings in the exploded view and on choices; see the
+  that is missing or cannot be loaded is replaced by the illustration. Approved
+  ingredient photos are shown on choices; see the
   [Food Studio](../../cms/backend/food-studio.md).
+- Exploded view: only in the product window, and only when the customer presses
+  "See what's inside". It then stays open and follows the choices. Photos and
+  drawings are never mixed: a dish is shown in photos once everything that is
+  always in it has an approved one, and is drawn until then. A product with a
+  photo has the button only when its dish can be shown in photos (`canOpen`).
+  When staff arranged the dish in the CMS (`arrangement`), their layers replace
+  the built-in drawing.
+- Without an uploaded photo, a dish shows its picture from the owner's menu boards
+  (`dishPhotos.ts`), or a drawing when the boards do not show it. In the product
+  window that picture stays until the first choice; then the picture follows the
+  order.
+- A choice that nothing shows ("Extra crispy"), or that leaves something out ("No
+  ranch"), appears as a name without a picture (`plain`).
 - Illustrations: `dishFor()` in `src/features/food-art`
   picks a rendered dish by product or option name, and falls back to tenders.
   A dish is a set of transparent parts from `public/food` with a place in the
-  finished dish and one in the exploded view. Cards come apart on hover. In
+  finished dish and one in the exploded view. Cards show the finished dish. In
   the product window the picture follows the order: `composeDish.ts` builds it
   from the chosen size, options, and description, and `LiveDish.tsx` moves the
   parts. A chosen part drops in, a removed one lifts off, and a required choice

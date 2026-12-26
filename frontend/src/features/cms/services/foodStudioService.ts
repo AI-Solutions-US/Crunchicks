@@ -1,4 +1,5 @@
 import { apiRequest } from "@/src/lib/api/client";
+import type { DishStyle } from "@/src/features/food-art/ingredientArt";
 import type {
   FoodStudio,
   Ingredient,
@@ -55,10 +56,15 @@ export function removeIngredientPhoto(id: string, photoId: string): Promise<Ingr
   return apiRequest(`${ingredientPath(id)}/photo`, { method: "DELETE", query: { photoId } });
 }
 
-export function saveRecipe(productId: string, parts: RecipePart[], replaces: string | null): Promise<Recipe> {
+export function saveRecipe(
+  productId: string,
+  style: DishStyle | null,
+  parts: RecipePart[],
+  replaces: string | null,
+): Promise<Recipe> {
   return apiRequest(`${foodStudioPath}/recipes/${encodeURIComponent(productId)}`, {
     method: "PUT",
-    body: { parts, replaces },
+    body: { style, parts, replaces },
   });
 }
 

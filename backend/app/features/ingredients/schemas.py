@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 from dataclasses import asdict
-from typing import Annotated
+from typing import Annotated, Self
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 from pydantic.alias_generators import to_camel
 
 from app.features.ingredients.models import (
@@ -14,6 +14,8 @@ from app.features.ingredients.models import (
     PhotoState,
     Place,
     Recipe,
+    Size,
+    Style,
 )
 from app.features.photos.models import media_ref
 from app.features.photos.schemas import PhotoFileResponse
@@ -22,6 +24,7 @@ from app.features.photos.service import MAX_FILES
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
 Label = Annotated[str, StringConstraints(strip_whitespace=True, max_length=60)]
 Slug = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$", max_length=80)]
+GroupTitle = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 OptionName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 
 
@@ -53,14 +56,34 @@ class PhotoIdRequest(_ApiModel):
 
 
 class RecipePartModel(_ApiModel):
-    ingredient_id: str
+    ingredient_id: str | None = None
+    option_group: GroupTitle | None = Field(
+        default=None,
+        description="Title of a question; what the customer chooses there is the part.",
+    )
     label: Label = Field(default="", description="Shown in the picture; empty uses the name.")
     place: Place = Field(default="stack", description="In the dish, or served beside it.")
+    size: Size = "normal"
+
+    @model_validator(mode="after")
+    def _one_kind(self) -> Self:
+        if (self.ingredient_id is None) == (self.option_group is None):
+            raise ValueError("A part is either an ingredient or a question.")
+        return self
 
 
 class RecipeSaveRequest(_ApiModel):
     replaces: str | None = Field(description="`updatedAt` of the current recipe; null for none.")
+    style: Style | None = Field(
+        default=None, description="How the dish comes apart; null keeps the built-in drawing."
+    )
     parts: list[RecipePartModel] = Field(max_length=30, description="From the bottom to the top.")
+
+    @model_validator(mode="after")
+    def _has_layers(self) -> Self:
+        if self.style in ("stack", "bowl") and sum(p.place == "stack" for p in self.parts) < 2:
+            raise ValueError("A dish that comes apart needs at least two layers.")
+        return self
 
 
 class OptionLinkChange(_ApiModel):
@@ -125,6 +148,7 @@ class IngredientResponse(_ApiModel):
 
 class RecipeResponse(_ApiModel):
     product_id: str
+    style: Style | None
     parts: list[RecipePartModel]
     updated_at: str
 
@@ -132,6 +156,7 @@ class RecipeResponse(_ApiModel):
     def from_recipe(cls, recipe: Recipe) -> "RecipeResponse":
         return cls(
             product_id=recipe.product_id,
+            style=recipe.style,
             parts=[RecipePartModel(**asdict(part)) for part in recipe.parts],
             updated_at=recipe.updated_at,
         )
