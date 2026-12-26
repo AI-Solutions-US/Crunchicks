@@ -37,6 +37,8 @@ from app.features.catalog_import.rules import (
     hours_document,
     hours_text,
 )
+from app.features.shared_choices.lists import ChoiceList, Lists, with_lists
+from app.features.shared_choices.repository import load_lists
 
 _COMMITTED = "EXISTS (SELECT 1 FROM audit_events WHERE id = ?)"
 _PUBLISHED = (
@@ -79,7 +81,8 @@ class D1CatalogAdminRepository:
             "ORDER BY display_order ASC, product_id ASC",
             release_id,
         )
-        return [_to_product(row) for row in rows]
+        lists = await self.shared_lists()
+        return [_to_product(row, lists) for row in rows]
 
     async def get_product(self, release_id: str, product_id: str) -> Product | None:
         row = await self._database.fetch_one(
@@ -87,7 +90,10 @@ class D1CatalogAdminRepository:
             release_id,
             product_id,
         )
-        return _to_product(row) if row is not None else None
+        return _to_product(row, await self.shared_lists()) if row is not None else None
+
+    async def shared_lists(self) -> dict[str, ChoiceList]:
+        return await load_lists(self._database)
 
     async def list_restaurants(self) -> list[Restaurant]:
         rows = await self._database.fetch_all(
@@ -455,7 +461,7 @@ def _restaurant_values(fields: RestaurantFields) -> tuple[Any, ...]:
     )
 
 
-def _to_product(row: Row) -> Product:
+def _to_product(row: Row, lists: Lists) -> Product:
     category_ids = json.loads(row["category_ids_json"] or "[]")
     return Product(
         product_id=row["product_id"],
@@ -464,7 +470,7 @@ def _to_product(row: Row) -> Product:
         category_id=category_ids[0] if category_ids else "",
         display_order=int(row["display_order"]),
         status=row["status"],
-        variants=json.loads(row["variants_json"] or "[]"),
+        variants=with_lists(json.loads(row["variants_json"] or "[]"), lists),
         updated_at=row["updated_at"],
     )
 

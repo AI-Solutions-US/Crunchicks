@@ -2,7 +2,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from decimal import Decimal
-from typing import Any
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from app.features.shared_choices.lists import ChoiceList
 
 
 @dataclass(frozen=True)
@@ -93,6 +96,8 @@ class CurrentState:
     # Variant ID -> modifier groups, and product ID -> its first variant's.
     variant_groups: dict[str, list[dict[str, Any]]]
     product_groups: dict[str, list[dict[str, Any]]]
+    # Shared choice lists by ID.
+    lists: dict[str, ChoiceList] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)

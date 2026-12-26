@@ -19,7 +19,7 @@ function product(productId: string, ...options: string[]): CatalogProduct {
   return {
     productId, name: productId, description: "", categoryId: "c", displayOrder: 0, status: "active", updatedAt: "", variants: [],
     groups: [{
-      groupId: "g", title: "Choose a Sauce", minSelect: 0, maxSelect: 1, variantIds: [],
+      groupId: "g", title: "Choose a Sauce", minSelect: 0, maxSelect: 1, variantIds: [], listId: null,
       options: options.map((name) => ({ optionId: name, name, priceAdjustment: null, defaultSelected: false })),
     }],
   };

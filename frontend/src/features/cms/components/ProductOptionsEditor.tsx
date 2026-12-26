@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, type FormEvent } from "react";
 import { Button } from "@/src/components/ui/Button";
@@ -12,6 +13,7 @@ import { saveProductOptions } from "../services/catalogAdminService";
 import { linkOptions } from "../services/foodStudioService";
 import type { CatalogOptionGroup, CatalogProduct, OptionGroupInput } from "../types/catalogAdmin.types";
 import type { FoodStudio, Ingredient, OptionLink } from "../types/foodStudio.types";
+import type { ChoiceList } from "../types/sharedChoices.types";
 import { ChoicePicture, PicturePicker } from "./PicturePicker";
 import { cmsErrorText } from "./cmsErrorText";
 
@@ -36,6 +38,8 @@ type GroupRow = {
   min: string;
   max: string;
   variantIds: string[];
+  /** The shared list; `choices` are then a copy to look at. */
+  listId: string | null;
   choices: ChoiceRow[];
 };
 
@@ -60,6 +64,7 @@ function toRows(groups: CatalogOptionGroup[], variantIds: string[] | null, copy 
     min: String(group.minSelect),
     max: String(group.maxSelect),
     variantIds: variantIds ?? group.variantIds,
+    listId: group.listId,
     choices: group.options.map((option) => ({
       key: nextKey(),
       optionId: copy ? null : option.optionId,
@@ -100,12 +105,15 @@ export function ProductOptionsEditor({
   releaseId,
   product,
   otherProducts,
+  lists,
   studio: loadedStudio,
 }: {
   releaseId: string;
   product: CatalogProduct;
   /** Products whose groups can be copied in. */
   otherProducts: CatalogProduct[];
+  /** Lists of choices that a question can use. */
+  lists: ChoiceList[];
   /** The picture library, and which choice shows which picture. */
   studio: FoodStudio;
 }) {
@@ -182,10 +190,25 @@ export function ProductOptionsEditor({
     );
   }
 
+  /** Takes the choices from a shared list, or keeps a copy of them for this product only. */
+  function takeChoicesFrom(group: GroupRow, listId: string | null) {
+    const list = lists.find((item) => item.id === listId);
+    if (!list) return updateGroup(group.key, { listId: null });
+    updateGroup(group.key, {
+      listId,
+      choices: list.options.map((option) => ({
+        ...newChoice(),
+        name: option.name,
+        savedName: option.name,
+        price: option.priceAdjustment ?? "",
+      })),
+    });
+  }
+
   function addGroup() {
     setGroups((all) => [
       ...all,
-      { key: nextKey(), groupId: null, title: "", min: "1", max: "1", variantIds: allVariantIds, choices: [newChoice()] },
+      { key: nextKey(), groupId: null, title: "", min: "1", max: "1", variantIds: allVariantIds, listId: null, choices: [newChoice()] },
     ]);
   }
 
@@ -205,7 +228,8 @@ export function ProductOptionsEditor({
       minSelect: Number(group.min),
       maxSelect: Number(group.max),
       variantIds: allVariantIds.length === 1 ? allVariantIds : group.variantIds,
-      options: group.choices.map((choice) => ({
+      listId: group.listId,
+      options: group.listId !== null ? [] : group.choices.map((choice) => ({
         optionId: choice.optionId,
         name: choice.name.trim(),
         priceAdjustment: choice.price.trim() || null,
@@ -220,7 +244,7 @@ export function ProductOptionsEditor({
     setMessage(null);
     setPending(true);
     try {
-      const changes = linkChanges(groups.flatMap((group) => group.choices), links);
+      const changes = linkChanges(groups.flatMap((group) => (group.listId === null ? group.choices : [])), links);
       const picks = unsavedPicks(changes);
       const saved = await saveProductOptions(product.productId, { releaseId, updatedAt: version, groups: body });
       setVersion(saved.updatedAt);
@@ -384,7 +408,28 @@ export function ProductOptionsEditor({
               ) : null}
 
               <div>
-                <p className="text-sm font-bold text-primary">Choices</p>
+                {lists.length > 0 ? (
+                  <label className="mb-3 block max-w-xs text-sm font-bold text-primary">
+                    Choices
+                    <select
+                      value={group.listId ?? ""}
+                      onChange={(event) => takeChoicesFrom(group, event.target.value || null)}
+                      className="mt-1.5 block min-h-11 w-full rounded-lg border border-border bg-white px-3 text-sm font-normal text-primary"
+                    >
+                      <option value="">Only for this product</option>
+                      {lists.map((list) => <option key={list.id} value={list.id}>Shared list: {list.name}</option>)}
+                    </select>
+                  </label>
+                ) : (
+                  <p className="text-sm font-bold text-primary">Choices</p>
+                )}
+                {group.listId !== null ? (
+                  <p className="max-w-prose text-sm text-primary">
+                    {group.choices.map((choice) => (choice.price ? `${choice.name} (+$${choice.price})` : choice.name)).join(", ")}.{" "}
+                    <Link href="/cms/choices" className="font-bold text-brand">Change the list</Link>
+                  </p>
+                ) : (
+                <>
                 <ul className="mt-2 space-y-2">
                   {group.choices.map((choice, choiceIndex) => (
                     <li key={choice.key} className="flex flex-wrap items-center gap-3">
@@ -460,6 +505,8 @@ export function ProductOptionsEditor({
                 >
                   Add choice
                 </Button>
+                </>
+                )}
               </div>
             </section>
           ))}

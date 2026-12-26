@@ -3,6 +3,9 @@ import type { ActivityItem } from "./types/operations.types";
 const actions: Record<string, string> = {
   "catalog.imported": "Imported a file",
   "catalog.restored": "Restored an earlier menu",
+  "choice_list.created": "Added a shared list",
+  "choice_list.updated": "Changed a shared list",
+  "choice_list.removed": "Removed a shared list",
   "choices.linked": "Linked choices to ingredients",
   "ingredient.added": "Added an ingredient",
   "ingredient.photo_approved": "Approved an ingredient photo",

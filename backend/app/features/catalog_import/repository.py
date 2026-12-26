@@ -15,6 +15,7 @@ from app.features.catalog_import.rules import (
     hours_document,
     variant_document,
 )
+from app.features.shared_choices.repository import load_lists
 
 # D1 accepts values up to 2 MB; stay well below it.
 _CHUNK_BYTES = 800_000
@@ -60,6 +61,7 @@ class D1CatalogImportRepository:
             next_version=int(version["latest"] if version else 0) + 1,
             variant_groups=variant_groups,
             product_groups=product_groups,
+            lists=await load_lists(self._database),
         )
 
     async def apply(

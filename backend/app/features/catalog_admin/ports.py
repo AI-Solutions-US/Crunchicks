@@ -11,6 +11,7 @@ from app.features.catalog_admin.models import (
     Restaurant,
     RestaurantFields,
 )
+from app.features.shared_choices.lists import Lists
 
 
 class CatalogAdminRepository(Protocol):
@@ -21,6 +22,8 @@ class CatalogAdminRepository(Protocol):
     async def list_products(self, release_id: str) -> list[Product]: ...
 
     async def get_product(self, release_id: str, product_id: str) -> Product | None: ...
+
+    async def shared_lists(self) -> Lists: ...
 
     async def list_restaurants(self) -> list[Restaurant]: ...
 

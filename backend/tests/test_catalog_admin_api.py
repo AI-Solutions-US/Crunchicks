@@ -519,6 +519,7 @@ def test_the_editor_reads_imported_groups_once_for_all_variants(admin) -> None:
             "minSelect": 1,
             "maxSelect": 1,
             "variantIds": WINGS,
+            "listId": None,
             "options": [
                 {
                     "optionId": "sauce-ranch",

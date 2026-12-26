@@ -15,7 +15,7 @@ const layer = (ingredientId: string): RecipePart => ({ ingredientId, optionGroup
 const slot = (optionGroup: string): RecipePart => ({ ingredientId: null, optionGroup, label: "", place: "stack", size: "normal" });
 
 const group = (title: string, variantIds: string[], ...options: string[]): CatalogProduct["groups"][number] => ({
-  groupId: `${title} ${variantIds}`, title, minSelect: 1, maxSelect: 1, variantIds,
+  groupId: `${title} ${variantIds}`, title, minSelect: 1, maxSelect: 1, variantIds, listId: null,
   options: options.map((name) => ({ optionId: name, name, priceAdjustment: null, defaultSelected: false })),
 });
 const product: CatalogProduct = {

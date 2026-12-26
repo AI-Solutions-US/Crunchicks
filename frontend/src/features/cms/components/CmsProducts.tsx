@@ -4,11 +4,13 @@ import { Card } from "@/src/components/ui/Card";
 import { isApiError } from "@/src/lib/api/errors";
 import { catalogPath, cmsRestaurantsPath } from "../services/catalogAdminService";
 import { findPhoto, photosPath } from "../services/photoService";
+import { choiceListsPath } from "../services/sharedChoicesService";
 import { requireStaff, staffRequest } from "../services/staffSession.server";
 import type { Catalog, CmsRestaurant } from "../types/catalogAdmin.types";
 import { foodStudioPath } from "../services/foodStudioService";
 import type { FoodStudio } from "../types/foodStudio.types";
 import type { CmsPhotos } from "../types/photos.types";
+import type { ChoiceList } from "../types/sharedChoices.types";
 import { BackLink } from "./BackLink";
 import { CmsCatalog } from "./CmsCatalog";
 import { PhotoEditor } from "./PhotoEditor";
@@ -92,10 +94,11 @@ export async function CmsEditProduct({
 }) {
   const staff = await requireStaff();
   if (staff.role !== "admin") notFound();
-  const [catalog, photos, studio] = await Promise.all([
+  const [catalog, photos, studio, lists] = await Promise.all([
     loadCatalog(),
     staffRequest<CmsPhotos>(photosPath),
     staffRequest<FoodStudio>(foodStudioPath),
+    staffRequest<{ items: ChoiceList[] }>(choiceListsPath),
   ]);
   if (!catalog) return <NoMenu />;
   const product = catalog.products.find((item) => item.productId === productId);
@@ -148,6 +151,7 @@ export async function CmsEditProduct({
         releaseId={catalog.releaseId}
         product={product}
         otherProducts={catalog.products.filter((item) => item.productId !== product.productId)}
+        lists={lists.items}
         studio={studio}
       />
     </div>

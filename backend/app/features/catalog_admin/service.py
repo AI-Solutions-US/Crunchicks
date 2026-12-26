@@ -257,7 +257,9 @@ class CatalogAdminService:
         current = await self._current_product(release, product_id, request.updated_at)
         try:
             variants = apply_groups(
-                current.variants, [group.to_edit() for group in request.groups]
+                current.variants,
+                [group.to_edit() for group in request.groups],
+                await self._repository.shared_lists(),
             )
         except OptionsError as error:
             raise InvalidEditError(str(error)) from error

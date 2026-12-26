@@ -16,6 +16,7 @@ import type {
   ModifierOption,
   ProductCustomization,
 } from "../types/customization.types";
+import { choicesLeftText } from "../services/choicesLeft";
 import { VARIANT_GROUP_ID } from "../services/menuApiMappers";
 
 type ProductCustomizationPresenterProps = {
@@ -98,11 +99,19 @@ function ModifierSection({
   selection: string[];
   onSelectOption: (groupId: string, optionId: string, max: number) => void;
 }) {
+  // A saved bag may hold a choice the question no longer offers.
+  const chosen = group.options.filter((option) => selection.includes(option.id)).length;
+
   return (
     <section className="mt-7 border-t border-border pt-6">
       <h2 className="text-lg font-bold text-primary">{group.heading}</h2>
       {group.helperText ? (
-        <p className="mt-1 text-sm text-secondary">{group.helperText}</p>
+        <p className="mt-1 text-sm text-secondary">
+          {group.helperText}
+          {group.max > 1 && chosen > 0 ? (
+            <span className="font-bold text-primary"> · {choicesLeftText(chosen, group.min, group.max)}</span>
+          ) : null}
+        </p>
       ) : null}
 
       {group.layout === "radio" ? (

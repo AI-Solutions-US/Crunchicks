@@ -24,6 +24,8 @@ export type CatalogOptionGroup = {
   minSelect: number;
   maxSelect: number;
   variantIds: string[];
+  /** The shared list the choices come from; null for its own choices. */
+  listId: string | null;
   options: CatalogOption[];
 };
 

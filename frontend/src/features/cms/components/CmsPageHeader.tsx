@@ -15,6 +15,7 @@ const pages: [path: string, title: string, description: string][] = [
   ["/cms/staff", "Staff", "Who can sign in here, and what they may do."],
   ["/cms/activity", "Activity", "Who changed what, and when."],
   ["/cms/account", "Account", "Change your password."],
+  ["/cms/choices", "Shared choices", "Sauces, sides, and drinks that many products offer. Change them once, for all."],
   ["/cms/combinations", "Combinations", "Items sold together."],
   ["/cms/images", "Photos", "Pictures of products and categories."],
   ["/cms/ingredients/", "Edit ingredient", "Its name, drawing, and photo."],
