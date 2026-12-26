@@ -1,5 +1,7 @@
 import { apiRequest } from "@/src/lib/api/client";
 import type { DishStyle } from "@/src/features/food-art/ingredientArt";
+import { photoOf } from "../foodStudio";
+import { toBase64, type PreparedPhoto } from "../preparePhoto";
 import type {
   FoodStudio,
   Ingredient,
@@ -40,10 +42,12 @@ export function removeIngredient({ id, updatedAt }: Ingredient): Promise<void> {
   return apiRequest(ingredientPath(id), { method: "DELETE", query: { updatedAt } });
 }
 
-export function uploadIngredientPhoto(id: string, files: string[], replaces: string | null): Promise<Ingredient> {
-  return apiRequest(`${ingredientPath(id)}/photo`, {
+/** A draft until it is approved. */
+export async function uploadIngredientPhoto(ingredient: Ingredient, photo: PreparedPhoto): Promise<Ingredient> {
+  const files = await Promise.all(photo.files.map(toBase64));
+  return apiRequest(`${ingredientPath(ingredient.id)}/photo`, {
     method: "PUT",
-    body: { files, replaces },
+    body: { files, replaces: photoOf(ingredient, "draft")?.photoId ?? null, aiMade: Boolean(photo.aiMade) },
     timeoutMs: UPLOAD_TIMEOUT_MS,
   });
 }

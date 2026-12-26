@@ -8,6 +8,7 @@ import { Input } from "@/src/components/ui/Input";
 import { forgetUnsavedPhoto, unsavedPhoto } from "../addProduct";
 import { toBase64, type PreparedPhoto } from "../preparePhoto";
 import { describePhoto, removePhoto, savePhoto } from "../services/photoService";
+import { pictureUrl } from "../pictureUrl";
 import type { CmsPhoto, PhotoTargetType } from "../types/photos.types";
 import { cmsErrorText } from "./cmsErrorText";
 import { PhotoField, PhotoStorageOff } from "./PhotoField";
@@ -19,6 +20,8 @@ export function PhotoEditor({
   targetType,
   targetId,
   name,
+  description,
+  drawing,
   photo: initialPhoto,
   storageReady,
   placeholder,
@@ -26,6 +29,10 @@ export function PhotoEditor({
   targetType: PhotoTargetType;
   targetId: string;
   name: string;
+  /** What is in the dish, for a new picture of it. */
+  description?: string;
+  /** The built-in picture customers see without a photo. */
+  drawing?: string;
   photo: CmsPhoto | null;
   storageReady: boolean;
   /** Shown while there is no photo. */
@@ -67,7 +74,7 @@ export function PhotoEditor({
       if (chosen) {
         const files = await Promise.all(chosen.files.map(toBase64));
         setPhoto(
-          await savePhoto(targetType, targetId, { altText, replaces: photo?.photoId ?? null, files }),
+          await savePhoto(targetType, targetId, { altText, replaces: photo?.photoId ?? null, files, aiMade: Boolean(chosen.aiMade) }),
         );
         change(null);
       } else if (photo) {
@@ -96,6 +103,8 @@ export function PhotoEditor({
   return (
     <PhotoField
       name={name}
+      description={description}
+      current={pictureUrl(photo?.files, drawing)}
       chosen={chosen}
       onChange={change}
       disabled={saving}
@@ -114,6 +123,7 @@ export function PhotoEditor({
           <Button variant="ghost" onClick={() => setConfirming(false)}>Keep it</Button>
         </div>
       ) : null}
+      {photo?.aiMade && !chosen ? <p className="text-sm text-secondary">This picture was made with AI. Customers are told so.</p> : null}
       {photo || chosen ? (
         <>
           <label className="block text-sm font-bold text-primary">

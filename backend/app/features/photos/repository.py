@@ -55,7 +55,7 @@ class D1PhotoRepository:
         if replaces is None:
             change = Statement(
                 "INSERT INTO catalog_photos (target_type, target_id, photo_id, alt_text, "
-                "files_json, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?) "
+                "files_json, created_at, updated_at, ai_made) VALUES (?, ?, ?, ?, ?, ?, ?, ?) "
                 "ON CONFLICT (target_type, target_id) DO NOTHING",
                 (
                     photo.target_type,
@@ -65,12 +65,13 @@ class D1PhotoRepository:
                     files,
                     photo.updated_at,
                     photo.updated_at,
+                    int(photo.ai_made),
                 ),
             )
         else:
             change = Statement(
                 "UPDATE catalog_photos SET photo_id = ?, alt_text = ?, files_json = ?, "
-                "created_at = ?, updated_at = ? "
+                "created_at = ?, updated_at = ?, ai_made = ? "
                 "WHERE target_type = ? AND target_id = ? AND photo_id = ?",
                 (
                     photo.photo_id,
@@ -78,6 +79,7 @@ class D1PhotoRepository:
                     files,
                     photo.updated_at,
                     photo.updated_at,
+                    int(photo.ai_made),
                     photo.target_type,
                     photo.target_id,
                     replaces,
@@ -88,7 +90,7 @@ class D1PhotoRepository:
             "photo.added" if replaces is None else "photo.replaced",
             photo,
             actor_id,
-            {"description": photo.alt_text},
+            {"description": photo.alt_text, "aiMade": photo.ai_made},
         )
 
     async def set_alt_text(
@@ -154,4 +156,5 @@ def _to_photo(row: Row) -> Photo:
         alt_text=row["alt_text"],
         files=[PhotoFile(**file) for file in json.loads(row["files_json"])],
         updated_at=row["updated_at"],
+        ai_made=bool(row["ai_made"]),
     )

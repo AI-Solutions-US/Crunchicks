@@ -19,7 +19,7 @@ export function findPhoto(photos: CmsPhotos, targetType: PhotoTargetType, target
 export function savePhoto(
   targetType: PhotoTargetType,
   targetId: string,
-  input: { altText: string; replaces: string | null; files: string[] },
+  input: { altText: string; replaces: string | null; files: string[]; aiMade: boolean },
 ): Promise<CmsPhoto> {
   return apiRequest(photoPath(targetType, targetId), {
     method: "PUT",

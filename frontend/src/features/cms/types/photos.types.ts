@@ -12,6 +12,8 @@ export type CmsPhoto = {
   alt: string;
   /** The same photo in several widths, smallest first. */
   files: PhotoFile[];
+  /** Made with AI, not photographed. */
+  aiMade: boolean;
   updatedAt: string;
 };
 

@@ -24,8 +24,7 @@ export async function CmsPhotos() {
     <div className="space-y-6">
       {photos.storageReady ? null : (
         <Card className="p-5 text-sm text-primary">
-          Photo storage is not switched on yet, so photos cannot be saved. Turn on R2 in the Cloudflare dashboard, then
-          deploy the site again.
+          Photos cannot be stored here yet.
         </Card>
       )}
       <p className="text-sm text-secondary">
@@ -55,7 +54,7 @@ export async function CmsPhotos() {
                   />
                 </span>
                 <span className="mt-2 block font-bold">{product.name}</span>
-                <span className="block text-secondary">{product.photo ? "Has a photo" : "No photo"}</span>
+                <span className="block text-secondary">{!product.photo ? "No photo" : product.photo.aiMade ? "Made with AI" : "Has a photo"}</span>
               </Link>
             </li>
           ))}

@@ -9,6 +9,8 @@ export type IngredientPhoto = {
   /** Customers see only the approved one. */
   state: "draft" | "approved";
   files: PhotoFile[];
+  /** Made with AI, not photographed. */
+  aiMade: boolean;
 };
 
 export type Ingredient = {

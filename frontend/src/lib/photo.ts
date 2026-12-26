@@ -5,4 +5,6 @@ export type Photo = {
   /** What the photo shows, for people who cannot see it. */
   alt: string;
   files: PhotoFile[];
+  /** Made with AI, not photographed; customers are told. */
+  aiMade?: boolean;
 };

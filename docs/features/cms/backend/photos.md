@@ -37,10 +37,11 @@ Admins only, under `/api/v1/cms/photos`. `targetType` is `product` or `category`
 | `413 photo_too_large` | All sizes together are over 4 MB |
 | `404 photo_target_not_found` | The item is not on the current menu |
 | `409 edit_conflict` | Someone else changed the photo first |
-| `503 media_storage_unavailable` | R2 is not switched on |
+| `503 media_storage_unavailable` | There is no photo storage here |
 
 Menu responses list the photo in `mediaRefs` of each product and category:
-`[{ photoId, alt, files: [{ url, width, height }] }]`, smallest first.
+`[{ photoId, alt, aiMade, files: [{ url, width, height }] }]`, smallest first.
+`aiMade` marks a picture from the [picture maker](./picture-maker.md).
 
 Audit actions: `photo.added`, `photo.replaced`, `photo.described`,
 `photo.removed`.
@@ -49,7 +50,8 @@ Audit actions: `photo.added`, `photo.replaced`, `photo.described`,
 
 | Where | Storage |
 |---|---|
-| Cloudflare | R2 bucket `crunchicks-media`, binding `MEDIA` in `backend/wrangler.jsonc` |
+| Cloudflare with R2 | R2 bucket `crunchicks-media`, binding `MEDIA` in `backend/wrangler.jsonc` |
+| Cloudflare without R2 | The D1 table `media_files` |
 | Local, tests, Compose | A `media` folder next to the local database file |
 | Local API with the remote database | None: uploads answer `503` |
 
@@ -57,6 +59,8 @@ Switching R2 on: in the Cloudflare dashboard open **R2 Object Storage**, accept
 the plan, and deploy again. The deploy script creates the bucket. The build's
 API token needs `Account > Workers R2 Storage > Edit`.
 
-While R2 is off the script deploys the API without the bucket, and the CMS says
-photo storage is not switched on. If photos are already stored and R2 cannot be
-reached, the deploy stops instead, so photos never disappear.
+While R2 is off the script deploys the API without the bucket, and photos are
+kept in the database. D1 allows 500 MB on the free plan, and a photo takes about
+0.5 MB, so this is for the start, not for good. After R2 is on, new photos go
+there and earlier ones are still read from the database. If photos are stored in
+R2 and it cannot be reached, the deploy stops, so photos never disappear.

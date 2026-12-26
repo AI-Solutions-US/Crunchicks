@@ -18,6 +18,8 @@ class IngredientPhoto:
     photo_id: str
     state: PhotoState
     files: list[PhotoFile]
+    # Made with AI, not photographed.
+    ai_made: bool = False
 
     @property
     def keys(self) -> list[str]:

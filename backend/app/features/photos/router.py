@@ -77,6 +77,7 @@ async def save_photo(
         encoded_files=body.files,
         alt_text=body.alt_text,
         replaces=body.replaces,
+        ai_made=body.ai_made,
         actor_id=user.id,
     )
     return PhotoResponse.from_photo(photo)

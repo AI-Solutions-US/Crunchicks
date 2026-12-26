@@ -29,7 +29,7 @@ export async function addProduct(
   if (!photo) return { productId, photo: "none" };
   try {
     const files = await Promise.all(photo.files.map(api.encode));
-    await api.savePhoto("product", productId, { altText: input.name, replaces: null, files });
+    await api.savePhoto("product", productId, { altText: input.name, replaces: null, files, aiMade: Boolean(photo.aiMade) });
     return { productId, photo: "saved" };
   } catch {
     unsaved.set(productId, photo);

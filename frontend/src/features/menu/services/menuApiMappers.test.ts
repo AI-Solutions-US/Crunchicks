@@ -27,17 +27,17 @@ test("a choice with a drawing of its own shows it", () => {
 });
 
 test("a linked photo is always shown", () => {
-  const linked = choice("No ranch", { id: "x", name: "X", kind: "other", drawing: null, files });
+  const linked = choice("No ranch", { id: "x", name: "X", kind: "other", drawing: null, files, aiMade: false });
   expect(linked.plain).toBeUndefined();
   expect(linked.photo?.files).toEqual(files);
 });
 
 test("a linked ingredient without any picture shows only the name", () => {
-  expect(choice("Extra crispy", { id: "x", name: "X", kind: "other", drawing: null, files: [] }).plain).toBe(true);
+  expect(choice("Extra crispy", { id: "x", name: "X", kind: "other", drawing: null, files: [], aiMade: false }).plain).toBe(true);
 });
 
 describe("the arrangement of a product", () => {
-  const lettuce: ApiIngredient = { id: "l", name: "Lettuce", kind: "topping", drawing: "lettuce", files: [] };
+  const lettuce: ApiIngredient = { id: "l", name: "Lettuce", kind: "topping", drawing: "lettuce", files: [], aiMade: false };
   function detail(recipeStyle: ApiProductDetailResponse["recipeStyle"], recipe: ApiRecipePart[]): ApiProductDetailResponse {
     return {
       restaurantId: "a", releaseId: "r", currency: "USD", variants: [], recipeStyle, recipe,

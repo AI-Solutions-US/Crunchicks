@@ -77,6 +77,7 @@ export function ProductForm({
   const [message, setMessage] = useState<Message>(null);
   const [pending, setPending] = useState(false);
   const [newName, setNewName] = useState("");
+  const [newDescription, setNewDescription] = useState("");
   const [newPhoto, setNewPhoto] = useState<PreparedPhoto | null>(null);
   const [readingPhoto, setReadingPhoto] = useState(false);
 
@@ -186,12 +187,13 @@ export function ProductForm({
             <section aria-label="Photo">
               {storageReady ? (
                 <PhotoField
-                  name={newName.trim() || "the new product"}
+                  name={newName.trim()}
+                  description={newDescription}
                   chosen={newPhoto}
                   onChange={setNewPhoto}
                   onReading={setReadingPhoto}
                   placeholder={<ProductPicture name={newName} photo={null} className="h-full w-full opacity-40 grayscale" />}
-                  hint="Optional. Customers see a drawing without one. Use a sharp photo, at least 800 pixels wide, with the food in the middle."
+                  hint="Optional. Enter the name and description first to make one with AI. For a file, use a sharp photo, at least 800 pixels wide, with the food in the middle."
                 />
               ) : (
                 <PhotoStorageOff />
@@ -232,6 +234,7 @@ export function ProductForm({
                 maxLength={1000}
                 rows={3}
                 defaultValue={current?.description}
+                onChange={(event) => setNewDescription(event.target.value)}
                 className="mt-1.5 w-full rounded-lg border border-border bg-white px-4 py-3 text-base font-normal text-primary focus:border-brand"
               />
             </label>

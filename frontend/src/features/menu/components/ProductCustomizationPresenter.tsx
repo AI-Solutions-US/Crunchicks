@@ -214,6 +214,10 @@ export function ProductCustomizationPresenter({
     });
   }, [product.art, product.name, product.description, groups, recipe, arrangement, draft.selections]);
   const { photo } = product;
+  const aiMade =
+    photo?.aiMade ||
+    dish.parts.some((part) => part.photo?.aiMade) ||
+    groups.some((group) => group.options.some((option) => option.photo?.aiMade));
   const dishId = dishIdOf(product.art);
   const builtInPhoto = dishId !== undefined && hasDishPhoto(dishId);
   const explodable = canOpen(dish, photo !== undefined);
@@ -391,8 +395,8 @@ export function ProductCustomizationPresenter({
         <section className="mt-6 border-t border-border pt-6">
           <h2 className="text-lg font-bold text-primary">Additional Information</h2>
           <p className="mt-2 text-sm leading-6 text-secondary">
-            Prices and availability can differ between restaurants. {photo
-              ? "Your order may look different from the pictures."
+            Prices and availability can differ between restaurants. {aiMade
+              ? "Some pictures here are illustrations made with AI. Your order will look different."
               : "Your order may look different from the pictures."}
           </p>
           <p className="mt-3 text-sm leading-6 text-secondary">

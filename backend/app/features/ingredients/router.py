@@ -133,7 +133,9 @@ async def upload_photo(
     ingredient_id: str, body: IngredientPhotoRequest, user: Admin, service: Service
 ) -> IngredientResponse:
     return IngredientResponse.from_ingredient(
-        await service.upload_photo(ingredient_id, body.files, body.replaces, actor_id=user.id)
+        await service.upload_photo(
+            ingredient_id, body.files, body.replaces, ai_made=body.ai_made, actor_id=user.id
+        )
     )
 
 

@@ -49,6 +49,7 @@ class IngredientPhotoRequest(_ApiModel):
         max_length=MAX_FILES,
         description="The same photo in different widths, each a base64 JPEG, PNG, or WebP.",
     )
+    ai_made: bool = Field(default=False, description="Made with AI, not photographed.")
 
 
 class PhotoIdRequest(_ApiModel):
@@ -119,11 +120,14 @@ class IngredientPhotoResponse(_ApiModel):
     photo_id: str
     state: PhotoState
     files: list[PhotoFileResponse]
+    ai_made: bool
 
     @classmethod
     def from_photo(cls, photo: IngredientPhoto) -> "IngredientPhotoResponse":
         ref = media_ref(photo.photo_id, "", [asdict(file) for file in photo.files])
-        return cls(photo_id=photo.photo_id, state=photo.state, files=ref["files"])
+        return cls(
+            photo_id=photo.photo_id, state=photo.state, files=ref["files"], ai_made=photo.ai_made
+        )
 
 
 class IngredientResponse(_ApiModel):

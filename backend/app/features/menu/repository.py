@@ -21,19 +21,21 @@ from app.features.shared_choices.repository import load_lists
 # Photos belong to a product or category ID, whichever release is published.
 _PRODUCT_SELECT = (
     "SELECT catalog_products.*, catalog_photos.photo_id, "
-    "catalog_photos.alt_text AS photo_alt, catalog_photos.files_json AS photo_files_json "
+    "catalog_photos.alt_text AS photo_alt, catalog_photos.files_json AS photo_files_json, "
+    "catalog_photos.ai_made AS photo_ai_made "
     "FROM catalog_products LEFT JOIN catalog_photos "
     "ON target_type = 'product' AND target_id = product_id"
 )
 _CATEGORY_PHOTOS = (
     "(SELECT json_group_object(target_id, json_object('photo_id', photo_id, "
-    "'alt_text', alt_text, 'files', json(files_json))) "
+    "'alt_text', alt_text, 'files', json(files_json), 'ai_made', ai_made)) "
     "FROM catalog_photos WHERE target_type = 'category') AS category_photos_json"
 )
 
 # Customers never see a draft.
 _INGREDIENT_SELECT = (
     "SELECT food_ingredients.id, food_ingredients.name, kind, drawing, photo_id, files_json, "
+    "ai_made, "
 )
 _INGREDIENT_PHOTO = (
     "LEFT JOIN food_ingredient_photos ON food_ingredient_photos.ingredient_id = "
@@ -197,13 +199,15 @@ def _to_ingredient(row: Row) -> IngredientRecord:
         kind=row["kind"],
         drawing=row["drawing"],
         files=media_ref(row["photo_id"], row["name"], files)["files"],
+        ai_made=bool(row["ai_made"]),
     )
 
 
 def _product_media(row: Row) -> list[Any]:
     if row["photo_id"] is None:
         return _json(row["media_refs_json"], [])
-    return [media_ref(row["photo_id"], row["photo_alt"], _json(row["photo_files_json"], []))]
+    files = _json(row["photo_files_json"], [])
+    return [media_ref(row["photo_id"], row["photo_alt"], files, row["photo_ai_made"])]
 
 
 def _with_photos(

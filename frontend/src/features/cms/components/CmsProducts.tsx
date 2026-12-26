@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Card } from "@/src/components/ui/Card";
+import { dishFor } from "@/src/features/food-art/dishFor";
 import { isApiError } from "@/src/lib/api/errors";
 import { catalogPath, cmsRestaurantsPath } from "../services/catalogAdminService";
 import { findPhoto, photosPath } from "../services/photoService";
@@ -135,6 +136,8 @@ export async function CmsEditProduct({
           targetType="product"
           targetId={product.productId}
           name={product.name}
+          description={product.description}
+          drawing={dishFor(product.name)}
           photo={photo}
           storageReady={photos.storageReady}
           placeholder={<ProductPicture name={product.name} photo={null} className="h-full w-full" />}

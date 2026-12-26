@@ -18,6 +18,8 @@ export type ApiMediaRef = {
   photoId: string;
   alt: string;
   files: { url: string; width: number; height: number }[];
+  /** Made with AI, not photographed. */
+  aiMade: boolean;
 };
 
 export type ApiMenuCategory = {
@@ -63,6 +65,7 @@ export type ApiIngredient = {
   /** Shown while there is no approved photo. */
   drawing: string | null;
   files: ApiMediaRef["files"];
+  aiMade: boolean;
 };
 
 export type ApiRecipePart = {

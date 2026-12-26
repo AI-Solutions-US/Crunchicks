@@ -36,6 +36,7 @@ test("saves the photo after the product", async () => {
     altText: "Ranch Wrap",
     replaces: null,
     files: ["x"],
+    aiMade: false,
   });
   expect(unsavedPhoto("p1")).toBeNull();
 });

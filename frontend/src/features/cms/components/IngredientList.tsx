@@ -10,6 +10,7 @@ import { IngredientPicture } from "./IngredientPicture";
 const filters = {
   all: { label: "All", test: () => true },
   missing: { label: "Need a photo", test: (item: Ingredient) => item.photos.length === 0 },
+  ai: { label: "Made with AI", test: (item: Ingredient) => item.photos.some((photo) => photo.aiMade) },
   waiting: { label: "Waiting for approval", test: (item: Ingredient) => Boolean(photoOf(item, "draft")) },
 } as const;
 
@@ -17,7 +18,9 @@ type Filter = keyof typeof filters;
 
 function stateText(ingredient: Ingredient): string {
   if (photoOf(ingredient, "draft")) return "Waiting for approval";
-  return photoOf(ingredient, "approved") ? "Has a photo" : "Needs a photo";
+  const photo = photoOf(ingredient, "approved");
+  if (!photo) return "Needs a photo";
+  return photo.aiMade ? "Made with AI" : "Has a photo";
 }
 
 export function IngredientList({ ingredients }: { ingredients: Ingredient[] }) {

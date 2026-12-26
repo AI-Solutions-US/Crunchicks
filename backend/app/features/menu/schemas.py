@@ -62,6 +62,9 @@ class Ingredient(ApiModel):
     kind: str
     drawing: str | None = Field(description="Shown while there is no approved photo.")
     files: list[Any] = Field(description="The approved photo, smallest first; may be empty.")
+    ai_made: bool = Field(
+        serialization_alias="aiMade", description="The photo was made with AI, not photographed."
+    )
 
 
 class RecipePart(ApiModel):

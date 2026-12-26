@@ -75,6 +75,7 @@ class PhotoService:
         alt_text: str,
         replaces: str | None,
         actor_id: str,
+        ai_made: bool = False,
     ) -> Photo:
         storage = self._require_storage()
         images = read_images(encoded_files)
@@ -95,6 +96,7 @@ class PhotoService:
                 for info, _ in images
             ],
             updated_at=_now(),
+            ai_made=ai_made,
         )
         # Files first: a saved photo must never point at missing files.
         try:

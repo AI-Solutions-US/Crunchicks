@@ -1,7 +1,10 @@
-"""Where uploaded image files live: Cloudflare R2, or a folder in development."""
+"""Where uploaded image files live: Cloudflare R2, the database while R2 is off,
+or a folder in development."""
 
 from __future__ import annotations
 
+import base64
+import json
 import logging
 from pathlib import Path
 from typing import Any, Protocol
@@ -9,6 +12,7 @@ from typing import Any, Protocol
 from fastapi import Request
 
 from app.core.errors import ApplicationError
+from app.db.d1 import D1Database, Statement
 
 logger = logging.getLogger(__name__)
 
@@ -85,6 +89,65 @@ class R2MediaStorage:
         except Exception as exc:
             logger.exception("R2 delete failed")
             raise MediaStorageError from exc
+
+
+class D1MediaStorage:
+    """Files in the database, for as long as the account has no R2 bucket."""
+
+    # Characters; D1 takes values up to 2 MB.
+    PIECE = 1_000_000
+
+    def __init__(self, database: D1Database) -> None:
+        self._database = database
+
+    async def put(self, key: str, data: bytes, content_type: str) -> None:
+        text = base64.b64encode(data).decode("ascii")
+        # One statement a request, so no request to D1 gets too large.
+        await self.delete([key])
+        for piece, start in enumerate(range(0, len(text), self.PIECE)):
+            await self._database.run_batch(
+                [
+                    Statement(
+                        "INSERT INTO media_files (file_key, piece, data) VALUES (?, ?, ?)",
+                        (key, piece, text[start : start + self.PIECE]),
+                    )
+                ]
+            )
+
+    async def get(self, key: str) -> bytes | None:
+        rows = await self._database.fetch_all(
+            "SELECT data FROM media_files WHERE file_key = ? ORDER BY piece", key
+        )
+        return base64.b64decode("".join(row["data"] for row in rows)) if rows else None
+
+    async def delete(self, keys: list[str]) -> None:
+        await self._database.run_batch(
+            [
+                Statement(
+                    "DELETE FROM media_files WHERE file_key IN (SELECT value FROM json_each(?))",
+                    (json.dumps(keys),),
+                )
+            ]
+        )
+
+
+class MovedMediaStorage:
+    """New files go to `storage`; files saved before it existed are read from `earlier`."""
+
+    def __init__(self, storage: MediaStorage, earlier: MediaStorage) -> None:
+        self._storage = storage
+        self._earlier = earlier
+
+    async def put(self, key: str, data: bytes, content_type: str) -> None:
+        await self._storage.put(key, data, content_type)
+
+    async def get(self, key: str) -> bytes | None:
+        found = await self._storage.get(key)
+        return found if found is not None else await self._earlier.get(key)
+
+    async def delete(self, keys: list[str]) -> None:
+        await self._storage.delete(keys)
+        await self._earlier.delete(keys)
 
 
 def get_media_storage(request: Request) -> MediaStorage | None:

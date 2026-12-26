@@ -68,6 +68,8 @@ def create_app(
 
     application.state.settings = app_settings
     application.state.media_storage = _init_media_storage(app_settings)
+    # Only a Worker can reach the picture service; see worker.py.
+    application.state.picture_maker = None
 
     application.add_middleware(
         CORSMiddleware,

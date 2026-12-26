@@ -17,12 +17,14 @@ export type PreparedPhoto = {
   height: number;
   /** Has see-through parts, as a cut-out does. */
   transparent: boolean;
+  /** Made with AI, not photographed. */
+  aiMade?: boolean;
 };
 
 /** A problem to show as it is. */
 export class PhotoError extends Error {}
 
-export async function preparePhoto(file: File): Promise<PreparedPhoto> {
+export async function preparePhoto(file: Blob): Promise<PreparedPhoto> {
   if (file.size > MAX_FILE_BYTES) throw new PhotoError("This file is larger than 40 MB. Choose a smaller one.");
 
   let source: ImageBitmap;

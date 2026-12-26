@@ -42,6 +42,7 @@ class IngredientRecord(BaseModel):
     drawing: str | None = None
     # The approved photo; drafts are never read here.
     files: list[dict[str, Any]] = Field(default_factory=list)
+    ai_made: bool = False
 
 
 class RecipePartRecord(BaseModel):

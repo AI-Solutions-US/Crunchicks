@@ -12,7 +12,7 @@ const row = (name: string, savedName: string | null = null, pick: PictureRow["pi
 function ingredient(id: string, name: string, photo = false): Ingredient {
   return {
     id, name, kind: "sauce", drawing: null, updatedAt: "",
-    photos: photo ? [{ photoId: "x", state: "approved", files: [] }] : [],
+    photos: photo ? [{ photoId: "x", state: "approved", aiMade: false, files: [] }] : [],
   };
 }
 function product(productId: string, ...options: string[]): CatalogProduct {

@@ -10,6 +10,7 @@ from app.features.menu_history.router import router as menu_history_router
 from app.features.orders.cms_router import router as cms_orders_router
 from app.features.orders.router import router as orders_router
 from app.features.photos.router import media_router, router as photos_router
+from app.features.picture_maker.router import router as picture_maker_router
 from app.features.restaurants.router import router as restaurants_router
 from app.features.shared_choices.router import router as shared_choices_router
 from app.features.staff.router import router as staff_router
@@ -33,3 +34,4 @@ api_router.include_router(menu_history_router)
 api_router.include_router(photos_router)
 api_router.include_router(media_router)
 api_router.include_router(ingredients_router)
+api_router.include_router(picture_maker_router)

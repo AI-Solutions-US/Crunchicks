@@ -39,8 +39,7 @@ export async function CmsFoodStudio() {
     <div className="space-y-6">
       {studio.storageReady ? null : (
         <Card className="p-5 text-sm text-primary">
-          Photo storage is not switched on yet, so photos cannot be uploaded. Everything else here works. Turn on R2 in
-          the Cloudflare dashboard, then deploy the site again.
+          Photos cannot be stored here yet. Everything else works.
         </Card>
       )}
       <StudioSetupCard setup={studioSetup(catalog.products, studio)} />
@@ -51,7 +50,8 @@ export async function CmsFoodStudio() {
           <span className="text-sm font-normal tabular-nums text-secondary">{done} of {studio.ingredients.length} have a photo</span>
         </h2>
         <p className="mb-4 mt-1 max-w-prose text-sm text-secondary">
-          Each is photographed once and used in every product. A new photo shows on the site after you approve it.
+          Each needs one picture, which is used in every product. Upload a photo or make one with AI; it shows on the site
+          after you approve it.
         </p>
         <IngredientList ingredients={studio.ingredients} />
         <details className="mt-6 border-t border-border pt-2">

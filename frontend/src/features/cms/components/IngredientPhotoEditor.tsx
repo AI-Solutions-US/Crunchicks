@@ -4,10 +4,13 @@ import { useRef, useState } from "react";
 import { PhotoImage } from "@/src/components/shared/PhotoImage";
 import { Button } from "@/src/components/ui/Button";
 import { photoOf } from "../foodStudio";
-import { preparePhoto, toBase64 } from "../preparePhoto";
+import { pictureUrl } from "../pictureUrl";
+import { preparePhoto, type PreparedPhoto } from "../preparePhoto";
 import { approveIngredientPhoto, removeIngredientPhoto, uploadIngredientPhoto } from "../services/foodStudioService";
 import type { Ingredient, IngredientPhoto } from "../types/foodStudio.types";
 import { IngredientPicture } from "./IngredientPicture";
+import { PhotoStorageOff } from "./PhotoField";
+import { MakePictureButton } from "./PictureMaker";
 import { SaveMessage } from "./SaveMessage";
 import { useSave } from "./useSave";
 
@@ -21,14 +24,12 @@ export function IngredientPhotoEditor({ ingredient: initial, storageReady }: { i
   const draft = photoOf(ingredient, "draft");
   const approved = photoOf(ingredient, "approved");
 
-  function upload(file: File | undefined) {
-    if (!file) return;
+  function upload(prepare: () => Promise<PreparedPhoto>) {
     void save(async () => {
-      const { files, transparent } = await preparePhoto(file);
-      const encoded = await Promise.all(files.map(toBase64));
-      setIngredient(await uploadIngredientPhoto(ingredient.id, encoded, draft?.photoId ?? null));
-      setHasBackground(!transparent);
-      return "Uploaded. Customers do not see it until you approve it.";
+      const photo = await prepare();
+      setIngredient(await uploadIngredientPhoto(ingredient, photo));
+      setHasBackground(!photo.transparent);
+      return "Saved as a draft. Customers do not see it until you approve it.";
     });
   }
 
@@ -49,9 +50,7 @@ export function IngredientPhotoEditor({ ingredient: initial, storageReady }: { i
 
   if (!storageReady && ingredient.photos.length === 0) {
     return (
-      <p className="text-sm text-secondary">
-        Photo storage is not switched on yet. Turn on R2 in the Cloudflare dashboard, then deploy the site again.
-      </p>
+      <PhotoStorageOff />
     );
   }
 
@@ -61,6 +60,7 @@ export function IngredientPhotoEditor({ ingredient: initial, storageReady }: { i
         <figure>
           <figcaption className="mb-2 text-sm font-bold text-primary">Customers see</figcaption>
           <IngredientPicture ingredient={ingredient} className="aspect-square" />
+          {approved?.aiMade ? <p className="mt-2 text-sm text-secondary">Made with AI.</p> : null}
           {approved ? (
             confirming ? (
               <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-primary">
@@ -107,7 +107,8 @@ export function IngredientPhotoEditor({ ingredient: initial, storageReady }: { i
         tabIndex={-1}
         aria-label={`Photo file for ${ingredient.name}`}
         onChange={(event) => {
-          upload(event.target.files?.[0]);
+          const file = event.target.files?.[0];
+          if (file) upload(() => preparePhoto(file));
           event.target.value = "";
         }}
       />
@@ -115,11 +116,18 @@ export function IngredientPhotoEditor({ ingredient: initial, storageReady }: { i
         <Button variant="secondary" onClick={() => fileInput.current?.click()}>
           {busy ? "Working…" : draft ? "Upload another" : "Upload a photo"}
         </Button>
+        <MakePictureButton
+          subject={ingredient.kind}
+          name={ingredient.name}
+          current={pictureUrl(approved?.files, ingredient.drawing)}
+          onUse={(photo) => upload(async () => photo)}
+        />
         <SaveMessage message={message} />
       </div>
       <p className="max-w-prose text-sm text-secondary">
-        Use a real photo of this ingredient alone, with the background removed and cropped close to the food. PNG and WebP
-        files keep a removed background. Only use photos you have the right to use.
+        A real photo is best: this ingredient alone, with the background removed and cropped close to the food. PNG and
+        WebP files keep a removed background. Only use photos you have the right to use. A picture made with AI has no
+        background already, and customers are told that it is not a photo.
       </p>
     </fieldset>
   );

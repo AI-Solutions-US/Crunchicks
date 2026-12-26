@@ -13,7 +13,8 @@ import type { FoodStudio, Ingredient, RecipePart } from "./types/foodStudio.type
 
 /** An ingredient the way customers get it: only with an approved photo. */
 function asServed({ id, name, kind, drawing, photos }: Ingredient): ApiIngredient {
-  return { id, name, kind, drawing, files: photos.find((photo) => photo.state === "approved")?.files ?? [] };
+  const photo = photos.find((item) => item.state === "approved");
+  return { id, name, kind, drawing, files: photo?.files ?? [], aiMade: photo?.aiMade ?? false };
 }
 
 /** What the first size asks, and any other question that is a layer. */
@@ -69,7 +70,7 @@ export function previewInput(
   );
   const recipe = parts.map(({ ingredientId, ...part }) => ({
     ...part,
-    ingredient: ingredientId === null ? null : (byId.get(ingredientId) ?? { id: ingredientId, name: "", kind: "other" as const, drawing: null, files: [] }),
+    ingredient: ingredientId === null ? null : (byId.get(ingredientId) ?? { id: ingredientId, name: "", kind: "other" as const, drawing: null, files: [], aiMade: false }),
   }));
 
   return {
