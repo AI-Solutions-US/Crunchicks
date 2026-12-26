@@ -408,3 +408,16 @@ def test_a_style_counts_without_any_parts(admin) -> None:  # noqa: F811
     assert save_dish(admin, "none").status_code == 200
     seen = detail(admin)
     assert (seen["recipeStyle"], seen["recipe"]) == ("none", [])
+
+
+def test_a_picture_made_with_ai_says_so(admin) -> None:  # noqa: F811
+    ranch = add(admin)
+    link(admin, "Ranch", "ranch")
+    files = [encoded(webp(400, 300))]
+    url = f"{INGREDIENTS}/ranch/photo"
+    draft = photo_of(admin.put(url, json={"files": files, "replaces": None, "aiMade": True}).json(), "draft")
+    assert draft["aiMade"] is True
+    approve(admin, ranch, draft["photoId"])
+    assert option(admin)["ingredient"]["aiMade"] is True
+    add_photo(admin, ranch)
+    assert option(admin)["ingredient"]["aiMade"] is False

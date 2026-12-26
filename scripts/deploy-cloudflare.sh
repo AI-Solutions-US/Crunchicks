@@ -40,15 +40,15 @@ config=wrangler.jsonc
 if ! for_api npx wrangler r2 bucket info crunchicks-media >/dev/null 2>&1 &&
   ! for_api npx wrangler r2 bucket create crunchicks-media; then
   photos="$(for_api npx wrangler d1 execute crunchicks_binding --remote --json \
-    --command "SELECT (SELECT COUNT(*) FROM catalog_photos) + (SELECT COUNT(*) FROM food_ingredient_photos) AS n" |
+    --command "SELECT COUNT(*) AS n FROM (SELECT photo_id FROM catalog_photos UNION SELECT photo_id FROM food_ingredient_photos) AS p WHERE NOT EXISTS (SELECT 1 FROM media_files WHERE file_key LIKE 'photos/' || p.photo_id || '/%')" |
     node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s.slice(s.indexOf("[")))[0].results[0].n))')"
   if [ "$photos" != "0" ]; then
-    # Deploying without the bucket now would make every photo disappear.
+    # Deploying without the bucket now would make these photos disappear.
     echo "R2 cannot be reached, but $photos photos are stored in it. Try again later." >&2
     exit 1
   fi
   echo "R2 is not switched on, or the build's API token lacks the" >&2
-  echo "'Account > Workers R2 Storage > Edit' permission. Deploying without photo upload." >&2
+  echo "'Account > Workers R2 Storage > Edit' permission. New photos are kept in the database until then." >&2
   node scripts/without_media.mjs
   config=wrangler.no-media.jsonc
 fi

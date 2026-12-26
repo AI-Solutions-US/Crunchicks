@@ -33,12 +33,12 @@ function artFor(name: string, fallback: string = DEFAULT_DISH): string {
 /** One photo per product or category; `undefined` shows the illustration. */
 function photoFrom(refs: ApiMediaRef[] | undefined): Photo | undefined {
   const ref = refs?.[0];
-  return ref && ref.files.length > 0 ? { alt: ref.alt, files: ref.files } : undefined;
+  return ref && ref.files.length > 0 ? { alt: ref.alt, files: ref.files, aiMade: ref.aiMade } : undefined;
 }
 
 /** The approved photo of an ingredient. Its name is always beside it. */
 function ingredientPhoto(ingredient: ApiIngredient): Photo | undefined {
-  return ingredient.files.length > 0 ? { alt: "", files: ingredient.files } : undefined;
+  return ingredient.files.length > 0 ? { alt: "", files: ingredient.files, aiMade: ingredient.aiMade } : undefined;
 }
 
 type RecipeParts = Pick<ApiProductDetailResponse, "recipe" | "recipeStyle">;

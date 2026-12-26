@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Button } from "@/src/components/ui/Button";
 import { Card } from "@/src/components/ui/Card";
@@ -8,13 +8,15 @@ import { composeDish } from "@/src/features/food-art/composeDish";
 import { ingredientKinds, type DishStyle } from "@/src/features/food-art/ingredientArt";
 import type { PhotoFile } from "@/src/lib/photo";
 import { layerProblems, previewInput, staysClosed } from "../dishPreview";
-import { optionKey } from "../foodStudio";
+import { optionKey, photoOf } from "../foodStudio";
 import { saveRecipe } from "../services/foodStudioService";
 import type { CatalogProduct } from "../types/catalogAdmin.types";
-import type { FoodStudio, Recipe, RecipePart } from "../types/foodStudio.types";
+import type { FoodStudio, Ingredient, Recipe, RecipePart } from "../types/foodStudio.types";
 import { DishPreview, type PreviewScreen } from "./DishPreview";
 import { selectClass } from "./IngredientForm";
 import { LayerList, type LayerRow } from "./LayerList";
+import { LayerPictures } from "./LayerPictures";
+import { NewIngredient } from "./NewIngredient";
 import { SaveMessage } from "./SaveMessage";
 import { useSave } from "./useSave";
 
@@ -39,7 +41,15 @@ function toPart({ ingredientId, optionGroup, label, place, size }: RecipePart): 
 type RecipeEditorProps = { product: CatalogProduct; recipe?: Recipe; studio: FoodStudio; photo?: PhotoFile[] };
 
 /** What is always in a product, and how its picture comes apart. */
-export function RecipeEditor({ product, recipe: initial, studio, photo }: RecipeEditorProps) {
+export function RecipeEditor({ product, recipe: initial, studio: loadedStudio, photo }: RecipeEditorProps) {
+  const router = useRouter();
+  // Ingredients added or changed here count until the page has loaded the library again.
+  const [local, setLocal] = useState<{ after: FoodStudio; ingredients: Ingredient[] }>();
+  const studio = useMemo((): FoodStudio => {
+    const known = new Map(loadedStudio.ingredients.map((ingredient) => [ingredient.id, ingredient]));
+    if (local?.after === loadedStudio) for (const item of local.ingredients) known.set(item.id, item);
+    return { ...loadedStudio, ingredients: [...known.values()] };
+  }, [loadedStudio, local]);
   const [recipe, setRecipe] = useState(initial);
   const [style, setStyle] = useState(initial?.style ?? null);
   const [rows, setRows] = useState(() => toRows(initial));
@@ -57,6 +67,9 @@ export function RecipeEditor({ product, recipe: initial, studio, photo }: Recipe
   const tooFew = arranged && parts.filter((part) => part.place === "stack").length < 2;
   const problems = arranged ? layerProblems(parts, studio, product, photo !== undefined) : [];
   const problemOf = new Map(problems.map(({ index, text }) => [rows[rows.length - 1 - index].id, text]));
+  const unpictured = [...new Set(parts.flatMap((part) => part.ingredientId ?? []))]
+    .flatMap((id) => ingredients.get(id) ?? [])
+    .filter((ingredient) => !photoOf(ingredient, "approved"));
   const closed = staysClosed(composeDish(input), style, photo !== undefined);
 
   function add(value: string) {
@@ -67,6 +80,13 @@ export function RecipeEditor({ product, recipe: initial, studio, photo }: Recipe
       { id, ingredientId: question === null ? value : null, optionGroup: question, label: "", place: "stack", size: "normal" },
       ...current,
     ]);
+  }
+
+  function keep(ingredient: Ingredient) {
+    setLocal((current) => {
+      const before = current?.after === loadedStudio ? current.ingredients : [];
+      return { after: loadedStudio, ingredients: [...before.filter((item) => item.id !== ingredient.id), ingredient] };
+    });
   }
 
   function submit() {
@@ -109,12 +129,6 @@ export function RecipeEditor({ product, recipe: initial, studio, photo }: Recipe
             ) : (
               <p className="text-sm text-primary">Nothing here yet.</p>
             )}
-            {studio.ingredients.length === 0 ? (
-              <p className="mt-2 max-w-prose text-sm text-primary">
-                There are no ingredients to choose from yet. Open the{" "}
-                <Link href="/cms/ingredients" className="font-bold text-brand">Food Studio</Link> and add them, then come back here.
-              </p>
-            ) : null}
             {rows.length < MAX_PARTS && (studio.ingredients.length > 0 || (arranged && questions.length > 0)) ? (
               <select value="" aria-label="Add a layer" onChange={(event) => add(event.target.value)} className={`mt-4 ${selectClass} sm:w-72`}>
                 <option value="">Add a layer…</option>
@@ -133,6 +147,15 @@ export function RecipeEditor({ product, recipe: initial, studio, photo }: Recipe
                 })}
               </select>
             ) : null}
+            {rows.length < MAX_PARTS ? (
+              <NewIngredient
+                onAdded={(ingredient) => {
+                  keep(ingredient);
+                  add(ingredient.id);
+                }}
+              />
+            ) : null}
+            {studio.storageReady ? <LayerPictures ingredients={unpictured} onIngredient={keep} onDone={() => router.refresh()} /> : null}
           </div>
 
           <div className="min-w-0 self-start lg:sticky lg:top-6">
@@ -163,11 +186,6 @@ export function RecipeEditor({ product, recipe: initial, studio, photo }: Recipe
           <SaveMessage message={message} />
         </div>
       </fieldset>
-      {studio.ingredients.length > 0 ? (
-        <p className="mt-4 text-sm text-secondary">
-          Missing an ingredient? Add it in the <Link href="/cms/ingredients" className="font-bold text-brand">Food Studio</Link> first.
-        </p>
-      ) : null}
     </Card>
   );
 }

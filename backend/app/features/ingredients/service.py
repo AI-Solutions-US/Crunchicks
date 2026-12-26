@@ -131,7 +131,13 @@ class IngredientService:
     # --- Photos ------------------------------------------------------------
 
     async def upload_photo(
-        self, ingredient_id: str, encoded_files: list[str], replaces: str | None, *, actor_id: str
+        self,
+        ingredient_id: str,
+        encoded_files: list[str],
+        replaces: str | None,
+        *,
+        ai_made: bool = False,
+        actor_id: str,
     ) -> Ingredient:
         """Stores a draft. The approved photo stays in use until this one is approved."""
 
@@ -148,6 +154,7 @@ class IngredientService:
                 PhotoFile(f"{info.width}.{info.extension}", info.width, info.height)
                 for info, _ in images
             ],
+            ai_made=ai_made,
         )
         # Files first: a saved photo must never point at missing files.
         try:

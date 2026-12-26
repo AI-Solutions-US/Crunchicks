@@ -19,6 +19,7 @@ candidates for later build steps.
 | **Applied on deploy** | `0007_food_ingredients.sql` | `food_ingredients`; `food_ingredient_photos` (one `draft` and one `approved` each, deleted with the ingredient); `product_recipes` keyed by product ID; `option_ingredients` keyed by the name of a choice, with a foreign key to its ingredient. No foreign key to the catalog, so imports keep them |
 | **Applied on deploy** | `0008_recipe_style.sql` | `product_recipes.style`: `stack`, `bowl`, `none`, or `NULL` for the built-in drawing. Parts in `parts_json` may have a `size`, and an `optionGroup` in place of an ingredient |
 | **Applied on deploy** | `0009_shared_choices.sql` | `shared_choice_lists` (`options_json`). A question in `variants_json` names its list in `modifierGroups[].listId`; the choices are filled in when a menu is read |
+| **Applied on deploy** | `0010_pictures.sql` | `ai_made` on `catalog_photos` and `food_ingredient_photos`; `media_files` (`file_key`, `piece`, `data`): image files in pieces, used while there is no R2 bucket |
 | **Candidate** (each needs an approved feature contract and its own numbered migration) | — | `payment_attempts`, `payment_provider_events`, `offers`, `offer_redemptions`, `reward_accounts`, `reward_ledger_entries`, `saved_addresses` |
 | **Not planned** | — | `carts` and `cart_lines` (the bag lives in the browser); a shared `users`/`roles` model (staff and customers are separate tables) |
 

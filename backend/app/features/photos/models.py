@@ -23,6 +23,8 @@ class Photo:
     alt_text: str
     files: list[PhotoFile]
     updated_at: str
+    # Made with AI, not photographed.
+    ai_made: bool = False
 
     @property
     def keys(self) -> list[str]:
@@ -33,12 +35,15 @@ def storage_key(photo_id: str, name: str) -> str:
     return f"photos/{photo_id}/{name}"
 
 
-def media_ref(photo_id: str, alt_text: str, files: list[dict[str, Any]]) -> dict[str, Any]:
+def media_ref(
+    photo_id: str, alt_text: str, files: list[dict[str, Any]], ai_made: bool | int | None = False
+) -> dict[str, Any]:
     """The public form of a photo, as listed in `mediaRefs`. Smallest size first."""
 
     return {
         "photoId": photo_id,
         "alt": alt_text,
+        "aiMade": bool(ai_made),
         "files": [
             {
                 "url": f"/api/v1/media/{photo_id}/{file['name']}",

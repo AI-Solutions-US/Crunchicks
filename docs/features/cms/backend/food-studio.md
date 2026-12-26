@@ -1,7 +1,8 @@
 # CMS: Food Studio ingredients and recipes
 
-Status: **Done** (issue #64), the first part of the Food Studio (#68). Preparing
-photos with AI (#65, #66) follows. Staff can arrange the exploded view (#67).
+Status: **Done** (issue #64), the first part of the Food Studio (#68). Staff can
+arrange the exploded view (#67) and [make pictures with AI](./picture-maker.md)
+(#65, #66).
 Code: `backend/app/features/ingredients/`. Tests: `backend/tests/test_ingredients_api.py`.
 
 ## What is stored
@@ -76,7 +77,7 @@ Admins only, under `/api/v1/cms/food-studio`.
 | `POST /ingredients` | `{ name, kind, drawing }` | The ingredient |
 | `PATCH /ingredients/{id}` | the same and `updatedAt` | The ingredient |
 | `DELETE /ingredients/{id}?updatedAt=` | none | `204`, only when nothing uses it |
-| `PUT /ingredients/{id}/photo` | `{ files[], replaces }` | Stores a draft. `replaces` is the current draft's ID or `null`. |
+| `PUT /ingredients/{id}/photo` | `{ files[], replaces, aiMade }` | Stores a draft. `replaces` is the current draft's ID or `null`. |
 | `POST /ingredients/{id}/photo/approve` | `{ photoId }` | The draft becomes the approved photo; the earlier one is deleted |
 | `DELETE /ingredients/{id}/photo?photoId=` | none | Removes a draft or the approved photo |
 | `PUT /recipes/{productId}` | `{ style, parts[], replaces }`; a part is `{ ingredientId, optionGroup, label, place, size }` | `replaces` is the current recipe's `updatedAt` or `null`. `size` is `small`, `normal`, or `large`. |

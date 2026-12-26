@@ -67,6 +67,14 @@ class Settings(BaseSettings):
             "customers can reach the site until online payment exists."
         ),
     )
+    pictures_per_day: int = Field(
+        default=60,
+        ge=0,
+        description=(
+            "How many AI pictures the CMS may ask for in one day (UTC), all "
+            "staff together. Keeps the cost of the picture service bounded."
+        ),
+    )
     log_level: LogLevel = "INFO"
 
     @field_validator("cors_origins")

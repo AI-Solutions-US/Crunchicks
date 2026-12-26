@@ -15,6 +15,7 @@ const actions: Record<string, string> = {
   "ingredient.updated": "Edited an ingredient",
   "ingredients.set_up": "Filled the Food Studio",
   "recipe.updated": "Changed the ingredients of a product",
+  "picture.requested": "Made a picture with AI",
   "photo.added": "Added a photo",
   "photo.described": "Changed a photo description",
   "photo.removed": "Removed a photo",

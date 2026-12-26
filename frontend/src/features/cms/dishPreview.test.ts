@@ -8,7 +8,7 @@ import type { FoodStudio, Ingredient, RecipePart } from "./types/foodStudio.type
 function ingredient(id: string, name: string, drawing: string | null, photo = false): Ingredient {
   return {
     id, name, kind: "topping", drawing, updatedAt: "",
-    photos: photo ? [{ photoId: `${id}-photo`, state: "approved", files: [{ url: `/${id}.webp`, width: 800, height: 400 }] }] : [],
+    photos: photo ? [{ photoId: `${id}-photo`, state: "approved", aiMade: false, files: [{ url: `/${id}.webp`, width: 800, height: 400 }] }] : [],
   };
 }
 const layer = (ingredientId: string): RecipePart => ({ ingredientId, optionGroup: null, label: "", place: "stack", size: "normal" });

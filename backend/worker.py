@@ -13,7 +13,8 @@ from workers import WorkerEntrypoint, asgi
 from app.core.config import Settings
 from app.db.d1 import D1Database
 from app.main import create_app
-from app.storage.media import R2MediaStorage
+from app.pictures.workers_ai import WorkersAiPictureMaker
+from app.storage.media import D1MediaStorage, MovedMediaStorage, R2MediaStorage
 
 _app: FastAPI | None = None
 
@@ -34,7 +35,12 @@ def _get_app(env: Any) -> FastAPI:
         application.state.database = database
         # Missing until R2 is switched on; see scripts/deploy-cloudflare.sh.
         bucket = getattr(env, "MEDIA", None)
-        application.state.media_storage = R2MediaStorage(bucket) if bucket else None
+        in_database = D1MediaStorage(database)
+        application.state.media_storage = (
+            MovedMediaStorage(R2MediaStorage(bucket), in_database) if bucket else in_database
+        )
+        ai = getattr(env, "AI", None)
+        application.state.picture_maker = WorkersAiPictureMaker(ai) if ai else None
         _app = application
     return _app
 

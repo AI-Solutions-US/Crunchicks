@@ -21,6 +21,7 @@ D1 is SQLite-based. Four migrations are applied:
 | `0007_food_ingredients.sql` | Food Studio | `food_ingredients`, `food_ingredient_photos`, `product_recipes`, `option_ingredients`; see [Food Studio](../../../cms/backend/food-studio.md) |
 | `0008_recipe_style.sql` | Food Studio | `product_recipes.style`: how a dish comes apart; see [Food Studio](../../../cms/backend/food-studio.md#how-a-dish-comes-apart) |
 | `0009_shared_choices.sql` | CMS | `shared_choice_lists`: choices many products share; see [shared choices](../../../cms/backend/shared-choices.md) |
+| `0010_pictures.sql` | CMS | `ai_made` on both photo tables, and `media_files`: photos while R2 is off; see [picture maker](../../../cms/backend/picture-maker.md) and [photos](../../../cms/backend/photos.md#storage) |
 
 Later steps add their own numbered migrations when their feature contracts are
 approved. The applied ER diagram, the candidate tables, and the known gaps in

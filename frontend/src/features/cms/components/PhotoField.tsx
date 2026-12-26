@@ -1,28 +1,19 @@
 "use client";
 
-import { useCallback, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Button } from "@/src/components/ui/Button";
 import { PhotoError, preparePhoto, type PreparedPhoto } from "../preparePhoto";
+import type { PictureSubject } from "../types/pictures.types";
+import { BlobImage } from "./BlobImage";
 import { cmsErrorText } from "./cmsErrorText";
-
-/** A photo that is not saved yet. */
-export function BlobImage({ blob, className }: { blob: Blob; className: string }) {
-  const show = useCallback(
-    (image: HTMLImageElement | null) => {
-      if (!image) return;
-      const url = URL.createObjectURL(blob);
-      image.src = url;
-      return () => URL.revokeObjectURL(url);
-    },
-    [blob],
-  );
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img ref={show} alt="" className={className} />;
-}
+import { MakePictureButton } from "./PictureMaker";
 
 /** Chooses, drops, and previews one photo. It saves nothing. */
 export function PhotoField({
   name,
+  subject = "dish",
+  description,
+  current,
   chosen,
   onChange,
   onReading,
@@ -35,6 +26,12 @@ export function PhotoField({
 }: {
   /** What the photo is of. */
   name: string;
+  /** For a new picture: a whole dish, or one ingredient to cut out. */
+  subject?: PictureSubject;
+  /** For a new picture: what is in the dish. */
+  description?: string;
+  /** Address of the picture customers see now. */
+  current?: string;
   chosen: PreparedPhoto | null;
   onChange: (photo: PreparedPhoto | null) => void;
   /** True while a file is being prepared. */
@@ -84,7 +81,7 @@ export function PhotoField({
         }}
         className={`aspect-square w-full max-w-56 overflow-hidden rounded-lg bg-surface ${dragging ? "outline-2 outline-dashed outline-brand" : ""}`}
       >
-        {chosen ? <BlobImage blob={chosen.files[chosen.files.length - 1]} className="h-full w-full object-cover" /> : placeholder}
+        {chosen ? <BlobImage blob={chosen.files[chosen.files.length - 1]} className={`h-full w-full ${chosen.transparent ? "object-contain" : "object-cover"}`} /> : placeholder}
       </div>
 
       <fieldset disabled={disabled || reading} className="min-w-0 space-y-4">
@@ -94,7 +91,7 @@ export function PhotoField({
           accept="image/*"
           className="sr-only"
           tabIndex={-1}
-          aria-label={`Photo file for ${name}`}
+          aria-label={`Photo file for ${name || "the new product"}`}
           onChange={(event) => {
             void choose(event.target.files?.[0]);
             event.target.value = "";
@@ -104,10 +101,20 @@ export function PhotoField({
           <Button variant="secondary" onClick={() => fileInput.current?.click()}>
             {reading ? "Preparing…" : replaces || chosen ? "Choose another photo" : "Choose a photo"}
           </Button>
+          <MakePictureButton
+            subject={subject}
+            name={name}
+            description={description}
+            current={current}
+            onUse={(photo) => {
+              setError("");
+              onChange(photo);
+            }}
+          />
           {chosen ? <Button variant="ghost" onClick={() => onChange(null)}>Discard</Button> : actions}
         </div>
         <p className="text-sm text-secondary">
-          {chosen ? `${chosen.width} × ${chosen.height} pixels. Not saved yet.` : hint}
+          {chosen ? `${chosen.width} × ${chosen.height} pixels${chosen.aiMade ? ", made with AI" : ""}. Not saved yet.` : hint}
         </p>
         {error ? <p role="alert" className="text-sm text-error">{error}</p> : null}
         {children}
@@ -117,9 +124,5 @@ export function PhotoField({
 }
 
 export function PhotoStorageOff() {
-  return (
-    <p className="text-sm text-secondary">
-      Photo storage is not switched on yet. Turn on R2 in the Cloudflare dashboard, then deploy the site again.
-    </p>
-  );
+  return <p className="text-sm text-secondary">Photos cannot be stored here yet. Everything else works.</p>;
 }

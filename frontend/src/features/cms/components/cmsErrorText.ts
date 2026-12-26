@@ -1,4 +1,15 @@
 import { isApiError } from "@/src/lib/api/errors";
+import { PhotoError } from "../preparePhoto";
+
+/** A message for a picture that could not be made. */
+export function pictureErrorText(cause: unknown): string {
+  if (cause instanceof PhotoError) return cause.message;
+  if (isApiError(cause)) {
+    if (cause.code.startsWith("picture_")) return cause.message;
+    if (cause.status !== null && cause.status >= 400 && cause.status < 500) return cmsErrorText(cause);
+  }
+  return "The picture could not be made. Please try again.";
+}
 
 /** A message for a failed CMS save, from the API error. */
 export function cmsErrorText(cause: unknown): string {

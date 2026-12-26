@@ -10,7 +10,8 @@ import { choiceDrawing } from "@/src/features/food-art/dishFor";
 import { ingredientKinds, type IngredientKind } from "@/src/features/food-art/ingredientArt";
 import { photoOf } from "../foodStudio";
 import { productsOffering, uploadTarget } from "../optionPictures";
-import { toBase64, type PreparedPhoto } from "../preparePhoto";
+import { pictureUrl } from "../pictureUrl";
+import type { PreparedPhoto } from "../preparePhoto";
 import { addIngredient, approveIngredientPhoto, uploadIngredientPhoto } from "../services/foodStudioService";
 import type { CatalogProduct } from "../types/catalogAdmin.types";
 import type { FoodStudio, Ingredient } from "../types/foodStudio.types";
@@ -113,8 +114,7 @@ export function PicturePicker({
         ingredient = await addIngredient({ name: optionName, kind, drawing: null });
         onIngredient(ingredient);
       }
-      const files = await Promise.all(photo.files.map(toBase64));
-      ingredient = await uploadIngredientPhoto(ingredient.id, files, photoOf(ingredient, "draft")?.photoId ?? null);
+      ingredient = await uploadIngredientPhoto(ingredient, photo);
       onIngredient(ingredient);
       setPhoto(null);
       if (target.needsApproval) return;
@@ -193,7 +193,9 @@ export function PicturePicker({
           ) : (
             <>
               <PhotoField
-                name={optionName}
+                name={existing?.name ?? optionName}
+                subject={existing?.kind ?? kind}
+                current={existing ? pictureUrl(photoOf(existing, "approved")?.files, existing.drawing) : undefined}
                 chosen={photo}
                 onChange={setPhoto}
                 disabled={busy}
@@ -234,7 +236,7 @@ export function PicturePicker({
               aria-label="Search pictures"
               className="min-w-48 flex-1"
             />
-            <Button variant="secondary" onClick={() => setUploading(true)}>Upload a new picture</Button>
+            <Button variant="secondary" onClick={() => setUploading(true)}>Add a new picture</Button>
             <Button variant="ghost" onClick={() => pick(null)} disabled={current === null}>No picture</Button>
           </div>
           {found.length > 0 ? (
@@ -257,7 +259,7 @@ export function PicturePicker({
             </ul>
           ) : (
             <p className="text-sm text-secondary">
-              {studio.ingredients.length === 0 ? "The library is empty. Upload the first picture." : "No pictures match."}
+              {studio.ingredients.length === 0 ? "The library is empty. Add the first picture." : "No pictures match."}
             </p>
           )}
         </div>

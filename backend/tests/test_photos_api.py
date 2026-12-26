@@ -66,7 +66,7 @@ def test_upload_shows_on_the_menu_and_is_public(admin, make_client, d1) -> None:
     small, large = webp(400, 300), webp(800, 600)
     photo = admin.put(WINGS, json=body(large, small)).json()
     assert [file["width"] for file in photo["files"]] == [400, 800]
-    ref = {key: photo[key] for key in ("photoId", "alt", "files")}
+    ref = {key: photo[key] for key in ("photoId", "alt", "files", "aiMade")}
 
     visitor = make_client()
     assert product_refs(visitor) == {"wings": [ref], "soda": []}
@@ -204,3 +204,12 @@ def test_sizes_are_read_from_the_file() -> None:
     ):
         info = inspect_image(data)
         assert (info and (info.extension, info.width, info.height)) == expected
+
+
+def test_a_picture_made_with_ai_says_so(admin) -> None:  # noqa: F811
+    first = admin.put(WINGS, json={**body(), "aiMade": True}).json()
+    assert first["aiMade"] is True
+    assert product_refs(admin)["wings"][0]["aiMade"] is True
+    # A real photo in its place takes the label away.
+    admin.put(WINGS, json=body(replaces=first["photoId"]))
+    assert product_refs(admin)["wings"][0]["aiMade"] is False

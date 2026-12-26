@@ -28,6 +28,7 @@ class PhotoSaveRequest(_ApiModel):
         max_length=MAX_FILES,
         description="The same photo in different widths, each a base64 JPEG, PNG, or WebP.",
     )
+    ai_made: bool = Field(default=False, description="Made with AI, not photographed.")
 
 
 class PhotoDescribeRequest(_ApiModel):
@@ -47,6 +48,7 @@ class PhotoResponse(_ApiModel):
     photo_id: str
     alt: str
     files: list[PhotoFileResponse]
+    ai_made: bool
     updated_at: str
 
     @classmethod
@@ -60,6 +62,7 @@ class PhotoResponse(_ApiModel):
             photo_id=ref["photoId"],
             alt=ref["alt"],
             files=ref["files"],
+            ai_made=photo.ai_made,
             updated_at=photo.updated_at,
         )
 

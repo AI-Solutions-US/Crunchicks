@@ -152,7 +152,7 @@ class D1IngredientRepository:
             "ingredient.photo_uploaded",
             ("ingredient", ingredient.id),
             actor_id,
-            {"name": ingredient.name},
+            {"name": ingredient.name, "aiMade": photo.ai_made},
             Statement(
                 "EXISTS (SELECT 1 FROM food_ingredients WHERE id = ?) AND (SELECT photo_id "
                 "FROM food_ingredient_photos WHERE ingredient_id = ? AND state = 'draft') IS ?",
@@ -165,9 +165,9 @@ class D1IngredientRepository:
                 ),
                 Statement(
                     "INSERT INTO food_ingredient_photos "
-                    "(ingredient_id, state, photo_id, files_json, created_at) "
-                    "SELECT ?, 'draft', ?, ?, ? WHERE 1 = 1",
-                    (ingredient.id, photo.photo_id, files, now_text()),
+                    "(ingredient_id, state, photo_id, files_json, created_at, ai_made) "
+                    "SELECT ?, 'draft', ?, ?, ?, ? WHERE 1 = 1",
+                    (ingredient.id, photo.photo_id, files, now_text(), int(photo.ai_made)),
                 ),
             ],
         )
@@ -410,6 +410,7 @@ def _to_ingredient(row: Row, photos: Sequence[Row]) -> Ingredient:
                 photo_id=photo["photo_id"],
                 state=photo["state"],
                 files=[PhotoFile(**file) for file in json.loads(photo["files_json"])],
+                ai_made=bool(photo["ai_made"]),
             )
             for photo in photos
             if photo["ingredient_id"] == row["id"]
