@@ -54,6 +54,10 @@ that all list restaurant IDs.
 | `variant` | No | Empty applies the group to every variant |
 | `price_adjustment` | No | Extra cost |
 | `default` | No | `yes` preselects the option |
+| `list` | No | Name of a [shared list](./shared-choices.md) that gives the choices. Use one row, with `option`, `price_adjustment`, and `default` empty |
+
+A group whose choices are exactly those of a shared list is put on that list, and
+the check says so. Importing an older file again therefore keeps lists in use.
 
 Without this file, products that keep their ID keep their current options.
 

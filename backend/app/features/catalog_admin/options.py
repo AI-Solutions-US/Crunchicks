@@ -8,7 +8,7 @@ Pure functions: no database access.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal, InvalidOperation
 import json
 from typing import Any
@@ -21,6 +21,7 @@ from app.features.catalog_import.rules import (
     option_id as make_option_id,
     selection_bounds_error,
 )
+from app.features.shared_choices.lists import Lists, group_options
 
 MAX_GROUPS_PER_VARIANT = 20
 MAX_OPTIONS_PER_GROUP = 50
@@ -50,6 +51,8 @@ class GroupEdit:
     max_select: int
     variant_ids: list[str]
     options: list[OptionEdit]
+    # A shared list whose choices are used instead of `options`.
+    list_id: str | None = None
 
 
 # --- Reading -------------------------------------------------------------------
@@ -83,6 +86,7 @@ def _entry(group: dict[str, Any]) -> dict[str, Any]:
         "title": group.get("title", ""),
         "minSelect": int(group.get("minSelect", 0)),
         "maxSelect": int(group.get("maxSelect", 1)),
+        "listId": group.get("listId"),
         "options": [
             {
                 "optionId": option["optionId"],
@@ -114,7 +118,7 @@ def _amount_text(adjustment: Any) -> str | None:
 
 
 def apply_groups(
-    variants: list[dict[str, Any]], edits: list[GroupEdit]
+    variants: list[dict[str, Any]], edits: list[GroupEdit], lists: Lists
 ) -> list[dict[str, Any]]:
     """The product's variants with their groups replaced by `edits`.
 
@@ -134,10 +138,19 @@ def apply_groups(
 
     for position, edit in enumerate(edits):
         label = f"{edit.title!r}"
+        shared = None
+        if edit.list_id is not None:
+            shared = lists.get(edit.list_id)
+            if shared is None:
+                raise OptionsError(f"{label} uses a shared list that no longer exists.")
+            edit = replace(
+                edit,
+                options=[OptionEdit(None, o.name, o.price, False) for o in shared.options],
+            )
         _check_group(edit, label, variant_ids)
 
         if edit.group_id is None:
-            group_id = _unique(_cut(make_group_id(edit.title), _MAX_NEW_GROUP_ID), taken_group_ids)
+            group_id = unique_id(cut_id(make_group_id(edit.title), _MAX_NEW_GROUP_ID), taken_group_ids)
             taken_group_ids.add(group_id)
             base = None
             known_options: dict[str, dict[str, Any]] = {}
@@ -158,10 +171,10 @@ def apply_groups(
         taken_option_ids = set(known_options)
         options: list[dict[str, Any]] = []
         used: set[str] = set()
-        for index, choice in enumerate(edit.options):
+        for index, choice in enumerate([] if shared else edit.options):
             if choice.option_id is None:
-                option_id = _unique(
-                    _cut(make_option_id(group_id, choice.name), _MAX_NEW_OPTION_ID),
+                option_id = unique_id(
+                    cut_id(make_option_id(group_id, choice.name), _MAX_NEW_OPTION_ID),
                     taken_option_ids,
                 )
                 taken_option_ids.add(option_id)
@@ -196,6 +209,10 @@ def apply_groups(
             options,
             base=_without_marker(base),
         )
+        document.pop("listId", None)
+        if shared:
+            document["listId"] = shared.id
+            document["options"] = group_options(shared, group_id, list(known_options.values()))
         for variant_id in dict.fromkeys(edit.variant_ids):
             asked[variant_id].append(document)
 
@@ -295,11 +312,11 @@ def _check_variant(name: str, groups: list[dict[str, Any]]) -> None:
             raise OptionsError(f"{name!r} has two groups called {group['title']!r}.")
 
 
-def _cut(value: str, length: int) -> str:
+def cut_id(value: str, length: int) -> str:
     return value[:length].rstrip("-") or value[:length]
 
 
-def _unique(candidate: str, taken: set[str]) -> str:
+def unique_id(candidate: str, taken: set[str]) -> str:
     if candidate not in taken:
         return candidate
     number = 2

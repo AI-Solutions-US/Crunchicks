@@ -88,7 +88,7 @@ def _plan(
     if files.menu:
         menu = parse_menu(files.menu, set(final_names), issues)
         if files.modifiers:
-            option_count = parse_modifiers(files.modifiers, menu, issues)
+            option_count = parse_modifiers(files.modifiers, menu, issues, state.lists)
         else:
             option_count = _keep_current_modifiers(menu, state, issues)
         entries = _entries(menu, list(final_names))

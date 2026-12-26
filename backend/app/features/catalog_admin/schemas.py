@@ -4,7 +4,15 @@ from decimal import Decimal
 from typing import Annotated, Literal
 from zoneinfo import available_timezones
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import (
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    TypeAdapter,
+    model_validator,
+)
 from pydantic.alias_generators import to_camel
 
 from app.features.catalog_admin.models import Price, Product, Restaurant, RestaurantFields
@@ -66,6 +74,12 @@ def _amount(value: str) -> Decimal:
     return amount
 
 
+# The extra price of a choice, as an amount.
+ExtraPrice = Annotated[
+    Decimal, BeforeValidator(TypeAdapter(PriceText).validate_python), Field(le=MAX_PRICE)
+]
+
+
 class _ApiModel(BaseModel):
     model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True)
 
@@ -99,6 +113,7 @@ class OptionGroupResponse(_ApiModel):
     min_select: int
     max_select: int
     variant_ids: list[str] = Field(description="The variants that ask this group.")
+    list_id: str | None = Field(description="The shared list the choices come from, if any.")
     options: list[OptionResponse]
 
 
@@ -331,7 +346,12 @@ class OptionGroupInput(_ApiModel):
     min_select: int = Field(ge=0, le=MAX_OPTIONS_PER_GROUP)
     max_select: int = Field(ge=1, le=MAX_OPTIONS_PER_GROUP)
     variant_ids: list[str] = Field(min_length=1, max_length=MAX_VARIANTS)
-    options: list[OptionInput] = Field(min_length=1, max_length=MAX_OPTIONS_PER_GROUP)
+    list_id: str | None = Field(
+        default=None,
+        max_length=80,
+        description="A shared list to take the choices from; `options` is then ignored.",
+    )
+    options: list[OptionInput] = Field(default_factory=list, max_length=MAX_OPTIONS_PER_GROUP)
 
     def to_edit(self) -> GroupEdit:
         return GroupEdit(
@@ -340,6 +360,7 @@ class OptionGroupInput(_ApiModel):
             min_select=self.min_select,
             max_select=self.max_select,
             variant_ids=self.variant_ids,
+            list_id=self.list_id,
             options=[
                 OptionEdit(
                     option_id=option.option_id,

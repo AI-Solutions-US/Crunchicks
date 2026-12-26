@@ -29,6 +29,13 @@ from app.features.catalog_import.rules import (
     selection_bounds_error,
     variant_id as make_variant_id,
 )
+from app.features.shared_choices.lists import (
+    ChoiceList,
+    Lists,
+    group_options,
+    group_signature,
+    list_signature,
+)
 from app.features.catalog_import.models import (
     Issue,
     Issues,
@@ -63,7 +70,7 @@ MENU_COLUMNS = {
 }
 MODIFIER_COLUMNS = {
     "required": ["product_id", "group", "min", "max", "option"],
-    "optional": ["variant", "price_adjustment", "default"],
+    "optional": ["variant", "price_adjustment", "default", "list"],
 }
 
 
@@ -323,8 +330,17 @@ def parse_menu(text: str, known_restaurants: set[str], issues: Issues) -> Parsed
     return menu
 
 
-def parse_modifiers(text: str, menu: ParsedMenu, issues: Issues) -> int:
-    """Attach modifier groups to the menu's variants; returns the option count."""
+def parse_modifiers(
+    text: str, menu: ParsedMenu, issues: Issues, lists: Lists | None = None
+) -> int:
+    """Attach modifier groups to the menu's variants; returns the option count.
+
+    A row with a `list` and no `option` takes all its choices from that shared
+    list. A question whose choices are exactly those of a list is put on it too,
+    so importing a file again keeps the lists in use.
+    """
+
+    by_name = {item.name.casefold(): item for item in (lists or {}).values()}
 
     groups: dict[tuple[str, str, str], dict[str, Any]] = {}
     count = 0
@@ -332,11 +348,20 @@ def parse_modifiers(text: str, menu: ParsedMenu, issues: Issues) -> int:
         product_id = row.required("product_id", max_length=80)
         variant_name = row.text("variant", max_length=80)
         title = row.required("group", max_length=MAX_GROUP_TITLE)
-        option_name = row.required("option", max_length=MAX_OPTION_NAME)
+        list_name = row.text("list", max_length=MAX_OPTION_NAME)
+        shared = by_name.get(list_name.casefold())
+        if list_name:
+            option_name = ""
+            if shared is None:
+                row.error("list", f"There is no shared list called {list_name!r}.")
+            if any(row.values.get(name) for name in ("option", "price_adjustment", "default")):
+                row.error("option", "Leave the choice, its price, and default empty with a list.")
+        else:
+            option_name = row.required("option", max_length=MAX_OPTION_NAME)
         minimum, maximum = row.whole_number("min"), row.whole_number("max")
         adjustment = row.money("price_adjustment", optional=True)
         selected = row.yes_no("default", default=False)
-        if not (product_id and title and option_name):
+        if not (product_id and title and (option_name or shared)):
             continue
 
         product = menu.products.get(product_id)
@@ -369,6 +394,18 @@ def parse_modifiers(text: str, menu: ParsedMenu, issues: Issues) -> int:
         elif (group["minSelect"], group["maxSelect"]) != (minimum, maximum):
             row.error("min", f"min and max must be the same on every {title!r} row.")
 
+        if shared:
+            if group["options"]:
+                row.error("list", f"{title!r} already has choices.")
+                continue
+            group["listId"] = shared.id
+            group["options"].extend(group_options(shared, group_id, []))
+            count += len(group["options"])
+            continue
+        if group.get("listId"):
+            row.error("option", f"{title!r} takes its choices from a shared list.")
+            continue
+
         # Option IDs are unique across a product, so include the group.
         option_id = make_option_id(group_id, option_name)
         if any(option["optionId"] == option_id for option in group["options"]):
@@ -381,6 +418,7 @@ def parse_modifiers(text: str, menu: ParsedMenu, issues: Issues) -> int:
         )
         count += 1
 
+    _use_lists(list(groups.values()), list(by_name.values()), issues)
     for (product_id, _, _), group in groups.items():
         if len(group["options"]) < group["minSelect"]:
             issues.errors.append(
@@ -398,3 +436,20 @@ def parse_modifiers(text: str, menu: ParsedMenu, issues: Issues) -> int:
                 )
             )
     return count
+
+
+def _use_lists(groups: list[dict[str, Any]], lists: list[ChoiceList], issues: Issues) -> None:
+    by_signature = {list_signature(item): item for item in reversed(lists)}
+    used: dict[str, int] = {}
+    for group in groups:
+        signature = group_signature(group)
+        shared = by_signature.get(signature) if signature else None
+        if shared and not group.get("listId"):
+            group["listId"] = shared.id
+            group["options"] = group_options(shared, group["groupId"], group["options"])
+            used[shared.name] = used.get(shared.name, 0) + 1
+    for name, count in used.items():
+        questions = "1 question uses" if count == 1 else f"{count} questions use"
+        issues.warnings.append(
+            Issue("modifiers", f"{questions} the shared list {name!r}: the choices are the same.")
+        )

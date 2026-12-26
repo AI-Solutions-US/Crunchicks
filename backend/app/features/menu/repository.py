@@ -15,6 +15,8 @@ from app.features.menu.models import (
     ReleaseRecord,
 )
 from app.features.photos.models import media_ref
+from app.features.shared_choices.lists import Lists, with_lists
+from app.features.shared_choices.repository import load_lists
 
 # Photos belong to a product or category ID, whichever release is published.
 _PRODUCT_SELECT = (
@@ -87,6 +89,8 @@ class D1MenuRepository:
         )
 
     async def list_products(self, release_id: str) -> list[ProductRecord]:
+        """For menu lists, which show no choices, so shared ones are not filled in."""
+
         rows = await self._database.fetch_all(
             f"{_PRODUCT_SELECT} WHERE release_id = ? AND status = 'active' "
             "ORDER BY display_order ASC, product_id ASC",
@@ -104,7 +108,7 @@ class D1MenuRepository:
             release_id,
             product_id,
         )
-        return _to_product(row) if row is not None else None
+        return _to_product(row, await load_lists(self._database)) if row is not None else None
 
     async def get_products(
         self,
@@ -117,7 +121,8 @@ class D1MenuRepository:
             release_id,
             json.dumps(product_ids),
         )
-        return [_to_product(row) for row in rows]
+        lists = await load_lists(self._database)
+        return [_to_product(row, lists) for row in rows]
 
     async def list_entries(
         self,
@@ -212,7 +217,7 @@ def _with_photos(
     ]
 
 
-def _to_product(row: Row) -> ProductRecord:
+def _to_product(row: Row, lists: Lists | None = None) -> ProductRecord:
     return ProductRecord.model_validate(
         {
             "releaseId": row["release_id"],
@@ -223,7 +228,7 @@ def _to_product(row: Row) -> ProductRecord:
             "categoryIds": _json(row["category_ids_json"], []),
             "displayOrder": row["display_order"],
             "status": row["status"],
-            "variants": _json(row["variants_json"], []),
+            "variants": with_lists(_json(row["variants_json"], []), lists or {}),
             "updatedAt": row["updated_at"],
         }
     )
