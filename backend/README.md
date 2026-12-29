@@ -2,7 +2,7 @@
 
 ## Status
 
-Phase 0 (local platform) and the Phase 1 read APIs are in place: FastAPI app
+In place: FastAPI app
 lifecycle, Cloudflare D1 persistence, liveness/readiness endpoints, the
 versioned `/api/v1` mount point, a shared error contract, request IDs,
 logging, CORS configuration, versioned SQL migrations, Docker packaging,
@@ -14,8 +14,12 @@ orders with tracking (migrations `0002`–`0004`). Step 7 is done: admins add,
 edit, and hide single restaurants and products and change prices
 (`app/features/catalog_admin/`, see
 [`../docs/features/cms/backend/catalog-editing.md`](../docs/features/cms/backend/catalog-editing.md)).
+Since then the CMS also gained product options, photos, the Food Studio, shared
+choices, AI pictures, rewards and points, staff accounts, the activity log, and earlier menus
+(migrations `0006`–`0012`); see
+[`../docs/features/cms/backend/README.md`](../docs/features/cms/backend/README.md).
 Migration `0005` adds checks on order money and tax rates and audit columns.
-Payment, delivery, offers, and rewards remain unimplemented and require
+Payment, delivery, offers, and using reward points remain unimplemented and require
 approved feature contracts.
 
 Stack: Python, FastAPI, Pydantic v2, Pydantic Settings, HTTPX, Pytest, and
@@ -53,6 +57,8 @@ Configuration is loaded from environment variables prefixed with
 | `CRUNCHICKS_D1_API_TOKEN` | — | API token with D1 edit permission (remote mode). Secret. |
 | `CRUNCHICKS_D1_TIMEOUT_SECONDS` | `10` | HTTP timeout for remote mode. |
 | `CRUNCHICKS_ORDERING_ENABLED` | `false` | Master switch for placing orders; keep it off until payment exists. |
+| `CRUNCHICKS_PICTURES_PER_DAY` | `60` | How many AI pictures all staff together may ask for in one day (UTC). |
+| `CRUNCHICKS_SESSION_COOKIE_SECURE` | `true` | HTTPS-only CMS session cookie. Turn off only to test on `http://localhost` in Safari. |
 | `CRUNCHICKS_CORS_ORIGINS` | `[]` | JSON array of explicit trusted browser origins. |
 | `CRUNCHICKS_CORS_ALLOW_CREDENTIALS` | `false` | Whether cross-origin credentials are allowed. |
 | `CRUNCHICKS_LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR`, or `CRITICAL`. |
@@ -75,7 +81,12 @@ an API token. Wildcard CORS origins are rejected when credentials are enabled.
 - A safe incoming `X-Request-ID` is propagated; otherwise one is generated.
 - CORS allows only the explicitly configured origins.
 
-### Phase 1 read endpoints
+### Public restaurant and menu endpoints
+
+The account, order, and CMS endpoints are in `/docs` and in their feature
+documents: [accounts](../docs/features/login-signup/backend/accounts.md),
+[orders](../docs/features/checkout/backend/orders.md), and
+[CMS](../docs/features/cms/backend/README.md).
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -198,7 +209,8 @@ mocked HTTP transport), migrations, schema constraints, the seed
 (construction, real writes, idempotence, rollback, emitted SQL), health and
 readiness, the error envelope, request IDs, CORS, OpenAPI, service behavior
 with fake repositories, and the Phase 1 API end to end against a seeded local
-D1. No test requires Cloudflare access. Tests that need real remote D1 must use
+D1. Accounts, orders, and every CMS feature have their own API tests. No test
+requires Cloudflare access. Tests that need real remote D1 must use
 the `integration` marker and an isolated database.
 
 ## Target responsibilities

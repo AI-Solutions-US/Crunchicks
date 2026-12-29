@@ -2,9 +2,10 @@
 
 ## Status
 
-Pickup orders are implemented; see [`orders.md`](./orders.md). Payment is not. Provider and business decisions
-remain open; do not connect live payment or fulfillment services until approved
-and configured.
+Pickup orders are implemented but switched off until payment exists; see
+[`orders.md`](./orders.md). Payment is not started. It will use Stripe's hosted
+checkout (decided 2026-12-15) and needs the owner's Stripe account and test keys. Do
+not connect live payment or fulfillment services until approved and configured.
 
 ## Responsibilities
 
@@ -46,11 +47,11 @@ before implementation.
 
 ## Unresolved decisions
 
-- Payment provider, permitted payment methods, capture/refund/void behavior,
-  hosted fields/checkout, and webhook event model.
-- Tax, fee, discount, tip, order cancellation, and quote expiry policies.
-- Order states, fulfillment provider, estimated completion time, and
-  cancellation/refund ownership.
+- Permitted payment methods, capture/refund/void behavior, and webhook event
+  model.
+- Fee, discount, tip, and customer cancellation policies.
+- The order state while payment is pending, the courier service, and who may
+  refund.
 - Multi-store checkout behavior and whether an order can span restaurant IDs.
 - Customer contact, receipt delivery, and privacy/retention rules.
 

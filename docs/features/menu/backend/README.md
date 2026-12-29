@@ -2,7 +2,10 @@
 
 ## Status
 
-Phase 1 read implementation exists. Public restaurant-menu and product-detail
+The public read API described here is implemented. The menu is managed in the CMS:
+see [catalog editing](../../cms/backend/catalog-editing.md),
+[CSV import](../../cms/backend/catalog-import.md), and the other
+[CMS features](../../cms/backend/README.md). Restaurant-menu and product-detail
 endpoints are implemented with feature-owned repository ports, Cloudflare D1
 repositories,
 application services, Pydantic contracts, and a validated demo seed importer.
@@ -14,7 +17,9 @@ a structured review draft in
 [`database/client-menu-seed-draft.json`](./database/client-menu-seed-draft.json).
 The draft is executable by the D1 Phase 1 seed for demo purposes, but it
 is still **not** an approved production catalog. Do not treat it, local
-fixtures, or Popeyes research as production data.
+fixtures, or Popeyes research as production data. The Crunchicks menu prepared for
+the CMS import, with the prices the owner confirmed, is in
+[`backend/catalog/`](../../../../backend/catalog/README.md).
 
 ## Implemented API
 
@@ -104,8 +109,8 @@ Example modifier group:
 ### `POST /api/v1/restaurants/{restaurant_id}/menu/products/{product_id}/configuration-check`
 
 Checks a customer configuration against the restaurant's published catalog
-without pricing or reserving it. Phase 4 cart writes are expected to reuse the
-same rules server-side.
+without pricing or reserving it. The [order quote](../../checkout/backend/orders.md)
+uses the same rules and also prices the bag.
 
 Request:
 
@@ -229,31 +234,29 @@ The conceptual persistence model is in
 
 ## Dependencies and unresolved decisions
 
-- Obtain an authoritative Crunchicks menu and per-item options/price/nutrition
-  export or authorized site access; reconcile it with the client-image
-  transcription and its unresolved price/label conflicts.
+- Get client approval of the option lists and the other
+  [assumptions](../../../../backend/catalog/README.md#assumptions) in the menu
+  files, and obtain nutrition and allergen data.
 - Confirm restaurant-scoped catalog differences, sales windows, inventory, and
   fulfillment-specific availability.
-- Confirm price adjustment arithmetic, defaults, group cardinality, and
-  whether bundles are products, variants, or composed orders.
-- Confirm publishing, scheduled menu changes, image storage, and catalog
-  history rules.
+- Confirm whether bundles are products, variants, or composed orders.
+- Confirm whether drafts and scheduled menu changes are needed. Today a CMS edit
+  is live at once, and an import keeps the menu it replaced.
 
 See the cross-site evidence boundary in
 [`../frontend/catalog-research.md`](../frontend/catalog-research.md).
 
 ## Known limitations
 
-- No CMS write API, publishing workflow, scheduled release changes, media
-  upload, or authorization exists. The read API publishes only releases marked
-  `published`.
-- Product customization is only as complete as the draft. Only Loaded Fries,
+- There are no drafts and no scheduled menu changes. The read API serves only
+  releases marked `published`.
+- In the demo seed, only Loaded Fries,
   Shawarma, Classic Rice Platter, Crunchicks Rice Platter, and Classic Nuggets
-  contain documented modifier groups. Other products may have an empty
-  `modifierGroups` list until research is completed.
-- Configuration checks are structural only (see `configuration-check`).
-  Price arithmetic, bundle/combo rules, conditional groups, repeated slots,
-  and quantity-aware pricing are not implemented. Counting a group's
+  have modifier groups; other products have an empty `modifierGroups` list. The
+  Crunchicks menu files have options for 19 products.
+- Configuration checks are structural only (see `configuration-check`); prices
+  and totals come from the order quote. Bundle/combo rules, conditional groups,
+  and picking the same choice twice are not implemented. Counting a group's
   selections as the sum of option quantities is an interpretation; it equals
   the number of chosen options for all seeded data (every option allows
   quantity 1 only) and needs confirmation before quantity-based options exist.
@@ -262,18 +265,12 @@ See the cross-site evidence boundary in
   prices.
 - `currency` is `USD` by demo convention. The source images show `$` but do not
   confirm ISO currency, tax treatment, or effective dates.
-- Menu-level promotions, category art, product art, nutrition, and allergens
-  are not served. The frontend continues to use mock promotion/art data until
-  those contracts are approved.
+- Menu-level promotions, nutrition, and allergens are not served. With API data
+  the frontend shows no promotions.
 - `mediaRefs` lists the uploaded photo of a product or category; see
-  [CMS photos](../../cms/backend/photos.md).
-- Product/variant media ownership and licensing remain unresolved; `mediaRefs`
-  are empty in the demo seed.
-- API money is a string. The existing frontend TypeScript mock types use
-  numbers and single-product customizer shapes; frontend adaptation is a
-  separate Phase 1 integration step.
-- The product detail endpoint returns a variants array. A default-variant
-  selection policy and cart/order pricing contract are not implemented.
+  [CMS photos](../../cms/backend/photos.md). It is empty in the demo seed, and
+  the frontend then draws the dish itself.
+- API money is a string; the frontend converts it in `menuApiMappers.ts`.
 
 ## Tests
 
@@ -287,8 +284,5 @@ writes, idempotent reruns, rollback on failure, and emitted SQL.
 configuration-check endpoints end to end against a migrated and seeded local
 D1 file.
 
-## Research reminder
-
-The next step after this backend round is to have the research agent complete
-product customization evidence and reconcile the remaining menu/price/label
-ambiguities before the frontend consumes these endpoints.
+Changes to the menu are covered by the tests listed in the
+[CMS documents](../../cms/backend/README.md).

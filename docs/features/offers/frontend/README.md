@@ -2,7 +2,8 @@
 
 ## Scope
 
-The offers feature provides:
+With API data `/offers` only says that offers are coming soon. The rest of this
+document describes the mock demo, which provides:
 
 - Location banner and rewards sign-up banner
 - Image-led offer cards with badges, price labels, and pickup links
@@ -51,7 +52,9 @@ responsibility.
 - Offer pickup links route to the store locator with `/offers` as the
   callback.
 - The promo-code modal can be dismissed with its close button or backdrop.
-- Submitting a non-empty code shows mock availability guidance.
+- Submitting a non-empty code shows mock availability guidance. `/offers/apply`
+  shows this dialog with API data too, although codes do nothing; no page links to
+  it.
 
 ## Known Limitations
 

@@ -20,7 +20,9 @@ candidates for later build steps.
 | **Applied on deploy** | `0008_recipe_style.sql` | `product_recipes.style`: `stack`, `bowl`, `none`, or `NULL` for the built-in drawing. Parts in `parts_json` may have a `size`, and an `optionGroup` in place of an ingredient |
 | **Applied on deploy** | `0009_shared_choices.sql` | `shared_choice_lists` (`options_json`). A question in `variants_json` names its list in `modifierGroups[].listId`; the choices are filled in when a menu is read |
 | **Applied on deploy** | `0010_pictures.sql` | `ai_made` on `catalog_photos` and `food_ingredient_photos`; `media_files` (`file_key`, `piece`, `data`): image files in pieces, used while there is no R2 bucket |
-| **Candidate** (each needs an approved feature contract and its own numbered migration) | — | `payment_attempts`, `payment_provider_events`, `offers`, `offer_redemptions`, `reward_accounts`, `reward_ledger_entries`, `saved_addresses` |
+| **Applied on deploy** | `0011_rewards.sql` | `reward_program`: one row of settings; `rewards`: a product and size, its points, and whether it is published. No foreign key to the catalog, so imports keep them |
+| **Applied on deploy** | `0012_reward_points.sql` | `reward_accounts`: balance and last activity per customer; `reward_ledger_entries`: every change of points, append-only. Adds `orders.reward_points` and `reward_program.expiry_not_before` |
+| **Candidate** (each needs an approved feature contract and its own numbered migration) | — | `payment_attempts`, `payment_provider_events`, `offers`, `offer_redemptions`, `saved_addresses` |
 | **Not planned** | — | `carts` and `cart_lines` (the bag lives in the browser); a shared `users`/`roles` model (staff and customers are separate tables) |
 
 The migration files in `backend/migrations/` are the source of truth for
@@ -246,8 +248,6 @@ erDiagram
     payment_attempts ||--o{ payment_provider_events : "verified Stripe events (step 3)"
     offers ||--o{ offer_redemptions : "redeemed as (step 5)"
     orders ||--o{ offer_redemptions : "discounted by (step 5)"
-    customers ||--o| reward_accounts : "has (step 6)"
-    reward_accounts ||--o{ reward_ledger_entries : "points history (step 6)"
     customers ||--o{ saved_addresses : "saves (not scheduled)"
 ```
 
@@ -589,19 +589,17 @@ issue refunds, and webhook retention.
 
 ### 6. Offers and rewards
 
-**Candidate, steps 5 and 6.**
+**Offers are candidates (step 5). The rewards tables are applied** (`0011`, `0012`); see the
+[rewards plan](../features/rewards/rewards-plan.md#tables).
 
 | Table | Proposed row boundary |
 |---|---|
 | `offers` | One campaign/offer with status, display content, and active window. Eligibility and discount calculations are not defined here. |
 | `offer_redemptions` | One immutable redemption record referencing offer, order, and optionally customer; stores accepted discount and time. |
-| `reward_accounts` | One account per eligible customer; a cached balance may be maintained but is not the sole audit source. |
-| `reward_ledger_entries` | Separate append-only points changes referencing account and optional order/redemption. Do not embed an unbounded ledger in the account. |
+| `reward_accounts` | Applied: one row per customer with points, with a copy of the balance. |
+| `reward_ledger_entries` | Applied: append-only points changes, referencing the customer and optionally the order. This is the record; the balance changes in the same batch. |
 
-Offer stacking, limits, qualification, expiration, points earning/redemption,
-reversals, and guest eligibility require business approval. Keeping ledger
-entries separate avoids unbounded arrays but means balance/ledger consistency
-needs an explicit atomic or idempotent workflow. `orders` will need discount
+Offer stacking, limits, qualification, and expiration require business approval. `orders` will need discount
 columns when offers apply.
 
 ### 7. Cross-domain audit and CMS authorization
@@ -627,7 +625,7 @@ Applied columns: `id`, `occurred_at` (UTC ISO text), `actor_type` (`staff` or
 `system`), `actor_id` (no foreign key), `action`, `resource_type`,
 `resource_id`, `request_id`, and `summary_json`; `0005` added
 `subject_customer_id` (no foreign key) and `outcome` (`succeeded`, `failed`,
-`denied`; default `succeeded`). There is no read API.
+`denied`; default `succeeded`). Admins read it with `GET /api/v1/cms/activity`.
 
 The applied table now covers the fields of the target record below. The
 `changeSummary` is stored as `summary_json`:
@@ -723,7 +721,7 @@ access patterns and `EXPLAIN QUERY PLAN` before adding them.
 | `audit_events` | Applied: `(occurred_at, id)`; from `0005`, `(subject_customer_id, occurred_at, id)`, `(resource_type, resource_id, occurred_at, id)`, and `(actor_id, occurred_at, id)`. |
 | `payment_attempts` | Candidate: `(order_id, created_at)`; idempotency uniqueness from the step 3 contract. |
 | `payment_provider_events` | Candidate: unique `(provider, provider_event_id)` for deduplication. |
-| `reward_ledger_entries` | Candidate: `(account_id, created_at)` for account history. |
+| `reward_ledger_entries` | Applied: `(customer_id, seq)` for history; unique `(order_id, kind)`, so an order earns once. |
 
 Use `NOT NULL`, `CHECK`, `json_valid`/`json_type`, unique, and foreign key
 constraints for documented stable columns and types. Enforce JSON internal

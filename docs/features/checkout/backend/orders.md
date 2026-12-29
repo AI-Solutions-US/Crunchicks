@@ -10,9 +10,9 @@ off** by default until online payment exists; see "Master switch".
 
 | Request | Who | Result |
 |---|---|---|
-| `POST /api/v1/orders/quote` `{ restaurantId, items }` | Anyone | Prices, tax, total, issues per line, and pickup times |
+| `POST /api/v1/orders/quote` `{ restaurantId, items }` | Anyone | Prices, tax, total, issues per line, pickup times, and `rewardPoints` |
 | `POST /api/v1/orders` | Guest or customer | `201` order; `409` `ordering_unavailable`, `bag_invalid`, `pickup_time_unavailable`, `total_changed`; `429` |
-| `GET /api/v1/orders/{id}` | Anyone with the link | Order and its status history, without contact details |
+| `GET /api/v1/orders/{id}` | Anyone with the link | Order and its status history, without contact details. `rewardPoints` only for the signed-in customer who placed it |
 | `GET /api/v1/account/orders?before=` | Customer | Own orders, newest first, 20 per page |
 | `GET /api/v1/cms/restaurants/{id}/orders?active=` | Staff | Open or finished orders, up to 100 |
 | `PUT /api/v1/cms/orders/{id}/status` `{ current, status }` | Staff | Next status; `409` if it already changed |
@@ -38,10 +38,12 @@ off** by default until online payment exists; see "Master switch".
   cent.
 - **Pickup times:** every 15 minutes for the current opening period, or the next
   one today, after the preparation time, in the restaurant's time zone.
+- **Points:** `rewardPoints` is what the order earns, or empty. It is fixed when the order is
+  placed and added when it is completed; see [points](../../rewards/backend/points.md).
 - **Throttling:** 10 orders per address within 15 minutes.
 - The staff list refreshes every 15 seconds and the tracking page every 20.
 
-Schema: `backend/migrations/0004_orders.sql`.
+Schema: `backend/migrations/0004_orders.sql`; `0012_reward_points.sql` adds `reward_points`.
 
 ## Setting up a restaurant
 

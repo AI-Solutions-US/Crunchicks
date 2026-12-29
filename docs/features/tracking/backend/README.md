@@ -2,9 +2,12 @@
 
 ## Status
 
-The current order timeline is mock data. Production tracking requires an order
-created by the checkout flow and a trusted status source; neither integration
-exists yet.
+Implemented for pickup orders. Staff move an order through its states in the CMS,
+`GET /api/v1/orders/{id}` returns its status history, and signed-in customers list
+their orders with `GET /api/v1/account/orders`. The contract is in
+[`orders.md`](../../checkout/backend/orders.md). There is no courier or other
+outside status source, and no notifications. The rest of this document is the wider
+target.
 
 ## Responsibilities
 
@@ -35,6 +38,5 @@ exists yet.
 ## Unresolved decisions
 
 - Fulfillment/status provider, polling/webhook strategy, and event retention.
-- Order states, terminal states, estimated times, and customer notifications.
-- Guest tracking access and secure reference/token policy.
-- Cancellation, refund, and delayed/failed order workflows.
+- Customer notifications.
+- Cancelling by the customer, refunds, and delayed or failed orders.

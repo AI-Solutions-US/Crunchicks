@@ -8,7 +8,7 @@ so no data migration was performed; the D1 database starts from versioned SQL
 migrations and the Phase 1 demo seed. The MongoDB adapter, collection
 validators, and scripts have been removed from the backend.
 
-D1 is SQLite-based. Four migrations are applied:
+D1 is SQLite-based. These migrations exist; a deploy applies the pending ones:
 
 | Migration | Feature | Tables |
 |---|---|---|
@@ -22,6 +22,8 @@ D1 is SQLite-based. Four migrations are applied:
 | `0008_recipe_style.sql` | Food Studio | `product_recipes.style`: how a dish comes apart; see [Food Studio](../../../cms/backend/food-studio.md#how-a-dish-comes-apart) |
 | `0009_shared_choices.sql` | CMS | `shared_choice_lists`: choices many products share; see [shared choices](../../../cms/backend/shared-choices.md) |
 | `0010_pictures.sql` | CMS | `ai_made` on both photo tables, and `media_files`: photos while R2 is off; see [picture maker](../../../cms/backend/picture-maker.md) and [photos](../../../cms/backend/photos.md#storage) |
+| `0011_rewards.sql` | Rewards | `reward_program` and `rewards`: settings and what customers get for points; see [reward list](../../../rewards/backend/reward-list.md) |
+| `0012_reward_points.sql` | Rewards | `reward_accounts` and `reward_ledger_entries`, and `orders.reward_points`; see [points](../../../rewards/backend/points.md) |
 
 Later steps add their own numbered migrations when their feature contracts are
 approved. The applied ER diagram, the candidate tables, and the known gaps in
@@ -256,12 +258,15 @@ and not atomically (a failed run can be repaired by rerunning), so the wrangler
   changes) in `remote` mode.
 - No read replicas, backups, or Time Travel restore procedure have been
   documented yet; they belong to release readiness.
-- Not yet built: payment (step 3), delivery (step 4), offers (step 5), and
-  rewards (step 6) tables. A server-side cart is not planned; the bag lives
+- Not yet built: payment (step 3), delivery (step 4), and offers (step 5)
+  tables. A server-side cart is not planned; the bag lives
   in the browser.
-- The verification record above covers `0001` only. Migrations `0002`–`0005`
+- The verification record above covers `0001` only. Migrations `0002`–`0012`
   are exercised by the API and database tests (`test_staff_api.py`,
   `test_customers_api.py`, `test_orders_api.py`, `test_catalog_import_api.py`,
-  `test_catalog_admin_api.py`, `test_d1_database.py`). `0005` was also
+  `test_catalog_admin_api.py`, `test_photos_api.py`, `test_ingredients_api.py`,
+  `test_shared_choices_api.py`, `test_picture_maker_api.py`,
+  `test_d1_database.py`). CI also applies all of them to wrangler's local D1
+  engine. `0005` was
   applied with `wrangler d1 migrations apply --local`. No separate database
   verification record was written for them.

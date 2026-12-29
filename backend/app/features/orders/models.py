@@ -72,6 +72,8 @@ class Order:
     tax: Decimal
     total: Decimal
     created_at: int
+    # What it earns once completed; None for guests and past the daily limit.
+    reward_points: int | None = None
     events: list[OrderEvent] = field(default_factory=list)
 
 

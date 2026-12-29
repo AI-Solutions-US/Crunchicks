@@ -42,6 +42,7 @@ const groups: { title?: string; links: (CmsNavLink & { adminOnly?: boolean })[] 
     title: "Business",
     links: [
       { href: "/cms/restaurants", label: "Restaurants" },
+      { href: "/cms/rewards", label: "Rewards", adminOnly: true },
       { href: "/cms/staff", label: "Staff", adminOnly: true },
       { href: "/cms/activity", label: "Activity", adminOnly: true },
     ],

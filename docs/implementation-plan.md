@@ -84,9 +84,9 @@ store continued to `/menu`.
 The backend has a FastAPI foundation on Cloudflare D1 (local SQLite mode for
 development/tests, remote mode over the D1 HTTP API, and the native binding in
 the deployed Worker), versioned SQL migrations, health/readiness endpoints,
-the Phase 1 restaurant and menu read APIs backed by a demo seed, and the
-build-order steps 1 and 2: CMS staff sign-in and CSV import (`0002`), customer
-accounts (`0003`), and pickup orders (`0004`). The applied ER diagram and known
+the restaurant and menu read APIs, customer accounts, pickup orders, and the CMS
+(migrations `0001`–`0012`). Done steps are marked in the
+[build order](#build-order-from-2026-12-15). The applied ER diagram and known
 schema gaps are in
 [`architecture/database-schema-draft.md`](./architecture/database-schema-draft.md). D1 replaced MongoDB on 2026-12-13; MongoDB
 held no production data, so nothing was migrated (see
@@ -94,8 +94,8 @@ held no production data, so nothing was migrated (see
 The frontend Phase 0 foundation includes an environment-configured typed API
 adapter, an explicit mock/API data-source selector, and shared loading/error
 surfaces. Phase 1 status is recorded under
-[Phase 1 status](#phase-1-status-2026-12-13). The table below describes the
-frontend baseline in mock mode, not the approved target scope. Authentication,
+[Phase 1 status](#phase-1-status-2026-12-13). The table below gives the status on
+2026-12-29. Authentication,
 authorization, catalog/pricing, cart, order placement, payment orchestration,
 rewards, tracking, and CMS integration are in scope for the full-stack
 implementation.
@@ -106,6 +106,7 @@ Status labels:
   no backend or production side effects are implied.
 - **FRONTEND ONLY — PARTIAL:** a demo surface exists, but documented behavior
   or content is incomplete.
+- **DONE / PARTIAL:** works with the backend, fully or in part.
 - **NOT IMPLEMENTED:** no working local flow exists for the described
   capability.
 - **REFERENCE UNVERIFIED:** the current reference could not be inspected in
@@ -116,24 +117,23 @@ Status labels:
 | Area | Functionality in scope | Reference evidence | Current app status |
 |---|---|---|---|
 | Storefront shell and homepage | Shared navigation/footer, mobile navigation, promotional carousel, product/story cards, privacy notice | Prior reference notes and screenshots; not rechecked against the configured URL | **FRONTEND ONLY — DONE** for the demo shell and homepage interactions. Some destinations/content and imagery remain partial. |
-| Restaurant discovery | Pickup/delivery mode, location search, nearby results, selecting/changing a restaurant | Prior reference notes; locator flow documented | **FRONTEND ONLY — PARTIAL.** Search/results and selection use mock data. No real geocoder, map provider, geolocation, or restaurant inventory. |
-| Menu browsing | Category landing, full menu sections, section navigation, scroll-spy and URL sync | Prior reference notes and local route verification | **FRONTEND ONLY — DONE** for local mock menu data and navigation. |
-| Product details and customization | Product picker, options, quantity, validation, add-ons, add/edit bag line | Prior reference notes; local picker route verified | **FRONTEND ONLY — PARTIAL.** The demo supports configured mock products; catalog coverage, real prices, availability, and store-specific menu data are absent. |
-| Offers and promo codes | Offer cards, location callback, promo-code entry/feedback | Prior reference notes; local `/offers` verified | **FRONTEND ONLY — DONE** as a mock demo. No real coupon validation or redemption. |
-| Rewards | Rewards content, sign-up entry, points and reward information | Prior reference notes; local `/rewards` verified | **FRONTEND ONLY — PARTIAL.** Points/account state and rewards are simulated; no real identity, earning, or redemption. |
+| Restaurant discovery | Pickup/delivery mode, location search, nearby results, selecting/changing a restaurant | Prior reference notes; locator flow documented | **PARTIAL.** Text search and selection work with API data. No geocoder, map provider, or geolocation. |
+| Menu browsing | Category landing, full menu sections, section navigation, scroll-spy and URL sync | Prior reference notes and local route verification | **DONE** with API data. |
+| Product details and customization | Product picker, options, quantity, validation, add-ons, add/edit bag line | Prior reference notes; local picker route verified | **DONE** with API data: options, prices, and availability per restaurant. Option lists still need client approval. |
+| Offers and promo codes | Offer cards, location callback, promo-code entry/feedback | Prior reference notes; local `/offers` verified | **FRONTEND ONLY — DONE** as a mock demo. With API data the page says "coming soon". |
+| Rewards | Rewards content, sign-up entry, points and reward information | Prior reference notes; local `/rewards` verified | **PARTIAL.** With API data the page shows the reward list from the CMS and the customer's points. Orders earn points; they cannot be used yet. |
 | Sign-up / sign-in | Account entry UI and modal interactions | Prior reference notes | **DONE** with API data for email and password, sessions, and profile. Email verification and password reset wait for a domain. |
 | Bag and cart | Add/edit/remove lines, quantities, fulfillment context, order summary | Prior reference notes; local `/bag` verified | **DONE** with API data for pickup: the bag is kept in the browser and priced by the backend. |
 | Ordering from multiple stores | Build an order containing items from more than one selected store | **USER-REPORTED; REFERENCE UNVERIFIED** because the configured site returned 403 | **NOT IMPLEMENTED.** The current cart cannot attribute or group items by store. |
 | Checkout, payment, and order placement | Submit an order and pay | Prior reference notes document disabled payment controls / unavailable totals; no successful purchase was verified | **PARTIAL.** Pickup orders work but stay switched off until payment exists. |
-| Delivery ordering | Choose delivery and complete a delivery order | Prior notes document a delivery selection surface; successful delivery checkout was not verified | **FRONTEND ONLY — PARTIAL.** A delivery mode control is present, but address validation, eligibility, fees, and order submission are not backed by services. |
+| Delivery ordering | Choose delivery and complete a delivery order | Prior notes document a delivery selection surface; successful delivery checkout was not verified | **NOT IMPLEMENTED.** Customers can choose only pickup. |
 | Order tracking | View status/timeline for a submitted order | No public reference flow confirmed in the current evidence | **DONE** with API data: live status page and order history. |
-| Supporting customer pages | FAQs, support, company, gift cards, foundation, nutrition, and legal pages | Routes/links in prior reference notes | **FRONTEND ONLY — PARTIAL.** Route coverage exists, but some pages remain simplified or stub content. |
-| Restaurant/operations CMS | Manage menu and merchandising data | Not established as a public reference feature | **PARTIAL.** Staff sign-in, `admin`/`editor` roles, a read-only product view, and CSV import of restaurants, menu, and prices work with the backend. Combinations, pricing, images, and promotions are mock views. |
-| Administrative CMS | Administrative management and permissions | Not established as a public reference feature | **NOT IMPLEMENTED** as a distinct admin workflow. |
+| Supporting customer pages | FAQs, support, company, gift cards, foundation, nutrition, and legal pages | Routes/links in prior reference notes | **FRONTEND ONLY — PARTIAL.** Pages exist, but the legal pages are drafts, and there is no nutrition or allergen data. |
+| Restaurant/operations CMS | Manage menu and merchandising data | Not established as a public reference feature | **DONE** except promotions and combinations, which are mock views. Orders, restaurants, products, options, prices, photos, Food Studio, and CSV import work with the backend. |
+| Administrative CMS | Administrative management and permissions | Not established as a public reference feature | **DONE:** staff accounts, the activity log, and earlier menus, for admins. What editors may do is undecided. |
 | Catering | Catering-specific ordering | Link was noted in prior reference research; excluded from current scope | **OUT OF SCOPE.** |
 
-This table describes current frontend status, not production readiness or
-project exclusions. Full-stack responsibility boundaries and provider decisions
+This table does not describe production readiness or project exclusions. Full-stack responsibility boundaries and provider decisions
 are in [`architecture/system-integration.md`](./architecture/system-integration.md).
 
 ## Phased delivery plan
@@ -169,10 +169,10 @@ order. Each step is one pull request into `develop`.
 | 3. Payment | Stripe hosted checkout, verified webhooks, refunds from the CMS | Stripe account and test keys |
 | 4. Courier delivery | Delivery address, quote, dispatch, courier status | Choice of service (for example DoorDash Drive or Uber Direct), its business account, and who pays the fee |
 | 5. Offers | Offers and promo codes, managed in the CMS, applied by the server | Which discounts exist and whether they combine |
-| 6. Rewards | Points ledger, earning on completed orders, redemption | Earning rate (the site currently says 10 points per $1) and reward list |
+| 6. Rewards | Points ledger, earning on completed orders, redemption | Parts 1 and 2 of 3 are done: settings and reward list, earning, expiry, history, and changes by staff. Left: using points in the bag. Final values before launch. See [`features/rewards/rewards-plan.md`](./features/rewards/rewards-plan.md#starting-values) |
 | 7. CMS single items | Add, edit, and hide single restaurants and products one at a time, and change prices and availability per restaurant, from forms in the CMS. CSV import stays for bulk changes. | Done (admin only; editor rules not designed yet). See [`features/cms/backend/catalog-editing.md`](./features/cms/backend/catalog-editing.md). |
-| 7b. CMS product options | Add, edit, and remove a product's option groups (for example spice level or sauce choice) and their choices from the product's page in the CMS: the group title, how many choices are allowed, which variants it applies to, each choice's extra price, and preselected choices. Same rules as step 7: admins only, live at once, audited, stale saves rejected. No schema change. CSV import stays for bulk changes. Done (2026-12-20). See [`features/cms/backend/catalog-editing.md`](./features/cms/backend/catalog-editing.md#product-options) and the plan in [`features/cms/backend/product-options-plan.md`](./features/cms/backend/product-options-plan.md). | Still needed from the owner: the real Crunchicks option lists per product (spice levels, sauces, add-ons, and their prices). The demo menu has few options, and the live site could not be researched. Research and client questions: [`crunchicks-options-research.md`](./features/menu/backend/database/crunchicks-options-research.md). |
-| 8. CMS images | Upload product and offer images to Cloudflare R2 | Image rights |
+| 7b. CMS product options | Add, edit, and remove a product's option groups (for example spice level or sauce choice) and their choices from the product's page in the CMS: the group title, how many choices are allowed, which variants it applies to, each choice's extra price, and preselected choices. Same rules as step 7: admins only, live at once, audited, stale saves rejected. No schema change. CSV import stays for bulk changes. Done (2026-12-20). See [`features/cms/backend/catalog-editing.md`](./features/cms/backend/catalog-editing.md#product-options) and the plan in [`features/cms/backend/product-options-plan.md`](./features/cms/backend/product-options-plan.md). | Still needed from the owner: the real Crunchicks option lists per product (spice levels, sauces, add-ons, and their prices). The menu files have options for 19 products, partly [assumed](../backend/catalog/README.md#assumptions). Research and client questions: [`crunchicks-options-research.md`](./features/menu/backend/database/crunchicks-options-research.md). |
+| 8. CMS images | Upload product and category photos. See [`features/cms/backend/photos.md`](./features/cms/backend/photos.md) | Done. Offer images come with step 5; image rights are still needed |
 | 8b. Pictures and exploded view | Photo while adding a product, option pictures from the Food Studio, and an editor for how a dish comes apart | Done, with pictures from staff or [made with AI](./features/cms/backend/picture-maker.md). A trial with the real AI service follows after the deploy. See [`features/cms/pictures-and-exploded-view-plan.md`](./features/cms/pictures-and-exploded-view-plan.md). |
 | 9. Email and two-factor sign-in | Verification, password reset, receipts, 2FA for staff | A domain and an email provider |
 
@@ -250,11 +250,13 @@ Implemented:
 Open before the production gate (owner/client decisions, not code gaps):
 
 - Client approval of the catalog, prices, store list, addresses, and hours.
-  The draft's known conflicts remain (for example Loaded Fries Combo `$16.89`
-  vs `$10.89`; the seed uses the designed-board `$10.89`, so Combo and
-  Loaded Fries Only currently cost the same).
-- Missing product configuration evidence: most products have no modifier
-  groups (for example "choice of dipping sauce" on tenders is not modeled).
+  The owner confirmed the conflicting prices on 2026-12-23 and the hours of both
+  Rochester restaurants on 2026-12-24; see
+  [`backend/catalog/`](../backend/catalog/README.md). The demo seed still uses
+  `$10.89` for the Loaded Fries Combo instead of the confirmed `$16.89`.
+- Product options: the demo seed has few. The
+  [menu files](../backend/catalog/README.md) have options for 19 products, and
+  their assumptions need approval.
 - Homepage published content has no backend contract. In API mode the
   homepage shows static, price-free content (CMS/content decision, Phase 3).
 - Geocoding/map provider and store-specific prices/availability are undecided.
@@ -264,13 +266,13 @@ Open before the production gate (owner/client decisions, not code gaps):
 
 ## Next planning work
 
-1. Project owner confirms the open decisions listed below and supplies the
-   authoritative Crunchicks menu source; the browser observations are partial
-   and should be reconciled against that source.
-2. Backend and Frontend Agents agree on Phase 1 restaurant/catalog contracts
-   and divide implementation into API/persistence and client-consumption tasks.
-   Use the Database Agent for schema/index changes and conformance requirements.
-3. Implement feature slices end-to-end in dependency order, with contract and
+1. Build payment, step 3 of the [build order](#build-order-from-2026-12-15). It
+   needs the owner's Stripe account and test keys, and lets online ordering be
+   switched on.
+2. Project owner confirms the option lists and the other menu
+   [assumptions](../backend/catalog/README.md#assumptions), and the open decisions
+   listed below.
+3. Implement the later steps end-to-end in order, with contract and
    API/database tests before connecting production UI. Keep mocks explicitly
    selected for demo/test use.
 4. Continue approved static customer-page and visual-parity work from
@@ -309,7 +311,6 @@ Open before the production gate (owner/client decisions, not code gaps):
 - Catering routes and pages
 - Provider selection or production credentials before project-owner approval
 - Unverified multi-store cart behavior until the business rule is confirmed
-- Production deployment details until hosting and operations are selected
 
 ## Missing information
 
@@ -320,17 +321,15 @@ Open before the production gate (owner/client decisions, not code gaps):
   availability, and item-specific customization fields; the browser provides
   a partial, store-scoped sample and client-provided menu images are a
   conflicting, unversioned draft
-- Authentication provider, session topology, account verification/recovery,
-  and CMS roles/permissions
-- Payment provider, supported methods, refunds, webhook lifecycle, tax/fee
-  policy, and checkout state transitions
-- Geocoding, restaurant inventory, delivery eligibility, and fulfillment
-  providers
+- Email verification and recovery (needs a domain and an email provider), and what
+  the CMS `editor` role may do
+- Payment methods, refunds, webhook lifecycle, and fee policy (Stripe is the
+  provider)
+- Geocoding, delivery eligibility, and the courier service
 - Whether a cart can contain items from multiple restaurants
-- Cart persistence, order lifecycle, rewards earning/redemption, and tracking
-  source contracts
-- Hosting topology, API origins, deployment environments, monitoring, and
-  production support ownership
+- Rewards earning/redemption rules
+- Domain, a separate production environment, monitoring, and production support
+  ownership
 - Authenticated loyalty state after login was verified as `0 Points`;
   redemption and order-dependent behavior require an approved business rule
 

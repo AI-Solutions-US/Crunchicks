@@ -1,7 +1,8 @@
 # Cart frontend
 
-This documents the current mock UI. The target persisted cart, validation,
-pricing, and quote responsibilities are in
+This documents the mock UI. With API data the bag is kept in the browser, survives a
+reload, and is priced by the backend; see
+[orders](../../checkout/backend/orders.md). Cart rules are in
 [`../backend/README.md`](../backend/README.md); checkout and payment are in
 [`../../checkout/backend/README.md`](../../checkout/backend/README.md).
 
@@ -10,7 +11,7 @@ The `/cart` route connects the async-compatible mock cart service to
 the bag, while the hook owns item quantities and pickup or delivery selection.
 
 The reference-aligned `/bag` composition is documented separately in
-[`../bag/frontend/README.md`](../bag/frontend/README.md). Keep reusing this cart
+[`../../bag/frontend/README.md`](../../bag/frontend/README.md). Keep reusing this cart
 state rather than creating a second store.
 
 ## Components
@@ -31,5 +32,5 @@ state rather than creating a second store.
 
 ## Known Limitations
 
-Cart state is currently in memory and resets on a full reload. No persistence
-or production checkout integration exists yet.
+With mock data, cart state is in memory and resets on a full reload, and checkout
+does nothing.

@@ -12,8 +12,8 @@ The foundation provides the shared storefront shell used by all features.
 ## Phase 0 API foundation
 
 Phase 0 adds environment-configured API access, an explicit mock/API data-source
-switch, and shared loading/error presentation. No feature API contract exists
-yet, so every current feature service remains explicitly mock-backed.
+switch, and shared loading/error presentation. Feature services now use it for
+restaurants, menus, accounts, orders, and the CMS.
 
 - [`frontend/.env.example`](../../../../frontend/.env.example): committed
   placeholders for local configuration.
@@ -43,13 +43,14 @@ supported in the browser; server-side reads require an absolute API origin.
 Feature services branch on `getDataSource()`. In `mock` mode they call
 `mockService(operation, loader)` and return the demo fixtures. In `api` mode:
 
-- Phase 1 services (restaurants, menu, product customization) call
-  `apiRequest` and map API types to the existing UI types. See the
-  restaurants, store-locator, menu, and order-customization frontend READMEs.
+- Services with a contract (restaurants, menu, product customization, accounts,
+  orders, CMS) call `apiRequest` and map API types to the UI types. See the
+  frontend README of each feature.
+- Offers, rewards, and CMS sections without a backend say so on the page.
 - The homepage uses explicitly frontend-owned static content (no homepage
   contract exists).
-- Services without a contract still throw `DataSourceNotConfiguredError`.
-  Server-only ones used by statically prerendered routes (offers, CMS) use
+- Calling a mock-only service throws `DataSourceNotConfiguredError`.
+  Server-only ones used by statically prerendered routes use
   `serverMockService` (`src/lib/api/serverMockService.ts`), which calls
   `connection()` first in API mode so `next build` succeeds and the error is
   raised at request time through `app/error.tsx`. Mock mode is unchanged.
@@ -80,9 +81,9 @@ not import mock fixtures or call `fetch` directly.
   `invalid_response`, `request_timeout`, `request_aborted`, and `network_error`
   explicitly.
 
-The adapter does not currently send cross-origin credentials by default. The
-session/cookie topology remains an open decision in
-[`system-integration.md`](../../../architecture/system-integration.md).
+The adapter does not send cross-origin credentials by default. It does not need to:
+the browser reaches the API through the frontend's own `/api/v1` address, so
+session cookies are same-origin.
 
 ## Loading and error states
 
@@ -196,22 +197,17 @@ Verify:
 
 ## Known limitations
 
-- Only the Phase 1 restaurant and menu read contracts are consumed. Selecting
-  `api` mode intentionally fails at request time for later-phase mock-backed
-  services (offers, rewards, bag checkout, CMS, tracking) instead of falling
+- Offers, rewards, recommendations, and homepage content have no API. In `api`
+  mode they are left out, say "coming soon", or use static content, and never fall
   back to fixtures.
 - In production builds, server-rendered `ApiError` details are not serialized
   to the client; `app/error.tsx` shows the Next.js digest as the reference
   (the backend `requestId` is logged server-side).
-- There is no automated frontend test runner; the adapter checks were executed
-  manually against a local HTTP server.
-- Cross-origin session cookies, CSRF handling, and the final same-origin versus
-  cross-origin API topology remain undecided. The adapter defaults to
-  `credentials: "same-origin"`.
+- `npm test` runs Vitest on the logic in `src/`, not on pages or the adapter. There
+  are no automated browser tests; the adapter checks were done by hand against a
+  local HTTP server.
 - A relative `NEXT_PUBLIC_API_BASE_URL` is only usable in the browser.
   Server-side reads require an absolute API origin.
-- Feature-level expected-error handling will be added with each approved
-  contract; the current error boundary handles uncaught render and service
-  errors.
+- Features handle their own expected errors; the error boundary catches the rest.
 
 

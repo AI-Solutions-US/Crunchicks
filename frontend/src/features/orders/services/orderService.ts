@@ -10,8 +10,11 @@ export function placeOrder(input: PlaceOrderInput): Promise<Order> {
   return apiRequest<Order>("/api/v1/orders", { method: "POST", body: input });
 }
 
-export function getOrder(orderId: string): Promise<Order> {
-  return apiRequest<Order>(`/api/v1/orders/${encodeURIComponent(orderId)}`);
+/** `cookie` identifies the customer when a server page asks. */
+export function getOrder(orderId: string, cookie?: string): Promise<Order> {
+  return apiRequest<Order>(`/api/v1/orders/${encodeURIComponent(orderId)}`, {
+    headers: cookie ? { Cookie: cookie } : undefined,
+  });
 }
 
 export function getMyOrders(

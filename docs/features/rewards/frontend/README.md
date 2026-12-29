@@ -1,7 +1,12 @@
 ﻿# Rewards Frontend
 
-The current points/account state is mock UI. Production identity, points
-ledger, eligibility, and redemption responsibilities are documented in
+With API data, `LiveRewards` shows the settings and rewards from the CMS, grouped by
+points (`RewardLevels`), or that rewards are coming soon while the program is off. It
+shares `RewardsPresenter` with the mock demo, which the rest of this document
+describes. See [`../backend/reward-list.md`](../backend/reward-list.md). Signed-in customers
+see their points in the hero (`LiveHeroActions`), and their history on `/account`
+(`AccountRewards`); see [`../backend/points.md`](../backend/points.md). Points cannot be
+used yet. Backend responsibilities are documented in
 [`../backend/README.md`](../backend/README.md).
 
 The `/rewards` route presents a reference-aligned rewards acquisition page:
@@ -16,12 +21,15 @@ The `/rewards` route presents a reference-aligned rewards acquisition page:
 
 ## Components
 
-- `RewardsPresenter`: composes the page, renders account state, and owns the
-  simulated join dialog UI.
-- `RewardsContainer`: binds mock data and `useRewardsAuth` to the presenter.
+- `RewardsPresenter`: the page around the rewards, for the demo and for real data.
+- `DemoRewardStack`, `DemoSignIn`: the demo's sticky cards, account state, and
+  simulated join dialog.
+- `RewardsContainer`: binds mock data and `useRewardsAuth` to them.
 
 ## Related documents
 
+- [`../rewards-plan.md`](../rewards-plan.md): the plan for customers and the CMS
+- [`../reference-research.md`](../reference-research.md): how the Popeyes program works
 - [`hero-banner.md`](./hero-banner.md): required hero banner height and
   responsive sizing
 - [`sections-and-animations.md`](./sections-and-animations.md): observed
@@ -53,9 +61,8 @@ FAQ content. Each visual reward includes an `art` key mapped to the original
 
 ## Known Limitations
 
-Points, tiers, and account state are currently mock values. Production
-loyalty, identity, redemption, and expiration behavior require the backend
-integration described above.
+In the demo, points, tiers, and account state are mock values. With API data, points
+cannot be used yet.
 Campaign artwork is original and does not reuse licensed brand assets. The
 hero was increased to `794px` at `lg` and uses the documented headline, support
 line, and gradient; see [`hero-banner.md`](./hero-banner.md). The entrance

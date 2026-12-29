@@ -1,6 +1,6 @@
 # Crunchicks Platform: Requirements and Data
 
-As of 2026-12-23. This is a summary. Each section links to the detailed project
+As of 2026-12-29. This is a summary. Each section links to the detailed project
 document behind it.
 
 ## 1. Overview
@@ -18,8 +18,10 @@ place an order that is never paid for.
 
 The storefront's layout and interactions follow the Popeyes ordering site as a
 reference. Popeyes informs interaction patterns only. The menu, prices, brand
-and copy are Crunchicks' own. The current menu is a demo transcribed from
-client menu-board images and is **not yet client-approved**.
+and copy are Crunchicks' own. The menu is transcribed from client menu-board
+images. The owner confirmed the prices that differed between the boards; the
+[assumptions](../backend/catalog/README.md#assumptions) about options are **not
+yet client-approved**.
 
 ## 2. Requirements and status
 
@@ -27,24 +29,27 @@ client menu-board images and is **not yet client-approved**.
 |---|---|---|
 | Restaurant discovery | Search, select and change a restaurant; pickup or delivery mode | Works with text search. No map, geocoding or near-me yet |
 | Menu | Categories, full menu sections, sticky navigation, product detail | Done (demo catalog) |
-| Product customization | Option groups, required choices, extra prices, quantity, edit from bag | Done; only a few products have options in the demo data |
+| Product customization | Option groups, required choices, extra prices, quantity, edit from bag | Done. The Crunchicks menu files have options for 19 products; the demo seed for 5 |
 | Bag | Add, edit, remove items; server-calculated prices and totals | Done for pickup. The bag is saved in the browser |
 | Customer accounts | Register, log in, profile | Done. Email verification and password reset wait for a domain |
 | Pickup orders | Place an order, pick a pickup time, order history, live tracking | Built, switched off until payment |
 | Payment | Stripe hosted checkout, verified webhooks, refunds | Not started; needs Stripe keys |
 | Delivery | Address, quote, courier dispatch and status | Not started; needs courier choice |
-| Offers and promo codes | Server-applied discounts managed in the CMS | Storefront is a mock; backend not started |
-| Rewards | Points ledger, earn on orders, redeem | Storefront is a mock; backend not started |
-| CMS: staff sign-in | Admin and editor roles | Done. Editors are read-only for now |
+| Offers and promo codes | Server-applied discounts managed in the CMS | Not started. The page says "coming soon"; a mock exists with demo data only |
+| Rewards | Points ledger, earn on orders, redeem | Partly built: settings, reward list, earning, balance, and history. Using points not started |
+| CMS: staff | Sign-in, admin and editor roles, managing accounts | Done. Editors can move orders along; everything else is read-only for them |
 | CMS: orders | Order list per restaurant, status changes | Done |
 | CMS: restaurants | Add, edit, hide; tax rate, prep time, hours, accept online orders | Done |
 | CMS: products and options | Add, edit, hide products; edit option groups and choices | Done (admins only) |
 | CMS: prices | Price and availability per restaurant | Done |
-| CMS: CSV import | Bulk import of restaurants, menu and prices | Done |
-| CMS: images | Upload product and offer images | Not started; needs image rights |
+| CMS: shared choices | Lists of sauces, sides and drinks used by several products | Done |
+| CMS: rewards | Points settings, which menu items customers get for points, and adding or removing a customer's points | Done (admins only) |
+| CMS: CSV import | Bulk import of restaurants, menu and prices; restore an earlier menu | Done |
+| CMS: images | Upload product and category photos, or make them with AI | Done. The AI service has not been tried for real yet. Offer images wait for offers |
+| CMS: Food Studio | Ingredients, their photos, and how a dish comes apart | Done |
 | CMS: combinations, promotions | Manage combos and promotions | Mock screens only |
-| Audit log | Every CMS change recorded | Recorded; no screen to view it |
-| Supporting pages | FAQ, support, company, legal, nutrition, gift cards | Pages exist; several have placeholder copy |
+| Audit log | CMS changes recorded | Done; admins read it under Activity |
+| Supporting pages | FAQ, support, company, legal, nutrition, gift cards | Pages exist. The legal pages are drafts, and there is no nutrition or allergen data |
 | Catering | | Out of scope |
 | Multi-store bag | One bag across several restaurants | Not planned until the client confirms the rule |
 
@@ -80,7 +85,14 @@ Details: [orders](./features/checkout/backend/orders.md),
 
 ## 4. Data we have
 
-### Demo catalog in the database
+### Crunchicks menu files
+
+[`backend/catalog/`](../backend/catalog/README.md) holds the menu, the product
+options, and the two Rochester restaurants (355 Child St and 3759 Dewey Ave),
+ready for the CMS import. It also records where each fact came from. The live CMS
+is where the menu is changed now, so it can differ from these files.
+
+### Demo catalog (development seed)
 
 | Item | Count |
 |---|---|
@@ -169,16 +181,14 @@ use are orange `#c2410c`, dark wood `#3a2318`, yellow `#ffc629` and cream
 
 | Needed | Unblocks |
 |---|---|
-| Approved menu, prices, store list, addresses and hours | Release |
-| Correct prices for Loaded Fries Combo and Fish Sandwich | Menu accuracy |
-| Real option lists per product (spice levels, sauces, add-ons, prices) | Product customization |
+| Final approval of the menu | Release |
+| Approval of the option lists and the other menu assumptions (sauces, sides, add-ons, prices) | Menu accuracy |
 | Whether prices or availability differ by store | Store pricing |
-| Each restaurant's sales tax, hours and prep time, entered in the CMS | Pickup ordering |
 | Stripe account and test keys | Payment, then turning ordering on |
 | Courier service choice and who pays the fee | Delivery |
 | Which discounts exist and whether they combine | Offers |
-| Points earning rate and reward list | Rewards |
-| Product images and photography with rights; brand font | CMS images, final look |
+| Final [rewards values](./features/rewards/rewards-plan.md#starting-values): earning rate, reward list, expiry, limits. They are CMS settings | Turning rewards on |
+| Product photography with rights; brand font | Final look |
 | A domain and an email provider | Email verification, password reset, receipts, staff 2FA, production |
 | CMS roles: what editors may do; whether staff are limited to their restaurants | CMS permissions |
 | Whether one bag may hold items from several restaurants | Multi-store ordering |
@@ -190,13 +200,13 @@ use are orange `#c2410c`, dark wood `#3a2318`, yellow `#ffc629` and cream
 |---|---|
 | Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
 | Backend | FastAPI (Python) |
-| Database | Cloudflare D1, versioned migrations `0001`–`0005` |
+| Database | Cloudflare D1, versioned migrations `0001`–`0012` |
 | Hosting | Cloudflare Workers (frontend through OpenNext, API as a Python Worker) |
-| CI | GitHub Actions: backend tests, frontend lint, type check and builds |
+| CI | GitHub Actions: backend and frontend tests, lint, type check and builds |
 
 The frontend runs on mock data by default; `NEXT_PUBLIC_DATA_SOURCE=api`
-switches it to the backend. On 2026-12-23 all 184 backend tests, the frontend
-type check and lint passed.
+switches it to the backend. On 2026-12-29 all 303 backend tests, all 96 frontend
+tests, the type check and lint passed.
 
 Setup and workflow: [development workflow](./development-workflow.md),
 [backend README](../backend/README.md), [frontend README](../frontend/README.md),

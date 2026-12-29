@@ -2,8 +2,9 @@
 
 ## Status
 
-The current homepage uses mock slides, crowd favorites, and promotional cards.
-The production content source and publishing workflow are not implemented.
+Not implemented. With API data the homepage shows fixed content from
+`frontend/src/features/home/data/staticHome.ts`; with mock data it shows demo
+slides, crowd favorites, and promotional cards.
 
 ## Responsibilities
 

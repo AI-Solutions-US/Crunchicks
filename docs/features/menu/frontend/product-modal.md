@@ -5,8 +5,8 @@
 Implemented in the local frontend using Next.js 16 intercepting and parallel
 routes. See **Implementation** below. The modal shell is the correct base for
 the richer reference customization surface documented in
-[`../order-customization/frontend/README.md`](../order-customization/frontend/README.md);
-option groups and bag edit mode are not yet implemented.
+[`../../order-customization/frontend/README.md`](../../order-customization/frontend/README.md);
+option groups and bag edit mode are implemented there.
 
 ## Implementation
 

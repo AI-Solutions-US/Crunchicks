@@ -14,15 +14,14 @@ The frontend is a fresh Next.js 16 App Router project located in `frontend/`.
 - ESLint: 9 with Next.js configuration
 - App Router: `frontend/app`
 - Package alias: `@/*` maps to `frontend/*`
-- Available scripts: `dev`, `build`, `start`, and `lint`
+- Available scripts: `dev`, `build`, `start`, `lint`, `test`, and the `cf:*`
+  scripts for Cloudflare
 
 The frontend already contains implemented storefront, menu, cart, CMS, and
-supporting-page routes with feature-level components, hooks, and mock services.
-The backend foundation uses Cloudflare D1 with versioned SQL migrations, and
-the Phase 1 restaurant and menu read APIs exist; other feature APIs and
-repositories are not yet implemented. Preserve the existing
-App Router location and feature organization while replacing production mock
-reads/writes with the typed API services described in
+supporting-page routes with feature-level components, hooks, and services.
+Restaurants, menus, accounts, orders, tracking, and the CMS use the backend when
+API data is selected; offers, using reward points, and payment have no backend yet. Preserve the
+existing App Router location and feature organization, and follow the boundaries in
 [`system-integration.md`](./system-integration.md). Do not introduce a state
 library or component framework without a demonstrated need.
 
@@ -586,15 +585,13 @@ and documented workflow.
 - Final desktop/tablet breakpoints
 - Item-specific product customization fields
 - Restaurant result data source and geolocation behavior
-- Cart persistence mechanism
 - Reward redemption eligibility and point state
 - Scope and content for supporting legal and company routes
-- Payment provider and backend checkout contract
-- CMS authentication, roles, permissions, and audit requirements
+- Payment contract (Stripe is the provider)
+- What the CMS `editor` role may do, and audit retention
 - CMS content ownership and publishing workflow
 - Product combination and pricing rules supplied by the business
 - Real product descriptions and licensed product image inventory
-- Deployment platform and environment configuration
 - Monitoring stack and production support owner
 - Recommendation ranking rules and personalization source
 

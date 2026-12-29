@@ -2,7 +2,8 @@
 
 ## Status
 
-Implemented. The local picker now renders typed mock option groups, validates
+Implemented. The local picker renders option groups from the backend, or from mock
+data, validates
 required selections, supports add/edit drafts, and navigates via `callbackUrl`.
 The sections below remain the observed reference contract.
 

@@ -79,8 +79,8 @@ Scope:
 Decided on 2026-12-20:
 
 - **Shared option groups:** copied per product, with the "Copy groups from"
-  control. No shared group table until the client confirms that lists such as
-  sauces are identical across products.
+  control. Since 2026-12-26 products can also share a list of choices; see
+  [`shared-choices.md`](./shared-choices.md).
 - **Removing a choice that is in someone's bag:** the bag re-checks every line
   with `POST /orders/quote`; the line shows "Change or remove this item to
   continue.", and the order API rejects it. Renamed choices keep their IDs, so
@@ -89,12 +89,12 @@ Decided on 2026-12-20:
 
 Still open:
 
-- **The real option lists.** The demo menu, transcribed from client menu
-  images, has few options; for example the dipping-sauce choice on tenders is
-  not modeled. Spice levels on the current Crunchicks site are user-reported.
+- **Approval of the option lists.** The menu files have options for 19 products,
+  based on the menu boards and on
+  [assumptions](../../../../backend/catalog/README.md#assumptions). Spice levels on the current Crunchicks site are user-reported.
   The site could not be researched because a Cloudflare check blocked it.
   Popeyes informs the interaction only, never the options. The client must
-  supply the lists; the questions are in the research document, section 6.
+  confirm the lists; the questions are in the research document, section 6.
 - Not supported: the same choice picked twice, "first N free", choices inside
   choices, and per-restaurant choices (plan, section 3).
 
@@ -139,7 +139,9 @@ before implementation.
 
 - Confirmation of the proposed `admin`/`editor` roles, and whether staff are
   limited to certain restaurants.
-- Draft/review/publish and rollback/version-history workflow.
-- Media storage provider, upload mechanism, retention, and licensing.
+- Whether a draft/review/publish workflow is needed. Edits are live at once, and
+  earlier menus can be restored.
+- Rights to the photos that staff upload. Storage and upload are decided; see
+  [`photos.md`](./photos.md#storage).
 - Audit-event retention, search, export, and operational ownership.
-- Whether price/inventory edits are store-scoped and who approves them.
+- Who approves price changes. They are per restaurant and need an admin.

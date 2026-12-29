@@ -9,7 +9,8 @@ change. Today it records:
 
 - staff sign-in and password changes
 - catalog imports and changes to a restaurant's ordering settings
-- single-item CMS edits of products, prices, and restaurants
+- single-item CMS edits of products, options, prices, and restaurants
+- photos, Food Studio, shared choices, and requests for AI pictures
 - staff account changes and restored menus
 
 Admins read it under **Activity** in the CMS (`GET /api/v1/cms/activity`). No action writes a customer subject or a non-success
@@ -44,7 +45,8 @@ own sources of truth.
 
 Exact event vocabularies, read APIs, role scopes, and whether sensitive record
 reads are themselves audited remain unresolved and require approval before
-implementation.
+implementation. The read API that exists is described in
+[CMS operations](../../cms/backend/operations.md#activity).
 
 ## Privacy and retention
 

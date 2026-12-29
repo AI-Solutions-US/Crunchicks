@@ -2,7 +2,9 @@
 
 ## Status
 
-Phase 1 read implementation exists. The backend exposes bounded restaurant
+The public read API described here is implemented. Admins add and edit restaurants
+and set their hours in the CMS; see
+[catalog editing](../../cms/backend/catalog-editing.md). The backend exposes bounded restaurant
 discovery and restaurant summary endpoints through feature-owned repository
 ports and a Cloudflare D1 repository. Geocoding, address validation, delivery-service
 areas, and provider-backed distance estimates remain unresolved; the current
@@ -150,9 +152,9 @@ Current frontend evidence and mock limitations are in
   by `limit`/`MAX_DISTANCE_CANDIDATES` but is not a production search index.
 - Restaurant status is returned as stored; open/closed evaluation against hours
   and timezone is not implemented.
-- No authentication or CMS write operations exist for restaurants.
 - The demo stores intentionally reuse the frontend mock addresses and hours;
-  they are not verified operating locations.
+  they are not verified operating locations. The real Rochester restaurants are in
+  [`backend/catalog/`](../../../../backend/catalog/README.md#restaurants).
 
 ## Tests
 

@@ -1,8 +1,9 @@
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
-import { connection } from "next/server";
 import { Card } from "@/src/components/ui/Card";
 import { OrderTimeline } from "@/src/features/tracking/components/OrderTimeline";
 import type { OrderStep } from "@/src/features/tracking/types/tracking.types";
+import { pointsText } from "@/src/features/rewards/pointsText";
 import { isApiError } from "@/src/lib/api/errors";
 import { formatDateTime, formatTime, isActiveStatus, orderStatusLabels } from "../orderFormat";
 import { getOrder } from "../services/orderService";
@@ -10,6 +11,8 @@ import type { Order } from "../types/order.types";
 import { OrderItems } from "./OrderItems";
 import { OrderRefresher } from "./OrderRefresher";
 import { TotalRows } from "./TotalRows";
+
+const SESSION_COOKIE = "crunchicks_session";
 
 const steps = ["received", "preparing", "ready", "completed"] as const;
 
@@ -28,16 +31,17 @@ function timeline(order: Order): OrderStep[] {
 }
 
 async function loadOrder(orderId: string): Promise<Order> {
-  await connection();
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
   try {
-    return await getOrder(orderId);
+    return await getOrder(orderId, token ? `${SESSION_COOKIE}=${token}` : undefined);
   } catch (error) {
     if (isApiError(error) && error.status === 404) notFound();
     throw error;
   }
 }
 
-/** Anyone with the link can open this page, so it shows no contact details. */
+/** Anyone with the link can open this page, so it shows no contact details.
+ * Only the customer who placed the order sees its points. */
 export async function OrderTracking({ orderId }: { orderId: string }) {
   const order = await loadOrder(orderId);
   const active = isActiveStatus(order.status);
@@ -74,6 +78,13 @@ export async function OrderTracking({ orderId }: { orderId: string }) {
           )}
           <div className="mt-4 border-t border-border"><OrderItems order={order} /></div>
           <div className="border-t border-border pt-3"><TotalRows {...order} /></div>
+          {order.rewardPoints !== null && order.status !== "cancelled" ? (
+            <p className="mt-4 rounded-lg bg-cream p-3 text-sm font-bold text-primary">
+              {order.status === "completed"
+                ? `You earned ${pointsText(order.rewardPoints)}.`
+                : `You will earn ${pointsText(order.rewardPoints)} when you pick up this order.`}
+            </p>
+          ) : null}
         </Card>
       </div>
     </div>

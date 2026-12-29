@@ -181,8 +181,7 @@ behavior.
   Loaded Fries blocks Add to Bag until Protein and two Dipping Sauces are
   chosen, refuses a third sauce, adds Lamb's `+$3.00` (`$13.89`), and the
   backend `configuration-check` accepts the same selection.
-  Map pins still use the stylized Manhattan projection and are illustrative
-  only; restaurants without coordinates are listed but not pinned.
+  The map is a drawing fitted to the listed restaurants, not a real map; restaurants without coordinates are listed but not pinned.
 - Verified with Playwright at `1440x900` and `390x844`: dialog, mock location,
   map pins, result cards, picking `358 7th Ave`, callback navigation to `/menu`,
   and selected-store banner.

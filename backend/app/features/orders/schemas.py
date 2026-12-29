@@ -79,6 +79,8 @@ class QuoteResponse(_ApiModel):
     tax: str | None
     total: str | None
     ordering: OrderingStatus
+    # What the order would earn. Guests see it too, but need an account to get it.
+    reward_points: int | None = None
 
 
 class PlaceOrderRequest(QuoteRequest):
@@ -141,6 +143,8 @@ class OrderResponse(_ApiModel):
     total: str
     created_at: datetime
     events: list[OrderEventResponse]
+    # Only for the customer who placed the order.
+    reward_points: int | None = None
 
     @classmethod
     def _fields(cls, order: Order) -> dict:
@@ -175,8 +179,11 @@ class OrderResponse(_ApiModel):
         )
 
     @classmethod
-    def from_order(cls, order: Order) -> "OrderResponse":
-        return cls(**cls._fields(order))
+    def from_order(
+        cls, order: Order, viewer_id: str | None = None
+    ) -> "OrderResponse":
+        own = viewer_id is not None and viewer_id == order.customer_id
+        return cls(**cls._fields(order), reward_points=order.reward_points if own else None)
 
 
 class OrderListResponse(_ApiModel):
@@ -191,7 +198,9 @@ class StaffOrderResponse(OrderResponse):
     next_statuses: list[OrderStatus]
 
     @classmethod
-    def from_order(cls, order: Order) -> "StaffOrderResponse":
+    def from_order(
+        cls, order: Order, viewer_id: str | None = None
+    ) -> "StaffOrderResponse":
         return cls(
             **cls._fields(order),
             contact_name=order.contact_name,

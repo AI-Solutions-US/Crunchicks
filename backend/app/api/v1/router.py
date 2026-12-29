@@ -12,6 +12,7 @@ from app.features.orders.router import router as orders_router
 from app.features.photos.router import media_router, router as photos_router
 from app.features.picture_maker.router import router as picture_maker_router
 from app.features.restaurants.router import router as restaurants_router
+from app.features.rewards.router import public_router as rewards_router, router as cms_rewards_router
 from app.features.shared_choices.router import router as shared_choices_router
 from app.features.staff.router import router as staff_router
 from app.features.staff_admin.router import router as staff_admin_router
@@ -28,6 +29,8 @@ api_router.include_router(orders_router)
 api_router.include_router(cms_orders_router)
 api_router.include_router(catalog_admin_router)
 api_router.include_router(shared_choices_router)
+api_router.include_router(rewards_router)
+api_router.include_router(cms_rewards_router)
 api_router.include_router(staff_admin_router)
 api_router.include_router(activity_router)
 api_router.include_router(menu_history_router)

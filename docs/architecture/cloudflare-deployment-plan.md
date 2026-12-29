@@ -1,9 +1,14 @@
 # Cloudflare Deployment Plan
 
-Status: **proposal** (2026-12-14). Resolves the "Hosting topology, API origins,
-domain names, secret management" item in
-[`system-integration.md`](./system-integration.md#decisions-still-required)
-once approved.
+Status: **partly built; kept as the original proposal** (2026-12-14). Both Workers,
+the service binding, D1, and the security headers exist. The deployment in use, with
+its real names and settings, is in
+[Deploying to Cloudflare](../../frontend/README.md#deploying-to-cloudflare); where
+this document differs, that one wins. For example, the frontend Worker is
+`crunchicks`, deploys run in Workers Builds, and there is no KV cache.
+
+This plan answers the hosting question in
+[`system-integration.md`](./system-integration.md#decisions-still-required).
 
 ## Goals and constraints
 
@@ -220,9 +225,8 @@ as a domain exists.
 | Rate limiting rules | Use the Workers rate-limiting binding instead | One free zone rule (e.g. login/checkout) plus the binding |
 | Bot Fight Mode | Not available | Free |
 
-- **Keep `dev` private with Access** until authentication exists. Login and
-  checkout are not implemented yet, so a public dev URL would expose an
-  unauthenticated CMS UI. The CI smoke test uses an Access *service token*.
+- **Keep `dev` private with Access.** This was proposed before staff sign-in
+  existed; the CMS now requires it. The CI smoke test uses an Access *service token*.
   Cloudflare documents that the Cache API is unavailable on Workers fronted by
   Access; verify OpenNext caching still behaves on `dev`.
 
@@ -314,10 +318,9 @@ Cloudflare Containers for the API and revisit this document.
 
 ## Open questions
 
-- Which Cloudflare account and GitHub plan will host this? (Affects branch
-  protection on a private repo and who owns billing.)
-- Is the existing D1 database (`f1889adb-…`) the dev database or meant for
-  production?
+- Which GitHub plan will host this? (Affects branch protection on a private repo.)
+- Is the D1 database in use (`261ec49b-…`) meant for production, or will production
+  get its own?
 - Who should have Access to the `dev` environment (email list or domain)?
 - When will a domain be purchased? Zone-level WAF, bot and rate-limit rules
   wait for it.
@@ -328,10 +331,6 @@ Cloudflare Containers for the API and revisit this document.
 
 These must be confirmed during step 1–3 and this document updated:
 
-- All Python dependencies (`fastapi`, `pydantic-settings`, `httpx`) load in
-  Python Workers. `uvicorn` is not needed there.
-- OpenNext supports this app's Next.js 16.4 features, including Partial
-  Prerendering and `cookies()` in `selectedRestaurant.server.ts`.
 - Plan availability of the Workers rate-limiting binding and Queues on the free
   plan.
 - Pricing and limits above were checked on 2026-12-14 and change over time;
