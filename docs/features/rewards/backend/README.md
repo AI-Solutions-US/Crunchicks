@@ -2,9 +2,14 @@
 
 ## Status
 
-Rewards account, balance, earning, eligibility, and redemption services are
-target features. Current points, tiers, and account UI are mock state; no
-production rewards rules or identity integration exist.
+The settings and the reward list are built, in the CMS and on `/rewards`; see
+[`reward-list.md`](./reward-list.md). Balances, earning, expiry, history, and changes by
+staff are built too; see [`points.md`](./points.md). Using points is not built yet.
+
+The rules and endpoints for the rest are proposed in
+[`rewards-plan.md`](../rewards-plan.md), based on
+[how Popeyes does it](../reference-research.md). The rate, reward list, expiry, and
+limits are CMS settings, because the owner does not know the final values yet.
 
 ## Responsibilities
 
@@ -34,9 +39,10 @@ production rewards rules or identity integration exist.
 
 ## Unresolved decisions
 
+The [plan](../rewards-plan.md#starting-values) suggests an answer to most of these.
+
 - Earning rates, qualifying spend, tiers, expiration, adjustments, and
   exception handling.
 - Reward catalog, redemption limits, stacking with offers, and rollback on
   cancellation/refund.
-- Whether CMS staff can configure rewards and which roles may do so.
-- Identity provider and account merge policy.
+- Whether guest orders can earn points later, once the customer has an account.

@@ -3,8 +3,8 @@
 ## Status
 
 Offer display, promo-code validation, and redemption are target backend
-features. Current cards and promo feedback use mock data; no real code is
-validated or redeemed.
+features; nothing is built yet. With API data `/offers` says offers are coming
+soon. The cards and promo feedback exist with mock data only.
 
 ## Responsibilities
 

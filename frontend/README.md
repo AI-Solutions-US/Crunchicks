@@ -1,8 +1,8 @@
 # Crunchicks Frontend
 
 The customer storefront and CMS frontend use Next.js App Router, React,
-TypeScript, and Tailwind CSS. Current pages are frontend demos backed by mock
-services. The integration target is the FastAPI backend described in
+TypeScript, and Tailwind CSS. Pages read either mock data or the FastAPI backend,
+as set by `NEXT_PUBLIC_DATA_SOURCE`. The boundaries are described in
 [`../docs/architecture/system-integration.md`](../docs/architecture/system-integration.md).
 
 ## Local development
@@ -13,11 +13,10 @@ npm run dev
 ```
 
 From `frontend/`, the app is available at `http://localhost:3000`. Run
-`npm run lint` and `npm run build` before submitting frontend changes.
+`npm test`, `npm run lint`, and `npm run build` before submitting frontend changes.
 
-The frontend runs from mock fixtures by default. The FastAPI foundation can be
-started locally with Docker Compose, but feature APIs and their contracts are
-not implemented yet. Backend startup and verification are documented in
+The frontend runs from mock fixtures by default. Accounts, orders, and the working
+CMS need the backend. Its startup and verification are documented in
 [`../backend/README.md`](../backend/README.md) and
 [`../docs/features/foundation/backend/README.md`](../docs/features/foundation/backend/README.md).
 
@@ -32,18 +31,16 @@ settings. Never commit a real `.env` file or place a secret in a
 | `NEXT_PUBLIC_API_BASE_URL` | absolute `http(s)` origin, or a path beginning with `/` | unset | Public API origin used by the shared adapter. |
 | `NEXT_PUBLIC_DATA_SOURCE` | `mock` or `api` | `mock` | Selects explicit demo fixtures or API-backed services. |
 
-`mock` mode is the current local default. `api` mode requires approved feature
-contracts and adapters; mock data is never used as a silent fallback.
+`mock` is the local default; the Cloudflare build uses `api`. Mock data is never
+used as a silent fallback.
 
-### Running Phase 1 in API mode
+### Running in API mode
 
-Phase 1 restaurant discovery/selection, menu browsing, and product
-customization read from the backend in `api` mode. Start the backend and seed
+Restaurants, menus, accounts, the bag, orders, and the CMS use the backend in
+`api` mode. Start the backend and seed
 the demo data as described in [`../backend/README.md`](../backend/README.md)
 and [`../docs/features/menu/backend/README.md`](../docs/features/menu/backend/README.md).
-The store locator calls the API from the browser, so the backend must allow
-the frontend origin, for example `CRUNCHICKS_CORS_ORIGINS=["http://localhost:3000"]`
-(open the app on that exact origin). Then, from `frontend/`:
+Then, from `frontend/`:
 
 ```powershell
 $env:NEXT_PUBLIC_DATA_SOURCE = "api"
@@ -66,14 +63,17 @@ Exercise the flow:
    returns to the callback URL; the menu, sections, and product pickers then
    load that restaurant's published menu. Demo IDs: `7th-ave`, `w-40th`,
    `astoria`.
-4. Open a product, choose a variant/modifiers, and add it to the local bag.
+4. Open a product, choose a variant/modifiers, and add it to the bag. The bag is
+   kept in the browser and priced by the backend. Placing the order needs the
+   master switch and the restaurant's ordering settings; see
+   [orders](../docs/features/checkout/backend/orders.md).
 
 Expected non-success states: an unknown or deleted restaurant ID in the cookie
 shows the choose-restaurant state; a restaurant without a published menu
 shows "No menu is available for this restaurant yet"; a missing product shows
 "Item not found"; an unavailable product cannot be added; backend/network
-failures show the shared error page. Offers, rewards, checkout, CMS, and
-tracking still raise `DataSourceNotConfiguredError` in `api` mode. See
+failures show the shared error page. Offers say they are coming soon, and so do rewards until an admin turns them on,
+and CMS sections without a backend say they are not available yet. See
 [`../docs/features/foundation/frontend/README.md`](../docs/features/foundation/frontend/README.md)
 for the adapter and loading/error foundation.
 

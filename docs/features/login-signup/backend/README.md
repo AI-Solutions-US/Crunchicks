@@ -49,4 +49,5 @@ implementation.
 - Email/phone verification, recovery, account linking, and guest-to-account
   cart behavior.
 - Required account fields, consent handling, and privacy/retention policy.
-- CMS roles, scopes, and administrative account lifecycle.
+- What the CMS `editor` role may do; see
+  [CMS authentication](../../cms/backend/authentication.md#roles).

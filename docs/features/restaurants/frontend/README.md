@@ -12,7 +12,7 @@ The restaurant discovery feature provides:
 - Selection state and callback continuation
 
 The map-based reference locator is documented separately in
-[`../store-locator/frontend/README.md`](../store-locator/frontend/README.md).
+[`../../store-locator/frontend/README.md`](../../store-locator/frontend/README.md).
 Keep the current selection/callback contract when adding the map surface.
 
 ## Components
@@ -83,8 +83,8 @@ unresolved provider decisions.
 
 - API mode: no geocoding or device location, so results have no distances and
   are not proximity-ranked; at most 50 results are requested.
-- API mode: restaurant `status` and `orderAheadHours` are displayed as stored
-  by the backend demo seed, not evaluated against real hours.
+- API mode: `status` is what an admin set in the CMS, not evaluated against the
+  opening hours. The bag does check the hours.
 
 In mock mode, distance and hours are mock values. The near-me action is explicitly
 simulated and does not call the browser geolocation API.

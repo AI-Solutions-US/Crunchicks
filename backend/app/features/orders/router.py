@@ -32,9 +32,11 @@ router = APIRouter(
     summary="Price a bag and list pickup times",
 )
 async def quote(
-    body: QuoteRequest, service: OrderService = Depends(get_order_service)
+    body: QuoteRequest,
+    customer: Customer | None = Depends(optional_customer),
+    service: OrderService = Depends(get_order_service),
 ) -> QuoteResponse:
-    return await service.quote(body)
+    return await service.quote(body, customer=customer)
 
 
 @router.post(
@@ -51,7 +53,7 @@ async def place_order(
     service: OrderService = Depends(get_order_service),
 ) -> OrderResponse:
     order = await service.place(body, customer=customer, client_ip=client_ip(request))
-    return OrderResponse.from_order(order)
+    return OrderResponse.from_order(order, customer.id if customer else None)
 
 
 @router.get(
@@ -61,9 +63,13 @@ async def place_order(
     responses={status.HTTP_404_NOT_FOUND: {"model": ErrorResponse}},
 )
 async def get_order(
-    order_id: str, service: OrderService = Depends(get_order_service)
+    order_id: str,
+    customer: Customer | None = Depends(optional_customer),
+    service: OrderService = Depends(get_order_service),
 ) -> OrderResponse:
-    return OrderResponse.from_order(await service.get(order_id))
+    return OrderResponse.from_order(
+        await service.get(order_id), customer.id if customer else None
+    )
 
 
 @router.get(
@@ -81,6 +87,6 @@ async def list_orders(
         customer, before=before, limit=ORDERS_PER_PAGE
     )
     return OrderListResponse(
-        items=[OrderResponse.from_order(order) for order in orders],
+        items=[OrderResponse.from_order(order, customer.id) for order in orders],
         next_before=orders[-1].created_at if len(orders) == ORDERS_PER_PAGE else None,
     )

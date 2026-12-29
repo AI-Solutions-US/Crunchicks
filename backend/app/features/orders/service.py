@@ -32,6 +32,7 @@ from app.features.orders.schemas import (
 from app.features.restaurants.models import RestaurantRecord
 from app.features.restaurants.ports import RestaurantRepository
 from app.features.restaurants.service import RestaurantNotFoundError
+from app.features.rewards.points import PointsService
 
 THROTTLE_SECONDS = 15 * 60
 MAX_ORDERS_PER_IP = 10
@@ -101,16 +102,25 @@ class OrderService:
         repository: OrderRepository,
         restaurants: RestaurantRepository,
         menu: MenuService,
+        points: PointsService,
         *,
         ordering_enabled: bool,
     ) -> None:
         self._repository = repository
         self._restaurants = restaurants
         self._menu = menu
+        self._points = points
         self._ordering_enabled = ordering_enabled
 
-    async def quote(self, request: QuoteRequest) -> QuoteResponse:
+    async def quote(self, request: QuoteRequest, *, customer: Customer | None) -> QuoteResponse:
         quote = await self._quote(request)
+        offer = None
+        if self._ordering_enabled and quote.valid:
+            offer = await self._points.offer(
+                quote.subtotal, ZoneInfo(quote.restaurant.timezone), _now()
+            )
+        if offer and customer and await self._points.reached_limit(customer.id, offer):
+            offer = None
         return QuoteResponse(
             restaurant_id=quote.restaurant.id,
             timezone=quote.restaurant.timezone,
@@ -136,6 +146,7 @@ class OrderService:
             tax=str(quote.tax) if quote.tax is not None else None,
             total=str(quote.total) if quote.total is not None else None,
             ordering=quote.ordering,
+            reward_points=offer.points if offer else None,
         )
 
     async def place(
@@ -226,7 +237,14 @@ class OrderService:
             created_at=now,
         )
         await self._repository.create(
-            order, idempotency_key=request.idempotency_key, throttle_key=throttle_key
+            order,
+            idempotency_key=request.idempotency_key,
+            throttle_key=throttle_key,
+            offer=(
+                await self._points.offer(quote.subtotal, ZoneInfo(restaurant.timezone), _now())
+                if customer
+                else None
+            ),
         )
         # A simultaneous duplicate request may have been the one that was stored.
         stored = await self._repository.find_by_key(request.idempotency_key)
@@ -258,12 +276,16 @@ class OrderService:
     ) -> Order:
         if new not in NEXT_STATUSES[current]:
             raise InvalidStatusChangeError("This status change is not possible.")
-        await self.get(order_id)
+        customer_id = (await self.get(order_id)).customer_id
+        now = int(_now().timestamp())
+        if new == "completed" and customer_id is not None:
+            # Expired points must go first: completing starts the time again.
+            await self._points.balance(customer_id, now)
         await self._repository.change_status(
             order_id,
             current=current,
             new=new,
-            now=int(_now().timestamp()),
+            now=now,
             actor_id=actor_id,
         )
         order = await self.get(order_id)

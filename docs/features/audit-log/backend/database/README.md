@@ -12,7 +12,7 @@ records:
 | `occurred_at` | UTC ISO text. |
 | `actor_type` | `staff` or `system`. |
 | `actor_id` | Staff user ID; no foreign key, so history outlives accounts. |
-| `action` | `staff.signed_in`, `staff.password_changed`, `catalog.imported`, `restaurant.ordering_changed`; from step 7 `product.created`, `product.updated`, `product.status_changed`, `prices.changed`, `restaurant.created`, `restaurant.updated`; from step 7b `product.options_updated`. |
+| `action` | `staff.signed_in`, `staff.password_changed`, `catalog.imported`, `restaurant.ordering_changed`; from step 7 `product.created`, `product.updated`, `product.status_changed`, `prices.changed`, `restaurant.created`, `restaurant.updated`; from step 7b `product.options_updated`. Later features add their own, for example `photo.added`, `recipe.updated`, `choice_list.updated`, `picture.requested`, `staff.created`, and `catalog.restored`. |
 | `resource_type`, `resource_id` | Optional affected resource. |
 | `subject_customer_id` | Added in `0005`. Optional customer the event concerns; no foreign key. Not written yet. |
 | `outcome` | Added in `0005`. `succeeded`, `failed`, or `denied`; default `succeeded`. |
@@ -21,9 +21,10 @@ records:
 
 Indexes: `(occurred_at, id)`, and from `0005` `(subject_customer_id,
 occurred_at, id)`, `(resource_type, resource_id, occurred_at, id)`, and
-`(actor_id, occurred_at, id)`. There is no read API.
+`(actor_id, occurred_at, id)`. Admins read events with
+`GET /api/v1/cms/activity`; see [CMS operations](../../../cms/backend/operations.md#activity).
 
-Not yet built from the proposed record below: customer actors and a read API.
+Not yet built from the proposed record below: customer actors.
 `audit_statement(..., condition=...)` can make the audit row depend on the
 change it records. The CMS edits use this so that a stale write leaves no audit
 row; see [catalog editing](../../../cms/backend/catalog-editing.md).

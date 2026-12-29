@@ -1,30 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type CSSProperties } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { FoodIllustration } from "@/src/components/shared/FoodIllustration";
 import { Icon } from "@/src/components/shared/Icon";
-import { Button } from "@/src/components/ui/Button";
 import { SignupTrigger } from "@/src/features/signup/components/SignupTrigger";
-import { useRewardsStack } from "../hooks/useRewardsStack";
 import type {
   RewardFreebie,
-  RewardTier,
-  RewardsAccount,
   RewardsFaq,
   RewardsFaqCategory,
 } from "../types/rewards.types";
 
 type Props = {
-  account: RewardsAccount;
-  tiers: RewardTier[];
-  freebies: RewardFreebie[];
+  pointsPerDollar: number;
+  /** Leave out when nothing is given away. */
+  freebies?: RewardFreebie[];
   faqs: RewardsFaq[];
-  isModalOpen: boolean;
-  onOpenSignIn: () => void;
-  onCloseSignIn: () => void;
-  onSignIn: () => void;
-  onSignOut: () => void;
+  /** Under the headline: sign-up, or a greeting. */
+  heroActions: ReactNode;
+  /** The `#rewards` section. */
+  children: ReactNode;
 };
 
 const subnav = [
@@ -40,14 +35,6 @@ const faqCategories: RewardsFaqCategory[] = [
   "Point Balances",
   "Redemptions",
 ];
-
-const stackTopOffsets = {
-  mobile: [131, 139, 148, 157, 166],
-  desktop: [150, 165, 180, 195, 210],
-};
-
-const stackScaleByDistance = [1, 0.9, 0.8, 0.7, 0.6];
-const stackBrightnessByDistance = [1, 0.9, 0.9, 0.8, 0.7];
 
 const heroCoins = [
   { id: "coin-1", start: "-11px", endY: "50px", opacity: 0.75, rotate: "18deg", className: "left-[10%] top-[28%] h-11 w-11 md:left-[18%]" },
@@ -79,20 +66,16 @@ function FreebieCard({ freebie }: { freebie: RewardFreebie }) {
 }
 
 export function RewardsPresenter({
-  account,
-  tiers,
-  freebies,
+  pointsPerDollar,
+  freebies = [],
   faqs,
-  isModalOpen,
-  onOpenSignIn,
-  onCloseSignIn,
-  onSignIn,
-  onSignOut,
+  heroActions,
+  children,
 }: Props) {
   const [activeFreebie, setActiveFreebie] = useState(0);
   const [activeFaqCategory, setActiveFaqCategory] =
     useState<RewardsFaqCategory>("General");
-  const { activeIndex, registerItem } = useRewardsStack(tiers.length);
+  const rate = `${pointsPerDollar} ${pointsPerDollar === 1 ? "point" : "points"}`;
 
   const visibleFaqs = faqs.filter(
     (faq) => faq.category === activeFaqCategory,
@@ -105,7 +88,7 @@ export function RewardsPresenter({
         aria-label="Rewards sections"
       >
         <div className="mx-auto flex max-w-[1120px] items-center justify-start gap-7 overflow-x-auto px-4 md:justify-center">
-          {subnav.map((item) => (
+          {subnav.filter((item) => item.href !== "#freebies" || freebies.length > 0).map((item) => (
             <a
               key={item.label}
               href={item.href}
@@ -159,54 +142,10 @@ export function RewardsPresenter({
               className="rewards-animate-support mt-3 max-w-lg text-lg leading-7 text-white"
               style={{ animationDelay: "120ms" }}
             >
-              Earn 10 points for every $1 you spend
+              Earn {rate} for every $1 you spend
             </p>
 
-            {account.signedIn ? (
-              <div
-                className="rewards-animate-cta mt-6 flex flex-wrap items-center gap-4"
-                style={{ animationDelay: "200ms" }}
-              >
-                {account.points === null ? null : (
-                  <div className="rounded-lg bg-brand-dark px-5 py-3">
-                    <p className="text-3xl font-bold leading-none">{account.points}</p>
-                    <p className="mt-1 text-xs font-bold uppercase tracking-[0.1em] text-white">
-                      points
-                    </p>
-                  </div>
-                )}
-                <p className="text-sm text-white">
-                  Welcome, <span className="font-bold">{account.name}</span>
-                </p>
-                <button
-                  type="button"
-                  onClick={onSignOut}
-                  className="text-sm font-bold underline underline-offset-4"
-                >
-                  Sign out
-                </button>
-              </div>
-            ) : (
-              <div
-                className="rewards-animate-cta mt-8 flex flex-wrap items-center gap-4"
-                style={{ animationDelay: "200ms" }}
-              >
-                <button
-                  type="button"
-                  onClick={onOpenSignIn}
-                  className="inline-flex min-h-12 items-center rounded-full bg-white px-8 text-sm font-bold text-brand transition-colors hover:bg-cream"
-                >
-                  Sign Up
-                </button>
-                <button
-                  type="button"
-                  onClick={onOpenSignIn}
-                  className="text-sm font-bold text-white underline underline-offset-4"
-                >
-                  Already have an account? Sign in
-                </button>
-              </div>
-            )}
+            {heroActions}
           </div>
 
           <div className="relative hidden min-h-[320px] items-center justify-center md:flex md:min-h-[420px] lg:min-h-[520px]">
@@ -219,93 +158,95 @@ export function RewardsPresenter({
         </div>
       </section>
 
-      <section id="freebies" className="scroll-mt-28 bg-cream px-4 py-10">
-        <div className="mx-auto max-w-[1120px] text-center">
-          <p className="font-script text-4xl leading-none text-brand">Freebies</p>
-          <h2 className="mt-2 text-2xl font-bold text-primary md:text-[28px]">
-            Feeling the love? Us too!
-          </h2>
-          <p className="mt-2 text-sm text-secondary">
-            FREE treat on us now with a $5 minimum purchase.
-          </p>
-
-          <div className="mx-auto mt-7 hidden w-full max-w-[620px] flex-col gap-3 md:flex">
-            {freebies.map((freebie) => (
-              <FreebieCard key={freebie.id} freebie={freebie} />
-            ))}
-          </div>
-
-          <div className="mx-auto mt-7 max-w-[420px] md:hidden">
-            <div className="overflow-hidden rounded-lg">
-              <div
-                className="flex transition-transform duration-300 ease-out"
-                style={{ transform: `translateX(-${activeFreebie * 100}%)` }}
-              >
-                {freebies.map((freebie) => (
-                  <div key={freebie.id} className="w-full shrink-0 px-1">
-                    <FreebieCard freebie={freebie} />
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="mt-3 flex items-center justify-between">
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveFreebie((current) =>
-                    current === 0 ? freebies.length - 1 : current - 1,
-                  )
-                }
-                aria-label="Previous slide"
-                className="grid h-9 w-9 place-items-center rounded-full border border-border bg-white text-primary"
-              >
-                <Icon name="chevron-left" className="h-4 w-4" />
-              </button>
-              <div className="flex items-center gap-2">
-                {freebies.map((freebie, index) => (
-                  <button
-                    key={freebie.id}
-                    type="button"
-                    onClick={() => setActiveFreebie(index)}
-                    aria-label={`Show slide ${index + 1} of ${freebies.length}`}
-                    aria-current={activeFreebie === index}
-                    className={`h-2.5 rounded-full transition-all ${
-                      activeFreebie === index
-                        ? "w-6 bg-brand"
-                        : "w-2.5 bg-border"
-                    }`}
-                  />
-                ))}
-              </div>
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveFreebie((current) =>
-                    current === freebies.length - 1 ? 0 : current + 1,
-                  )
-                }
-                aria-label="Next slide"
-                className="grid h-9 w-9 place-items-center rounded-full border border-border bg-white text-primary"
-              >
-                <Icon name="chevron-right" className="h-4 w-4" />
-              </button>
-            </div>
-            <p className="mt-2 text-xs font-bold text-secondary" aria-hidden="true">
-              {activeFreebie + 1} of {freebies.length}
+      {freebies.length > 0 ? (
+        <section id="freebies" className="scroll-mt-28 bg-cream px-4 py-10">
+          <div className="mx-auto max-w-[1120px] text-center">
+            <p className="font-script text-4xl leading-none text-brand">Freebies</p>
+            <h2 className="mt-2 text-2xl font-bold text-primary md:text-[28px]">
+              Feeling the love? Us too!
+            </h2>
+            <p className="mt-2 text-sm text-secondary">
+              FREE treat on us now with a $5 minimum purchase.
             </p>
-            <p className="sr-only" aria-live="polite">
-              Showing slide {activeFreebie + 1} of {freebies.length}
-            </p>
-          </div>
 
-          <Link
-            href="/menu"
-            className="mt-7 inline-flex min-h-11 items-center rounded-full bg-brand px-8 text-sm font-bold text-white transition-colors hover:bg-brand-dark"
-          >
-            Order Now
-          </Link>
-        </div>
-      </section>
+            <div className="mx-auto mt-7 hidden w-full max-w-[620px] flex-col gap-3 md:flex">
+              {freebies.map((freebie) => (
+                <FreebieCard key={freebie.id} freebie={freebie} />
+              ))}
+            </div>
+
+            <div className="mx-auto mt-7 max-w-[420px] md:hidden">
+              <div className="overflow-hidden rounded-lg">
+                <div
+                  className="flex transition-transform duration-300 ease-out"
+                  style={{ transform: `translateX(-${activeFreebie * 100}%)` }}
+                >
+                  {freebies.map((freebie) => (
+                    <div key={freebie.id} className="w-full shrink-0 px-1">
+                      <FreebieCard freebie={freebie} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="mt-3 flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveFreebie((current) =>
+                      current === 0 ? freebies.length - 1 : current - 1,
+                    )
+                  }
+                  aria-label="Previous slide"
+                  className="grid h-9 w-9 place-items-center rounded-full border border-border bg-white text-primary"
+                >
+                  <Icon name="chevron-left" className="h-4 w-4" />
+                </button>
+                <div className="flex items-center gap-2">
+                  {freebies.map((freebie, index) => (
+                    <button
+                      key={freebie.id}
+                      type="button"
+                      onClick={() => setActiveFreebie(index)}
+                      aria-label={`Show slide ${index + 1} of ${freebies.length}`}
+                      aria-current={activeFreebie === index}
+                      className={`h-2.5 rounded-full transition-all ${
+                        activeFreebie === index
+                          ? "w-6 bg-brand"
+                          : "w-2.5 bg-border"
+                      }`}
+                    />
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveFreebie((current) =>
+                      current === freebies.length - 1 ? 0 : current + 1,
+                    )
+                  }
+                  aria-label="Next slide"
+                  className="grid h-9 w-9 place-items-center rounded-full border border-border bg-white text-primary"
+                >
+                  <Icon name="chevron-right" className="h-4 w-4" />
+                </button>
+              </div>
+              <p className="mt-2 text-xs font-bold text-secondary" aria-hidden="true">
+                {activeFreebie + 1} of {freebies.length}
+              </p>
+              <p className="sr-only" aria-live="polite">
+                Showing slide {activeFreebie + 1} of {freebies.length}
+              </p>
+            </div>
+
+            <Link
+              href="/menu"
+              className="mt-7 inline-flex min-h-11 items-center rounded-full bg-brand px-8 text-sm font-bold text-white transition-colors hover:bg-brand-dark"
+            >
+              Order Now
+            </Link>
+          </div>
+        </section>
+      ) : null}
 
       <section
         id="how-it-works"
@@ -316,7 +257,7 @@ export function RewardsPresenter({
             <p className="font-script text-4xl leading-none text-white">
               How it works
             </p>
-            <h2 className="mt-2 text-3xl font-bold md:text-[40px]">$1 = 10 Points</h2>
+            <h2 className="mt-2 text-3xl font-bold md:text-[40px]">$1 = {rate}</h2>
             <p className="mt-2 text-lg font-bold">Dig in and let the rewards roll in!</p>
             <p className="mt-3 max-w-md text-sm leading-6 text-white">
               Earn points on eligible purchases, then redeem them for free sides,
@@ -332,16 +273,16 @@ export function RewardsPresenter({
                 variant="biscuit"
                 className="h-24 w-full bg-white"
               />
-              <p className="text-sm font-bold text-primary">Biscuit</p>
-              <p className="text-xs font-bold text-success">+ 100 pts</p>
+              <p className="text-sm font-bold text-primary">A $10 order</p>
+              <p className="text-xs font-bold text-success">+ {10 * pointsPerDollar} points</p>
             </div>
             <div className="flex flex-col items-center rounded-lg bg-white p-3 text-center">
               <FoodIllustration
                 variant="fries"
                 className="h-24 w-full bg-white"
               />
-              <p className="text-sm font-bold text-primary">Regular Side</p>
-              <p className="text-xs font-bold text-success">+ 150 pts</p>
+              <p className="text-sm font-bold text-primary">A $25 order</p>
+              <p className="text-xs font-bold text-success">+ {25 * pointsPerDollar} points</p>
             </div>
           </div>
         </div>
@@ -349,7 +290,7 @@ export function RewardsPresenter({
         <ol className="mx-auto mt-9 grid max-w-[1120px] gap-3 md:grid-cols-3">
           {[
             ["01", "Join", "Create a rewards account to start earning."],
-            ["02", "Earn", "Collect 10 points for every $1 you spend."],
+            ["02", "Earn", `Collect ${rate} for every $1 you spend.`],
             ["03", "Redeem", "Trade points for free menu favorites."],
           ].map(([step, title, description]) => (
             <li
@@ -366,72 +307,7 @@ export function RewardsPresenter({
         </ol>
       </section>
 
-      <section
-        id="rewards"
-        className="scroll-mt-28 bg-wood px-4 py-12 text-white"
-      >
-        <div className="mx-auto grid max-w-[1120px] gap-8 md:grid-cols-[0.9fr_1.1fr]">
-          <div className="top-0 self-start md:sticky md:top-[150px]">
-            <p className="font-script text-4xl leading-none text-white">
-              Rewards
-            </p>
-            <h2 className="mt-2 text-4xl font-bold md:text-[52px]">$1 =</h2>
-            <p className="text-4xl font-bold md:text-[52px]">10 Points</p>
-            <p className="mt-2 text-lg font-bold">
-              Dig in and let the rewards roll in!
-            </p>
-            <p className="mt-3 max-w-md text-sm leading-6 text-white">
-              Keep stacking points and your next favorite is on us.
-            </p>
-          </div>
-
-          <div className="relative">
-            {tiers.map((tier, index) => {
-              const distance = activeIndex - index;
-              const scale =
-                stackScaleByDistance[Math.min(distance, stackScaleByDistance.length - 1)] ??
-                1;
-              const brightness =
-                stackBrightnessByDistance[
-                  Math.min(distance, stackBrightnessByDistance.length - 1)
-                ] ?? 1;
-
-              return (
-                <div
-                  key={tier.title}
-                  ref={registerItem(index)}
-                  className="rewards-stack-item relative flex items-start justify-center md:justify-start"
-                >
-                  <article
-                    className="rewards-stack-card w-[90%] rounded-xl bg-white p-4 text-center text-primary shadow-xl md:w-[400px]"
-                    style={
-                      {
-                        "--stack-top-mobile": `${stackTopOffsets.mobile[index % stackTopOffsets.mobile.length]}px`,
-                        "--stack-top-desktop": `${stackTopOffsets.desktop[index % stackTopOffsets.desktop.length]}px`,
-                        zIndex: index + 1,
-                        transform: `scale(${scale})`,
-                        filter: `brightness(${brightness})`,
-                      } as CSSProperties
-                    }
-                  >
-                    <FoodIllustration
-                      variant={tier.art}
-                      className="mx-auto h-28 w-full bg-white"
-                    />
-                    <p className="mt-2 text-xs font-bold uppercase tracking-[0.08em] text-success">
-                      {tier.points} points
-                    </p>
-                    <h3 className="mt-1 text-lg font-bold">{tier.title}</h3>
-                    <p className="mt-1 text-sm leading-5 text-secondary">
-                      {tier.description}
-                    </p>
-                  </article>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {children}
 
       <section id="faq" className="scroll-mt-28 bg-white px-4 py-10">
         <div className="mx-auto max-w-[820px]">
@@ -492,63 +368,6 @@ export function RewardsPresenter({
         </div>
       </section>
 
-      {isModalOpen && (
-        <div
-          className="fixed inset-0 z-50 grid place-items-center bg-black/50 px-4"
-          role="presentation"
-          onClick={onCloseSignIn}
-        >
-          <div
-            className="w-full max-w-md overflow-hidden rounded-lg bg-white shadow-2xl"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="sign-in-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-center justify-between bg-brand px-5 py-4 text-white">
-              <p className="font-script text-3xl leading-none">Rewards</p>
-              <button
-                type="button"
-                onClick={onCloseSignIn}
-                className="grid h-8 w-8 place-items-center rounded-full text-white hover:bg-white/15"
-                aria-label="Close sign in dialog"
-              >
-                <Icon name="close" className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="px-6 py-6">
-              <h2 id="sign-in-title" className="text-2xl font-bold text-primary">
-                Join Crunchicks Rewards
-              </h2>
-              <p className="mt-2 text-sm leading-6 text-secondary">
-                Rewards are not open yet, so no account is created here.
-              </p>
-              <ul className="mt-4 grid gap-2 text-sm text-primary">
-                <li className="flex items-center gap-2">
-                  <Icon name="check" className="h-4 w-4 text-success" />
-                  Earn points on eligible orders
-                </li>
-                <li className="flex items-center gap-2">
-                  <Icon name="check" className="h-4 w-4 text-success" />
-                  Unlock free menu favorites
-                </li>
-                <li className="flex items-center gap-2">
-                  <Icon name="check" className="h-4 w-4 text-success" />
-                  Get member-only offers
-                </li>
-              </ul>
-              <div className="mt-6 flex gap-3">
-                <Button variant="secondary" className="flex-1" onClick={onCloseSignIn}>
-                  Cancel
-                </Button>
-                <Button className="flex-1" onClick={onSignIn}>
-                  Continue as guest
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

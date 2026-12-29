@@ -17,6 +17,8 @@ from app.features.orders.models import (
     OrderStatus,
 )
 
+from app.features.rewards.points import EarningOffer, earn_statements, points_for_new_order
+
 
 class D1OrderRepository:
     """Cloudflare D1 adapter for ordering settings and orders."""
@@ -84,7 +86,12 @@ class D1OrderRepository:
         return int(row["total"]) if row else 0
 
     async def create(
-        self, order: Order, *, idempotency_key: str, throttle_key: str
+        self,
+        order: Order,
+        *,
+        idempotency_key: str,
+        throttle_key: str,
+        offer: EarningOffer | None,
     ) -> None:
         values = {
             "id": order.id,
@@ -118,15 +125,16 @@ class D1OrderRepository:
             "created_at": order.created_at,
             "updated_at": order.created_at,
         }
+        reward_points = points_for_new_order(order.customer_id, offer)
         # With a repeated key the order is not inserted, so neither is the event.
         stored = "WHERE EXISTS (SELECT 1 FROM orders WHERE id = ?)"
         await self._database.run_batch(
             [
                 Statement(
-                    f"INSERT INTO orders ({', '.join(values)}) "
-                    f"VALUES ({', '.join('?' for _ in values)}) "
+                    f"INSERT INTO orders ({', '.join(values)}, reward_points) "
+                    f"VALUES ({', '.join('?' for _ in values)}, {reward_points.sql}) "
                     "ON CONFLICT (idempotency_key) DO NOTHING",
-                    tuple(values.values()),
+                    (*values.values(), *reward_points.params),
                 ),
                 Statement(
                     "INSERT INTO order_events "
@@ -204,6 +212,7 @@ class D1OrderRepository:
         now: int,
         actor_id: str,
     ) -> None:
+        event_id = uuid.uuid4().hex
         await self._database.run_batch(
             [
                 Statement(
@@ -211,12 +220,17 @@ class D1OrderRepository:
                     "(id, order_id, status, occurred_at, actor_type, actor_id) "
                     "SELECT ?, id, ?, ?, 'staff', ? FROM orders "
                     "WHERE id = ? AND status = ?",
-                    (uuid.uuid4().hex, new, now, actor_id, order_id, current),
+                    (event_id, new, now, actor_id, order_id, current),
                 ),
                 Statement(
                     "UPDATE orders SET status = ?, updated_at = ? "
                     "WHERE id = ? AND status = ?",
                     (new, now, order_id, current),
+                ),
+                *(
+                    earn_statements(order_id, event_id=event_id, now=now)
+                    if new == "completed"
+                    else []
                 ),
             ]
         )
@@ -255,5 +269,6 @@ def _to_order(row: Row, events: list[Row] | None = None) -> Order:
         tax=Decimal(row["tax"]),
         total=Decimal(row["total"]),
         created_at=int(row["created_at"]),
+        reward_points=row["reward_points"],
         events=[OrderEvent(e["status"], int(e["occurred_at"])) for e in events or []],
     )

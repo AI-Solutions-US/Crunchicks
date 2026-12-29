@@ -12,6 +12,7 @@ import { AccountField } from "@/src/features/account/components/AccountField";
 import { useAccount } from "@/src/features/account/hooks/useAccount";
 import { useSharedCart } from "@/src/features/cart/hooks/useCart";
 import { useSelectedLocation } from "@/src/features/restaurants/hooks/useSelectedLocation";
+import { pointsText } from "@/src/features/rewards/pointsText";
 import { useSignupModal } from "@/src/features/signup/hooks/useSignupModal";
 import { isApiError } from "@/src/lib/api/errors";
 import { formatAmount, formatTime } from "../orderFormat";
@@ -221,6 +222,15 @@ export function BagCheckout() {
               <TotalRows {...quote} />
               {quote.tax === null ? (
                 <p className="mt-2 text-xs text-secondary">Tax is not set up for this restaurant yet.</p>
+              ) : null}
+              {quote.rewardPoints !== null && accountStatus === "signed-in" ? (
+                <p className="mt-3 text-sm font-bold">You will earn {pointsText(quote.rewardPoints)}.</p>
+              ) : null}
+              {quote.rewardPoints !== null && accountStatus === "guest" ? (
+                <p className="mt-3 text-sm">
+                  <button type="button" className="font-bold text-brand underline" onClick={() => openModal("login")}>Log in</button>{" "}
+                  to earn {pointsText(quote.rewardPoints)} with this order.
+                </p>
               ) : null}
             </div>
           ) : null}

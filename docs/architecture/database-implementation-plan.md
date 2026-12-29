@@ -7,13 +7,14 @@ This is the implementation path for platform persistence. Cloudflare D1
 before any production data existed. The decision, local/remote access modes,
 migration tooling, Phase 1 schema, seed, and verification record are canonical
 in the [D1 persistence README](../features/foundation/backend/database/README.md);
-this plan does not repeat them. Production hosting topology and operational
-ownership remain to be confirmed.
+this plan does not repeat them. The deployed API reaches D1 through a Worker
+binding; operational ownership remains to be confirmed.
 
 The backend has the `D1Database` adapter, health/readiness checks, versioned
 SQL migrations, and repositories for the restaurant and catalog tables
 (`0001`), CMS staff and audit (`0002`), customer accounts (`0003`), and pickup
-orders (`0004`). Payment, delivery, offers, and rewards persistence is not yet
+orders (`0004`), and for photos, the Food Studio, shared choices, and AI pictures
+(`0006`–`0010`), rewards settings and list (`0011`), and points (`0012`). Payment, delivery, and offers persistence is not yet
 implemented. Do not invent feature persistence rules while extending this
 foundation.
 
@@ -119,7 +120,7 @@ using isolated prototypes where a claim is uncertain:
 
 | Candidate | Initial fit to investigate | Constraints to verify |
 |---|---|---|
-| Cloudflare D1 | Approved provider (SQLite-based, relational). Migrations `0001`–`0005` are applied. The deployed API uses the Worker binding, where batches are atomic. | Multi-statement atomicity for payment and ledger writes (batches are atomic over the binding, not over the remote HTTP API), database size and throughput limits, backup and Time Travel restore, and operational cost. |
+| Cloudflare D1 | Approved provider (SQLite-based, relational). Migrations `0001`–`0012` exist. The deployed API uses the Worker binding, where batches are atomic. | Multi-statement atomicity for payment and ledger writes (batches are atomic over the binding, not over the remote HTTP API), database size and throughput limits, backup and Time Travel restore, and operational cost. |
 | DynamoDB | Managed key-value/document storage with explicit key and index design. | Each required query must map to partition/sort keys or indexes; assess denormalization, conditional writes, transaction limits, hot-key risk, and migration/operations needs. |
 | Cloudflare Workers KV | Edge-distributed, read-heavy, cacheable values such as published configuration or cached projections. | Cloudflare documents KV as eventually consistent and not suitable where atomic operations or transactional reads/writes are required. Do not select it as the sole authoritative store for workflows needing those guarantees without an approved redesign. |
 
@@ -196,15 +197,11 @@ pass the behavior tests without a success-shaped fallback.
 - Verify local startup, readiness if required by deployment, isolated test
   setup, backup/restore procedure, and safe secret handling.
 
-The D1 adapter currently provides lifecycle, health/readiness checks, the
-Phase 1 migration, and catalog/restaurant read repositories. Backup/restore
-and remote verification are not yet recorded (see the
+Repositories exist for the catalog, restaurants, staff and audit, customers,
+orders, and the CMS features. Backup/restore is not yet recorded (see the
 [D1 persistence README](../features/foundation/backend/database/README.md)).
-No other feature repository is ready to persist until its approved contract
-defines the needed operations and consistency guarantees. After feature
-contracts are approved, implement identity and authorization, CMS/audit,
-offers/rewards, cart,
-checkout/orders/payments, and tracking in dependency order. Do not persist a
+Payment, delivery, offers, and using points follow in the
+[build order](../implementation-plan.md#build-order-from-2026-12-15). Do not persist a
 feature before its domain/API contract and data integrity rules are agreed.
 
 ### Phase 5 — Verify and operate
@@ -230,11 +227,9 @@ safe by default.
 
 ## Open decisions
 
-- Which production access topology for D1 is approved (remote HTTP query API,
-  a Worker binding, or a backend hosted near D1), and how are published menus
-  cached?
-- Which D1-supported mechanism provides multi-statement atomicity for cart,
-  order, and ledger writes?
+- Should published menus be cached, and how?
+- Can payment and ledger writes use the same mechanism as orders, one atomic
+  `run_batch` through the Worker binding?
 - What consistency, atomicity, idempotency, and recovery guarantees are required
   for each workflow?
 - Which identifier, money, timestamp, and pagination representations belong in

@@ -1,7 +1,8 @@
 # CMS administration frontend
 
-With API data, Orders, Restaurants, Products, Pricing, Import, and Account use
-the backend. Photos does too. Combinations and Promotions are mock-only and say they
+With API data, every section in the menu uses the backend: Orders, Products,
+Shared choices, Photos, Food Studio, Pricing, Import, Restaurants, Rewards, Staff, Activity,
+and Account. Combinations and Promotions are mock-only and say they
 need the backend. Target backend authorization, validation, persistence,
 publishing, and audit contracts are in
 [`../backend/README.md`](../backend/README.md).

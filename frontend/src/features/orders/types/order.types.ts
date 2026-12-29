@@ -37,6 +37,8 @@ export type Quote = {
     asapAt: string | null;
     slots: string[];
   };
+  /** What the order would earn; guests need an account to get it. */
+  rewardPoints: number | null;
 };
 
 export type PlaceOrderInput = QuoteInput & {
@@ -75,6 +77,8 @@ export type Order = {
   total: string;
   createdAt: string;
   events: { status: OrderStatus; occurredAt: string }[];
+  /** What it earns when completed; only for the customer who placed it. */
+  rewardPoints: number | null;
 };
 
 export type StaffOrder = Order & {

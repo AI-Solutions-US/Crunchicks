@@ -12,6 +12,7 @@ const pages: [path: string, title: string, description: string][] = [
   ["/cms/import", "Import", "Replace the menu from files, or go back to an earlier one."],
   ["/cms/restaurants/new", "Add a restaurant", "It appears in restaurant search as soon as it is saved."],
   ["/cms/restaurants", "Restaurants", "Address, opening hours, sales tax, and preparation time."],
+  ["/cms/rewards", "Rewards", "Points customers earn, and what they get for them."],
   ["/cms/staff", "Staff", "Who can sign in here, and what they may do."],
   ["/cms/activity", "Activity", "Who changed what, and when."],
   ["/cms/account", "Account", "Change your password."],

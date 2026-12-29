@@ -24,29 +24,30 @@ The current frontend is a demo, not a production integration:
   place and track pickup orders. Placing orders is switched off until payment
   exists; see
   [`docs/features/checkout/backend/orders.md`](./docs/features/checkout/backend/orders.md).
-  Rewards, offers, payment, and delivery are not connected to real backend
-  services.
+  Offers, payment, and delivery are not connected to real backend services.
+  `/rewards` shows the reward list from the CMS. Customers earn points on
+  completed orders and see their balance, but cannot use points yet; see [`docs/features/rewards/`](./docs/features/rewards/).
 - With API data, `/cms` has staff sign-in, an order list, ordering settings
   per restaurant, admin forms to add, edit, and hide single restaurants and
   products, to change prices and availability, and to edit product options,
   to share lists of choices between products,
   to upload product and category photos or make them with AI
-  ([picture maker](./docs/features/cms/backend/picture-maker.md)), a Food Studio for ingredients and
+  ([picture maker](./docs/features/cms/backend/picture-maker.md)), rewards settings, the reward list, and points of customers, a Food Studio for ingredients and
   their photos, an editor for how a dish comes apart, and CSV import of
   restaurants, menu, and prices; see
   [`docs/features/cms/backend/`](./docs/features/cms/backend/). Its other
   sections are mock-only.
 - The FastAPI backend exists with Cloudflare D1 persistence, versioned SQL
-  migrations (`0001`–`0010`: catalog, staff and audit, customer accounts,
-  orders, schema fixes, photos, Food Studio, recipe style, shared choices, pictures), and the APIs listed above. See
+  migrations (`0001`–`0012`: catalog, staff and audit, customer accounts,
+  orders, schema fixes, photos, Food Studio, recipe style, shared choices, pictures, rewards, points), and the APIs listed above. See
   [`backend/README.md`](./backend/README.md), the
   [D1 persistence README](./docs/features/foundation/backend/database/README.md),
   and the applied ER diagram in
   [`docs/architecture/database-schema-draft.md`](./docs/architecture/database-schema-draft.md).
 - The backend catalog is a demo seed transcribed from client menu images; it is
   not client-approved.
-- Payment, delivery, offers, and rewards are not yet implemented in the
-  backend.
+- Payment, delivery, offers, and using points are not yet implemented
+  in the backend.
 
 These are current-state facts, not project exclusions. Full backend integration
 for authentication, authorization, catalog and pricing, cart, order placement,

@@ -7,18 +7,18 @@ rewards, order tracking, and an authorized restaurant/operations CMS.
 
 ## Current status
 
-- The frontend runs on mock/local-state fixtures by default. An `api` data
-  source mode for Phase 1 restaurant discovery and menu reads is being wired;
-  see [`frontend/README.md`](./frontend/README.md) for its current state.
-- The backend has the FastAPI foundation (health/readiness, error contract),
-  Cloudflare D1 persistence with versioned SQL migrations, and the Phase 1
-  restaurant and menu read APIs. The catalog is a demo seed transcribed from
-  client menu images, not a client-approved catalog. Authentication, cart
-  persistence, checkout, payment, orders, rewards, tracking, and CMS writes
-  are not yet implemented.
-- The configured Crunchicks site was inaccessible to the research browser.
-  Until an authoritative catalog is available, local menu fixtures are not
-  approved product data.
+- The frontend runs on mock data by default. The `api` data source connects it to
+  the backend and is what the Cloudflare deployment uses; see
+  [`frontend/README.md`](./frontend/README.md).
+- With API data these work: restaurant search, menus and the item customizer,
+  customer accounts, pickup orders with tracking, and the CMS (orders,
+  restaurants, products, options, prices, photos, Food Studio, CSV import,
+  staff, and activity).
+- Placing orders is switched off until payment exists. Payment, delivery,
+  offers, using reward points, and email are not implemented.
+- The menu is transcribed from client menu images. The prices that differed are
+  confirmed by the owner, but the option lists are not client-approved; see
+  [`backend/catalog/`](./backend/catalog/README.md).
 - External provider choices and several business rules are still open. See the
   system integration architecture and implementation plan before implementing
   them.

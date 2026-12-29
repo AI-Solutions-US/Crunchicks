@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Protocol
 
 from app.features.orders.models import Order, OrderingSettings, OrderStatus
+from app.features.rewards.points import EarningOffer
 
 
 class OrderRepository(Protocol):
@@ -15,7 +16,12 @@ class OrderRepository(Protocol):
     async def count_recent(self, throttle_key: str, since: int) -> int: ...
 
     async def create(
-        self, order: Order, *, idempotency_key: str, throttle_key: str
+        self,
+        order: Order,
+        *,
+        idempotency_key: str,
+        throttle_key: str,
+        offer: EarningOffer | None,
     ) -> None:
         """Store the order once; a repeated key changes nothing."""
         ...
@@ -41,5 +47,6 @@ class OrderRepository(Protocol):
         now: int,
         actor_id: str,
     ) -> None:
-        """Move the order only if it still has the `current` status."""
+        """Move the order only if it still has the `current` status. Completing
+        it adds the points it earns."""
         ...

@@ -191,15 +191,15 @@ header and sticky mobile tabs.
 
 ## Known Limitations
 
-API mode (Phase 1): menu reads are store-scoped and live, but category/product
-art is a placeholder, nutrition/calories are not served, menu promotions are
-empty, fulfillment-mode-specific availability (`fulfillmentModes`) is not yet
+API mode: menu reads are store-scoped and live. Products and categories show their
+uploaded photo, or a drawing when there is none. Nutrition/calories are not served,
+menu promotions are empty, fulfillment-mode-specific availability (`fulfillmentModes`) is not yet
 used to filter, and the `bundles` special-case card only applies to mock data.
-The seeded catalog is demo input, not an approved production menu.
+The seeded catalog is demo input, not an approved production menu; the Crunchicks
+menu is in [`backend/catalog/`](../../../../backend/catalog/README.md) and is
+managed in the CMS.
 
-
-Item modifiers, combo rules, real availability, and real prices require
-verified Crunchicks catalog data and CMS/API integration. The live
+The live
 Crunchicks site could not be inspected because it returned a Cloudflare
 verification page; current local menu/mock-customization records are not
 evidence of the client's actual menu. See

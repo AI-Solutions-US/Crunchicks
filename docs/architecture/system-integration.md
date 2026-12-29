@@ -2,10 +2,10 @@
 
 ## Status
 
-This is the target architecture for the active frontend/backend integration
-phase. The Next.js app currently uses mock/local state, and the backend
-foundation includes the Cloudflare D1 adapter, versioned SQL migrations, and
-the Phase 1 restaurant and catalog tables. Cloudflare D1 is the approved
+This is the target architecture. Restaurants, menus, customer accounts, pickup
+orders, tracking, and the CMS follow it today when the frontend uses API data;
+payment, delivery, offers, and using reward points are not built. The frontend still runs on
+mock data by default. Cloudflare D1 is the approved
 database provider; see the
 [D1 persistence README](../features/foundation/backend/database/README.md).
 The decisions below
@@ -21,7 +21,7 @@ Browser
               └── FastAPI /api/v1
                     ├── feature services and domain validation
                     ├── feature-owned repository ports
-                    ├── Cloudflare D1 adapter (local SQLite / remote HTTP API)
+                    ├── Cloudflare D1 adapter (local SQLite / HTTP API / Worker binding)
                     └── external-service adapters (identity, payment, maps,
                         messaging, fulfillment; provider choices TBD)
 ```
@@ -114,8 +114,9 @@ Browser
 - The browser must not send raw card data to the application API. Use the
   selected payment provider's approved hosted/tokenized collection flow; the
   backend creates and confirms provider payment sessions/intents.
-- Provider, supported payment methods, refund/void behavior, webhook
-  verification, taxes, fees, and the exact payment lifecycle remain TBD.
+- Stripe's hosted checkout is the provider. Supported payment methods, refund/void
+  behavior, webhook verification, fees, and the exact payment lifecycle remain TBD.
+  Sales tax is one rate per restaurant.
 - Do not trigger production charges, orders, messages, or fulfillment from
   local development or tests. Use provider sandboxes and isolated test
   credentials.
@@ -144,13 +145,12 @@ the corresponding `docs/features/<feature-name>/backend/` documents.
   placeholder `.env.example` files; never commit live credentials.
 - The frontend reads public API configuration from
   `NEXT_PUBLIC_API_BASE_URL` and an explicit `NEXT_PUBLIC_DATA_SOURCE` selector
-  (`mock` by default, `api` only after contracts exist). The shared adapter
-  defaults to `credentials: "same-origin"`; cross-origin session cookies remain
-  an open decision.
+  (`mock` by default). The shared adapter defaults to
+  `credentials: "same-origin"`.
 - Document verified startup, migrations, seeds, tests, and service URLs in
   `frontend/README.md` and `backend/README.md`.
-- Decide whether local/deployed traffic uses same-origin routing or a
-  cross-origin API. Configure explicit trusted CORS origins only when needed;
+- Traffic is same-origin: the frontend proxies `/api/v1/*` to the API, locally and
+  on Cloudflare. Configure explicit trusted CORS origins only when needed;
   do not use wildcard origins with credentials.
 - Keep production, staging, provider sandbox, and local configurations
   separate. Disable real provider side effects outside explicitly authorized
@@ -173,10 +173,10 @@ Every integrated feature should verify:
 
 ## Decisions still required
 
-- D1 production access topology, multi-statement atomicity, backup/restore,
-  and operational ownership; see the
+- D1 backup/restore and operational ownership; see the
   [database implementation plan](./database-implementation-plan.md).
-- Crunchicks authoritative menu and item-specific modifier data. The live
+- Client approval of the menu's option lists; see
+  [`backend/catalog/`](../../backend/catalog/README.md#assumptions). The live
   reference was blocked by Cloudflare; see
   [`../features/menu/frontend/catalog-research.md`](../features/menu/frontend/catalog-research.md).
 - Email verification and recovery policy, once a domain exists. Customers sign in
@@ -184,15 +184,15 @@ Every integrated feature should verify:
 - Payment methods, refunds, and webhook lifecycle. Stripe with its hosted
   checkout is the provider (decided 2026-12-15).
 - Which courier service delivers (pickup plus courier delivery is decided),
-  geocoding/maps, delivery eligibility, fees,
-  taxes, and service hours.
+  geocoding/maps, delivery eligibility, and fees.
 - Whether carts can contain items from multiple restaurants. This was
   user-reported but not verified on the reference.
 - Rewards earning/redemption rules and account history.
-- CMS roles, approval/publishing workflow, and audit retention.
-- Hosting topology, API origins, domain names, secret management, and
-  production operations. Proposed in the
-  [Cloudflare deployment plan](./cloudflare-deployment-plan.md).
+- What the CMS `editor` role may do, whether an approval workflow is needed, and
+  audit retention.
+- Domain name and production operations. Hosting is Cloudflare Workers; see
+  [Deploying to Cloudflare](../../frontend/README.md#deploying-to-cloudflare) and
+  the [deployment plan](./cloudflare-deployment-plan.md).
 
 Agents must resolve these decisions with the project owner or authoritative
 business documentation; do not infer them from the Popeyes reference.

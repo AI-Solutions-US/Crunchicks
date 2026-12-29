@@ -1,40 +1,32 @@
 "use client";
 
-import { FeatureUnavailable } from "@/src/components/shared/FeatureUnavailable";
-import { getDataSource } from "@/src/lib/api/dataSource";
-import {
-  mockAccount,
-  rewardFreebies,
-  rewardTiers,
-  rewardsFaqs,
-} from "../data/mockRewards";
+import { mockAccount, rewardFreebies, rewardTiers, rewardsFaqs } from "../data/mockRewards";
 import { useRewardsAuth } from "../hooks/useRewardsAuth";
+import { DemoRewardStack } from "../presenters/DemoRewardStack";
+import { DemoHeroActions, DemoSignInDialog } from "../presenters/DemoSignIn";
 import { RewardsPresenter } from "../presenters/RewardsPresenter";
 
+const DEMO_POINTS_PER_DOLLAR = 10;
+
+/** The demo page: mock rewards and a simulated account. */
 export function RewardsContainer() {
   const auth = useRewardsAuth(mockAccount);
 
-  // Points cannot be earned or redeemed yet (issues #37 and #38).
-  if (getDataSource() === "api") {
-    return (
-      <FeatureUnavailable
-        title="Rewards are coming soon"
-        description="You cannot earn or redeem points yet. Create an account now to save your details and see your past orders."
-      />
-    );
-  }
-
   return (
-    <RewardsPresenter
-      account={auth.account}
-      tiers={rewardTiers}
-      freebies={rewardFreebies}
-      faqs={rewardsFaqs}
-      isModalOpen={auth.isModalOpen}
-      onOpenSignIn={() => auth.setIsModalOpen(true)}
-      onCloseSignIn={() => auth.setIsModalOpen(false)}
-      onSignIn={auth.simulateSignIn}
-      onSignOut={auth.signOut}
-    />
+    <>
+      <RewardsPresenter
+        pointsPerDollar={DEMO_POINTS_PER_DOLLAR}
+        freebies={rewardFreebies}
+        faqs={rewardsFaqs}
+        heroActions={
+          <DemoHeroActions account={auth.account} onOpenSignIn={() => auth.setIsModalOpen(true)} onSignOut={auth.signOut} />
+        }
+      >
+        <DemoRewardStack tiers={rewardTiers} pointsPerDollar={DEMO_POINTS_PER_DOLLAR} />
+      </RewardsPresenter>
+      {auth.isModalOpen ? (
+        <DemoSignInDialog onCloseSignIn={() => auth.setIsModalOpen(false)} onSignIn={auth.simulateSignIn} />
+      ) : null}
+    </>
   );
 }

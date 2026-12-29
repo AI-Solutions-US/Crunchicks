@@ -12,8 +12,8 @@ versioned SQL migrations. Cloudflare D1 replaced MongoDB as the provider on
 Phase 0 frontend environment configuration, the shared API adapter, and
 loading/error presentation are recorded in
 [`../frontend/README.md`](../frontend/README.md). Feature APIs are implemented
-only after their feature contract is approved; the Phase 1 restaurant and menu
-read APIs exist.
+only after their feature contract is approved. Those for restaurants, menus,
+customer accounts, orders, and the CMS exist.
 
 ## Runtime and local services
 
@@ -40,7 +40,7 @@ infrastructure endpoints outside `/api/v1`.
 - JSON request/response fields use camelCase to match the existing TypeScript
   types. Python schemas use snake_case attributes with explicit serialization
   aliases where the names differ.
-- Phase 1 restaurant and menu read endpoints are mounted under `/api/v1`.
+- All feature endpoints are mounted under `/api/v1`.
 
 ## Error contract
 
@@ -175,13 +175,10 @@ occupied port 8000 on the verification machine.
 
 ## Known limitations
 
-- The identity/session policy and whether credentialed cross-origin cookies are
-  required are not decided. CORS defaults to no credentials.
-- The frontend API adapter, environment selector, and loading/error foundation
-  are implemented in the frontend workspace; feature APIs and contract wiring
-  remain outstanding.
-- Production hosting, secret management, TLS, allow-listed hosts, and
-  observability backends remain undecided.
-- Local mode is a SQLite file, not a production topology. Remote mode uses the
-  D1 HTTP API; the production hosting/access topology is undecided (see
-  [`database/README.md`](./database/README.md)).
+- Sessions use same-origin cookies: the frontend Worker proxies `/api/v1/*` to the
+  API. Cross-origin credentials are not needed, and CORS defaults to none.
+- The API runs on Cloudflare as a Python Worker with a native D1 binding; see
+  [`backend/README.md`](../../../../backend/README.md#cloudflare-worker). The
+  domain, alerts, and who operates production are undecided.
+- Local mode is a SQLite file and remote mode uses the D1 HTTP API; neither is
+  how the deployed API reaches D1 (see [`database/README.md`](./database/README.md)).
